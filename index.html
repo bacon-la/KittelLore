@@ -2270,6 +2270,19 @@
         justify-content: space-between;
         gap: 12px;
         box-shadow: 0 3px 0 rgba(30, 36, 43, 0.12);
+        cursor: pointer;
+        transition: transform 0.14s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.14s ease, box-shadow 0.14s ease;
+      }
+
+      .index-card:hover {
+        border-color: var(--accent);
+        transform: translateY(-2px);
+        box-shadow: 0 5px 0 rgba(30, 36, 43, 0.16);
+      }
+
+      .index-card:active {
+        transform: translateY(1px);
+        box-shadow: 0 1px 0 rgba(30, 36, 43, 0.14);
       }
 
       .index-card.card-slip-in {
@@ -2307,27 +2320,55 @@
         text-overflow: ellipsis;
       }
 
-      .index-card-del {
-        min-width: 28px;
-        min-height: 28px;
+      .index-card-edit-icon {
+        width: 26px;
+        height: 26px;
         border-radius: 6px;
-        border: 1.5px solid transparent;
-        color: var(--ink-muted);
-        font-family: var(--font-mono);
-        font-weight: 700;
-        font-size: 1rem;
-        line-height: 1;
+        color: var(--cool-grey);
         display: inline-flex;
         align-items: center;
         justify-content: center;
         flex-shrink: 0;
-        transition: background-color 0.12s ease, color 0.12s ease, border-color 0.12s ease;
+        transition: color 0.12s ease, background-color 0.12s ease;
       }
 
-      .index-card-del:hover {
-        background: var(--pop-soft);
-        border-color: var(--pop);
+      .index-card:hover .index-card-edit-icon {
+        color: var(--ink);
+        background: rgba(74, 96, 122, 0.1);
+      }
+
+      .composer-actions {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        margin-top: 2px;
+      }
+
+      .btn-danger-outline {
+        min-height: 44px;
+        padding: 9px 14px;
+        border-radius: var(--radius-sm);
+        border: 2px solid var(--pop);
+        background: transparent;
         color: var(--pop);
+        font-family: var(--font-mono);
+        font-size: 0.82rem;
+        font-weight: 700;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        transition: background-color 0.14s ease, color 0.14s ease;
+      }
+
+      .btn-danger-outline:hover {
+        background: var(--pop-soft);
+      }
+
+      .btn-danger-outline.armed {
+        background: var(--pop);
+        color: #ffffff;
+        border-color: var(--ink);
       }
 
       .index-card-body {
@@ -2812,16 +2853,19 @@
               </div>
             </form>
 
-            <div style="border-top: 1.5px solid var(--border); padding-top: 12px; display: flex; flex-direction: column; gap: 8px">
-              <div class="field-label" id="scratchpadCountTitle">NEW CARDS WRITTEN ON THIS PHONE (0)</div>
+            <div style="border-top: 1.5px solid var(--border); padding-top: 12px; display: flex; flex-direction: column; gap: 10px">
+              <div class="field-label" id="scratchpadCountTitle">LOCAL CARD CHANGES (0 WRITTEN · 0 EDITED · 0 REMOVED)</div>
               <div style="display: flex; flex-wrap: wrap; gap: 8px">
-                <button type="button" class="btn btn-surface btn-sm" id="copyScratchpadTsvBtn" style="flex: 1">
-                  Copy New Cards for Sheet
+                <button type="button" class="btn btn-accent btn-sm" id="copyScratchpadTsvBtn" style="flex: 1">
+                  Copy New &amp; Edited Cards for Sheet
                 </button>
                 <button type="button" class="btn btn-surface btn-sm" id="clearScratchpadBtn">
                   Clear Written
                 </button>
               </div>
+              <button type="button" class="btn-danger-outline" id="resetLocalEditsBtn">
+                Reset Local Edits to Master Sheet
+              </button>
             </div>
 
             <div class="status-box" style="background: var(--bg)">
@@ -3238,15 +3282,15 @@
       </div>
     </div>
 
-    <!-- TACTILE "WRITE A BLANK CARD" COMPOSER MODAL -->
+    <!-- TACTILE "WRITE / EDIT CARD" COMPOSER MODAL -->
     <div class="modal-backdrop hidden" id="writeCardModal" role="dialog" aria-modal="true" aria-labelledby="writeCardTitle">
       <form class="composer-card" id="writeCardForm">
         <div class="composer-head">
           <div>
             <h2 id="writeCardTitle" style="font-size: 1.08rem">Write a Blank Card</h2>
-            <div class="meta-line">Slips right into the active stack for tonight's game</div>
+            <div class="meta-line" id="writeCardSubtitle">Slips right into the active stack for tonight's game</div>
           </div>
-          <button type="button" class="icon-action" id="closeWriteCardBtn" aria-label="Close blank card composer">&times;</button>
+          <button type="button" class="icon-action" id="closeWriteCardBtn" aria-label="Close card editor">&times;</button>
         </div>
 
         <div class="composer-body">
@@ -3269,14 +3313,14 @@
           </div>
 
           <div class="form-field">
-            <span class="field-label">SLIP INTO CARD BOXES</span>
+            <span class="field-label">CARD BOXES</span>
             <div class="box-stamp-grid" id="composerBoxChoices"></div>
             <input
               type="text"
               id="composerNewBoxInput"
               class="text-input"
               style="min-height: 40px; font-size: 0.88rem; margin-top: 4px"
-              placeholder="Optional: create a new box name..."
+              placeholder="+ New Box (optional specialty box name)..."
               maxlength="36"
               autocomplete="off"
             />
@@ -3287,9 +3331,14 @@
             <span>Kids Safe</span>
           </label>
 
-          <button type="submit" class="btn btn-ok btn-block" id="slipCardSubmitBtn" style="min-height: 52px; font-size: 0.94rem">
-            Slip Card Into Box
-          </button>
+          <div class="composer-actions">
+            <button type="submit" class="btn btn-ok btn-block" id="slipCardSubmitBtn" style="min-height: 52px; font-size: 0.94rem">
+              Slip Card Into Box
+            </button>
+            <button type="button" class="btn-danger-outline hidden" id="removeCardBtn">
+              Remove Card
+            </button>
+          </div>
         </div>
       </form>
     </div>
@@ -3356,6 +3405,8 @@
         const STORAGE_KEY = 'kittellore_state_v1';
         const SHEET_CACHE_KEY = 'kittellore_cached_sheet';
         const SCRATCHPAD_KEY = 'kittellore_scratchpad';
+        const CARD_OVERRIDES_KEY = 'kittellore_card_overrides';
+        const DELETED_CARDS_KEY = 'kittellore_deleted_cards';
         const DEFAULT_SHEET_URL = "https://" + "docs.google.com/spreadsheets/d/e/2PACX-1vT5-RBDW_RfD99CfilavO00US1B6TGRQv25kY5AHka5N58P9WY-kYBLE8-79QXFkMELmWLTdRcwq7LC/pub?gid=0&single=true&output=csv";
 
         const DEFAULT_FAMILY = ['Grandpa', 'Lou', 'Dan', 'Liz', 'Thea', 'Arlo', 'Christian', 'Allison'];
@@ -3744,6 +3795,8 @@
           sheetLiveSynced: false,
           starterCards: buildStarterCards(),
           scratchpadCards: [],   // Phone-added cards (kittellore_scratchpad)
+          cardOverrides: {},     // Local edits to Sheet/starter cards (kittellore_card_overrides)
+          deletedCards: [],      // Locally removed Sheet/starter card keys (kittellore_deleted_cards)
           activePills: {
             allFamily: true,
             scratchpad: true,
@@ -3765,6 +3818,7 @@
           cardsVisibleLimit: 24,
           lastAddedCardId: null,
           composerMode: '',
+          editingCard: null,     // null = creating new card; { source, id, origKey } = editing
           lastSyncAttemptAt: 0,
           isSyncingSheet: false
         };
@@ -3792,7 +3846,31 @@
           try {
             localStorage.setItem(SCRATCHPAD_KEY, JSON.stringify(state.scratchpadCards));
           } catch (_err) {
-            showToast('Could not save scratchpad to storage.');
+            showToast('Could not save written cards to storage.');
+          }
+        }
+
+        function saveCardOverrides() {
+          try {
+            if (Object.keys(state.cardOverrides).length > 0) {
+              localStorage.setItem(CARD_OVERRIDES_KEY, JSON.stringify(state.cardOverrides));
+            } else {
+              localStorage.removeItem(CARD_OVERRIDES_KEY);
+            }
+          } catch (_err) {
+            showToast('Could not save card edits to storage.');
+          }
+        }
+
+        function saveDeletedCards() {
+          try {
+            if (state.deletedCards.length > 0) {
+              localStorage.setItem(DELETED_CARDS_KEY, JSON.stringify(state.deletedCards));
+            } else {
+              localStorage.removeItem(DELETED_CARDS_KEY);
+            }
+          } catch (_err) {
+            showToast('Could not save removed cards to storage.');
           }
         }
 
@@ -3836,6 +3914,25 @@
             if (spRaw) {
               const spParsed = JSON.parse(spRaw);
               if (Array.isArray(spParsed)) state.scratchpadCards = spParsed;
+            }
+          } catch (_e) {}
+
+          // Load local overrides & deletions for Google Sheet cards
+          try {
+            const ovRaw = localStorage.getItem(CARD_OVERRIDES_KEY);
+            if (ovRaw) {
+              const ovParsed = JSON.parse(ovRaw);
+              if (ovParsed && typeof ovParsed === 'object' && !Array.isArray(ovParsed)) {
+                state.cardOverrides = ovParsed;
+              }
+            }
+          } catch (_e) {}
+
+          try {
+            const delRaw = localStorage.getItem(DELETED_CARDS_KEY);
+            if (delRaw) {
+              const delParsed = JSON.parse(delRaw);
+              if (Array.isArray(delParsed)) state.deletedCards = delParsed;
             }
           } catch (_e) {}
 
@@ -4955,7 +5052,45 @@
            7. MASTER DECK POOL, GOOGLE SHEET SYNC & TOKEN SUBSTITUTION
            ========================================================================= */
         function getMasterCards() {
-          return state.sheetCards.length > 0 ? state.sheetCards : state.starterCards;
+          const rawList = state.sheetCards.length > 0 ? state.sheetCards : state.starterCards;
+          const deletedSet = new Set(state.deletedCards);
+          const resolved = [];
+
+          rawList.forEach(function (card) {
+            const origKey = String(card.text || '').trim();
+            if (deletedSet.has(origKey)) return;
+
+            const ov = state.cardOverrides[origKey];
+            if (ov && typeof ov === 'object' && ov.text) {
+              resolved.push({
+                id: card.id,
+                text: ov.text,
+                modeRaw: ov.modeRaw || '',
+                modes: Array.isArray(ov.modes) && ov.modes.length > 0 ? ov.modes : [...ALL_ACTION_MODES],
+                specialtyDecks: Array.isArray(ov.specialtyDecks) ? ov.specialtyDecks : [],
+                allFamilyLore: ov.allFamilyLore !== false,
+                kidsSafe: ov.kidsSafe !== false,
+                source: card.source,
+                origKey: origKey,
+                isEdited: true
+              });
+            } else {
+              resolved.push({
+                id: card.id,
+                text: card.text,
+                modeRaw: card.modeRaw || '',
+                modes: card.modes,
+                specialtyDecks: card.specialtyDecks || [],
+                allFamilyLore: card.allFamilyLore !== false,
+                kidsSafe: card.kidsSafe !== false,
+                source: card.source,
+                origKey: origKey,
+                isEdited: false
+              });
+            }
+          });
+
+          return resolved;
         }
 
         function getUniqueSpecialtyDecks() {
@@ -5128,10 +5263,22 @@
           syncGoogleSheet(false);
         }
 
-        function formatScratchpadAsTSV() {
-          return state.scratchpadCards
+        function getExportableSheetRows() {
+          const rows = [];
+          state.scratchpadCards.forEach(function (card) {
+            rows.push(card);
+          });
+          Object.keys(state.cardOverrides).forEach(function (key) {
+            const ov = state.cardOverrides[key];
+            if (ov && ov.text) rows.push(ov);
+          });
+          return rows;
+        }
+
+        function formatNewAndEditedAsTSV() {
+          return getExportableSheetRows()
             .map(function (card) {
-              const cleanPrompt = card.text.replace(/[\t\r\n]+/g, ' ').trim();
+              const cleanPrompt = String(card.text || '').replace(/[\t\r\n]+/g, ' ').trim();
               const modeCol = card.modeRaw || '';
               const specCol = (card.specialtyDecks || []).join(', ');
               const allFamCol = card.allFamilyLore !== false ? 'Yes' : 'No';
@@ -6259,11 +6406,34 @@
           }
           if (card.source === 'scratchpad') {
             parts.push('Written on phone');
+          } else if (card.isEdited) {
+            parts.push('Edited');
           }
           if (card.kidsSafe === false) {
             parts.push('18+');
           }
           return parts.join(' · ');
+        }
+
+        function PencilIcon(size) {
+          const px = String(size || 15);
+          const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+          svg.setAttribute('viewBox', '0 0 24 24');
+          svg.setAttribute('width', px);
+          svg.setAttribute('height', px);
+          svg.setAttribute('fill', 'none');
+          svg.setAttribute('stroke', 'currentColor');
+          svg.setAttribute('stroke-width', '2.1');
+          svg.setAttribute('stroke-linecap', 'round');
+          svg.setAttribute('stroke-linejoin', 'round');
+          svg.setAttribute('aria-hidden', 'true');
+          const p1 = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+          p1.setAttribute('d', 'M12 20h9');
+          const p2 = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+          p2.setAttribute('d', 'M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z');
+          svg.appendChild(p1);
+          svg.appendChild(p2);
+          return svg;
         }
 
         function renderIndexCardStack() {
@@ -6324,6 +6494,9 @@
           visibleCards.forEach(function (card) {
             const el = document.createElement('article');
             el.className = 'index-card' + (state.lastAddedCardId === card.id ? ' card-slip-in' : '');
+            el.setAttribute('role', 'button');
+            el.setAttribute('tabindex', '0');
+            el.setAttribute('aria-label', 'Edit card: ' + card.text);
 
             const head = document.createElement('div');
             head.className = 'index-card-head';
@@ -6335,25 +6508,11 @@
             stamp.textContent = stampInfo.label;
             head.appendChild(stamp);
 
-            if (card.source === 'scratchpad') {
-              const delBtn = document.createElement('button');
-              delBtn.type = 'button';
-              delBtn.className = 'index-card-del';
-              delBtn.setAttribute('aria-label', 'Remove written card');
-              delBtn.title = 'Remove written card';
-              delBtn.textContent = '×';
-              delBtn.addEventListener('click', function () {
-                state.scratchpadCards = state.scratchpadCards.filter(function (x) {
-                  return x.id !== card.id;
-                });
-                saveScratchpad();
-                renderCardBoxes();
-                updateDeckStatsUI();
-                renderIndexCardStack();
-                showToast('Removed card from stack');
-              });
-              head.appendChild(delBtn);
-            }
+            const editBadge = document.createElement('span');
+            editBadge.className = 'index-card-edit-icon';
+            editBadge.title = 'Tap card to edit';
+            editBadge.appendChild(PencilIcon(14));
+            head.appendChild(editBadge);
 
             const body = document.createElement('div');
             body.className = 'index-card-body';
@@ -6366,6 +6525,17 @@
             el.appendChild(head);
             el.appendChild(body);
             el.appendChild(foot);
+
+            el.addEventListener('click', function () {
+              openEditCardModal(card);
+            });
+            el.addEventListener('keydown', function (e) {
+              if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                openEditCardModal(card);
+              }
+            });
+
             stack.appendChild(el);
           });
 
@@ -6383,6 +6553,15 @@
             moreWrap.classList.add('hidden');
           }
         }
+
+        const COMPOSER_DOG_SUBLABELS = {
+          SKETCH: 'Sketch',
+          FOREHEAD: 'Forehead',
+          VOTE: 'Vote / Most Likely',
+          TABOO: 'Taboo',
+          MIME: 'Mime',
+          SOUND: 'Sounds'
+        };
 
         function renderComposerDogStamps() {
           const grid = document.getElementById('composerDogStamps');
@@ -6406,7 +6585,7 @@
           anyName.textContent = 'Any Dog';
           const anySub = document.createElement('span');
           anySub.className = 'dog-stamp-mode';
-          anySub.textContent = 'Default';
+          anySub.textContent = '5 non-vote modes';
           anyLabels.appendChild(anyName);
           anyLabels.appendChild(anySub);
 
@@ -6439,7 +6618,7 @@
             nm.textContent = getDogDisplayName(dog.key);
             const md = document.createElement('span');
             md.className = 'dog-stamp-mode';
-            md.textContent = dog.wedgeLabel;
+            md.textContent = COMPOSER_DOG_SUBLABELS[dog.mode] || dog.wedgeLabel;
             labels.appendChild(nm);
             labels.appendChild(md);
 
@@ -6453,50 +6632,148 @@
           });
         }
 
-        function renderComposerBoxChoices() {
+        function enforceComposerBoxGuard(warnIfBlocked) {
+          const allCb = document.getElementById('composerAllFamilyCheck');
+          if (!allCb) return;
+          const anySpecChecked = Array.from(document.querySelectorAll('.composer-spec-box-cb')).some(function (cb) {
+            return cb.checked;
+          });
+          const hasNewBox = document.getElementById('composerNewBoxInput').value.trim().length > 0;
+          if (!anySpecChecked && !hasNewBox && !allCb.checked) {
+            allCb.checked = true;
+            if (warnIfBlocked) {
+              showToast('Cards stay in All Family Lore unless assigned to a specialty box.');
+            }
+          }
+        }
+
+        function renderComposerBoxChoices(selectedAllFamily, selectedSpecs) {
           const wrap = document.getElementById('composerBoxChoices');
           wrap.textContent = '';
 
-          // All Family Lore (checked by default)
+          const specLowerSet = new Set(
+            (selectedSpecs || []).map(function (s) {
+              return String(s).toLowerCase();
+            })
+          );
+
+          // All Family Lore (checked by default unless specialty box is chosen)
           const allLabel = document.createElement('label');
           allLabel.className = 'box-stamp-option';
           const allCb = document.createElement('input');
           allCb.type = 'checkbox';
           allCb.id = 'composerAllFamilyCheck';
-          allCb.checked = true;
+          allCb.checked = selectedAllFamily !== false || specLowerSet.size === 0;
+          allCb.addEventListener('change', function () {
+            enforceComposerBoxGuard(true);
+          });
           const allTxt = document.createElement('span');
           allTxt.textContent = 'All Family Lore';
           allLabel.appendChild(allCb);
           allLabel.appendChild(allTxt);
           wrap.appendChild(allLabel);
 
-          // Existing Specialty Boxes
+          // Existing Specialty Boxes (plus any on the card itself)
+          const specsMap = new Map();
           getUniqueSpecialtyDecks().forEach(function (spec) {
+            specsMap.set(spec.key, spec.label);
+          });
+          (selectedSpecs || []).forEach(function (name) {
+            const key = String(name).toLowerCase();
+            if (key && !specsMap.has(key)) specsMap.set(key, name);
+          });
+
+          specsMap.forEach(function (label, key) {
             const lbl = document.createElement('label');
             lbl.className = 'box-stamp-option';
             const cb = document.createElement('input');
             cb.type = 'checkbox';
             cb.className = 'composer-spec-box-cb';
-            cb.value = spec.label;
-            cb.checked = false;
+            cb.value = label;
+            cb.checked = specLowerSet.has(key);
+            cb.addEventListener('change', function () {
+              enforceComposerBoxGuard(false);
+            });
             const txt = document.createElement('span');
-            txt.textContent = spec.label;
+            txt.textContent = label;
             lbl.appendChild(cb);
             lbl.appendChild(txt);
             wrap.appendChild(lbl);
           });
         }
 
+        let removeCardArmed = false;
+        let removeCardTimer = null;
+
+        function resetRemoveCardGuard() {
+          removeCardArmed = false;
+          clearTimeout(removeCardTimer);
+          const btn = document.getElementById('removeCardBtn');
+          if (btn) {
+            btn.textContent = 'Remove Card';
+            btn.classList.remove('armed');
+          }
+        }
+
+        function inferComposerModeForCard(card) {
+          if (!card || !Array.isArray(card.modes)) return '';
+          const allKey = [...ALL_ACTION_MODES].sort().join(',');
+          const curKey = [...card.modes].sort().join(',');
+          if (curKey === allKey) return '';
+          if (card.modes.length === 1) return card.modes[0];
+          return '';
+        }
+
         function openWriteCardModal() {
           const modal = document.getElementById('writeCardModal');
           const cardEl = document.getElementById('writeCardForm');
           cardEl.classList.remove('sliding-out');
+          resetRemoveCardGuard();
+          state.editingCard = null;
           state.composerMode = '';
+
+          document.getElementById('writeCardTitle').textContent = 'Write a Blank Card';
+          document.getElementById('writeCardSubtitle').textContent = 'Slips right into the active stack for tonight\'s game';
+          document.getElementById('slipCardSubmitBtn').textContent = 'Slip Card Into Box';
+          document.getElementById('removeCardBtn').classList.add('hidden');
+
           document.getElementById('composerPromptInput').value = '';
           document.getElementById('composerNewBoxInput').value = '';
           document.getElementById('composerKidsSafeCheck').checked = true;
           renderComposerDogStamps();
-          renderComposerBoxChoices();
+          renderComposerBoxChoices(true, []);
+          modal.classList.remove('hidden');
+          setTimeout(function () {
+            document.getElementById('composerPromptInput').focus();
+          }, 40);
+        }
+
+        function openEditCardModal(card) {
+          const modal = document.getElementById('writeCardModal');
+          const cardEl = document.getElementById('writeCardForm');
+          cardEl.classList.remove('sliding-out');
+          resetRemoveCardGuard();
+
+          state.editingCard = {
+            source: card.source,
+            id: card.id,
+            origKey: card.origKey || String(card.text || '').trim()
+          };
+          state.composerMode = inferComposerModeForCard(card);
+
+          document.getElementById('writeCardTitle').textContent = 'Edit Card';
+          document.getElementById('writeCardSubtitle').textContent =
+            card.source === 'scratchpad'
+              ? 'Written on this phone · saved locally'
+              : 'Local edit · stays synced over the Master Sheet';
+          document.getElementById('slipCardSubmitBtn').textContent = 'Save Card';
+          document.getElementById('removeCardBtn').classList.remove('hidden');
+
+          document.getElementById('composerPromptInput').value = card.text || '';
+          document.getElementById('composerNewBoxInput').value = '';
+          document.getElementById('composerKidsSafeCheck').checked = card.kidsSafe !== false;
+          renderComposerDogStamps();
+          renderComposerBoxChoices(card.allFamilyLore !== false, card.specialtyDecks || []);
           modal.classList.remove('hidden');
           setTimeout(function () {
             document.getElementById('composerPromptInput').focus();
@@ -6504,6 +6781,8 @@
         }
 
         function closeWriteCardModal() {
+          resetRemoveCardGuard();
+          state.editingCard = null;
           document.getElementById('writeCardModal').classList.add('hidden');
           document.getElementById('writeCardForm').classList.remove('sliding-out');
         }
@@ -6844,12 +7123,28 @@
             urlInput.value = state.sheetUrl || '';
           }
 
+          const editedCount = Object.keys(state.cardOverrides).length;
+          const deletedCount = state.deletedCards.length;
+          const exportCount = state.scratchpadCards.length + editedCount;
+
           document.getElementById('scratchpadCountTitle').textContent =
-            'NEW CARDS WRITTEN ON THIS PHONE (' + state.scratchpadCards.length + ')';
+            'LOCAL CARD CHANGES (' +
+            state.scratchpadCards.length +
+            ' WRITTEN · ' +
+            editedCount +
+            ' EDITED · ' +
+            deletedCount +
+            ' REMOVED)';
           document.getElementById('copyScratchpadTsvBtn').textContent =
-            state.scratchpadCards.length > 0
-              ? 'Copy New Cards for Sheet (' + state.scratchpadCards.length + ')'
-              : 'Copy New Cards for Sheet';
+            exportCount > 0
+              ? 'Copy New & Edited Cards for Sheet (' + exportCount + ')'
+              : 'Copy New & Edited Cards for Sheet';
+
+          const resetEditsBtn = document.getElementById('resetLocalEditsBtn');
+          if (resetEditsBtn) {
+            resetEditsBtn.disabled = editedCount === 0 && deletedCount === 0;
+            resetEditsBtn.style.opacity = editedCount === 0 && deletedCount === 0 ? '0.45' : '1';
+          }
 
           const headline = document.getElementById('sheetStatusHeadline');
           const detail = document.getElementById('sheetStatusDetail');
@@ -7185,6 +7480,47 @@
             ta.setSelectionRange(cursor, cursor);
           });
 
+          document.getElementById('composerNewBoxInput').addEventListener('input', function () {
+            enforceComposerBoxGuard(false);
+          });
+
+          document.getElementById('removeCardBtn').addEventListener('click', function () {
+            if (!state.editingCard) return;
+            const btn = document.getElementById('removeCardBtn');
+            if (!removeCardArmed) {
+              removeCardArmed = true;
+              btn.textContent = 'Confirm Remove?';
+              btn.classList.add('armed');
+              clearTimeout(removeCardTimer);
+              removeCardTimer = setTimeout(resetRemoveCardGuard, 3200);
+              return;
+            }
+
+            const target = state.editingCard;
+            if (target.source === 'scratchpad') {
+              state.scratchpadCards = state.scratchpadCards.filter(function (c) {
+                return c.id !== target.id;
+              });
+              saveScratchpad();
+            } else {
+              if (state.cardOverrides[target.origKey]) {
+                delete state.cardOverrides[target.origKey];
+                saveCardOverrides();
+              }
+              if (!state.deletedCards.includes(target.origKey)) {
+                state.deletedCards.push(target.origKey);
+                saveDeletedCards();
+              }
+            }
+
+            Sound.playPass();
+            closeWriteCardModal();
+            renderCardBoxes();
+            updateDeckStatsUI();
+            renderIndexCardStack();
+            showToast('Card removed from play');
+          });
+
           document.getElementById('writeCardForm').addEventListener('submit', function (e) {
             e.preventDefault();
             const promptEl = document.getElementById('composerPromptInput');
@@ -7194,8 +7530,6 @@
               return;
             }
 
-            const allFamCb = document.getElementById('composerAllFamilyCheck');
-            const allFamilyChecked = allFamCb ? allFamCb.checked : true;
             const chosenSpecs = [];
             document.querySelectorAll('.composer-spec-box-cb').forEach(function (cb) {
               if (cb.checked) chosenSpecs.push(cb.value);
@@ -7210,23 +7544,63 @@
               });
             }
 
+            const allFamCb = document.getElementById('composerAllFamilyCheck');
+            // Enforce that if no specialty box is chosen, All Family Lore stays checked so no card is orphaned
+            const allFamilyChecked = chosenSpecs.length === 0 ? true : Boolean(allFamCb && allFamCb.checked);
             const kidsSafeChecked = document.getElementById('composerKidsSafeCheck').checked;
-            const card = buildCardFromColumns(
+
+            const built = buildCardFromColumns(
               promptText,
               state.composerMode,
               chosenSpecs.join(', '),
               allFamilyChecked ? 'Yes' : 'No',
               kidsSafeChecked ? 'Yes' : 'No',
-              'scratchpad'
+              state.editingCard ? state.editingCard.source : 'scratchpad'
             );
-            if (!card) return;
+            if (!built) return;
 
-            state.scratchpadCards.unshift(card);
-            state.activePills.scratchpad = true;
             chosenSpecs.forEach(function (specName) {
               state.activePills.specialties[specName.toLowerCase()] = true;
             });
-            state.lastAddedCardId = card.id;
+
+            if (state.editingCard) {
+              const target = state.editingCard;
+              if (target.source === 'scratchpad') {
+                const idx = state.scratchpadCards.findIndex(function (c) {
+                  return c.id === target.id;
+                });
+                if (idx !== -1) {
+                  built.id = target.id;
+                  built.source = 'scratchpad';
+                  state.scratchpadCards[idx] = built;
+                  saveScratchpad();
+                }
+              } else {
+                state.cardOverrides[target.origKey] = {
+                  text: built.text,
+                  modeRaw: built.modeRaw,
+                  modes: built.modes,
+                  specialtyDecks: built.specialtyDecks,
+                  allFamilyLore: built.allFamilyLore,
+                  kidsSafe: built.kidsSafe
+                };
+                saveCardOverrides();
+              }
+
+              saveState();
+              Sound.playTick(0.85);
+              closeWriteCardModal();
+              renderCardBoxes();
+              updateDeckStatsUI();
+              renderIndexCardStack();
+              showToast('Card saved!');
+              return;
+            }
+
+            // Creating a brand-new blank card
+            state.scratchpadCards.unshift(built);
+            state.activePills.scratchpad = true;
+            state.lastAddedCardId = built.id;
             saveScratchpad();
             saveState();
 
@@ -7269,15 +7643,16 @@
           });
 
           document.getElementById('copyScratchpadTsvBtn').addEventListener('click', async function () {
-            if (state.scratchpadCards.length === 0) {
-              showToast('No written cards yet — write a blank card first!');
+            const exportRows = getExportableSheetRows();
+            if (exportRows.length === 0) {
+              showToast('No new or edited cards yet — write or edit a card first!');
               return;
             }
-            const tsv = formatScratchpadAsTSV();
+            const tsv = formatNewAndEditedAsTSV();
             const ok = await copyTextSafe(tsv);
             showToast(
               ok
-                ? 'Copied ' + state.scratchpadCards.length + ' tab-separated rows ready to paste into Google Sheets!'
+                ? 'Copied ' + exportRows.length + ' tab-separated rows ready to paste into Google Sheets!'
                 : 'Could not copy automatically.'
             );
           });
@@ -7312,6 +7687,43 @@
                 updateDeckStatsUI();
                 renderIndexCardStack();
                 showToast('Written cards cleared!');
+              }
+            });
+          })();
+
+          (function () {
+            const resetBtn = document.getElementById('resetLocalEditsBtn');
+            let armed = false;
+            let timer = null;
+            resetBtn.addEventListener('click', function () {
+              const hasChanges = Object.keys(state.cardOverrides).length > 0 || state.deletedCards.length > 0;
+              if (!hasChanges) return;
+              if (!armed) {
+                armed = true;
+                resetBtn.textContent = 'Confirm Reset to Master Sheet?';
+                resetBtn.classList.add('armed');
+                clearTimeout(timer);
+                timer = setTimeout(function () {
+                  armed = false;
+                  resetBtn.textContent = 'Reset Local Edits to Master Sheet';
+                  resetBtn.classList.remove('armed');
+                }, 3500);
+              } else {
+                clearTimeout(timer);
+                armed = false;
+                resetBtn.textContent = 'Reset Local Edits to Master Sheet';
+                resetBtn.classList.remove('armed');
+                state.cardOverrides = {};
+                state.deletedCards = [];
+                saveCardOverrides();
+                saveDeletedCards();
+                Object.keys(state.usedCards).forEach(function (k) {
+                  state.usedCards[k].clear();
+                });
+                renderCardBoxes();
+                updateDeckStatsUI();
+                renderIndexCardStack();
+                showToast('Reverted local edits & deletions to the Master Sheet!');
               }
             });
           })();
