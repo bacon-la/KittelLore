@@ -6,16 +6,16 @@
     <title>KittelLore</title>
     <meta
       name="description"
-      content="KittelLore — a cooperative pass-and-play family party game with Majerle, Jamie, Muggsy, Fitz, Shiner, and Flint."
+      content="KittelLore — a cooperative pass-and-play family party game with Muggsy, Majerle, Jamie, Fitz, Shiner, and Flint."
     />
     <meta property="og:title" content="KittelLore" />
     <meta
       property="og:description"
-      content="KittelLore — a cooperative pass-and-play family party game with Majerle, Jamie, Muggsy, Fitz, Shiner, and Flint."
+      content="KittelLore — a cooperative pass-and-play family party game with Muggsy, Majerle, Jamie, Fitz, Shiner, and Flint."
     />
     <meta property="og:type" content="website" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="theme-color" content="#4A607A" />
+    <meta name="theme-color" content="#EFECE6" />
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="default" />
@@ -32,34 +32,40 @@
     />
     <style>
       :root {
-        --bg: #e8ecef;
-        --surface: #f4f6f8;
+        --bg: #efece6;
+        --surface: #faf7f2;
         --surface-white: #ffffff;
-        --border: #c8d0d8;
-        --border-strong: #9aa7b4;
-        --ink: #1e242b;
-        --ink-muted: #52606d;
-        --accent: #4a607a;
-        --accent-dark: #374a60;
-        --accent-soft: #dce4ec;
-        --cool-grey: #6c7a89;
-        --pop: #b83a2d;
-        --pop-dark: #942d22;
-        --pop-soft: #f9e6e4;
-        --avocado: #5e7338;
-        --avocado-dark: #4a5c2b;
-        --avocado-soft: #e7edd9;
-        --orange: #c85a17;
-        --orange-dark: #a3460e;
-        --orange-soft: #f9ebe1;
-        --ok: #c85a17;
-        --ok-dark: #a3460e;
+        --border: #d6cfc4;
+        --border-strong: #b4aa9c;
+        --ink: #232220;
+        --ink-muted: #5d5852;
+        --accent: #4b708a;
+        --accent-dark: #38576d;
+        --accent-soft: #e7eff4;
+        --cool-grey: #77716a;
+        --pop: #c24133;
+        --pop-dark: #9c3226;
+        --pop-soft: #f9e8e6;
+        --avocado: #688438;
+        --avocado-dark: #536a2b;
+        --avocado-soft: #edf2e4;
+        --orange: #d9621f;
+        --orange-dark: #b84f14;
+        --orange-soft: #fbece3;
+        --lavender: #8a7ca8;
+        --lavender-dark: #736591;
+        --lavender-soft: #efebf5;
+        --ochre: #c98a2c;
+        --ochre-dark: #9c681c;
+        --ochre-soft: #fbf2e1;
+        --ok: #d9621f;
+        --ok-dark: #b84f14;
 
         --radius-sm: 8px;
         --radius-md: 12px;
         --radius-lg: 16px;
-        --shadow-card: 0 2px 0 #c8d0d8;
-        --shadow-btn: 0 3px 0 #1e242b;
+        --shadow-card: 0 2px 0 #d6cfc4;
+        --shadow-btn: 0 3px 0 #232220;
 
         --font-mono: 'Space Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
         --font-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
@@ -119,7 +125,7 @@
       button:focus-visible,
       input:focus-visible,
       textarea:focus-visible {
-        outline: 3px solid var(--accent);
+        outline: 3px solid var(--orange);
         outline-offset: 2px;
       }
 
@@ -185,14 +191,14 @@
         display: inline-flex;
         align-items: center;
         justify-content: center;
-        gap: 4px;
+        gap: 5px;
         height: 36px;
         padding: 0 9px;
-        background: var(--accent);
-        color: #ffffff;
-        border: 2px solid var(--ink);
+        background: var(--ink);
+        color: #faf7f2;
+        border: 2px solid var(--orange);
         border-radius: var(--radius-sm);
-        box-shadow: 0 2px 0 var(--pop);
+        box-shadow: 0 2px 0 var(--orange);
         font-family: var(--font-mono);
         font-size: 0.96rem;
         font-weight: 700;
@@ -203,8 +209,8 @@
       .brand-accent-dot {
         width: 7px;
         height: 7px;
-        background: var(--pop);
-        border: 1.5px solid #ffffff;
+        background: var(--orange);
+        border: 1.5px solid #faf7f2;
         border-radius: 2px;
         flex-shrink: 0;
       }
@@ -240,9 +246,9 @@
       }
 
       .nav-btn.active {
-        color: var(--ink);
-        background: var(--surface-white);
-        border-color: var(--border);
+        color: #ffffff;
+        background: var(--avocado);
+        border-color: var(--ink);
       }
 
       .nav-btn-icon {
@@ -375,7 +381,7 @@
         font-family: var(--font-mono);
         font-weight: 700;
         font-size: 1rem;
-        background: var(--pop);
+        background: var(--orange);
         color: #ffffff;
         padding: 5px 12px;
         border-radius: var(--radius-sm);
@@ -461,11 +467,29 @@
       }
 
       .btn-pop {
-        background: var(--pop);
+        background: var(--orange);
         color: #ffffff;
       }
 
       .btn-pop:hover:not(:disabled) {
+        background: var(--orange-dark);
+      }
+
+      .btn-avocado {
+        background: var(--avocado);
+        color: #ffffff;
+      }
+
+      .btn-avocado:hover:not(:disabled) {
+        background: var(--avocado-dark);
+      }
+
+      .btn-danger {
+        background: var(--pop);
+        color: #ffffff;
+      }
+
+      .btn-danger:hover:not(:disabled) {
         background: var(--pop-dark);
       }
 
@@ -759,7 +783,7 @@
       }
 
       .switch[aria-checked='true'] {
-        background: var(--accent);
+        background: var(--avocado);
       }
 
       .switch-thumb {
@@ -889,11 +913,11 @@
       }
 
       .queue-row:hover {
-        border-color: var(--accent);
+        border-color: var(--avocado);
       }
 
       .queue-row.active-turn {
-        background: var(--accent);
+        background: var(--avocado);
         color: #ffffff;
         border-color: var(--ink);
       }
@@ -999,10 +1023,18 @@
       .hud-mode-name {
         font-family: var(--font-mono);
         font-weight: 700;
-        font-size: 0.92rem;
+        font-size: 0.9rem;
         white-space: nowrap;
         overflow: hidden;
         text-overflow: ellipsis;
+      }
+
+      .hud-mode-name.hud-mode-pill {
+        display: inline-block;
+        border: 1.5px solid var(--border-strong);
+        border-radius: 6px;
+        padding: 2px 8px;
+        max-width: 100%;
       }
 
       .round-hud.mode-avocado {
@@ -1010,11 +1042,28 @@
       }
 
       .round-hud.mode-avocado .hud-mode-name {
-        color: var(--avocado);
+        color: var(--avocado-dark);
       }
 
       .mode-avocado-text {
-        color: var(--avocado) !important;
+        color: var(--avocado-dark) !important;
+      }
+
+      .round-hud.mode-lavender {
+        border-bottom: 3px solid var(--lavender);
+      }
+
+      .round-hud.mode-lavender .hud-mode-name {
+        display: inline-block;
+        background: var(--lavender-soft);
+        color: var(--lavender-dark);
+        border: 1.5px solid var(--lavender);
+        border-radius: 6px;
+        padding: 2px 8px;
+      }
+
+      .mode-lavender-text {
+        color: var(--lavender-dark) !important;
       }
 
       .hud-player-sub {
@@ -1079,9 +1128,9 @@
         min-height: 42px;
         padding: 8px 12px;
         border-radius: var(--radius-sm);
-        border: 2px dashed var(--accent);
-        background: var(--accent-soft);
-        color: var(--accent-dark);
+        border: 2px dashed var(--orange);
+        background: var(--orange-soft);
+        color: var(--orange-dark);
         font-family: var(--font-mono);
         font-size: 0.8rem;
         font-weight: 700;
@@ -1092,7 +1141,7 @@
 
       .sketch-cover-btn:hover,
       .sketch-cover-btn:active {
-        background: #cfdbe6;
+        background: #f5dccb;
         border-color: var(--ink);
       }
 
@@ -1225,7 +1274,7 @@
       }
 
       .seg-btn.active {
-        background: var(--accent);
+        background: var(--avocado);
         color: #ffffff;
         border-color: var(--ink);
       }
@@ -1266,7 +1315,7 @@
         width: 100%;
         max-width: 600px;
         background: var(--surface-white);
-        border: 3px solid var(--accent);
+        border: 3px solid var(--orange);
         border-radius: var(--radius-lg);
         box-shadow: 0 5px 0 var(--border);
         overflow: hidden;
@@ -1275,7 +1324,7 @@
       }
 
       .paper-reminder-banner {
-        background: var(--accent);
+        background: var(--orange);
         color: #ffffff;
         padding: 11px 16px;
         font-family: var(--font-mono);
@@ -1283,7 +1332,7 @@
         font-weight: 700;
         text-align: center;
         letter-spacing: 0.02em;
-        border-bottom: 3px solid var(--pop);
+        border-bottom: 2px solid var(--ink);
       }
 
       .paper-prompt-body {
@@ -1311,8 +1360,8 @@
         padding: 28px 18px;
         border-radius: var(--radius-md);
         background: var(--surface);
-        border: 2px dashed var(--accent);
-        color: var(--accent);
+        border: 2px dashed var(--orange);
+        color: var(--orange-dark);
         display: flex;
         flex-direction: column;
         align-items: center;
@@ -1325,7 +1374,7 @@
         font-family: var(--font-mono);
         font-size: 1.05rem;
         font-weight: 700;
-        color: var(--pop);
+        color: var(--orange-dark);
         letter-spacing: 0.04em;
       }
 
@@ -1343,13 +1392,13 @@
         padding: 8px 16px;
         border-radius: var(--radius-sm);
         background: var(--surface);
-        color: var(--accent);
-        border: 2px solid var(--accent);
+        color: var(--orange-dark);
+        border: 2px solid var(--orange);
         transition: background-color 0.14s ease, color 0.14s ease;
       }
 
       .paper-peek-btn:hover {
-        background: var(--accent);
+        background: var(--orange);
         color: #ffffff;
       }
 
@@ -1556,11 +1605,11 @@
       }
 
       .card-flash.flash-star {
-        background: rgba(74, 96, 122, 0.94);
+        background: rgba(217, 98, 31, 0.94);
       }
 
       .card-flash.flash-pass {
-        background: rgba(108, 122, 137, 0.92);
+        background: rgba(119, 113, 106, 0.92);
       }
 
       @keyframes flashFade {
@@ -1592,7 +1641,7 @@
         font-family: var(--font-mono);
         font-size: clamp(2.1rem, 8vw, 3.8rem);
         font-weight: 700;
-        color: var(--pop);
+        color: var(--lavender-dark);
         min-height: 62px;
         display: flex;
         align-items: center;
@@ -1647,7 +1696,7 @@
       }
 
       .summary-status.star {
-        color: var(--pop);
+        color: var(--orange);
       }
 
       .summary-status.pass {
@@ -1770,8 +1819,45 @@
       }
 
       .filter-btn.active {
-        background: var(--accent);
+        background: var(--avocado);
         color: #ffffff;
+        border-color: var(--ink);
+      }
+
+      .filter-btn[data-filter='VOTE'] {
+        border-color: var(--lavender);
+        color: var(--lavender-dark);
+        background: var(--lavender-soft);
+      }
+
+      .filter-btn[data-filter='VOTE'].active {
+        background: var(--lavender);
+        color: #ffffff;
+        border-color: var(--ink);
+      }
+
+      .filter-btn[data-filter='SKETCH'].active {
+        background: var(--orange);
+        border-color: var(--ink);
+      }
+
+      .filter-btn[data-filter='FOREHEAD'].active {
+        background: var(--avocado);
+        border-color: var(--ink);
+      }
+
+      .filter-btn[data-filter='TABOO'].active {
+        background: var(--pop);
+        border-color: var(--ink);
+      }
+
+      .filter-btn[data-filter='MIME'].active {
+        background: var(--accent);
+        border-color: var(--ink);
+      }
+
+      .filter-btn[data-filter='SOUND'].active {
+        background: var(--ochre);
         border-color: var(--ink);
       }
 
@@ -2011,19 +2097,19 @@
         min-height: 122px;
         padding: 0;
         border-radius: 10px;
-        border: 2px solid var(--border-strong);
-        background: #faf8f5;
+        border: 2px solid var(--border);
+        background: var(--surface);
         color: var(--ink);
         overflow: visible;
         cursor: pointer;
-        opacity: 0.72;
+        opacity: 0.78;
         transform: translateY(3px);
-        box-shadow: 0 2px 0 rgba(30, 36, 43, 0.16);
+        box-shadow: 0 2px 0 rgba(35, 34, 32, 0.14);
         transition: transform 0.16s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
       }
 
       .card-box:hover {
-        opacity: 0.94;
+        opacity: 0.96;
         transform: translateY(0);
       }
 
@@ -2032,25 +2118,25 @@
         border-color: var(--ink);
         transform: translateY(0);
         box-shadow:
-          0 3px 0 #faf8f5,
+          0 3px 0 var(--surface),
           0 5px 0 var(--ink),
-          0 8px 0 #faf8f5,
-          0 10px 0 rgba(30, 36, 43, 0.32);
+          0 8px 0 var(--surface),
+          0 10px 0 rgba(35, 34, 32, 0.28);
       }
 
       .card-box.in-play:active {
         transform: translateY(2px);
         box-shadow:
-          0 2px 0 #faf8f5,
+          0 2px 0 var(--surface),
           0 4px 0 var(--ink),
-          0 6px 0 rgba(30, 36, 43, 0.25);
+          0 6px 0 rgba(35, 34, 32, 0.22);
       }
 
       .card-box-band {
         position: relative;
         height: 22px;
         border-radius: 8px 8px 0 0;
-        background: var(--accent);
+        background: var(--avocado);
         border-bottom: 2px solid var(--ink);
       }
 
@@ -2063,7 +2149,7 @@
         width: 28px;
         height: 11px;
         border-radius: 14px 14px 0 0;
-        background: #faf8f5;
+        background: var(--surface);
         border: 2px solid var(--ink);
         border-bottom: none;
       }
@@ -2146,9 +2232,9 @@
         min-height: 48px;
         padding: 10px 16px;
         border-radius: 8px;
-        border: 2px dashed var(--accent);
-        background: #faf8f5;
-        background-image: linear-gradient(to bottom, transparent 7px, rgba(184, 58, 45, 0.28) 7px, rgba(184, 58, 45, 0.28) 8.5px, transparent 8.5px);
+        border: 2px dashed var(--avocado);
+        background: var(--surface);
+        background-image: linear-gradient(to bottom, transparent 7px, rgba(104, 132, 56, 0.26) 7px, rgba(104, 132, 56, 0.26) 8.5px, transparent 8.5px);
         color: var(--ink);
         font-family: var(--font-mono);
         font-size: 0.86rem;
@@ -2157,7 +2243,7 @@
         align-items: center;
         justify-content: center;
         gap: 8px;
-        box-shadow: 0 3px 0 rgba(74, 96, 122, 0.24);
+        box-shadow: 0 3px 0 rgba(104, 132, 56, 0.26);
         white-space: nowrap;
         transition: transform 0.15s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.15s ease, box-shadow 0.15s ease;
       }
@@ -2165,13 +2251,14 @@
       .write-card-pull-btn:hover {
         border-color: var(--ink);
         border-style: solid;
+        background-color: var(--avocado-soft);
         transform: translateY(-2px);
-        box-shadow: 0 5px 0 rgba(30, 36, 43, 0.22);
+        box-shadow: 0 5px 0 rgba(35, 34, 32, 0.2);
       }
 
       .write-card-pull-btn:active {
         transform: translateY(1px);
-        box-shadow: 0 1px 0 rgba(30, 36, 43, 0.22);
+        box-shadow: 0 1px 0 rgba(35, 34, 32, 0.2);
       }
 
       .write-card-plus {
@@ -2181,7 +2268,7 @@
         width: 22px;
         height: 22px;
         border-radius: 5px;
-        background: var(--orange);
+        background: var(--avocado);
         color: #ffffff;
         font-size: 1rem;
         line-height: 1;
@@ -2250,18 +2337,18 @@
 
       .index-card {
         position: relative;
-        background-color: #faf8f5;
+        background-color: var(--surface);
         background-image:
-          linear-gradient(to bottom, transparent 36px, rgba(184, 58, 45, 0.3) 36px, rgba(184, 58, 45, 0.3) 37.5px, transparent 37.5px),
+          linear-gradient(to bottom, transparent 36px, rgba(217, 98, 31, 0.24) 36px, rgba(217, 98, 31, 0.24) 37.5px, transparent 37.5px),
           repeating-linear-gradient(
             to bottom,
             transparent 0px,
             transparent 25px,
-            rgba(74, 96, 122, 0.1) 25px,
-            rgba(74, 96, 122, 0.1) 26px
+            rgba(120, 108, 92, 0.12) 25px,
+            rgba(120, 108, 92, 0.12) 26px
           );
         background-position: 0 0, 0 38px;
-        border: 2px solid #cfd8e0;
+        border: 2px solid var(--border);
         border-radius: 8px;
         padding: 10px 14px 12px;
         min-height: 136px;
@@ -2269,20 +2356,20 @@
         flex-direction: column;
         justify-content: space-between;
         gap: 12px;
-        box-shadow: 0 3px 0 rgba(30, 36, 43, 0.12);
+        box-shadow: 0 3px 0 rgba(35, 34, 32, 0.1);
         cursor: pointer;
         transition: transform 0.14s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.14s ease, box-shadow 0.14s ease;
       }
 
       .index-card:hover {
-        border-color: var(--accent);
+        border-color: var(--orange);
         transform: translateY(-2px);
-        box-shadow: 0 5px 0 rgba(30, 36, 43, 0.16);
+        box-shadow: 0 5px 0 rgba(35, 34, 32, 0.14);
       }
 
       .index-card:active {
         transform: translateY(1px);
-        box-shadow: 0 1px 0 rgba(30, 36, 43, 0.14);
+        box-shadow: 0 1px 0 rgba(35, 34, 32, 0.12);
       }
 
       .index-card.card-slip-in {
@@ -2313,11 +2400,18 @@
         font-size: 0.68rem;
         font-weight: 700;
         letter-spacing: 0.04em;
-        color: var(--accent-dark);
+        color: var(--ink-muted);
         text-transform: uppercase;
         white-space: nowrap;
         overflow: hidden;
         text-overflow: ellipsis;
+      }
+
+      .index-card-stamp.is-dog-stamp {
+        display: inline-block;
+        border: 1px solid var(--border-strong);
+        border-radius: 4px;
+        padding: 1px 6px;
       }
 
       .index-card-edit-icon {
@@ -2334,7 +2428,7 @@
 
       .index-card:hover .index-card-edit-icon {
         color: var(--ink);
-        background: rgba(74, 96, 122, 0.1);
+        background: rgba(217, 98, 31, 0.12);
       }
 
       .composer-actions {
@@ -2392,7 +2486,7 @@
       }
 
       .cards-empty-table {
-        background: #faf8f5;
+        background: var(--surface);
         border: 2px dashed var(--border-strong);
         border-radius: var(--radius-md);
         padding: 28px 18px;
@@ -2413,10 +2507,10 @@
       .composer-card {
         width: min(100%, 560px);
         max-height: 92vh;
-        background-color: #faf8f5;
+        background-color: var(--surface);
         border: 2px solid var(--ink);
         border-radius: 12px;
-        box-shadow: 0 18px 46px rgba(30, 36, 43, 0.34), 0 5px 0 #e6e0d6, 0 7px 0 var(--ink);
+        box-shadow: 0 18px 46px rgba(35, 34, 32, 0.34), 0 5px 0 var(--border), 0 7px 0 var(--ink);
         display: flex;
         flex-direction: column;
         overflow: hidden;
@@ -2434,8 +2528,8 @@
         justify-content: space-between;
         gap: 10px;
         padding: 12px 16px;
-        background: #faf8f5;
-        border-bottom: 2px solid rgba(184, 58, 45, 0.42);
+        background: var(--surface);
+        border-bottom: 2px solid rgba(217, 98, 31, 0.34);
       }
 
       .composer-body {
@@ -2482,15 +2576,15 @@
         width: 100%;
         min-height: 118px;
         padding: 6px 10px;
-        border: 2px solid #d5dce2;
+        border: 2px solid var(--border);
         border-radius: 8px;
         background-color: #ffffff;
         background-image: repeating-linear-gradient(
           to bottom,
           transparent 0px,
           transparent 27px,
-          rgba(74, 96, 122, 0.13) 27px,
-          rgba(74, 96, 122, 0.13) 28px
+          rgba(120, 108, 92, 0.15) 27px,
+          rgba(120, 108, 92, 0.15) 28px
         );
         font-family: var(--font-sans);
         font-size: 1.12rem;
@@ -2501,7 +2595,7 @@
       }
 
       .composer-textarea:focus {
-        border-color: var(--accent);
+        border-color: var(--orange);
         outline: none;
       }
 
@@ -2510,10 +2604,10 @@
         font-size: 0.78rem;
         font-weight: 600;
         line-height: 1.35;
-        color: var(--bacon);
-        background: rgba(184, 58, 45, 0.08);
-        border-left: 3px solid var(--bacon);
-        border-radius: 4px;
+        color: var(--lavender-dark);
+        background: var(--lavender-soft);
+        border: 1.5px solid var(--lavender);
+        border-radius: 6px;
         padding: 5px 9px;
       }
 
@@ -2527,7 +2621,7 @@
         min-height: 46px;
         padding: 6px 8px;
         border-radius: 8px;
-        border: 2px solid #cfd8e0;
+        border: 2px solid var(--border);
         background: #ffffff;
         color: var(--ink);
         display: flex;
@@ -2543,8 +2637,22 @@
 
       .dog-stamp-btn.selected {
         border-color: var(--ink);
-        background: var(--accent-soft);
+        background: var(--avocado-soft);
         box-shadow: 0 2px 0 var(--ink);
+      }
+
+      .dog-stamp-btn.is-verdict {
+        border-color: var(--lavender);
+      }
+
+      .dog-stamp-btn.is-verdict.selected {
+        border-color: var(--lavender-dark);
+        background: var(--lavender-soft);
+        box-shadow: 0 2px 0 var(--lavender-dark);
+      }
+
+      .dog-stamp-btn.is-verdict.selected .dog-stamp-mode {
+        color: var(--lavender-dark);
       }
 
       .dog-stamp-avatar {
@@ -2561,7 +2669,7 @@
         height: 28px;
         border-radius: 50%;
         border: 1.5px solid var(--ink);
-        background: var(--accent);
+        background: var(--avocado);
         color: #ffffff;
         font-family: var(--font-mono);
         font-size: 0.72rem;
@@ -2610,7 +2718,7 @@
         min-height: 38px;
         padding: 6px 11px;
         border-radius: 8px;
-        border: 2px solid #cfd8e0;
+        border: 2px solid var(--border);
         background: #ffffff;
         font-family: var(--font-mono);
         font-size: 0.76rem;
@@ -2623,13 +2731,13 @@
       .box-stamp-option input[type='checkbox'] {
         width: 17px;
         height: 17px;
-        accent-color: var(--accent);
+        accent-color: var(--avocado);
         cursor: pointer;
       }
 
       .box-stamp-option:has(input:checked) {
         border-color: var(--ink);
-        background: var(--accent-soft);
+        background: var(--avocado-soft);
       }
 
       /* Hidden Host & Sheet Settings Accordion */
@@ -2787,7 +2895,7 @@
             </div>
             <div class="meta-line tabular" id="cardsActiveCountLine">0 cards shuffled into play</div>
           </div>
-          <button type="button" class="btn btn-pop cards-play-cta" id="cardsToPlayBtn">
+          <button type="button" class="btn btn-avocado cards-play-cta" id="cardsToPlayBtn">
             Spin the Wheel &rarr;
           </button>
         </div>
@@ -2817,9 +2925,9 @@
 
         <div class="table-filter-scroll" id="browseFilterBar" role="group" aria-label="Filter cards by dog">
           <button type="button" class="filter-btn active" data-filter="ALL">All In Play</button>
+          <button type="button" class="filter-btn" data-filter="VOTE">Muggsy</button>
           <button type="button" class="filter-btn" data-filter="SKETCH">Majerle</button>
           <button type="button" class="filter-btn" data-filter="FOREHEAD">Jamie</button>
-          <button type="button" class="filter-btn" data-filter="VOTE">Muggsy</button>
           <button type="button" class="filter-btn" data-filter="TABOO">Fitz</button>
           <button type="button" class="filter-btn" data-filter="MIME">Shiner</button>
           <button type="button" class="filter-btn" data-filter="SOUND">Flint</button>
@@ -2924,7 +3032,7 @@
             </p>
 
             <div style="margin-top: 16px; display: flex; flex-wrap: wrap; gap: 10px">
-              <button type="button" class="btn btn-pop" id="startPlayingBtn" style="flex: 1">
+              <button type="button" class="btn btn-avocado" id="startPlayingBtn" style="flex: 1">
                 Go to Spinner Wheel
               </button>
             </div>
@@ -3065,7 +3173,7 @@
 
     <!-- MODE 1: MAJERLE — SPEED-SKETCH (SINGLE PROMPT) -->
     <section class="game-fullscreen hidden" id="sketchScreen" aria-label="Speed-Sketch">
-      <div class="round-hud">
+      <div class="round-hud" id="sketchHud">
         <div class="hud-left">
           <canvas class="hud-dog-mini" id="hudSketchDog" width="84" height="84"></canvas>
           <div style="min-width: 0">
@@ -3097,7 +3205,7 @@
           <!-- Step 2: View Prompt -->
           <div class="sketch-view-wrap hidden" id="sketchViewWrap">
             <div class="sketch-prompt-text" id="sketchPromptText">Prompt</div>
-            <button type="button" class="btn btn-accent btn-sm" id="sketchHidePromptBtn">
+            <button type="button" class="btn btn-avocado btn-sm" id="sketchHidePromptBtn">
               Hide Prompt &amp; Draw
             </button>
           </div>
@@ -3124,10 +3232,10 @@
       <!-- On-Screen Ink Toolbar -->
       <div class="sketch-toolbar" id="sketchCanvasToolbar">
         <div class="ink-swatches" role="radiogroup" aria-label="Ink color">
-          <button type="button" class="ink-btn selected" data-color="#1E242B" style="background: #1e242b" aria-label="Charcoal ink"></button>
-          <button type="button" class="ink-btn" data-color="#B83A2D" style="background: #b83a2d" aria-label="Bacon red ink"></button>
-          <button type="button" class="ink-btn" data-color="#4A607A" style="background: #4a607a" aria-label="Slate blue ink"></button>
-          <button type="button" class="ink-btn" data-color="#5E7338" style="background: #5e7338" aria-label="Avocado green ink"></button>
+          <button type="button" class="ink-btn selected" data-color="#232220" style="background: #232220" aria-label="Charcoal ink"></button>
+          <button type="button" class="ink-btn" data-color="#D9621F" style="background: #d9621f" aria-label="Burnt orange ink"></button>
+          <button type="button" class="ink-btn" data-color="#688438" style="background: #688438" aria-label="Avocado green ink"></button>
+          <button type="button" class="ink-btn" data-color="#4B708A" style="background: #4b708a" aria-label="Teal-slate ink"></button>
         </div>
         <div style="display: flex; gap: 6px">
           <button type="button" class="btn btn-surface btn-sm" id="sketchUndoBtn">Undo</button>
@@ -3205,7 +3313,7 @@
 
     <!-- MODE 3: MUGGSY — FAMILY VERDICT (SINGLE QUESTION, NO AUTO TIMER) -->
     <section class="game-fullscreen hidden" id="syncScreen" aria-label="Family Verdict">
-      <div class="round-hud">
+      <div class="round-hud mode-lavender" id="syncHud">
         <div class="hud-left">
           <canvas class="hud-dog-mini" id="hudSyncDog" width="84" height="84"></canvas>
           <div style="min-width: 0">
@@ -3220,7 +3328,7 @@
 
       <div class="sync-body">
         <div class="tabletop-prompt-card" style="max-width: 640px">
-          <div class="prompt-kicker">READ ALOUD AND POINT ON 3-2-1</div>
+          <div class="prompt-kicker mode-lavender-text">READ ALOUD AND POINT ON 3-2-1</div>
           <div class="prompt-main-text" id="syncPromptText" style="font-size: clamp(1.6rem, 5vw, 2.5rem)">
             Who is most likely to...
           </div>
@@ -3430,12 +3538,26 @@
 
         const DOG_DEFS = [
           {
+            key: 'muggsy',
+            defaultName: 'Muggsy',
+            mode: 'VOTE',
+            modeTitle: 'FAMILY VERDICT',
+            wedgeLabel: 'VERDICT',
+            wedgeColor: '#8A7CA8',
+            tintColor: '#EFEBF5',
+            textColor: '#736591',
+            shortDesc: 'Read aloud and point on 3-2-1',
+            rules: 'Read aloud and point on 3-2-1.'
+          },
+          {
             key: 'majerle',
             defaultName: 'Majerle',
             mode: 'SKETCH',
             modeTitle: 'SPEED-SKETCH',
             wedgeLabel: 'SKETCH',
-            wedgeColor: '#4A607A',
+            wedgeColor: '#D9621F',
+            tintColor: '#FBECE3',
+            textColor: '#B84F14',
             shortDesc: 'Draw it without words or letters',
             rules: 'Draw the prompt on screen or real paper without words or letters while the family guesses.'
           },
@@ -3445,19 +3567,11 @@
             mode: 'FOREHEAD',
             modeTitle: 'FOREHEAD FRENZY',
             wedgeLabel: 'FOREHEAD',
-            wedgeColor: '#5E7338',
+            wedgeColor: '#688438',
+            tintColor: '#EDF2E4',
+            textColor: '#536A2B',
             shortDesc: 'Hold on forehead while the room acts it out',
             rules: 'Hold the phone to your forehead while the whole room acts it out for you to guess.'
-          },
-          {
-            key: 'muggsy',
-            defaultName: 'Muggsy',
-            mode: 'VOTE',
-            modeTitle: 'FAMILY VERDICT',
-            wedgeLabel: 'VERDICT',
-            wedgeColor: '#B83A2D',
-            shortDesc: 'Read aloud and point on 3-2-1',
-            rules: 'Read aloud and point on 3-2-1.'
           },
           {
             key: 'fitz',
@@ -3465,7 +3579,9 @@
             mode: 'TABOO',
             modeTitle: 'WATCH YOUR MOUTH',
             wedgeLabel: 'TABOO',
-            wedgeColor: '#6C7A89',
+            wedgeColor: '#C24133',
+            tintColor: '#F9E8E6',
+            textColor: '#9C3226',
             shortDesc: 'Describe without saying the red words',
             rules: 'Describe the prompt so the family guesses it without saying any of the red forbidden words.'
           },
@@ -3475,7 +3591,9 @@
             mode: 'MIME',
             modeTitle: 'SOLO MIME',
             wedgeLabel: 'MIME',
-            wedgeColor: '#C85A17',
+            wedgeColor: '#4B708A',
+            tintColor: '#E7EFF4',
+            textColor: '#38576D',
             shortDesc: 'Act it out silently',
             rules: 'Act out the prompt silently all by yourself — no words and no sound effects.'
           },
@@ -3485,7 +3603,9 @@
             mode: 'SOUND',
             modeTitle: 'SOUND EFFECTS ONLY',
             wedgeLabel: 'SOUND',
-            wedgeColor: '#5E7338',
+            wedgeColor: '#C98A2C',
+            tintColor: '#FBF2E1',
+            textColor: '#9C681C',
             shortDesc: 'Clue using sound effects only',
             rules: 'Give clues using only sound effects, voices, and noises — no real words and no hand gestures.'
           }
@@ -4284,7 +4404,7 @@
         /* =========================================================================
            5. SIX DISTINCT CARTOON DOG CANVAS ARTISTS (+ PHOTO OVERRIDE)
            ========================================================================= */
-        const INK = '#1E242B';
+        const INK = '#232220';
 
         // 1) MAJERLE: Sleek black dog with large upright pointed ears & expressive brown eyes
         function drawMajerle(ctx, cx, cy, r) {
@@ -4999,7 +5119,7 @@
           const w = canvasEl.width;
           const h = canvasEl.height;
           ctx.clearRect(0, 0, w, h);
-          ctx.fillStyle = bgHex || '#E8ECEF';
+          ctx.fillStyle = bgHex || '#EFECE6';
           ctx.fillRect(0, 0, w, h);
           const hasPhoto = Boolean(dogPhotoImages[dogKey]);
           if (hasPhoto) {
@@ -5360,7 +5480,7 @@
            ========================================================================= */
         const wheelCanvas = document.getElementById('wheelCanvas');
         const wheelCtx = wheelCanvas.getContext('2d');
-        let wheelAngle = -Math.PI / 6;
+        let wheelAngle = -(2 * Math.PI) / 3;
         let wheelSpinning = false;
         let flapperAngle = 0;
         let flapperVel = 0;
@@ -5388,13 +5508,13 @@
           // Subtle tabletop base shadow
           ctx.beginPath();
           ctx.arc(cx, cy + 5, radius + 10, 0, Math.PI * 2);
-          ctx.fillStyle = '#c8d0d8';
+          ctx.fillStyle = '#d6cfc4';
           ctx.fill();
 
           // Crisp rim
           ctx.beginPath();
           ctx.arc(cx, cy, radius + 10, 0, Math.PI * 2);
-          ctx.fillStyle = '#f4f6f8';
+          ctx.fillStyle = '#faf7f2';
           ctx.fill();
           ctx.lineWidth = 3;
           ctx.strokeStyle = INK;
@@ -5428,7 +5548,7 @@
             // Medallion backing so both cartoon heads and photos read crisply
             ctx.beginPath();
             ctx.arc(0, dogY, dogR + 4, 0, Math.PI * 2);
-            ctx.fillStyle = '#f4f6f8';
+            ctx.fillStyle = '#faf7f2';
             ctx.fill();
             ctx.lineWidth = 2;
             ctx.strokeStyle = INK;
@@ -5445,7 +5565,7 @@
             ctx.textBaseline = 'middle';
             ctx.fillText(nameStr, 0, -radius * 0.34);
 
-            ctx.fillStyle = 'rgba(255,255,255,0.88)';
+            ctx.fillStyle = 'rgba(255,255,255,0.92)';
             ctx.font = '400 ' + Math.max(9, Math.round(radius * 0.052)) + "px 'Space Mono', monospace";
             ctx.fillText(dog.wedgeLabel, 0, -radius * 0.24);
 
@@ -5460,7 +5580,7 @@
             const py = Math.sin(a) * (radius + 3);
             ctx.beginPath();
             ctx.arc(px, py, 4.2, 0, Math.PI * 2);
-            ctx.fillStyle = '#f4f6f8';
+            ctx.fillStyle = '#faf7f2';
             ctx.fill();
             ctx.lineWidth = 2;
             ctx.strokeStyle = INK;
@@ -5472,7 +5592,7 @@
           // Center Hub
           ctx.beginPath();
           ctx.arc(cx, cy, radius * 0.14, 0, Math.PI * 2);
-          ctx.fillStyle = '#f4f6f8';
+          ctx.fillStyle = '#faf7f2';
           ctx.fill();
           ctx.lineWidth = 3;
           ctx.strokeStyle = INK;
@@ -5480,7 +5600,7 @@
 
           ctx.beginPath();
           ctx.arc(cx, cy, radius * 0.06, 0, Math.PI * 2);
-          ctx.fillStyle = '#b83a2d';
+          ctx.fillStyle = '#d9621f';
           ctx.fill();
           ctx.lineWidth = 2;
           ctx.stroke();
@@ -5494,7 +5614,7 @@
           ctx.lineTo(13, -4);
           ctx.lineTo(0, 30);
           ctx.closePath();
-          ctx.fillStyle = '#b83a2d';
+          ctx.fillStyle = '#d9621f';
           ctx.fill();
           ctx.lineWidth = 2.5;
           ctx.strokeStyle = INK;
@@ -5502,7 +5622,7 @@
 
           ctx.beginPath();
           ctx.arc(0, 0, 5.5, 0, Math.PI * 2);
-          ctx.fillStyle = '#f4f6f8';
+          ctx.fillStyle = '#faf7f2';
           ctx.fill();
           ctx.lineWidth = 2;
           ctx.stroke();
@@ -5596,16 +5716,29 @@
             : pendingDog.rules;
         }
 
+        function applyRoundHudTheme(hudEl, titleEl, dog) {
+          if (!dog) return;
+          if (hudEl) {
+            hudEl.style.borderBottom = '3px solid ' + dog.wedgeColor;
+          }
+          if (titleEl) {
+            titleEl.classList.add('hud-mode-pill');
+            titleEl.style.backgroundColor = dog.tintColor;
+            titleEl.style.color = dog.textColor;
+            titleEl.style.borderColor = dog.wedgeColor;
+          }
+        }
+
         function openSplashBanner(dog) {
           pendingDog = dog;
           const player = getActivePlayer();
-          const isAvocadoMode = dog.mode === 'FOREHEAD' || dog.mode === 'SOUND';
           renderDogAvatar(document.getElementById('splashDogCanvas'), dog.key, dog.wedgeColor);
           document.getElementById('splashPlayerLine').textContent =
             'ACTIVE TURN: ' + (player ? player.name.toUpperCase() : 'FAMILY');
           const titleEl = document.getElementById('splashModeTitle');
           titleEl.textContent = getDogDisplayName(dog.key).toUpperCase() + ' · ' + dog.modeTitle;
-          titleEl.classList.toggle('mode-avocado-text', isAvocadoMode);
+          titleEl.classList.remove('mode-avocado-text', 'mode-lavender-text');
+          titleEl.style.color = dog.textColor;
           document.getElementById('splashRules').textContent = dog.rules;
 
           const sketchWrap = document.getElementById('splashSketchModeWrap');
@@ -5641,7 +5774,7 @@
         const sketch = {
           dog: null,
           currentText: '',
-          color: '#1E242B',
+          color: '#232220',
           strokes: [],
           activeStroke: null,
           isDrawing: false,
@@ -5840,9 +5973,10 @@
           sketch.promptHidden = false;
           sketch.closing = false;
 
+          const hudTitle = document.getElementById('hudSketchTitle');
           renderDogAvatar(document.getElementById('hudSketchDog'), dog.key, dog.wedgeColor);
-          document.getElementById('hudSketchTitle').textContent =
-            getDogDisplayName(dog.key).toUpperCase() + ' · SPEED-SKETCH';
+          hudTitle.textContent = getDogDisplayName(dog.key).toUpperCase() + ' · SPEED-SKETCH';
+          applyRoundHudTheme(document.getElementById('sketchHud'), hudTitle, dog);
           document.getElementById('sketchPlayerLabel').textContent = player ? player.name : 'Family';
           loadNextSketchCard();
 
@@ -5884,22 +6018,24 @@
 
         function startCardPlayRound(dog) {
           const player = getActivePlayer();
-          const isAvocadoMode = dog.mode === 'FOREHEAD' || dog.mode === 'SOUND';
           cardRound.dog = dog;
           cardRound.closing = false;
 
           const screen = document.getElementById('cardPlayScreen');
           screen.classList.toggle('forehead-landscape', dog.mode === 'FOREHEAD');
 
-          document.getElementById('cardPlayHud').classList.toggle('mode-avocado', isAvocadoMode);
+          const hudEl = document.getElementById('cardPlayHud');
+          const hudTitle = document.getElementById('hudCardTitle');
+          hudEl.classList.remove('mode-avocado');
           renderDogAvatar(document.getElementById('hudCardDog'), dog.key, dog.wedgeColor);
-          document.getElementById('hudCardTitle').textContent =
-            getDogDisplayName(dog.key).toUpperCase() + ' · ' + dog.modeTitle;
+          hudTitle.textContent = getDogDisplayName(dog.key).toUpperCase() + ' · ' + dog.modeTitle;
+          applyRoundHudTheme(hudEl, hudTitle, dog);
           document.getElementById('cardPlayerLabel').textContent = player ? player.name : 'Family';
 
           const kickerEl = document.getElementById('cardModeKicker');
           kickerEl.textContent = MODE_KICKERS[dog.mode] || dog.modeTitle;
-          kickerEl.classList.toggle('mode-avocado-text', isAvocadoMode);
+          kickerEl.classList.remove('mode-avocado-text');
+          kickerEl.style.color = dog.textColor;
 
           const isTaboo = dog.mode === 'TABOO';
           document.getElementById('cardPassLabel').textContent = isTaboo ? 'Oops / End Turn' : 'Pass / End Turn';
@@ -5984,9 +6120,10 @@
           syncRound.dog = dog;
           syncRound.closing = false;
 
+          const hudTitle = document.getElementById('hudSyncTitle');
           renderDogAvatar(document.getElementById('hudSyncDog'), dog.key, dog.wedgeColor);
-          document.getElementById('hudSyncTitle').textContent =
-            getDogDisplayName(dog.key).toUpperCase() + ' · FAMILY VERDICT';
+          hudTitle.textContent = getDogDisplayName(dog.key).toUpperCase() + ' · FAMILY VERDICT';
+          applyRoundHudTheme(document.getElementById('syncHud'), hudTitle, dog);
           document.getElementById('syncPlayerLabel').textContent = 'Reader: ' + (player ? player.name : 'Family');
 
           loadSyncPromptCard();
@@ -6257,7 +6394,7 @@
         /* =========================================================================
            17. TABLETOP CARD BOXES, INDEX CARD STACK & BLANK CARD COMPOSER
            ========================================================================= */
-        const BOX_BAND_PALETTE = ['#5E7338', '#C85A17', '#B83A2D', '#6C7A89', '#4A607A'];
+        const BOX_BAND_PALETTE = ['#D9621F', '#8A7CA8', '#C98A2C', '#4B708A', '#688438'];
 
         function getBoxCardCount(boxKind, specKey) {
           const allCards = getMasterCards().concat(state.scratchpadCards);
@@ -6335,7 +6472,7 @@
               title: 'All Family Lore',
               count: getBoxCardCount('allFamily'),
               active: Boolean(state.activePills.allFamily),
-              bandColor: '#4A607A',
+              bandColor: '#688438',
               onToggle: function () {
                 state.activePills.allFamily = !state.activePills.allFamily;
                 saveState();
@@ -6377,7 +6514,7 @@
                 title: 'Written Cards',
                 count: getBoxCardCount('scratchpad'),
                 active: spOn,
-                bandColor: '#C85A17',
+                bandColor: '#D9621F',
                 onToggle: function () {
                   state.activePills.scratchpad = !spOn;
                   saveState();
@@ -6395,7 +6532,7 @@
           const allKey = [...ALL_ACTION_MODES].sort().join(',');
           const curKey = [...card.modes].sort().join(',');
           if (curKey === allKey) {
-            return { label: 'ANY DOG', color: '#4A607A' };
+            return { label: 'ANY DOG', color: '#536A2B', isDogStamp: false };
           }
           if (card.modes.length === 1) {
             const dog = DOG_DEFS.find(function (d) {
@@ -6407,11 +6544,14 @@
                   getDogDisplayName(dog.key).toUpperCase() +
                   ' · ' +
                   (dog.mode === 'VOTE' ? 'FAMILY VERDICT' : dog.wedgeLabel),
-                color: dog.wedgeColor
+                color: dog.wedgeColor,
+                tint: dog.tintColor,
+                textColor: dog.textColor,
+                isDogStamp: true
               };
             }
           }
-          return { label: card.modes.join(' / '), color: '#4A607A' };
+          return { label: card.modes.join(' / '), color: '#5D5852', isDogStamp: false };
         }
 
         function formatIndexCardFoot(card) {
@@ -6521,8 +6661,14 @@
 
             const stampInfo = getCardDogStamp(card);
             const stamp = document.createElement('span');
-            stamp.className = 'index-card-stamp';
-            stamp.style.color = stampInfo.color;
+            stamp.className = 'index-card-stamp' + (stampInfo.isDogStamp ? ' is-dog-stamp' : '');
+            if (stampInfo.isDogStamp) {
+              stamp.style.backgroundColor = stampInfo.tint;
+              stamp.style.color = stampInfo.textColor;
+              stamp.style.borderColor = stampInfo.color;
+            } else {
+              stamp.style.color = stampInfo.color;
+            }
             stamp.textContent = stampInfo.label;
             head.appendChild(stamp);
 
@@ -6633,7 +6779,10 @@
             const isSel = state.composerMode === dog.mode;
             const btn = document.createElement('button');
             btn.type = 'button';
-            btn.className = 'dog-stamp-btn' + (isSel ? ' selected' : '');
+            btn.className =
+              'dog-stamp-btn' +
+              (dog.mode === 'VOTE' ? ' is-verdict' : '') +
+              (isSel ? ' selected' : '');
             btn.setAttribute('role', 'radio');
             btn.setAttribute('aria-checked', isSel ? 'true' : 'false');
 
@@ -7286,19 +7435,19 @@
                 armed = true;
                 btn.textContent = 'Tap to Confirm';
                 btn.classList.remove('btn-surface');
-                btn.classList.add('btn-pop');
+                btn.classList.add('btn-danger');
                 clearTimeout(timer);
                 timer = setTimeout(function () {
                   armed = false;
                   btn.textContent = 'Reset Stars';
-                  btn.classList.remove('btn-pop');
+                  btn.classList.remove('btn-danger');
                   btn.classList.add('btn-surface');
                 }, 3000);
               } else {
                 clearTimeout(timer);
                 armed = false;
                 btn.textContent = 'Reset Stars';
-                btn.classList.remove('btn-pop');
+                btn.classList.remove('btn-danger');
                 btn.classList.add('btn-surface');
                 state.loreStars = 0;
                 saveState();
@@ -7701,19 +7850,19 @@
                 armed = true;
                 clearBtn.textContent = 'Tap to Clear';
                 clearBtn.classList.remove('btn-surface');
-                clearBtn.classList.add('btn-pop');
+                clearBtn.classList.add('btn-danger');
                 clearTimeout(timer);
                 timer = setTimeout(function () {
                   armed = false;
                   clearBtn.textContent = 'Clear Written';
-                  clearBtn.classList.remove('btn-pop');
+                  clearBtn.classList.remove('btn-danger');
                   clearBtn.classList.add('btn-surface');
                 }, 3000);
               } else {
                 clearTimeout(timer);
                 armed = false;
                 clearBtn.textContent = 'Clear Written';
-                clearBtn.classList.remove('btn-pop');
+                clearBtn.classList.remove('btn-danger');
                 clearBtn.classList.add('btn-surface');
                 state.scratchpadCards = [];
                 saveScratchpad();
