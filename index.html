@@ -1997,7 +1997,7 @@
       </div>
     </div>
 
-    <!-- MODE 1: MAJERLE — SPEED-SKETCH (45s) -->
+    <!-- MODE 1: MAJERLE — SPEED-SKETCH (60s) -->
     <section class="game-fullscreen hidden" id="sketchScreen" aria-label="Speed-Sketch">
       <div class="round-hud">
         <div class="hud-left">
@@ -2007,7 +2007,7 @@
             <div class="hud-player-sub" id="sketchPlayerLabel">Grandpa</div>
           </div>
         </div>
-        <div class="hud-timer tabular" id="sketchTimer">45s</div>
+        <div class="hud-timer tabular" id="sketchTimer">60s</div>
         <div class="hud-right">
           <span class="hud-stars tabular" id="sketchRoundStars">+0 ★</span>
           <button type="button" class="btn btn-surface btn-sm" id="sketchEndBtn">End</button>
@@ -2051,7 +2051,7 @@
             <div class="hud-player-sub" id="cardPlayerLabel">Grandpa</div>
           </div>
         </div>
-        <div class="hud-timer tabular" id="cardTimer">45s</div>
+        <div class="hud-timer tabular" id="cardTimer">60s</div>
         <div class="hud-right">
           <span class="hud-stars tabular" id="cardRoundStars">+0 ★</span>
           <button type="button" class="btn btn-surface btn-sm" id="cardEndBtn">End</button>
@@ -2401,6 +2401,8 @@
         const STORAGE_KEY = 'kittellore_state_v1';
         const SHEET_CACHE_KEY = 'kittellore_cached_sheet';
         const SCRATCHPAD_KEY = 'kittellore_scratchpad';
+        const DEFAULT_SHEET_URL = "https://" + "docs.google.com/spreadsheets/d/e/2PACX-1vT5-RBDW_RfD99CfilavO00US1B6TGRQv25kY5AHka5N58P9WY-kYBLE8-79QXFkMELmWLTdRcwq7LC/pub?gid=0&single=true&output=csv";
+        const ROUND_DURATION_SECONDS = 60;
 
         const DEFAULT_FAMILY = ['Grandpa', 'Lou', 'Dan', 'Liz', 'Thea', 'Arlo', 'Christian', 'Allison'];
 
@@ -2414,8 +2416,8 @@
             modeTitle: 'SPEED-SKETCH',
             wedgeLabel: 'SKETCH',
             wedgeColor: '#4A607A',
-            shortDesc: '45s drawing pad with 4 ink colors. Draw fast while the family guesses!',
-            rules: '45 seconds on the drawing pad! Sketch the prompt using the 4 ink colors — tap "We Got It! (+1 Star)" for every guess.'
+            shortDesc: '60s drawing pad with 4 ink colors. Draw fast while the family guesses!',
+            rules: '1 minute (60s) on the drawing pad! Sketch the prompt using the 4 ink colors — tap "We Got It! (+1 Star)" for every guess.'
           },
           {
             key: 'jamie',
@@ -2424,8 +2426,8 @@
             modeTitle: 'FOREHEAD FRENZY',
             wedgeLabel: 'FOREHEAD',
             wedgeColor: '#6C7A89',
-            shortDesc: 'Hold phone to forehead while the WHOLE ROOM acts it out. Tilt or tap!',
-            rules: 'Hold the phone up to your forehead while the WHOLE ROOM acts out the card! Tilt forward (or tap right) for +1 Star, tilt back (or tap left) to Pass.'
+            shortDesc: '60s Forehead Frenzy — hold phone to forehead while the WHOLE ROOM acts it out!',
+            rules: '1 minute (60s)! Hold the phone up to your forehead while the WHOLE ROOM acts out the card! Tilt forward (or tap right) for +1 Star, tilt back (or tap left) to Pass.'
           },
           {
             key: 'muggsy',
@@ -2444,8 +2446,8 @@
             modeTitle: 'WATCH YOUR MOUTH',
             wedgeLabel: 'TABOO',
             wedgeColor: '#4A607A',
-            shortDesc: '45s verbal clues without saying any of the red forbidden words!',
-            rules: '45 seconds! Describe the prompt so the family guesses it — WITHOUT saying any of the red forbidden words.'
+            shortDesc: '60s verbal clues without saying any of the red forbidden words!',
+            rules: '1 minute (60s)! Describe the prompt so the family guesses it — WITHOUT saying any of the red forbidden words.'
           },
           {
             key: 'shiner',
@@ -2454,8 +2456,8 @@
             modeTitle: 'SOLO MIME',
             wedgeLabel: 'MIME',
             wedgeColor: '#6C7A89',
-            shortDesc: '45s silent acting alone while the rest of the family guesses!',
-            rules: '45 seconds! Silently act out the prompt all by yourself — no words and no sound effects — while the family guesses.'
+            shortDesc: '60s silent acting alone while the rest of the family guesses!',
+            rules: '1 minute (60s)! Silently act out the prompt all by yourself — no words and no sound effects — while the family guesses.'
           },
           {
             key: 'flint',
@@ -2464,8 +2466,8 @@
             modeTitle: 'SOUND EFFECTS ONLY',
             wedgeLabel: 'SOUND',
             wedgeColor: '#B83A2D',
-            shortDesc: '45s using ONLY noises, voices, and sound effects — no words or gestures!',
-            rules: '45 seconds! Make the family guess using ONLY sound effects, voices, and noises — no real words and no hand gestures!'
+            shortDesc: '60s using ONLY noises, voices, and sound effects — no words or gestures!',
+            rules: '1 minute (60s)! Make the family guess using ONLY sound effects, voices, and noises — no real words and no hand gestures!'
           }
         ];
 
@@ -2779,7 +2781,7 @@
           bdayPlayerId: null,
           kidsSafe: false,
           loreStars: 0,
-          sheetUrl: '',
+          sheetUrl: DEFAULT_SHEET_URL,
           sheetCards: [],        // Cached from Google Sheet (kittellore_cached_sheet)
           sheetSyncedAt: null,
           usingOfflineCache: false,
@@ -2888,7 +2890,11 @@
               state.currentTurnIndex = Number.isInteger(parsed.currentTurnIndex) ? parsed.currentTurnIndex : 0;
               state.muted = Boolean(parsed.muted);
               state.dogCustom = parsed.dogCustom && typeof parsed.dogCustom === 'object' ? parsed.dogCustom : {};
-              if (typeof parsed.sheetUrl === 'string') state.sheetUrl = parsed.sheetUrl;
+              if (typeof parsed.sheetUrl === 'string' && parsed.sheetUrl.trim()) {
+                state.sheetUrl = parsed.sheetUrl.trim();
+              } else {
+                state.sheetUrl = DEFAULT_SHEET_URL;
+              }
               if (parsed.activePills && typeof parsed.activePills === 'object') {
                 state.activePills.allFamily = parsed.activePills.allFamily !== false;
                 state.activePills.scratchpad = parsed.activePills.scratchpad !== false;
@@ -2896,6 +2902,9 @@
                   parsed.activePills.specialties && typeof parsed.activePills.specialties === 'object'
                     ? parsed.activePills.specialties
                     : {};
+              }
+              if (!parsed.sheetUrl || !String(parsed.sheetUrl).trim()) {
+                saveState();
               }
               return;
             }
@@ -2907,6 +2916,7 @@
           state.bdayPlayerId = null;
           state.kidsSafe = false;
           state.loreStars = 0;
+          state.sheetUrl = DEFAULT_SHEET_URL;
           state.dogCustom = {};
           state.currentTurnIndex = 0;
           saveState();
@@ -4429,7 +4439,7 @@
           }
 
           document.getElementById('splashStartBtn').textContent =
-            dog.mode === 'VOTE' ? 'Open Family Sync Card' : 'Start 45s Round';
+            dog.mode === 'VOTE' ? 'Open Family Sync Card' : 'Start 60s Round';
 
           document.getElementById('splashOverlay').classList.remove('hidden');
         }
@@ -4567,11 +4577,11 @@
         })();
 
         /* =========================================================================
-           12. MODE 1: MAJERLE — SPEED-SKETCH (45s)
+           12. MODE 1: MAJERLE — SPEED-SKETCH (60s)
            ========================================================================= */
         const sketch = {
           dog: null,
-          timeLeft: 45,
+          timeLeft: ROUND_DURATION_SECONDS,
           timerId: null,
           stars: 0,
           currentText: '',
@@ -4672,7 +4682,7 @@
         function startSketchRound(dog) {
           const player = getActivePlayer();
           sketch.dog = dog;
-          sketch.timeLeft = 45;
+          sketch.timeLeft = ROUND_DURATION_SECONDS;
           sketch.stars = 0;
           sketch.history = [];
           sketch.strokes = [];
@@ -4700,7 +4710,7 @@
 
         function updateSketchTimer() {
           document.getElementById('sketchTimer').textContent = sketch.timeLeft + 's';
-          document.getElementById('sketchTimerBar').style.width = (sketch.timeLeft / 45) * 100 + '%';
+          document.getElementById('sketchTimerBar').style.width = (sketch.timeLeft / ROUND_DURATION_SECONDS) * 100 + '%';
         }
 
         function loadNextSketchCard() {
@@ -4724,7 +4734,7 @@
            ========================================================================= */
         const cardRound = {
           dog: null,
-          timeLeft: 45,
+          timeLeft: ROUND_DURATION_SECONDS,
           timerId: null,
           stars: 0,
           currentText: '',
@@ -4742,7 +4752,7 @@
         function startCardPlayRound(dog) {
           const player = getActivePlayer();
           cardRound.dog = dog;
-          cardRound.timeLeft = 45;
+          cardRound.timeLeft = ROUND_DURATION_SECONDS;
           cardRound.stars = 0;
           cardRound.history = [];
           cardRound.locked = false;
@@ -4785,7 +4795,7 @@
 
         function updateCardTimer() {
           document.getElementById('cardTimer').textContent = cardRound.timeLeft + 's';
-          document.getElementById('cardTimerBar').style.width = (cardRound.timeLeft / 45) * 100 + '%';
+          document.getElementById('cardTimerBar').style.width = (cardRound.timeLeft / ROUND_DURATION_SECONDS) * 100 + '%';
         }
 
         function loadNextCardPlayPrompt() {
