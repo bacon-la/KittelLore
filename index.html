@@ -140,7 +140,7 @@
         border: 0;
       }
 
-      /* Top App Bar (Strict compact height <= 58px) */
+      /* Top App Bar (Strict compact height <= 58px, 360px portrait safe) */
       .topbar {
         position: sticky;
         top: 0;
@@ -150,7 +150,7 @@
         border-bottom: 2px solid var(--border);
         display: flex;
         align-items: center;
-        padding: 0 14px;
+        padding: 0 10px;
       }
 
       .topbar-inner {
@@ -160,28 +160,45 @@
         display: flex;
         align-items: center;
         justify-content: space-between;
-        gap: 12px;
+        gap: 8px;
+        min-width: 0;
       }
 
       .brand {
         font-family: var(--font-mono);
-        font-size: 1.25rem;
         font-weight: 700;
-        letter-spacing: -0.03em;
-        color: var(--ink);
         white-space: nowrap;
         flex-shrink: 0;
         display: inline-flex;
         align-items: center;
-        gap: 8px;
         min-height: 44px;
+        padding: 0;
       }
 
-      .brand-mark {
-        width: 12px;
-        height: 12px;
-        background: var(--pop);
+      .brand-badge {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 4px;
+        height: 36px;
+        padding: 0 9px;
+        background: var(--accent);
+        color: #ffffff;
         border: 2px solid var(--ink);
+        border-radius: var(--radius-sm);
+        box-shadow: 0 2px 0 var(--pop);
+        font-family: var(--font-mono);
+        font-size: 0.96rem;
+        font-weight: 700;
+        letter-spacing: -0.02em;
+        line-height: 1;
+      }
+
+      .brand-accent-dot {
+        width: 7px;
+        height: 7px;
+        background: var(--pop);
+        border: 1.5px solid #ffffff;
         border-radius: 2px;
         flex-shrink: 0;
       }
@@ -189,18 +206,23 @@
       .topbar-nav {
         display: flex;
         align-items: center;
-        gap: 6px;
-        flex-shrink: 0;
+        justify-content: flex-end;
+        gap: 5px;
+        flex: 1 1 auto;
+        min-width: 0;
       }
 
       .nav-btn {
-        min-height: 42px;
+        font-family: var(--font-mono);
+        min-height: 40px;
         padding: 6px 10px;
         border-radius: var(--radius-sm);
-        font-size: 0.82rem;
+        font-size: 0.8rem;
         font-weight: 700;
+        letter-spacing: -0.01em;
         white-space: nowrap;
-        flex-shrink: 0;
+        flex: 0 1 auto;
+        text-align: center;
         border: 2px solid transparent;
         color: var(--ink-muted);
         transition: background-color 0.14s ease, color 0.14s ease, border-color 0.14s ease;
@@ -218,9 +240,73 @@
       }
 
       .nav-btn-icon {
-        min-width: 42px;
-        padding: 6px;
-        font-size: 0.95rem;
+        flex: 0 0 38px;
+        min-width: 38px;
+        padding: 6px 0;
+        font-size: 0.92rem;
+      }
+
+      @media (max-width: 420px) {
+        .topbar {
+          padding: 0 8px;
+        }
+        .topbar-inner {
+          gap: 6px;
+        }
+        .topbar-nav {
+          gap: 4px;
+        }
+        .nav-btn {
+          flex: 1 1 0;
+          padding: 6px 6px;
+          font-size: 0.78rem;
+        }
+        .nav-btn-icon {
+          flex: 0 0 36px;
+          min-width: 36px;
+          padding: 6px 0;
+        }
+      }
+
+      @media (min-width: 540px) {
+        .topbar {
+          padding: 0 14px;
+        }
+        .topbar-nav {
+          gap: 8px;
+        }
+        .nav-btn {
+          padding: 6px 12px;
+          font-size: 0.84rem;
+        }
+      }
+
+      .subtle-footer-action {
+        margin-top: 14px;
+        padding-top: 12px;
+        border-top: 1px dashed var(--border);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .subtle-link-btn {
+        font-family: var(--font-mono);
+        font-size: 0.78rem;
+        font-weight: 700;
+        color: var(--ink-muted);
+        padding: 8px 12px;
+        min-height: 40px;
+        border-radius: var(--radius-sm);
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        transition: color 0.14s ease, background-color 0.14s ease;
+      }
+
+      .subtle-link-btn:hover {
+        color: var(--ink);
+        background: var(--bg);
       }
 
       /* Main Layout Container */
@@ -1698,21 +1784,16 @@
     </style>
   </head>
   <body>
-    <!-- Compact Top Bar -->
+    <!-- Compact Top Bar (KL badge + 3 streamlined tabs: Play, Decks, Roster) -->
     <header class="topbar" id="topBar">
       <div class="topbar-inner">
-        <button type="button" class="brand" id="brandBtn" aria-label="KittelLore Home">
-          <span class="brand-mark" aria-hidden="true"></span>
-          <span>KittelLore</span>
+        <button type="button" class="brand" id="brandBtn" aria-label="KittelLore Home" title="KittelLore">
+          <span class="brand-badge">KL<span class="brand-accent-dot" aria-hidden="true"></span></span>
         </button>
         <nav class="topbar-nav" aria-label="Primary">
-          <button type="button" class="nav-btn active" id="navSetupBtn">Family</button>
-          <button type="button" class="nav-btn" id="navPlayBtn">Wheel</button>
-          <button type="button" class="nav-btn" id="navDogsBtn">Dogs</button>
+          <button type="button" class="nav-btn" id="navPlayBtn">Play</button>
           <button type="button" class="nav-btn" id="navDeckBtn">Decks</button>
-          <button type="button" class="nav-btn hidden" id="navInstallBtn" style="background: var(--accent); color: #ffffff; border-color: var(--ink)">
-            Install
-          </button>
+          <button type="button" class="nav-btn active" id="navSetupBtn">Roster</button>
           <button type="button" class="nav-btn nav-btn-icon" id="soundToggleBtn" aria-label="Toggle sound effects" title="Toggle sound">
             <span id="soundIcon" aria-hidden="true">🔊</span>
           </button>
@@ -1824,16 +1905,6 @@
               </button>
             </div>
 
-            <div class="toggle-row">
-              <div>
-                <span class="toggle-label">Customize Dogs</span>
-                <p class="toggle-desc">Upload real dog photos or rename the pack</p>
-              </div>
-              <button type="button" class="btn btn-surface btn-sm" id="openDogsFromSetupBtn">
-                Customize
-              </button>
-            </div>
-
             <div class="toggle-row hidden" id="pwaInstallRow">
               <div>
                 <span class="toggle-label">Install KittelLore App</span>
@@ -1847,6 +1918,13 @@
             <div style="margin-top: 16px; padding-top: 14px; border-top: 2px solid var(--border)">
               <h2 class="section-title" style="font-size: 1rem">The Six-Dog Wheel</h2>
               <div class="dog-guide-grid" id="dogGuideGrid"></div>
+            </div>
+
+            <div class="subtle-footer-action">
+              <button type="button" class="subtle-link-btn" id="openDogsFromSetupBtn">
+                <span aria-hidden="true">⚙</span>
+                <span>Customize Dog Photos &amp; Names</span>
+              </button>
             </div>
           </div>
         </div>
@@ -5594,9 +5672,9 @@
            19. EVENT WIRING & BOOTSTRAP
            ========================================================================= */
         function bindEvents() {
-          // Top nav
+          // Top nav (KL badge + Play, Decks, Roster)
           document.getElementById('brandBtn').addEventListener('click', function () {
-            switchMainView('setup');
+            switchMainView('wheel');
           });
           document.getElementById('navSetupBtn').addEventListener('click', function () {
             switchMainView('setup');
@@ -5604,7 +5682,6 @@
           document.getElementById('navPlayBtn').addEventListener('click', function () {
             switchMainView('wheel');
           });
-          document.getElementById('navDogsBtn').addEventListener('click', openDogsModal);
           document.getElementById('navDeckBtn').addEventListener('click', function () {
             openDeckModal('sheet');
           });
@@ -5987,7 +6064,6 @@
             });
           }
 
-          const navInstallBtn = document.getElementById('navInstallBtn');
           const setupInstallRow = document.getElementById('pwaInstallRow');
           const setupInstallBtn = document.getElementById('setupInstallBtn');
           const installDesc = document.getElementById('pwaInstallDesc');
@@ -6003,7 +6079,6 @@
           let deferredPrompt = null;
 
           function hideInstallControls() {
-            navInstallBtn.classList.add('hidden');
             setupInstallRow.classList.add('hidden');
           }
 
@@ -6012,7 +6087,6 @@
               hideInstallControls();
               return;
             }
-            navInstallBtn.classList.remove('hidden');
             setupInstallRow.classList.remove('hidden');
             if (iosMode) {
               setupInstallBtn.textContent = 'Install on iOS';
@@ -6054,7 +6128,6 @@
             }
           }
 
-          navInstallBtn.addEventListener('click', triggerInstallFlow);
           setupInstallBtn.addEventListener('click', triggerInstallFlow);
 
           function closeIosModal() {
