@@ -1,0 +1,6 @@
+{
+  "name": "Pack Party",
+  "description": "Pass-and-play family party game with Majerle, Jamie, and Muggsy — spin the wheel for Speed-Sketch, Forehead Charades, and Most Likely To.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

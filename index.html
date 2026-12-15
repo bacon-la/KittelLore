@@ -1,0 +1,5293 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>KittelLore</title>
+    <meta
+      name="description"
+      content="KittelLore — a cooperative pass-and-play family party game with Majerle, Jamie, Muggsy, Fitz, Shiner, and Flint."
+    />
+    <meta property="og:title" content="KittelLore" />
+    <meta
+      property="og:description"
+      content="KittelLore — a cooperative pass-and-play family party game with Majerle, Jamie, Muggsy, Fitz, Shiner, and Flint."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg: #e8ecef;
+        --surface: #f4f6f8;
+        --surface-white: #ffffff;
+        --border: #c8d0d8;
+        --border-strong: #9aa7b4;
+        --ink: #1e242b;
+        --ink-muted: #52606d;
+        --accent: #4a607a;
+        --accent-dark: #374a60;
+        --accent-soft: #dce4ec;
+        --cool-grey: #6c7a89;
+        --pop: #b83a2d;
+        --pop-dark: #942d22;
+        --pop-soft: #f9e6e4;
+        --ok: #2e6f4e;
+        --ok-dark: #22553b;
+
+        --radius-sm: 8px;
+        --radius-md: 12px;
+        --radius-lg: 16px;
+        --shadow-card: 0 2px 0 #c8d0d8;
+        --shadow-btn: 0 3px 0 #1e242b;
+
+        --font-mono: 'Space Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+        --font-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+        -webkit-tap-highlight-color: transparent;
+      }
+
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        min-height: 100%;
+        background-color: var(--bg);
+        color: var(--ink);
+        font-family: var(--font-sans);
+        font-size: 16px;
+        line-height: 1.45;
+        overflow-x: hidden;
+      }
+
+      h1,
+      h2,
+      h3 {
+        margin: 0;
+        font-family: var(--font-mono);
+        font-weight: 700;
+        line-height: 1.2;
+        letter-spacing: -0.02em;
+        text-wrap: balance;
+      }
+
+      p {
+        margin: 0;
+      }
+
+      button,
+      input,
+      textarea {
+        font-family: inherit;
+        color: inherit;
+      }
+
+      button {
+        cursor: pointer;
+        border: none;
+        background: none;
+        padding: 0;
+        touch-action: manipulation;
+        font-family: var(--font-mono);
+      }
+
+      button:focus-visible,
+      input:focus-visible,
+      textarea:focus-visible {
+        outline: 3px solid var(--accent);
+        outline-offset: 2px;
+      }
+
+      .mono {
+        font-family: var(--font-mono);
+      }
+
+      .tabular {
+        font-variant-numeric: tabular-nums;
+      }
+
+      .hidden {
+        display: none !important;
+      }
+
+      .sr-only {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        padding: 0;
+        margin: -1px;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+        border: 0;
+      }
+
+      /* Top App Bar (Strict compact height <= 58px) */
+      .topbar {
+        position: sticky;
+        top: 0;
+        z-index: 30;
+        height: 58px;
+        background: var(--surface);
+        border-bottom: 2px solid var(--border);
+        display: flex;
+        align-items: center;
+        padding: 0 14px;
+      }
+
+      .topbar-inner {
+        width: 100%;
+        max-width: 1140px;
+        margin: 0 auto;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+      }
+
+      .brand {
+        font-family: var(--font-mono);
+        font-size: 1.25rem;
+        font-weight: 700;
+        letter-spacing: -0.03em;
+        color: var(--ink);
+        white-space: nowrap;
+        flex-shrink: 0;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        min-height: 44px;
+      }
+
+      .brand-mark {
+        width: 12px;
+        height: 12px;
+        background: var(--pop);
+        border: 2px solid var(--ink);
+        border-radius: 2px;
+        flex-shrink: 0;
+      }
+
+      .topbar-nav {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        flex-shrink: 0;
+      }
+
+      .nav-btn {
+        min-height: 42px;
+        padding: 6px 10px;
+        border-radius: var(--radius-sm);
+        font-size: 0.82rem;
+        font-weight: 700;
+        white-space: nowrap;
+        flex-shrink: 0;
+        border: 2px solid transparent;
+        color: var(--ink-muted);
+        transition: background-color 0.14s ease, color 0.14s ease, border-color 0.14s ease;
+      }
+
+      .nav-btn:hover {
+        color: var(--ink);
+        background: var(--bg);
+      }
+
+      .nav-btn.active {
+        color: var(--ink);
+        background: var(--surface-white);
+        border-color: var(--border);
+      }
+
+      .nav-btn-icon {
+        min-width: 42px;
+        padding: 6px;
+        font-size: 0.95rem;
+      }
+
+      /* Main Layout Container */
+      .app-shell {
+        width: 100%;
+        max-width: 1140px;
+        margin: 0 auto;
+        padding: 18px 14px 44px;
+      }
+
+      @media (min-width: 900px) {
+        .app-shell {
+          padding: 26px 24px 56px;
+        }
+      }
+
+      /* Tactile Tabletop Card Surface */
+      .panel {
+        background: var(--surface);
+        border: 2px solid var(--border);
+        border-radius: var(--radius-lg);
+        box-shadow: var(--shadow-card);
+        padding: 18px;
+      }
+
+      @media (min-width: 900px) {
+        .panel {
+          padding: 24px;
+        }
+      }
+
+      /* Shared Family Lore Meter Banner */
+      .lore-meter-panel {
+        background: var(--surface);
+        border: 2px solid var(--border);
+        border-radius: var(--radius-lg);
+        box-shadow: var(--shadow-card);
+        padding: 14px 18px;
+        margin-bottom: 18px;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      .lore-meter-top {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+      }
+
+      .lore-star-cluster {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .star-badge {
+        font-family: var(--font-mono);
+        font-weight: 700;
+        font-size: 1rem;
+        background: var(--pop);
+        color: #ffffff;
+        padding: 5px 12px;
+        border-radius: var(--radius-sm);
+        border: 2px solid var(--ink);
+        white-space: nowrap;
+      }
+
+      .tier-title {
+        font-family: var(--font-mono);
+        font-weight: 700;
+        font-size: 0.96rem;
+        color: var(--ink);
+      }
+
+      .tier-next {
+        font-family: var(--font-mono);
+        font-size: 0.8rem;
+        color: var(--ink-muted);
+      }
+
+      .lore-track {
+        width: 100%;
+        height: 12px;
+        background: var(--bg);
+        border: 2px solid var(--border-strong);
+        border-radius: 6px;
+        overflow: hidden;
+        position: relative;
+      }
+
+      .lore-fill {
+        height: 100%;
+        background: var(--accent);
+        transition: width 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+      }
+
+      .lore-milestones {
+        display: flex;
+        justify-content: space-between;
+        gap: 8px;
+        font-family: var(--font-mono);
+        font-size: 0.72rem;
+        color: var(--ink-muted);
+      }
+
+      .lore-milestones .reached {
+        color: var(--pop);
+        font-weight: 700;
+      }
+
+      /* Buttons */
+      .btn {
+        min-height: 48px;
+        padding: 10px 18px;
+        border-radius: var(--radius-md);
+        border: 2px solid var(--ink);
+        font-family: var(--font-mono);
+        font-size: 0.92rem;
+        font-weight: 700;
+        white-space: nowrap;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        box-shadow: var(--shadow-btn);
+        transition: transform 0.1s ease, box-shadow 0.1s ease, background-color 0.14s ease;
+      }
+
+      .btn:active:not(:disabled) {
+        transform: translateY(2px);
+        box-shadow: 0 1px 0 var(--ink);
+      }
+
+      .btn:disabled {
+        opacity: 0.48;
+        cursor: not-allowed;
+        box-shadow: 0 1px 0 var(--border-strong);
+      }
+
+      .btn-pop {
+        background: var(--pop);
+        color: #ffffff;
+      }
+
+      .btn-pop:hover:not(:disabled) {
+        background: var(--pop-dark);
+      }
+
+      .btn-accent {
+        background: var(--accent);
+        color: #ffffff;
+      }
+
+      .btn-accent:hover:not(:disabled) {
+        background: var(--accent-dark);
+      }
+
+      .btn-ok {
+        background: var(--ok);
+        color: #ffffff;
+      }
+
+      .btn-ok:hover:not(:disabled) {
+        background: var(--ok-dark);
+      }
+
+      .btn-surface {
+        background: var(--surface-white);
+        color: var(--ink);
+        border-color: var(--border-strong);
+        box-shadow: 0 2px 0 var(--border);
+      }
+
+      .btn-surface:hover:not(:disabled) {
+        background: var(--bg);
+        border-color: var(--ink);
+      }
+
+      .btn-sm {
+        min-height: 44px;
+        padding: 8px 13px;
+        font-size: 0.82rem;
+        border-radius: var(--radius-sm);
+      }
+
+      .btn-block {
+        width: 100%;
+      }
+
+      /* Form Inputs */
+      .text-input,
+      .text-area {
+        width: 100%;
+        min-height: 46px;
+        padding: 10px 12px;
+        border: 2px solid var(--border);
+        border-radius: var(--radius-sm);
+        background: var(--surface-white);
+        font-size: 1rem;
+        color: var(--ink);
+      }
+
+      .text-input:focus,
+      .text-area:focus {
+        border-color: var(--accent);
+      }
+
+      .text-area {
+        min-height: 148px;
+        resize: vertical;
+        font-family: var(--font-mono);
+        font-size: 0.86rem;
+        line-height: 1.5;
+      }
+
+      /* Grids */
+      .two-col {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 18px;
+        align-items: start;
+      }
+
+      @media (min-width: 900px) {
+        .two-col {
+          grid-template-columns: 1.08fr 0.92fr;
+          gap: 24px;
+        }
+      }
+
+      .wheel-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 18px;
+        align-items: start;
+      }
+
+      @media (min-width: 920px) {
+        .wheel-grid {
+          grid-template-columns: 1.25fr 0.75fr;
+          gap: 24px;
+        }
+      }
+
+      .section-head {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 10px;
+        margin-bottom: 14px;
+      }
+
+      .section-title {
+        font-size: 1.15rem;
+      }
+
+      .meta-line {
+        font-family: var(--font-mono);
+        font-size: 0.8rem;
+        color: var(--ink-muted);
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 6px;
+      }
+
+      /* Roster Rows */
+      .add-player-form {
+        display: flex;
+        gap: 8px;
+        margin-bottom: 14px;
+      }
+
+      .roster-list {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+
+      .roster-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        padding: 8px 10px;
+        border: 2px solid var(--border);
+        border-radius: var(--radius-md);
+        background: var(--surface-white);
+      }
+
+      .roster-row.is-bday {
+        border-color: var(--pop);
+        background: var(--pop-soft);
+      }
+
+      .roster-order {
+        font-family: var(--font-mono);
+        font-size: 0.8rem;
+        font-weight: 700;
+        color: var(--ink-muted);
+        width: 24px;
+        text-align: center;
+        flex-shrink: 0;
+      }
+
+      .roster-name-wrap {
+        flex: 1;
+        min-width: 0;
+        display: flex;
+        flex-direction: column;
+      }
+
+      .roster-name {
+        font-weight: 700;
+        font-size: 1rem;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+
+      .roster-sub {
+        font-family: var(--font-mono);
+        font-size: 0.72rem;
+        color: var(--pop);
+        font-weight: 700;
+      }
+
+      .roster-actions {
+        display: flex;
+        align-items: center;
+        gap: 4px;
+        flex-shrink: 0;
+      }
+
+      .icon-action {
+        min-width: 44px;
+        min-height: 44px;
+        border-radius: var(--radius-sm);
+        border: 2px solid var(--border);
+        background: var(--surface);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        font-family: var(--font-mono);
+        font-weight: 700;
+        font-size: 0.92rem;
+        color: var(--ink);
+        transition: background-color 0.12s ease, border-color 0.12s ease;
+      }
+
+      .icon-action:hover:not(:disabled) {
+        background: var(--bg);
+        border-color: var(--ink);
+      }
+
+      .icon-action:disabled {
+        opacity: 0.35;
+        cursor: not-allowed;
+      }
+
+      .icon-action.crown-on {
+        background: var(--pop);
+        border-color: var(--ink);
+        color: #ffffff;
+      }
+
+      .icon-action.remove-btn:hover {
+        background: var(--pop-soft);
+        border-color: var(--pop);
+        color: var(--pop);
+      }
+
+      /* Toggle Switch */
+      .toggle-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 14px;
+        padding: 14px 0;
+        border-top: 2px solid var(--border);
+      }
+
+      .toggle-row:first-child {
+        border-top: none;
+        padding-top: 0;
+      }
+
+      .toggle-label {
+        font-family: var(--font-mono);
+        font-weight: 700;
+        font-size: 0.94rem;
+        display: block;
+      }
+
+      .toggle-desc {
+        font-size: 0.88rem;
+        color: var(--ink-muted);
+        margin-top: 2px;
+      }
+
+      .switch {
+        position: relative;
+        width: 56px;
+        height: 32px;
+        min-width: 56px;
+        border-radius: 999px;
+        border: 2px solid var(--ink);
+        background: var(--bg);
+        transition: background-color 0.15s ease;
+        flex-shrink: 0;
+      }
+
+      .switch[aria-checked='true'] {
+        background: var(--accent);
+      }
+
+      .switch-thumb {
+        position: absolute;
+        top: 3px;
+        left: 3px;
+        width: 22px;
+        height: 22px;
+        border-radius: 50%;
+        background: var(--surface-white);
+        border: 2px solid var(--ink);
+        transition: transform 0.15s cubic-bezier(0.16, 1, 0.3, 1);
+      }
+
+      .switch[aria-checked='true'] .switch-thumb {
+        transform: translateX(24px);
+      }
+
+      /* 6-Dog Mode Guide */
+      .dog-guide-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 10px;
+        margin-top: 12px;
+      }
+
+      .dog-guide-row {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 10px;
+        border: 2px solid var(--border);
+        border-radius: var(--radius-md);
+        background: var(--surface-white);
+      }
+
+      .dog-avatar-canvas {
+        width: 56px;
+        height: 56px;
+        border-radius: 50%;
+        border: 2px solid var(--ink);
+        flex-shrink: 0;
+      }
+
+      .dog-guide-title {
+        font-family: var(--font-mono);
+        font-weight: 700;
+        font-size: 0.9rem;
+      }
+
+      .dog-guide-desc {
+        font-size: 0.84rem;
+        color: var(--ink-muted);
+        margin-top: 2px;
+      }
+
+      /* Wheel Turn Screen */
+      .turn-banner {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding-bottom: 14px;
+        margin-bottom: 16px;
+        border-bottom: 2px solid var(--border);
+      }
+
+      .turn-player-name {
+        font-family: var(--font-mono);
+        font-size: clamp(1.45rem, 4vw, 2rem);
+        font-weight: 700;
+        color: var(--ink);
+      }
+
+      .wheel-stage {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 16px;
+      }
+
+      .wheel-canvas-wrap {
+        width: min(100%, 430px);
+        aspect-ratio: 1 / 1;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      #wheelCanvas {
+        width: 100%;
+        height: 100%;
+        display: block;
+        cursor: pointer;
+        touch-action: manipulation;
+      }
+
+      .spin-btn-big {
+        width: 100%;
+        max-width: 420px;
+        min-height: 58px;
+        font-size: 1.15rem;
+      }
+
+      /* Cooperative Turn Queue Panel */
+      .turn-queue-list {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+      }
+
+      .queue-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        padding: 10px 12px;
+        border: 2px solid var(--border);
+        border-radius: var(--radius-sm);
+        background: var(--surface-white);
+        cursor: pointer;
+        transition: border-color 0.12s ease, background-color 0.12s ease;
+      }
+
+      .queue-row:hover {
+        border-color: var(--accent);
+      }
+
+      .queue-row.active-turn {
+        background: var(--accent);
+        color: #ffffff;
+        border-color: var(--ink);
+      }
+
+      .queue-row.active-turn .queue-tag {
+        color: #ffffff;
+      }
+
+      .queue-name {
+        font-weight: 700;
+        font-size: 0.98rem;
+      }
+
+      .queue-tag {
+        font-family: var(--font-mono);
+        font-size: 0.76rem;
+        font-weight: 700;
+        color: var(--ink-muted);
+      }
+
+      /* Splash Overlay */
+      .overlay-screen {
+        position: fixed;
+        inset: 0;
+        z-index: 60;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 16px;
+        background: rgba(30, 36, 43, 0.74);
+      }
+
+      .splash-card {
+        width: 100%;
+        max-width: 490px;
+        background: var(--surface);
+        border: 2px solid var(--ink);
+        border-radius: var(--radius-lg);
+        box-shadow: 0 6px 0 var(--ink);
+        padding: 24px 20px;
+        text-align: center;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 12px;
+      }
+
+      .splash-dog-canvas {
+        width: 132px;
+        height: 132px;
+        border-radius: 50%;
+        border: 3px solid var(--ink);
+      }
+
+      .splash-mode-title {
+        font-size: clamp(1.35rem, 4.5vw, 1.8rem);
+      }
+
+      .splash-rules {
+        font-size: 1rem;
+        color: var(--ink-muted);
+        max-width: 38ch;
+        line-height: 1.5;
+      }
+
+      /* Fullscreen Active Round Chrome */
+      .game-fullscreen {
+        position: fixed;
+        inset: 0;
+        z-index: 50;
+        display: flex;
+        flex-direction: column;
+        background: var(--bg);
+        overflow: hidden;
+      }
+
+      .round-hud {
+        flex-shrink: 0;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        padding: 10px 14px;
+        background: var(--surface);
+        border-bottom: 2px solid var(--border);
+      }
+
+      .hud-left {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        min-width: 0;
+      }
+
+      .hud-dog-mini {
+        width: 42px;
+        height: 42px;
+        border-radius: 50%;
+        border: 2px solid var(--ink);
+        flex-shrink: 0;
+      }
+
+      .hud-mode-name {
+        font-family: var(--font-mono);
+        font-weight: 700;
+        font-size: 0.92rem;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      .hud-player-sub {
+        font-family: var(--font-mono);
+        font-size: 0.76rem;
+        color: var(--ink-muted);
+      }
+
+      .hud-timer {
+        font-family: var(--font-mono);
+        font-size: 1.4rem;
+        font-weight: 700;
+        min-width: 68px;
+        text-align: center;
+        padding: 4px 10px;
+        border-radius: var(--radius-sm);
+        border: 2px solid var(--ink);
+        background: var(--pop);
+        color: #ffffff;
+      }
+
+      .hud-right {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        flex-shrink: 0;
+      }
+
+      .hud-stars {
+        font-family: var(--font-mono);
+        font-weight: 700;
+        font-size: 0.92rem;
+        color: var(--pop);
+        white-space: nowrap;
+      }
+
+      .timer-strip {
+        height: 5px;
+        width: 100%;
+        background: var(--border);
+        flex-shrink: 0;
+      }
+
+      .timer-strip-fill {
+        height: 100%;
+        width: 100%;
+        background: var(--pop);
+        transition: width 0.25s linear;
+      }
+
+      /* SPEED-SKETCH (MAJERLE) */
+      .sketch-prompt-bar {
+        flex-shrink: 0;
+        background: var(--surface-white);
+        border-bottom: 2px solid var(--border);
+        padding: 10px 14px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+      }
+
+      .sketch-prompt-text {
+        font-family: var(--font-sans);
+        font-size: clamp(1.12rem, 3.2vw, 1.5rem);
+        font-weight: 700;
+        color: var(--ink);
+        line-height: 1.25;
+      }
+
+      .sketch-canvas-wrap {
+        flex: 1;
+        position: relative;
+        background: #ffffff;
+        min-height: 0;
+        overflow: hidden;
+      }
+
+      #sketchCanvas {
+        width: 100%;
+        height: 100%;
+        display: block;
+        touch-action: none;
+        cursor: crosshair;
+      }
+
+      .sketch-toolbar {
+        flex-shrink: 0;
+        background: var(--surface);
+        border-top: 2px solid var(--border);
+        padding: 10px 12px calc(12px + env(safe-area-inset-bottom, 0px));
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+      }
+
+      .ink-swatches {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .ink-btn {
+        width: 44px;
+        height: 44px;
+        border-radius: 50%;
+        border: 2px solid var(--ink);
+        transition: transform 0.12s ease;
+      }
+
+      .ink-btn.selected {
+        transform: scale(1.12);
+        box-shadow: 0 0 0 2px #ffffff, 0 0 0 5px var(--ink);
+      }
+
+      .sketch-got-btn {
+        flex: 1;
+        min-width: 170px;
+        min-height: 50px;
+      }
+
+      /* CARD PLAY STAGE (FOREHEAD FRENZY, WATCH YOUR MOUTH, SOLO MIME, SOUND EFFECTS) */
+      .cardplay-body {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        min-height: 0;
+        position: relative;
+      }
+
+      .sensor-bar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        padding: 8px 14px;
+        background: var(--surface-white);
+        border-bottom: 2px solid var(--border);
+        flex-shrink: 0;
+      }
+
+      .cardplay-stage {
+        flex: 1;
+        display: grid;
+        grid-template-columns: 1fr;
+        grid-template-rows: 1fr auto;
+        min-height: 0;
+        position: relative;
+      }
+
+      .prompt-card-zone {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: 18px 20px;
+        min-height: 0;
+      }
+
+      .tabletop-prompt-card {
+        width: 100%;
+        max-width: 720px;
+        background: var(--surface-white);
+        border: 2px solid var(--border-strong);
+        border-radius: var(--radius-lg);
+        box-shadow: 0 4px 0 var(--border);
+        padding: clamp(22px, 5vw, 38px) clamp(18px, 4vw, 32px);
+        text-align: center;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 14px;
+      }
+
+      .prompt-kicker {
+        font-family: var(--font-mono);
+        font-size: 0.82rem;
+        font-weight: 700;
+        color: var(--accent);
+      }
+
+      .prompt-main-text {
+        font-family: var(--font-sans);
+        font-size: clamp(1.85rem, 6vw, 3.3rem);
+        font-weight: 700;
+        line-height: 1.18;
+        color: var(--ink);
+        text-wrap: balance;
+      }
+
+      .forbidden-word {
+        color: var(--pop);
+        text-decoration: underline;
+        text-decoration-thickness: 3px;
+        text-underline-offset: 4px;
+      }
+
+      .forbidden-strip {
+        margin-top: 6px;
+        padding-top: 12px;
+        border-top: 2px solid var(--border);
+        width: 100%;
+        font-family: var(--font-mono);
+        font-size: 0.84rem;
+        color: var(--ink-muted);
+      }
+
+      .forbidden-strip strong {
+        color: var(--pop);
+      }
+
+      .cardplay-controls {
+        display: grid;
+        grid-template-columns: 1fr 1.25fr;
+        gap: 12px;
+        padding: 12px 14px calc(14px + env(safe-area-inset-bottom, 0px));
+        background: var(--surface);
+        border-top: 2px solid var(--border);
+      }
+
+      .big-action-btn {
+        min-height: 76px;
+        border-radius: var(--radius-md);
+        border: 2px solid var(--ink);
+        font-family: var(--font-mono);
+        font-size: clamp(0.95rem, 3.2vw, 1.25rem);
+        font-weight: 700;
+        box-shadow: var(--shadow-btn);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 2px;
+      }
+
+      .big-action-btn:active {
+        transform: translateY(2px);
+        box-shadow: 0 1px 0 var(--ink);
+      }
+
+      .big-pass-btn {
+        background: var(--surface-white);
+        color: var(--ink);
+      }
+
+      .big-got-btn {
+        background: var(--accent);
+        color: #ffffff;
+      }
+
+      .big-sub {
+        font-family: var(--font-sans);
+        font-size: 0.82rem;
+        font-weight: 500;
+        opacity: 0.85;
+      }
+
+      /* Landscape Forehead Frenzy: Left PASS | Prompt Center | Right WE GOT IT */
+      @media (orientation: landscape) and (max-height: 540px) {
+        .forehead-landscape .cardplay-stage {
+          grid-template-columns: 155px 1fr 170px;
+          grid-template-rows: 1fr;
+        }
+        .forehead-landscape .prompt-card-zone {
+          grid-column: 2;
+          grid-row: 1;
+          padding: 10px 14px;
+        }
+        .forehead-landscape .tabletop-prompt-card {
+          padding: 18px 20px;
+        }
+        .forehead-landscape .prompt-main-text {
+          font-size: clamp(1.9rem, 5.5vw, 3.2rem);
+        }
+        .forehead-landscape .cardplay-controls {
+          display: contents;
+        }
+        .forehead-landscape .big-pass-btn {
+          grid-column: 1;
+          grid-row: 1;
+          height: 100%;
+          border-radius: 0;
+          border-top: none;
+          border-left: none;
+          border-bottom: none;
+          box-shadow: none;
+        }
+        .forehead-landscape .big-got-btn {
+          grid-column: 3;
+          grid-row: 1;
+          height: 100%;
+          border-radius: 0;
+          border-top: none;
+          border-right: none;
+          border-bottom: none;
+          box-shadow: none;
+        }
+      }
+
+      .card-flash {
+        position: absolute;
+        inset: 0;
+        z-index: 15;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-family: var(--font-mono);
+        font-size: clamp(2rem, 7vw, 3.5rem);
+        font-weight: 700;
+        color: #ffffff;
+        pointer-events: none;
+        animation: flashFade 0.52s ease forwards;
+      }
+
+      .card-flash.flash-star {
+        background: rgba(74, 96, 122, 0.94);
+      }
+
+      .card-flash.flash-pass {
+        background: rgba(108, 122, 137, 0.92);
+      }
+
+      @keyframes flashFade {
+        0% {
+          opacity: 0;
+        }
+        20% {
+          opacity: 1;
+        }
+        80% {
+          opacity: 1;
+        }
+        100% {
+          opacity: 0;
+        }
+      }
+
+      /* FAMILY SYNC (MUGGSY) */
+      .sync-body {
+        flex: 1;
+        overflow-y: auto;
+        padding: 20px 16px 32px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .sync-countdown-box {
+        font-family: var(--font-mono);
+        font-size: clamp(2.1rem, 8vw, 3.8rem);
+        font-weight: 700;
+        color: var(--pop);
+        min-height: 62px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .sync-actions-grid {
+        width: 100%;
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 10px;
+      }
+
+      @media (min-width: 560px) {
+        .sync-actions-grid {
+          grid-template-columns: 1fr 1fr;
+        }
+      }
+
+      /* Round Summary */
+      .summary-card-list {
+        width: 100%;
+        max-height: 210px;
+        overflow-y: auto;
+        border: 2px solid var(--border);
+        border-radius: var(--radius-md);
+        background: var(--surface-white);
+        padding: 8px;
+        text-align: left;
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+      }
+
+      .summary-item {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        padding: 7px 9px;
+        border-radius: 6px;
+        background: var(--surface);
+        font-size: 0.92rem;
+      }
+
+      .summary-status {
+        font-family: var(--font-mono);
+        font-size: 0.78rem;
+        font-weight: 700;
+        white-space: nowrap;
+        flex-shrink: 0;
+      }
+
+      .summary-status.star {
+        color: var(--pop);
+      }
+
+      .summary-status.pass {
+        color: var(--ink-muted);
+      }
+
+      /* Modals (Deck Editor, Customize Dogs, Magic Link) */
+      .modal-backdrop {
+        position: fixed;
+        inset: 0;
+        z-index: 70;
+        background: rgba(30, 36, 43, 0.72);
+        display: flex;
+        align-items: flex-end;
+        justify-content: center;
+      }
+
+      @media (min-width: 680px) {
+        .modal-backdrop {
+          align-items: center;
+          padding: 20px;
+        }
+      }
+
+      .modal-sheet {
+        width: 100%;
+        max-width: 760px;
+        max-height: 92vh;
+        background: var(--surface);
+        border: 2px solid var(--ink);
+        border-bottom: none;
+        border-radius: 18px 18px 0 0;
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+      }
+
+      @media (min-width: 680px) {
+        .modal-sheet {
+          border-bottom: 2px solid var(--ink);
+          border-radius: 18px;
+          box-shadow: 0 6px 0 var(--ink);
+        }
+      }
+
+      .modal-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 14px 18px;
+        border-bottom: 2px solid var(--border);
+        background: var(--bg);
+        flex-shrink: 0;
+      }
+
+      .modal-tabs {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 6px;
+        padding: 10px 18px;
+        background: var(--surface);
+        border-bottom: 2px solid var(--border);
+        flex-shrink: 0;
+      }
+
+      .tab-btn {
+        min-height: 44px;
+        padding: 8px 10px;
+        border-radius: var(--radius-sm);
+        font-family: var(--font-mono);
+        font-weight: 700;
+        font-size: 0.82rem;
+        color: var(--ink-muted);
+        border: 2px solid transparent;
+        white-space: nowrap;
+      }
+
+      .tab-btn.active {
+        background: var(--surface-white);
+        color: var(--ink);
+        border-color: var(--ink);
+      }
+
+      .modal-body {
+        padding: 18px;
+        overflow-y: auto;
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+      }
+
+      .modal-footer {
+        padding: 12px 18px calc(12px + env(safe-area-inset-bottom, 0px));
+        border-top: 2px solid var(--border);
+        background: var(--bg);
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        justify-content: flex-end;
+        flex-shrink: 0;
+      }
+
+      .filter-bar {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+      }
+
+      .filter-btn {
+        min-height: 40px;
+        padding: 6px 11px;
+        border-radius: var(--radius-sm);
+        border: 2px solid var(--border);
+        background: var(--surface-white);
+        font-family: var(--font-mono);
+        font-size: 0.78rem;
+        font-weight: 700;
+        white-space: nowrap;
+      }
+
+      .filter-btn.active {
+        background: var(--accent);
+        color: #ffffff;
+        border-color: var(--ink);
+      }
+
+      .deck-list {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+
+      .deck-card-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 10px 12px;
+        border: 2px solid var(--border);
+        border-radius: var(--radius-sm);
+        background: var(--surface-white);
+      }
+
+      .deck-card-text {
+        font-family: var(--font-sans);
+        font-size: 0.96rem;
+        font-weight: 600;
+        color: var(--ink);
+      }
+
+      .deck-card-meta {
+        font-family: var(--font-mono);
+        font-size: 0.74rem;
+        color: var(--ink-muted);
+        margin-top: 3px;
+      }
+
+      /* Customize Dogs Grid */
+      .custom-dogs-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 12px;
+      }
+
+      @media (min-width: 620px) {
+        .custom-dogs-grid {
+          grid-template-columns: 1fr 1fr;
+        }
+      }
+
+      .custom-dog-card {
+        background: var(--surface-white);
+        border: 2px solid var(--border);
+        border-radius: var(--radius-md);
+        padding: 14px;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      .custom-dog-top {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+
+      .custom-dog-preview {
+        width: 66px;
+        height: 66px;
+        border-radius: 50%;
+        border: 2px solid var(--ink);
+        flex-shrink: 0;
+      }
+
+      .custom-dog-actions {
+        display: flex;
+        gap: 8px;
+      }
+
+      .file-upload-label {
+        flex: 1;
+        min-height: 44px;
+        padding: 8px 10px;
+        border-radius: var(--radius-sm);
+        border: 2px solid var(--ink);
+        background: var(--accent);
+        color: #ffffff;
+        font-family: var(--font-mono);
+        font-size: 0.78rem;
+        font-weight: 700;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        text-align: center;
+      }
+
+      .file-upload-label:hover {
+        background: var(--accent-dark);
+      }
+
+      /* Toast */
+      .toast-stack {
+        position: fixed;
+        bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+        left: 50%;
+        transform: translateX(-50%);
+        z-index: 100;
+        width: min(92vw, 460px);
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        pointer-events: none;
+      }
+
+      .toast {
+        background: var(--ink);
+        color: #ffffff;
+        border: 2px solid var(--surface-white);
+        border-radius: var(--radius-md);
+        padding: 11px 16px;
+        font-family: var(--font-mono);
+        font-weight: 700;
+        font-size: 0.86rem;
+        text-align: center;
+        box-shadow: 0 6px 18px rgba(30, 36, 43, 0.25);
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          animation-duration: 0.01ms !important;
+          transition-duration: 0.01ms !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Compact Top Bar -->
+    <header class="topbar" id="topBar">
+      <div class="topbar-inner">
+        <button type="button" class="brand" id="brandBtn" aria-label="KittelLore Home">
+          <span class="brand-mark" aria-hidden="true"></span>
+          <span>KittelLore</span>
+        </button>
+        <nav class="topbar-nav" aria-label="Primary">
+          <button type="button" class="nav-btn active" id="navSetupBtn">Family</button>
+          <button type="button" class="nav-btn" id="navPlayBtn">Wheel</button>
+          <button type="button" class="nav-btn" id="navDogsBtn">Dogs</button>
+          <button type="button" class="nav-btn" id="navDeckBtn">Deck</button>
+          <button type="button" class="nav-btn nav-btn-icon" id="soundToggleBtn" aria-label="Toggle sound effects" title="Toggle sound">
+            <span id="soundIcon" aria-hidden="true">🔊</span>
+          </button>
+        </nav>
+      </div>
+    </header>
+
+    <main class="app-shell">
+      <!-- Cooperative Family Lore Meter (Always visible above main views) -->
+      <section class="lore-meter-panel" aria-label="Family Lore Meter">
+        <div class="lore-meter-top">
+          <div class="lore-star-cluster">
+            <span class="star-badge tabular" id="loreStarBadge">★ 0 STARS</span>
+            <div>
+              <div class="tier-title" id="loreTierTitle">Family Lore Meter</div>
+              <div class="tier-next" id="loreTierNext">5 stars to reach Porch Storytellers</div>
+            </div>
+          </div>
+          <button type="button" class="btn btn-surface btn-sm" id="resetStarsBtn">Reset Stars</button>
+        </div>
+        <div class="lore-track" role="progressbar" aria-valuemin="0" aria-valuemax="20" aria-valuenow="0" id="loreProgressBar">
+          <div class="lore-fill" id="loreProgressFill" style="width: 0%"></div>
+        </div>
+        <div class="lore-milestones tabular">
+          <span id="ms5">5 ★ Porch Storytellers</span>
+          <span id="ms12">12 ★ Certified Kittelsons</span>
+          <span id="ms20">20 ★ Legendary Lore Masters</span>
+        </div>
+      </section>
+
+      <!-- VIEW 1: FAMILY ROSTER & SETUP -->
+      <section id="setupView">
+        <div class="two-col">
+          <!-- Left: Family Roster -->
+          <div class="panel">
+            <div class="section-head">
+              <h1 class="section-title">Family Roster</h1>
+              <span class="meta-line tabular" id="rosterCountText">8 players</span>
+            </div>
+
+            <form class="add-player-form" id="addPlayerForm">
+              <label for="playerNameInput" class="sr-only">Add family member</label>
+              <input
+                type="text"
+                id="playerNameInput"
+                class="text-input"
+                placeholder="Add someone in the room..."
+                maxlength="24"
+                autocomplete="off"
+              />
+              <button type="submit" class="btn btn-accent">Add</button>
+            </form>
+
+            <ul class="roster-list" id="rosterList"></ul>
+
+            <p class="meta-line" style="margin-top: 12px">
+              <span>Use ↑/↓ to reorder turns · Tap 👑 for Birthday Person ({BDAY})</span>
+            </p>
+
+            <div style="margin-top: 16px; display: flex; flex-wrap: wrap; gap: 10px">
+              <button type="button" class="btn btn-pop" id="startPlayingBtn" style="flex: 1">
+                Go to Spinner Wheel
+              </button>
+            </div>
+          </div>
+
+          <!-- Right: Settings, Custom Dogs & 6-Mode Pack -->
+          <div class="panel">
+            <div class="toggle-row">
+              <div>
+                <span class="toggle-label">Family / Kids Safe</span>
+                <p class="toggle-desc" id="safeDeckStats">Hides cards prefixed with ADULT:</p>
+              </div>
+              <button
+                type="button"
+                class="switch"
+                id="kidsSafeToggle"
+                role="switch"
+                aria-checked="false"
+                aria-label="Family and Kids Safe filter"
+              >
+                <span class="switch-thumb"></span>
+              </button>
+            </div>
+
+            <div class="toggle-row">
+              <div>
+                <span class="toggle-label">Deck &amp; Lore Editor</span>
+                <p class="toggle-desc" id="deckSummaryLine">34 prompts ready</p>
+              </div>
+              <button type="button" class="btn btn-surface btn-sm" id="openDeckFromSetupBtn">
+                Edit Deck
+              </button>
+            </div>
+
+            <div class="toggle-row">
+              <div>
+                <span class="toggle-label">Customize Dogs</span>
+                <p class="toggle-desc">Upload real dog photos or rename the pack</p>
+              </div>
+              <button type="button" class="btn btn-surface btn-sm" id="openDogsFromSetupBtn">
+                Customize
+              </button>
+            </div>
+
+            <div style="margin-top: 16px; padding-top: 14px; border-top: 2px solid var(--border)">
+              <h2 class="section-title" style="font-size: 1rem">The Six-Dog Wheel</h2>
+              <div class="dog-guide-grid" id="dogGuideGrid"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW 2: 6-WEDGE DOG SPINNER WHEEL -->
+      <section id="wheelView" class="hidden">
+        <div class="wheel-grid">
+          <div class="panel">
+            <div class="turn-banner">
+              <div>
+                <div class="meta-line">ACTIVE TURN</div>
+                <div class="turn-player-name" id="activePlayerBanner">Grandpa</div>
+              </div>
+              <button type="button" class="btn btn-surface btn-sm" id="skipTurnBtn">
+                Skip Turn
+              </button>
+            </div>
+
+            <div class="wheel-stage">
+              <div class="wheel-canvas-wrap">
+                <canvas id="wheelCanvas" width="860" height="860" aria-label="KittelLore 6-dog spinner wheel"></canvas>
+              </div>
+              <button type="button" class="btn btn-pop spin-btn-big" id="spinBtn">
+                SPIN THE WHEEL
+              </button>
+              <div class="meta-line" style="justify-content: center">
+                <span>Everyone plays together — every guess adds a Family Lore Star!</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="section-head">
+              <h2 class="section-title">Turn Order</h2>
+              <button type="button" class="btn btn-surface btn-sm" id="openDeckFromWheelBtn">Deck</button>
+            </div>
+            <p class="meta-line" style="margin-bottom: 10px">
+              <span>Tap any name to pass the phone straight to them</span>
+            </p>
+            <ul class="turn-queue-list" id="turnQueueList"></ul>
+            <div style="margin-top: 14px; display: flex; flex-wrap: wrap; gap: 8px">
+              <button type="button" class="btn btn-surface btn-sm" id="openDogsFromWheelBtn" style="flex: 1">
+                Customize Dogs
+              </button>
+              <button type="button" class="btn btn-surface btn-sm" id="editRosterFromWheelBtn" style="flex: 1">
+                Edit Roster
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- SPLASH OVERLAY AFTER WHEEL LANDS -->
+    <div class="overlay-screen hidden" id="splashOverlay" role="dialog" aria-modal="true">
+      <div class="splash-card">
+        <canvas class="splash-dog-canvas" id="splashDogCanvas" width="264" height="264"></canvas>
+        <div class="meta-line" id="splashPlayerLine">UP NEXT: GRANDPA</div>
+        <h2 class="splash-mode-title" id="splashModeTitle">MAJERLE · SPEED-SKETCH</h2>
+        <p class="splash-rules" id="splashRules"></p>
+        <div style="width: 100%; display: flex; flex-direction: column; gap: 10px; margin-top: 6px">
+          <button type="button" class="btn btn-surface btn-block hidden" id="splashTiltBtn">
+            Enable Tilt Controls
+          </button>
+          <button type="button" class="btn btn-pop btn-block" id="splashStartBtn">
+            Start Round
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- MODE 1: MAJERLE — SPEED-SKETCH (45s) -->
+    <section class="game-fullscreen hidden" id="sketchScreen" aria-label="Speed-Sketch">
+      <div class="round-hud">
+        <div class="hud-left">
+          <canvas class="hud-dog-mini" id="hudSketchDog" width="84" height="84"></canvas>
+          <div style="min-width: 0">
+            <div class="hud-mode-name" id="hudSketchTitle">MAJERLE · SPEED-SKETCH</div>
+            <div class="hud-player-sub" id="sketchPlayerLabel">Grandpa</div>
+          </div>
+        </div>
+        <div class="hud-timer tabular" id="sketchTimer">45s</div>
+        <div class="hud-right">
+          <span class="hud-stars tabular" id="sketchRoundStars">+0 ★</span>
+          <button type="button" class="btn btn-surface btn-sm" id="sketchEndBtn">End</button>
+        </div>
+      </div>
+      <div class="timer-strip"><div class="timer-strip-fill" id="sketchTimerBar"></div></div>
+
+      <div class="sketch-prompt-bar">
+        <div class="sketch-prompt-text" id="sketchPromptText">Prompt</div>
+        <button type="button" class="btn btn-surface btn-sm" id="sketchSkipBtn">Pass</button>
+      </div>
+
+      <div class="sketch-canvas-wrap" id="sketchCanvasWrap">
+        <canvas id="sketchCanvas"></canvas>
+      </div>
+
+      <div class="sketch-toolbar">
+        <div class="ink-swatches" role="radiogroup" aria-label="Ink color">
+          <button type="button" class="ink-btn selected" data-color="#1E242B" style="background: #1e242b" aria-label="Charcoal ink"></button>
+          <button type="button" class="ink-btn" data-color="#B83A2D" style="background: #b83a2d" aria-label="Bacon red ink"></button>
+          <button type="button" class="ink-btn" data-color="#4A607A" style="background: #4a607a" aria-label="Slate blue ink"></button>
+          <button type="button" class="ink-btn" data-color="#2E6F4E" style="background: #2e6f4e" aria-label="Forest green ink"></button>
+        </div>
+        <div style="display: flex; gap: 6px">
+          <button type="button" class="btn btn-surface btn-sm" id="sketchUndoBtn">Undo</button>
+          <button type="button" class="btn btn-surface btn-sm" id="sketchClearBtn">Clear</button>
+        </div>
+        <button type="button" class="btn btn-pop sketch-got-btn" id="sketchGotBtn">
+          We Got It! (+1 Star)
+        </button>
+      </div>
+    </section>
+
+    <!-- MODES 2, 4, 5, 6: UNIFIED TIMED CARD PLAY (FOREHEAD FRENZY, WATCH YOUR MOUTH, SOLO MIME, SOUND EFFECTS) -->
+    <section class="game-fullscreen hidden" id="cardPlayScreen" aria-label="Timed Party Round">
+      <div class="round-hud">
+        <div class="hud-left">
+          <canvas class="hud-dog-mini" id="hudCardDog" width="84" height="84"></canvas>
+          <div style="min-width: 0">
+            <div class="hud-mode-name" id="hudCardTitle">JAMIE · FOREHEAD FRENZY</div>
+            <div class="hud-player-sub" id="cardPlayerLabel">Grandpa</div>
+          </div>
+        </div>
+        <div class="hud-timer tabular" id="cardTimer">45s</div>
+        <div class="hud-right">
+          <span class="hud-stars tabular" id="cardRoundStars">+0 ★</span>
+          <button type="button" class="btn btn-surface btn-sm" id="cardEndBtn">End</button>
+        </div>
+      </div>
+      <div class="timer-strip"><div class="timer-strip-fill" id="cardTimerBar"></div></div>
+
+      <div class="cardplay-body">
+        <div class="sensor-bar hidden" id="foreheadSensorBar">
+          <span class="meta-line" id="tiltStatusText">Tilt forward = +1 Star · Tilt back = Pass</span>
+          <button type="button" class="btn btn-surface btn-sm" id="cardSensorBtn">Enable Tilt</button>
+        </div>
+
+        <div class="cardplay-stage" id="cardPlayStage">
+          <div class="prompt-card-zone">
+            <div class="tabletop-prompt-card">
+              <div class="prompt-kicker" id="cardModeKicker">HOLD TO FOREHEAD — WHOLE ROOM ACTS!</div>
+              <div class="prompt-main-text" id="cardPromptDisplay">Loading...</div>
+              <div class="forbidden-strip hidden" id="forbiddenWordsStrip"></div>
+            </div>
+          </div>
+
+          <div class="cardplay-controls">
+            <button type="button" class="big-action-btn big-pass-btn" id="cardPassBtn">
+              <span>PASS</span>
+              <span class="big-sub">Skip to next card</span>
+            </button>
+            <button type="button" class="big-action-btn big-got-btn" id="cardGotBtn">
+              <span>We Got It! (+1 Star)</span>
+              <span class="big-sub">Add to Family Lore Meter</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MODE 3: MUGGSY — FAMILY SYNC (NO AUTO TIMER!) -->
+    <section class="game-fullscreen hidden" id="syncScreen" aria-label="Family Sync">
+      <div class="round-hud">
+        <div class="hud-left">
+          <canvas class="hud-dog-mini" id="hudSyncDog" width="84" height="84"></canvas>
+          <div style="min-width: 0">
+            <div class="hud-mode-name" id="hudSyncTitle">MUGGSY · FAMILY SYNC</div>
+            <div class="hud-player-sub" id="syncPlayerLabel">Reader: Grandpa</div>
+          </div>
+        </div>
+        <div class="hud-right">
+          <span class="hud-stars tabular" id="syncRoundStars">+0 ★</span>
+          <button type="button" class="btn btn-surface btn-sm" id="syncDoneBtn">Finish Turn</button>
+        </div>
+      </div>
+
+      <div class="sync-body">
+        <div class="tabletop-prompt-card" style="max-width: 640px">
+          <div class="prompt-kicker">READ ALOUD FIRST — NO TIMER UNTIL YOU PRESS START</div>
+          <div class="prompt-main-text" id="syncPromptText" style="font-size: clamp(1.6rem, 5vw, 2.5rem)">
+            Who is most likely to...
+          </div>
+
+          <!-- Step 1: Ready to count down -->
+          <div id="syncPreCountdown" style="width: 100%; margin-top: 8px; display: flex; flex-direction: column; gap: 10px">
+            <button type="button" class="btn btn-pop btn-block" id="syncStartCountdownBtn" style="min-height: 58px; font-size: 1rem">
+              Start 3-2-1 POINT / VOTE
+            </button>
+            <button type="button" class="btn btn-surface btn-sm btn-block" id="syncSkipPreBtn">
+              Different Prompt
+            </button>
+          </div>
+
+          <!-- Step 2: Active 3-2-1-POINT countdown -->
+          <div id="syncDuringCountdown" class="hidden" style="width: 100%">
+            <div class="sync-countdown-box tabular" id="syncCountdownNumber">3</div>
+          </div>
+
+          <!-- Step 3: Post-countdown decision buttons -->
+          <div id="syncPostCountdown" class="hidden" style="width: 100%; display: flex; flex-direction: column; gap: 12px">
+            <div class="sync-countdown-box" style="min-height: 44px; font-size: 1.9rem">POINT!</div>
+            <div class="sync-actions-grid">
+              <button type="button" class="btn btn-pop" id="syncAgreedBtn">We Agreed! (+1 Star)</button>
+              <button type="button" class="btn btn-accent" id="syncNextCardBtn">Next Card</button>
+            </div>
+            <button type="button" class="btn btn-surface btn-sm btn-block" id="syncReplayBtn">
+              Replay 3-2-1 Countdown
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ROUND SUMMARY OVERLAY -->
+    <div class="overlay-screen hidden" id="summaryOverlay" role="dialog" aria-modal="true">
+      <div class="splash-card" style="max-width: 520px">
+        <canvas class="splash-dog-canvas" id="summaryDogCanvas" width="200" height="200" style="width: 92px; height: 92px"></canvas>
+        <h2 class="splash-mode-title" id="summaryTitle">+3 Lore Stars!</h2>
+        <p class="splash-rules" id="summarySubtitle">Great teamwork! Family Lore Meter is now at 8 Stars.</p>
+        <div class="summary-card-list" id="summaryCardList"></div>
+        <div style="width: 100%; display: flex; flex-wrap: wrap; gap: 10px; margin-top: 6px">
+          <button type="button" class="btn btn-surface" id="summaryDeckBtn" style="flex: 1">
+            Deck Editor
+          </button>
+          <button type="button" class="btn btn-pop" id="summaryNextBtn" style="flex: 1.4">
+            Next Turn
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- CUSTOMIZE DOGS MODAL -->
+    <div class="modal-backdrop hidden" id="dogsModal" role="dialog" aria-modal="true" aria-labelledby="dogsModalTitle">
+      <div class="modal-sheet">
+        <div class="modal-header">
+          <div>
+            <h2 id="dogsModalTitle" style="font-size: 1.2rem">Customize Dogs</h2>
+            <div class="meta-line">Upload photos from your phone (auto-cropped &amp; saved locally) or rename</div>
+          </div>
+          <button type="button" class="icon-action" id="closeDogsModalBtn" aria-label="Close customize dogs">&times;</button>
+        </div>
+        <div class="modal-body">
+          <div class="custom-dogs-grid" id="customDogsGrid"></div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-surface btn-sm" id="resetAllDogsBtn">Reset All to Cartoon</button>
+          <button type="button" class="btn btn-accent btn-sm" id="doneDogsModalBtn">Done</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- DECK & LORE EDITOR MODAL -->
+    <div class="modal-backdrop hidden" id="deckModal" role="dialog" aria-modal="true" aria-labelledby="deckModalTitle">
+      <div class="modal-sheet">
+        <div class="modal-header">
+          <div>
+            <h2 id="deckModalTitle" style="font-size: 1.2rem">Deck &amp; Lore Editor</h2>
+            <div class="meta-line tabular" id="deckModalStats">0 cards total</div>
+          </div>
+          <button type="button" class="icon-action" id="closeDeckModalBtn" aria-label="Close deck editor">&times;</button>
+        </div>
+
+        <div class="modal-tabs" role="tablist">
+          <button type="button" class="tab-btn active" data-tab="add" role="tab" aria-selected="true">Add Cards</button>
+          <button type="button" class="tab-btn" data-tab="share" role="tab" aria-selected="false">Share &amp; Link</button>
+          <button type="button" class="tab-btn" data-tab="browse" role="tab" aria-selected="false">Browse Deck</button>
+        </div>
+
+        <div class="modal-body">
+          <!-- TAB 1: SINGLE & BULK MERGE -->
+          <div id="deckTabAdd" style="display: flex; flex-direction: column; gap: 18px">
+            <div>
+              <h3 style="font-size: 0.98rem; margin-bottom: 6px">Quick Single-Card Input</h3>
+              <p class="meta-line" style="margin-bottom: 10px">
+                <span>Tokens: {A}, {B}, {BDAY}. Prefixes: VOTE:, SKETCH:, ACT:, TABOO:, SOUND:, ADULT:</span>
+              </p>
+              <form id="singleCardForm" style="display: flex; gap: 8px">
+                <label for="singleCardInput" class="sr-only">New card prompt</label>
+                <input
+                  type="text"
+                  id="singleCardInput"
+                  class="text-input"
+                  placeholder="e.g. Grandpa telling a 10-minute story about a shortcut"
+                />
+                <button type="submit" class="btn btn-accent">Add to Deck</button>
+              </form>
+            </div>
+
+            <div style="border-top: 2px solid var(--border); padding-top: 16px">
+              <h3 style="font-size: 0.98rem; margin-bottom: 6px">Plain-Text Bulk Merge</h3>
+              <p class="meta-line" style="margin-bottom: 10px">
+                <span>Paste one card per line from email or text. Appends safely and skips duplicates.</span>
+              </p>
+              <label for="bulkMergeTextarea" class="sr-only">Paste multiple cards, one per line</label>
+              <textarea
+                id="bulkMergeTextarea"
+                class="text-area"
+                placeholder="No prefix = Sketch, Forehead, Taboo, Mime &amp; Sound&#10;VOTE: Who is more likely to take a wrong turn — {A} or {B}?&#10;SKETCH: {BDAY} cooking giant pancakes&#10;TABOO: Thanksgiving turkey carving disaster&#10;SOUND: A lawnmower refusing to start&#10;ADULT: Late-night porch debate after two glasses of wine"
+              ></textarea>
+              <div style="display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px">
+                <button type="button" class="btn btn-pop" id="bulkMergeBtn" style="flex: 1">
+                  Add to Existing Deck
+                </button>
+                <button type="button" class="btn btn-surface btn-sm" id="clearBulkBtn">Clear</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- TAB 2: SHARE & MAGIC ADD-LINK -->
+          <div id="deckTabShare" class="hidden" style="display: flex; flex-direction: column; gap: 16px">
+            <div>
+              <h3 style="font-size: 0.98rem; margin-bottom: 6px">Copy Deck as Plain Text</h3>
+              <p class="meta-line" style="margin-bottom: 10px">
+                <span>One line per card with prefixes so anyone can paste it into Bulk Merge.</span>
+              </p>
+              <button type="button" class="btn btn-accent btn-block" id="copyPlainTextBtn">
+                Copy Deck as Plain Text
+              </button>
+            </div>
+
+            <div style="border-top: 2px solid var(--border); padding-top: 16px">
+              <h3 style="font-size: 0.98rem; margin-bottom: 6px">Copy Magic Add-Link</h3>
+              <p class="meta-line" style="margin-bottom: 10px">
+                <span>Encodes cards in the URL hash (#add=...) so family members tap once to merge.</span>
+              </p>
+              <div class="filter-bar" style="margin-bottom: 10px">
+                <button type="button" class="filter-btn active" id="magicScopeCustomBtn">Custom Cards</button>
+                <button type="button" class="filter-btn" id="magicScopeAllBtn">Entire Deck</button>
+              </div>
+              <button type="button" class="btn btn-pop btn-block" id="copyMagicLinkBtn">
+                Copy Magic Add-Link
+              </button>
+              <p class="meta-line" id="magicScopeNote" style="margin-top: 8px"></p>
+            </div>
+
+            <div style="border-top: 2px solid var(--border); padding-top: 14px">
+              <div class="meta-line" style="margin-bottom: 6px">Plain-Text Export Preview</div>
+              <textarea id="exportPreviewTextarea" class="text-area" readonly style="min-height: 120px"></textarea>
+            </div>
+          </div>
+
+          <!-- TAB 3: BROWSE DECK -->
+          <div id="deckTabBrowse" class="hidden" style="display: flex; flex-direction: column; gap: 12px">
+            <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px">
+              <div class="filter-bar" id="browseFilterBar">
+                <button type="button" class="filter-btn active" data-filter="ALL">All</button>
+                <button type="button" class="filter-btn" data-filter="SKETCH">Sketch</button>
+                <button type="button" class="filter-btn" data-filter="FOREHEAD">Act</button>
+                <button type="button" class="filter-btn" data-filter="VOTE">Vote</button>
+                <button type="button" class="filter-btn" data-filter="TABOO">Taboo</button>
+                <button type="button" class="filter-btn" data-filter="SOUND">Sound</button>
+                <button type="button" class="filter-btn" data-filter="ADULT">Adult</button>
+                <button type="button" class="filter-btn" data-filter="CUSTOM">Custom</button>
+              </div>
+              <button type="button" class="btn btn-surface btn-sm" id="restoreStartersBtn">Restore Starters</button>
+            </div>
+            <div class="deck-list" id="browseDeckList"></div>
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-accent btn-sm" id="doneDeckModalBtn">Done</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- INCOMING MAGIC ADD-LINK MODAL -->
+    <div class="modal-backdrop hidden" id="incomingLinkModal" role="dialog" aria-modal="true" aria-labelledby="incomingTitle">
+      <div class="modal-sheet" style="max-width: 560px">
+        <div class="modal-header">
+          <div>
+            <h2 id="incomingTitle" style="font-size: 1.15rem">Incoming KittelLore Cards</h2>
+            <div class="meta-line" id="incomingSubtitle">Someone shared cards with you</div>
+          </div>
+        </div>
+        <div class="modal-body">
+          <p id="incomingPromptQuestion" style="font-weight: 700; color: var(--ink)">
+            Add these incoming cards to your existing deck?
+          </p>
+          <div class="deck-list" id="incomingCardsPreview" style="max-height: 280px; overflow-y: auto"></div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-surface" id="incomingCancelBtn">Cancel</button>
+          <button type="button" class="btn btn-pop" id="incomingMergeBtn">Add to Existing Deck</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Toast Notifications -->
+    <div class="toast-stack" id="toastStack" aria-live="polite"></div>
+
+    <script>
+      (function () {
+        'use strict';
+
+        /* =========================================================================
+           1. CONFIGURATION, 6 DOGS, MILESTONES & STARTER DECK
+           ========================================================================= */
+        const STORAGE_KEY = 'kittellore_state_v1';
+
+        const DEFAULT_FAMILY = ['Grandpa', 'Lou', 'Dan', 'Liz', 'Thea', 'Arlo', 'Christian', 'Allison'];
+
+        const ALL_ACTION_MODES = ['SKETCH', 'FOREHEAD', 'TABOO', 'MIME', 'SOUND'];
+
+        const DOG_DEFS = [
+          {
+            key: 'majerle',
+            defaultName: 'Majerle',
+            mode: 'SKETCH',
+            modeTitle: 'SPEED-SKETCH',
+            wedgeLabel: 'SKETCH',
+            wedgeColor: '#4A607A',
+            shortDesc: '45s drawing pad with 4 ink colors. Draw fast while the family guesses!',
+            rules: '45 seconds on the drawing pad! Sketch the prompt using the 4 ink colors — tap "We Got It! (+1 Star)" for every guess.'
+          },
+          {
+            key: 'jamie',
+            defaultName: 'Jamie',
+            mode: 'FOREHEAD',
+            modeTitle: 'FOREHEAD FRENZY',
+            wedgeLabel: 'FOREHEAD',
+            wedgeColor: '#6C7A89',
+            shortDesc: 'Hold phone to forehead while the WHOLE ROOM acts it out. Tilt or tap!',
+            rules: 'Hold the phone up to your forehead while the WHOLE ROOM acts out the card! Tilt forward (or tap right) for +1 Star, tilt back (or tap left) to Pass.'
+          },
+          {
+            key: 'muggsy',
+            defaultName: 'Muggsy',
+            mode: 'VOTE',
+            modeTitle: 'FAMILY SYNC',
+            wedgeLabel: 'SYNC',
+            wedgeColor: '#B83A2D',
+            shortDesc: 'Read "Most Likely To" aloud first, then tap Start 3-2-1 POINT / VOTE!',
+            rules: 'Read the prompt out loud first — no timer runs automatically! When everyone is ready, press "Start 3-2-1 POINT / VOTE" and point together.'
+          },
+          {
+            key: 'fitz',
+            defaultName: 'Fitz',
+            mode: 'TABOO',
+            modeTitle: 'WATCH YOUR MOUTH',
+            wedgeLabel: 'TABOO',
+            wedgeColor: '#4A607A',
+            shortDesc: '45s verbal clues without saying any of the red forbidden words!',
+            rules: '45 seconds! Describe the prompt so the family guesses it — WITHOUT saying any of the red forbidden words.'
+          },
+          {
+            key: 'shiner',
+            defaultName: 'Shiner',
+            mode: 'MIME',
+            modeTitle: 'SOLO MIME',
+            wedgeLabel: 'MIME',
+            wedgeColor: '#6C7A89',
+            shortDesc: '45s silent acting alone while the rest of the family guesses!',
+            rules: '45 seconds! Silently act out the prompt all by yourself — no words and no sound effects — while the family guesses.'
+          },
+          {
+            key: 'flint',
+            defaultName: 'Flint',
+            mode: 'SOUND',
+            modeTitle: 'SOUND EFFECTS ONLY',
+            wedgeLabel: 'SOUND',
+            wedgeColor: '#B83A2D',
+            shortDesc: '45s using ONLY noises, voices, and sound effects — no words or gestures!',
+            rules: '45 seconds! Make the family guess using ONLY sound effects, voices, and noises — no real words and no hand gestures!'
+          }
+        ];
+
+        const MILESTONES = [
+          { stars: 5, title: 'Porch Storytellers' },
+          { stars: 12, title: 'Certified Kittelsons' },
+          { stars: 20, title: 'Legendary Lore Masters' }
+        ];
+
+        const STARTER_LINES = [
+          // General unprefixed -> Eligible for Sketch, Forehead, Taboo, Solo Mime & Sound Effects
+          '{BDAY} blowing out trick birthday candles that keep relighting',
+          '{A} sneaking into the kitchen at midnight for shredded cheese',
+          'A dog realizing the car ride is actually going to the vet',
+          '{A} and {B} trying to fold a fitted bedsheet neatly',
+          'Stepping on a Lego in the dark without waking the house',
+          'Parallel parking while the whole family watches from the porch',
+          '{BDAY} assembling flat-pack furniture with two mystery screws left over',
+          'Carrying fourteen grocery bags inside in a single heroic trip',
+          'Walking face-first into an invisible spiderweb on the porch',
+          'A raccoon raiding a backyard pancake breakfast',
+          '{A} waving back at someone who was waving at {B} behind them',
+          'Trying to open a stubborn pickle jar with everyone watching',
+
+          // SKETCH only (Majerle)
+          'SKETCH: {BDAY} riding a giant waffle down a river',
+          'SKETCH: A giraffe trying to order at a drive-thru window',
+          'SKETCH: {A} and {B} stuck in a tandem kayak spinning in circles',
+          'SKETCH: An octopus putting on roller skates',
+
+          // ACT only (Jamie & Shiner)
+          'ACT: {BDAY} pretending to love a truly terrible sweater gift',
+          'ACT: Trying to sneeze silently during a quiet family photo',
+          'ACT: Pulling on tight jeans fresh out of the hot dryer',
+          'ACT: {A} walking into a glass patio door and playing it cool',
+
+          // TABOO only (Fitz — Watch Your Mouth)
+          'TABOO: Thanksgiving turkey carving disaster at the dining table',
+          'TABOO: Road trip bathroom emergency ten miles past the last exit',
+          'TABOO: Burnt bacon setting off the kitchen smoke detector',
+          'TABOO: {BDAY} cutting a crooked slice from the birthday cake',
+
+          // SOUND only (Flint — Sound Effects Only)
+          'SOUND: A stubborn lawnmower refusing to start on Saturday morning',
+          'SOUND: Popcorn exploding inside a microwave right before movie night',
+          'SOUND: A haunted grandfather clock striking midnight during a thunderstorm',
+          'SOUND: Sizzling bacon flipping in a cast-iron skillet',
+          'SOUND: A cat knocking a glass mug off the kitchen counter',
+
+          // VOTE only (Muggsy — Family Sync / Most Likely To)
+          'VOTE: Who is more likely to take a "scenic shortcut" that adds 40 minutes — {A} or {B}?',
+          'VOTE: Who is most likely to adopt three stray dogs on a weekend trip — {A} or {B}?',
+          'VOTE: Who is most likely to cry first during a heartwarming dog commercial?',
+          'VOTE: Between {A} and {B}, who would spend the longest arguing with a GPS?',
+          "VOTE: Who is most likely to eat the last piece of {BDAY}'s leftover cake for breakfast?",
+          'VOTE: Who is more likely to survive a backyard camping trip with zero gear — {A} or {B}?',
+
+          // ADULT tagged cards (hidden when Family / Kids Safe is ON)
+          'ADULT: VOTE: Who is more likely to overshare a family secret after two glasses of wine — {A} or {B}?',
+          'ADULT: {A} explaining a mysterious 2 AM taco receipt the next morning',
+          'ADULT: TABOO: Hangover brunch sunglasses indoors after a wild wedding',
+          'ADULT: ACT: Trying to sound completely sober when the rideshare driver asks about your night'
+        ];
+
+        const STOP_WORDS = new Set([
+          'a', 'an', 'the', 'to', 'of', 'in', 'on', 'at', 'for', 'with', 'and', 'or', 'but',
+          'is', 'are', 'was', 'were', 'be', 'being', 'been', 'that', 'this', 'these', 'those',
+          'it', 'its', 'their', 'his', 'her', 'my', 'your', 'our', 'who', 'what', 'when',
+          'where', 'why', 'how', 'into', 'from', 'while', 'after', 'before', 'about', 'over',
+          'under', 'out', 'up', 'down', 'off', 'by', 'as', 'if', 'so', 'too', 'very', 'just',
+          'only', 'not', 'no', 'all', 'some', 'more', 'most', 'than', 'then', 'there', 'here',
+          'one', 'two', 'three', 'first', 'last', 'next', 'new', 'old', 'own', 'same', 'such',
+          'can', 'could', 'would', 'should', 'will', 'may', 'might', 'must', 'during', 'between',
+          'without', 'through', 'across', 'inside', 'outside', 'around', 'back', 'away', 'right',
+          'left', 'still', 'even', 'also', 'well', 'really', 'completely', 'actually', 'someone',
+          'everyone', 'anyone', 'something', 'anything', 'nothing', 'you', 'they', 'we', 'he', 'she'
+        ]);
+
+        function makeId() {
+          return Math.random().toString(36).slice(2, 10) + Date.now().toString(36).slice(-4);
+        }
+
+        function getDogDef(modeOrKey) {
+          return (
+            DOG_DEFS.find(function (d) {
+              return d.mode === modeOrKey || d.key === modeOrKey;
+            }) || DOG_DEFS[0]
+          );
+        }
+
+        function getDogDisplayName(dogKey) {
+          const custom = state.dogCustom[dogKey] && state.dogCustom[dogKey].name;
+          if (custom && custom.trim()) return custom.trim();
+          return getDogDef(dogKey).defaultName;
+        }
+
+        /* =========================================================================
+           2. DECK PARSER & SERIALIZER
+           ========================================================================= */
+        function parseDeckLine(rawLine, isStarter) {
+          let line = String(rawLine || '').trim();
+          if (!line) return null;
+
+          let adult = false;
+          const explicitModes = new Set();
+
+          let matched = true;
+          while (matched) {
+            matched = false;
+            const m = line.match(/^(ADULT|VOTE|SKETCH|DRAW|ACT|TABOO|SOUND)\s*:\s*/i);
+            if (m) {
+              const tag = m[1].toUpperCase();
+              if (tag === 'ADULT') {
+                adult = true;
+              } else if (tag === 'VOTE') {
+                explicitModes.add('VOTE');
+              } else if (tag === 'SKETCH' || tag === 'DRAW') {
+                explicitModes.add('SKETCH');
+              } else if (tag === 'ACT') {
+                explicitModes.add('FOREHEAD');
+                explicitModes.add('MIME');
+              } else if (tag === 'TABOO') {
+                explicitModes.add('TABOO');
+              } else if (tag === 'SOUND') {
+                explicitModes.add('SOUND');
+              }
+              line = line.slice(m[0].length).trim();
+              matched = true;
+            }
+          }
+
+          if (!line) return null;
+
+          const modes = explicitModes.size > 0 ? Array.from(explicitModes) : ALL_ACTION_MODES.slice();
+          modes.sort();
+          return {
+            id: makeId(),
+            text: line,
+            modes: modes,
+            adult: adult,
+            starter: Boolean(isStarter)
+          };
+        }
+
+        function cardSignature(card) {
+          const modesKey = [...card.modes].sort().join(',');
+          const bodyKey = card.text.trim().toLowerCase().replace(/\s+/g, ' ');
+          return (card.adult ? '1' : '0') + '|' + modesKey + '|' + bodyKey;
+        }
+
+        function serializeCard(card) {
+          const parts = [];
+          if (card.adult) parts.push('ADULT:');
+          const sorted = [...card.modes].sort();
+          const allKey = [...ALL_ACTION_MODES].sort().join(',');
+          const curKey = sorted.join(',');
+
+          if (curKey !== allKey) {
+            if (curKey === 'FOREHEAD,MIME') {
+              parts.push('ACT:');
+            } else {
+              const handledAct = sorted.includes('FOREHEAD') && sorted.includes('MIME');
+              if (handledAct) parts.push('ACT:');
+              sorted.forEach(function (m) {
+                if (handledAct && (m === 'FOREHEAD' || m === 'MIME')) return;
+                if (m === 'FOREHEAD' || m === 'MIME') parts.push('ACT:');
+                else parts.push(m + ':');
+              });
+            }
+          }
+          parts.push(card.text.trim());
+          return parts.join(' ');
+        }
+
+        function buildStarterDeck() {
+          const cards = [];
+          const seen = new Set();
+          STARTER_LINES.forEach(function (line) {
+            const c = parseDeckLine(line, true);
+            if (c) {
+              const sig = cardSignature(c);
+              if (!seen.has(sig)) {
+                seen.add(sig);
+                cards.push(c);
+              }
+            }
+          });
+          return cards;
+        }
+
+        /* =========================================================================
+           3. STATE & LOCALSTORAGE PERSISTENCE
+           ========================================================================= */
+        const state = {
+          players: [],
+          bdayPlayerId: null,
+          kidsSafe: false,
+          loreStars: 0,
+          deck: [],
+          dogCustom: {}, // { majerle: { name: '', photo: 'data:image/jpeg;...' }, ... }
+          currentTurnIndex: 0,
+          muted: false,
+          view: 'setup',
+          usedCards: {
+            SKETCH: new Set(),
+            FOREHEAD: new Set(),
+            VOTE: new Set(),
+            TABOO: new Set(),
+            MIME: new Set(),
+            SOUND: new Set()
+          },
+          browseFilter: 'ALL',
+          magicScope: 'custom'
+        };
+
+        // Cached loaded Image objects for user-uploaded dog photos
+        const dogPhotoImages = {};
+
+        function preloadDogPhotos(onLoaded) {
+          DOG_DEFS.forEach(function (d) {
+            const dataUrl = state.dogCustom[d.key] && state.dogCustom[d.key].photo;
+            if (dataUrl) {
+              const img = new Image();
+              img.onload = function () {
+                dogPhotoImages[d.key] = img;
+                if (onLoaded) onLoaded();
+              };
+              img.src = dataUrl;
+            } else {
+              delete dogPhotoImages[d.key];
+            }
+          });
+        }
+
+        function loadState() {
+          try {
+            const raw = localStorage.getItem(STORAGE_KEY);
+            if (raw) {
+              const parsed = JSON.parse(raw);
+              if (Array.isArray(parsed.players)) state.players = parsed.players;
+              state.bdayPlayerId = parsed.bdayPlayerId || null;
+              state.kidsSafe = Boolean(parsed.kidsSafe);
+              state.loreStars = typeof parsed.loreStars === 'number' && parsed.loreStars >= 0 ? parsed.loreStars : 0;
+              state.currentTurnIndex = Number.isInteger(parsed.currentTurnIndex) ? parsed.currentTurnIndex : 0;
+              state.muted = Boolean(parsed.muted);
+              state.dogCustom = parsed.dogCustom && typeof parsed.dogCustom === 'object' ? parsed.dogCustom : {};
+              if (Array.isArray(parsed.deck) && parsed.deck.length > 0) {
+                state.deck = parsed.deck;
+              } else {
+                state.deck = buildStarterDeck();
+              }
+              return;
+            }
+          } catch (_err) {
+            // Fall through to defaults
+          }
+
+          state.players = DEFAULT_FAMILY.map(function (name) {
+            return { id: makeId(), name: name };
+          });
+          state.bdayPlayerId = null;
+          state.kidsSafe = false;
+          state.loreStars = 0;
+          state.deck = buildStarterDeck();
+          state.dogCustom = {};
+          state.currentTurnIndex = 0;
+          saveState();
+        }
+
+        function saveState() {
+          try {
+            localStorage.setItem(
+              STORAGE_KEY,
+              JSON.stringify({
+                players: state.players,
+                bdayPlayerId: state.bdayPlayerId,
+                kidsSafe: state.kidsSafe,
+                loreStars: state.loreStars,
+                deck: state.deck,
+                dogCustom: state.dogCustom,
+                currentTurnIndex: state.currentTurnIndex,
+                muted: state.muted
+              })
+            );
+          } catch (_err) {
+            showToast('Storage full — try smaller dog photos if changes do not save.');
+          }
+        }
+
+        function getActivePlayer() {
+          if (state.players.length === 0) return null;
+          state.currentTurnIndex =
+            ((state.currentTurnIndex % state.players.length) + state.players.length) % state.players.length;
+          return state.players[state.currentTurnIndex];
+        }
+
+        function getBdayPlayer() {
+          if (!state.bdayPlayerId) return null;
+          return (
+            state.players.find(function (p) {
+              return p.id === state.bdayPlayerId;
+            }) || null
+          );
+        }
+
+        function getTierForStars(stars) {
+          let current = null;
+          let next = MILESTONES[0];
+          for (let i = 0; i < MILESTONES.length; i++) {
+            if (stars >= MILESTONES[i].stars) {
+              current = MILESTONES[i];
+              next = MILESTONES[i + 1] || null;
+            }
+          }
+          return { current: current, next: next };
+        }
+
+        function awardFamilyStars(amount) {
+          if (amount <= 0) return;
+          const prev = state.loreStars;
+          state.loreStars += amount;
+          saveState();
+          renderLoreMeter();
+
+          // Check if we crossed a milestone tier
+          MILESTONES.forEach(function (ms) {
+            if (prev < ms.stars && state.loreStars >= ms.stars) {
+              Sound.playMilestone();
+              showToast('Milestone Unlocked (' + ms.stars + ' ★): ' + ms.title + '!');
+            }
+          });
+        }
+
+        /* =========================================================================
+           4. WEB AUDIO API SOUND ENGINE
+           ========================================================================= */
+        const Sound = (function () {
+          let ctx = null;
+
+          function ensureCtx() {
+            if (state.muted) return null;
+            if (!ctx) {
+              const AudioCtx = window.AudioContext || window.webkitAudioContext;
+              if (!AudioCtx) return null;
+              ctx = new AudioCtx();
+            }
+            if (ctx.state === 'suspended') {
+              ctx.resume().catch(function () {});
+            }
+            return ctx;
+          }
+
+          function playTick(speedRatio) {
+            const c = ensureCtx();
+            if (!c) return;
+            const now = c.currentTime;
+            const osc = c.createOscillator();
+            const gain = c.createGain();
+            osc.type = 'triangle';
+            const f = 500 + Math.min(1, Math.max(0, speedRatio || 0.5)) * 360;
+            osc.frequency.setValueAtTime(f, now);
+            osc.frequency.exponentialRampToValueAtTime(165, now + 0.026);
+            gain.gain.setValueAtTime(0.18, now);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.03);
+            osc.connect(gain);
+            gain.connect(c.destination);
+            osc.start(now);
+            osc.stop(now + 0.032);
+          }
+
+          function playBeep(urgent) {
+            const c = ensureCtx();
+            if (!c) return;
+            const now = c.currentTime;
+            const osc = c.createOscillator();
+            const gain = c.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(urgent ? 880 : 620, now);
+            gain.gain.setValueAtTime(0.16, now);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.13);
+            osc.connect(gain);
+            gain.connect(c.destination);
+            osc.start(now);
+            osc.stop(now + 0.14);
+          }
+
+          function playChime() {
+            const c = ensureCtx();
+            if (!c) return;
+            const now = c.currentTime;
+            [587.33, 880].forEach(function (freq, idx) {
+              const osc = c.createOscillator();
+              const gain = c.createGain();
+              osc.type = 'triangle';
+              const t = now + idx * 0.075;
+              osc.frequency.setValueAtTime(freq, t);
+              gain.gain.setValueAtTime(0.2, t);
+              gain.gain.exponentialRampToValueAtTime(0.001, t + 0.22);
+              osc.connect(gain);
+              gain.connect(c.destination);
+              osc.start(t);
+              osc.stop(t + 0.24);
+            });
+          }
+
+          function playPass() {
+            const c = ensureCtx();
+            if (!c) return;
+            const now = c.currentTime;
+            const osc = c.createOscillator();
+            const gain = c.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(380, now);
+            osc.frequency.exponentialRampToValueAtTime(220, now + 0.15);
+            gain.gain.setValueAtTime(0.14, now);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.17);
+            osc.connect(gain);
+            gain.connect(c.destination);
+            osc.start(now);
+            osc.stop(now + 0.18);
+          }
+
+          function playFanfare() {
+            const c = ensureCtx();
+            if (!c) return;
+            const now = c.currentTime;
+            [523.25, 659.25, 783.99, 1046.5].forEach(function (freq, idx) {
+              const osc = c.createOscillator();
+              const gain = c.createGain();
+              osc.type = 'triangle';
+              const t = now + idx * 0.068;
+              osc.frequency.setValueAtTime(freq, t);
+              gain.gain.setValueAtTime(0.17, t);
+              gain.gain.exponentialRampToValueAtTime(0.001, t + 0.26);
+              osc.connect(gain);
+              gain.connect(c.destination);
+              osc.start(t);
+              osc.stop(t + 0.28);
+            });
+          }
+
+          function playMilestone() {
+            const c = ensureCtx();
+            if (!c) return;
+            const now = c.currentTime;
+            [523.25, 659.25, 783.99, 987.77, 1046.5].forEach(function (freq, idx) {
+              const osc = c.createOscillator();
+              const gain = c.createGain();
+              osc.type = 'triangle';
+              const t = now + idx * 0.085;
+              osc.frequency.setValueAtTime(freq, t);
+              gain.gain.setValueAtTime(0.2, t);
+              gain.gain.exponentialRampToValueAtTime(0.001, t + 0.34);
+              osc.connect(gain);
+              gain.connect(c.destination);
+              osc.start(t);
+              osc.stop(t + 0.36);
+            });
+          }
+
+          function playBuzzer() {
+            const c = ensureCtx();
+            if (!c) return;
+            const now = c.currentTime;
+            [0, 0.24].forEach(function (offset) {
+              [144, 151].forEach(function (freq) {
+                const osc = c.createOscillator();
+                const filter = c.createBiquadFilter();
+                const gain = c.createGain();
+                osc.type = 'sawtooth';
+                osc.frequency.setValueAtTime(freq, now + offset);
+                filter.type = 'lowpass';
+                filter.frequency.setValueAtTime(680, now + offset);
+                gain.gain.setValueAtTime(0.14, now + offset);
+                gain.gain.exponentialRampToValueAtTime(0.001, now + offset + 0.21);
+                osc.connect(filter);
+                filter.connect(gain);
+                gain.connect(c.destination);
+                osc.start(now + offset);
+                osc.stop(now + offset + 0.22);
+              });
+            });
+          }
+
+          return {
+            unlock: ensureCtx,
+            playTick,
+            playBeep,
+            playChime,
+            playPass,
+            playFanfare,
+            playMilestone,
+            playBuzzer
+          };
+        })();
+
+        /* =========================================================================
+           5. SIX DISTINCT CARTOON DOG CANVAS ARTISTS (+ PHOTO OVERRIDE)
+           ========================================================================= */
+        const INK = '#1E242B';
+
+        // 1) MAJERLE: Sleek black dog with large upright pointed ears & expressive brown eyes
+        function drawMajerle(ctx, cx, cy, r) {
+          ctx.save();
+          ctx.translate(cx, cy);
+          const s = r / 50;
+          ctx.scale(s, s);
+          ctx.lineJoin = 'round';
+          ctx.lineCap = 'round';
+          ctx.strokeStyle = INK;
+          ctx.lineWidth = 3.2;
+
+          // Tall upright pointed ears
+          [-1, 1].forEach(function (dir) {
+            ctx.beginPath();
+            ctx.moveTo(dir * 25, -12);
+            ctx.quadraticCurveTo(dir * 38, -50, dir * 24, -56);
+            ctx.quadraticCurveTo(dir * 8, -48, dir * 7, -20);
+            ctx.closePath();
+            ctx.fillStyle = '#1b1f27';
+            ctx.fill();
+            ctx.stroke();
+
+            ctx.beginPath();
+            ctx.moveTo(dir * 22, -19);
+            ctx.quadraticCurveTo(dir * 30, -42, dir * 23, -47);
+            ctx.quadraticCurveTo(dir * 14, -40, dir * 13, -22);
+            ctx.closePath();
+            ctx.fillStyle = '#5c4048';
+            ctx.fill();
+          });
+
+          // Sleek head
+          ctx.beginPath();
+          ctx.moveTo(0, -28);
+          ctx.bezierCurveTo(27, -28, 34, -8, 28, 12);
+          ctx.bezierCurveTo(23, 28, 14, 38, 0, 38);
+          ctx.bezierCurveTo(-14, 38, -23, 28, -28, 12);
+          ctx.bezierCurveTo(-34, -8, -27, -28, 0, -28);
+          ctx.closePath();
+          ctx.fillStyle = '#1b1f27';
+          ctx.fill();
+          ctx.stroke();
+
+          // Glossy highlights
+          ctx.beginPath();
+          ctx.ellipse(0, -14, 15, 7, 0, 0, Math.PI * 2);
+          ctx.fillStyle = '#2d3442';
+          ctx.fill();
+          ctx.beginPath();
+          ctx.ellipse(0, 14, 16, 14, 0, 0, Math.PI * 2);
+          ctx.fillStyle = '#262c38';
+          ctx.fill();
+
+          // Expressive warm brown eyes
+          [-13, 13].forEach(function (ex) {
+            ctx.beginPath();
+            ctx.ellipse(ex, -2, 7.4, 8.2, 0, 0, Math.PI * 2);
+            ctx.fillStyle = '#ffffff';
+            ctx.fill();
+            ctx.lineWidth = 2.2;
+            ctx.stroke();
+
+            ctx.beginPath();
+            ctx.arc(ex, -1.5, 5.6, 0, Math.PI * 2);
+            ctx.fillStyle = '#9a5222';
+            ctx.fill();
+
+            ctx.beginPath();
+            ctx.arc(ex, -1.5, 3, 0, Math.PI * 2);
+            ctx.fillStyle = '#12141a';
+            ctx.fill();
+
+            ctx.beginPath();
+            ctx.arc(ex + 2, -4, 1.8, 0, Math.PI * 2);
+            ctx.fillStyle = '#ffffff';
+            ctx.fill();
+          });
+
+          // Nose & grin
+          ctx.beginPath();
+          ctx.ellipse(0, 14, 8.5, 6, 0, 0, Math.PI * 2);
+          ctx.fillStyle = '#090b0f';
+          ctx.fill();
+          ctx.strokeStyle = '#475166';
+          ctx.lineWidth = 2;
+          ctx.stroke();
+
+          ctx.strokeStyle = '#d1d5db';
+          ctx.lineWidth = 2.4;
+          ctx.beginPath();
+          ctx.moveTo(0, 20);
+          ctx.lineTo(0, 24);
+          ctx.moveTo(-10, 23);
+          ctx.quadraticCurveTo(-4, 29, 0, 24);
+          ctx.quadraticCurveTo(4, 29, 10, 23);
+          ctx.stroke();
+
+          ctx.restore();
+        }
+
+        // 2) JAMIE: Large reddish-tan and white dog with white nose stripe, white muzzle, folded floppy ears
+        function drawJamie(ctx, cx, cy, r) {
+          ctx.save();
+          ctx.translate(cx, cy);
+          const s = r / 50;
+          ctx.scale(s, s);
+          ctx.lineJoin = 'round';
+          ctx.lineCap = 'round';
+          ctx.strokeStyle = INK;
+          ctx.lineWidth = 3.2;
+
+          // Reddish-tan head
+          ctx.beginPath();
+          ctx.moveTo(0, -34);
+          ctx.bezierCurveTo(28, -34, 35, -12, 33, 10);
+          ctx.bezierCurveTo(31, 28, 18, 39, 0, 39);
+          ctx.bezierCurveTo(-18, 39, -31, 28, -33, 10);
+          ctx.bezierCurveTo(-35, -12, -28, -34, 0, -34);
+          ctx.closePath();
+          ctx.fillStyle = '#c86a35';
+          ctx.fill();
+          ctx.stroke();
+
+          // Folded floppy ears
+          [-1, 1].forEach(function (dir) {
+            ctx.lineWidth = 3.2;
+            ctx.beginPath();
+            ctx.moveTo(dir * 25, -24);
+            ctx.quadraticCurveTo(dir * 48, -20, dir * 45, 8);
+            ctx.quadraticCurveTo(dir * 42, 23, dir * 31, 18);
+            ctx.quadraticCurveTo(dir * 24, 6, dir * 24, -10);
+            ctx.closePath();
+            ctx.fillStyle = '#ae5222';
+            ctx.fill();
+            ctx.stroke();
+
+            ctx.beginPath();
+            ctx.moveTo(dir * 27, -18);
+            ctx.quadraticCurveTo(dir * 38, -14, dir * 39, -3);
+            ctx.lineWidth = 2.2;
+            ctx.stroke();
+          });
+
+          // White nose stripe (blaze) + broad white muzzle
+          ctx.beginPath();
+          ctx.moveTo(0, -32);
+          ctx.quadraticCurveTo(5.5, -18, 7.5, 1);
+          ctx.bezierCurveTo(23, 3, 28, 17, 22, 29);
+          ctx.quadraticCurveTo(13, 38, 0, 38);
+          ctx.quadraticCurveTo(-13, 38, -22, 29);
+          ctx.bezierCurveTo(-28, 17, -23, 3, -7.5, 1);
+          ctx.quadraticCurveTo(-5.5, -18, 0, -32);
+          ctx.closePath();
+          ctx.fillStyle = '#ffffff';
+          ctx.fill();
+
+          ctx.lineWidth = 3.2;
+          ctx.beginPath();
+          ctx.moveTo(-26, 20);
+          ctx.bezierCurveTo(-19, 34, -10, 39, 0, 39);
+          ctx.bezierCurveTo(10, 39, 19, 34, 26, 20);
+          ctx.stroke();
+
+          // Friendly eyes
+          [-14.5, 14.5].forEach(function (ex) {
+            ctx.beginPath();
+            ctx.ellipse(ex, -6, 6.2, 6.8, 0, 0, Math.PI * 2);
+            ctx.fillStyle = '#ffffff';
+            ctx.fill();
+            ctx.lineWidth = 2.2;
+            ctx.stroke();
+            ctx.beginPath();
+            ctx.arc(ex, -5.5, 4.3, 0, Math.PI * 2);
+            ctx.fillStyle = '#3b2214';
+            ctx.fill();
+            ctx.beginPath();
+            ctx.arc(ex + 1.5, -7.2, 1.5, 0, Math.PI * 2);
+            ctx.fillStyle = '#ffffff';
+            ctx.fill();
+          });
+
+          // Nose & grin
+          ctx.beginPath();
+          ctx.ellipse(0, 13, 9.5, 6.5, 0, 0, Math.PI * 2);
+          ctx.fillStyle = '#1f1c1b';
+          ctx.fill();
+          ctx.stroke();
+
+          ctx.beginPath();
+          ctx.moveTo(0, 20);
+          ctx.lineTo(0, 25);
+          ctx.moveTo(-12, 23);
+          ctx.quadraticCurveTo(-5, 30, 0, 25);
+          ctx.quadraticCurveTo(5, 30, 12, 23);
+          ctx.stroke();
+
+          ctx.restore();
+        }
+
+        // 3) MUGGSY: Small scruffy salt-and-pepper grey, black, and white wiry terrier
+        function drawMuggsy(ctx, cx, cy, r) {
+          ctx.save();
+          ctx.translate(cx, cy);
+          const s = r / 50;
+          ctx.scale(s, s);
+          ctx.lineJoin = 'round';
+          ctx.lineCap = 'round';
+          ctx.strokeStyle = INK;
+          ctx.lineWidth = 3;
+
+          // Scruffy terrier ears
+          [-1, 1].forEach(function (dir) {
+            ctx.beginPath();
+            ctx.moveTo(dir * 22, -20);
+            ctx.lineTo(dir * 37, -40);
+            ctx.lineTo(dir * 33, -24);
+            ctx.lineTo(dir * 41, -18);
+            ctx.lineTo(dir * 27, -8);
+            ctx.closePath();
+            ctx.fillStyle = '#2c313c';
+            ctx.fill();
+            ctx.stroke();
+          });
+
+          // Scruffy wiry head silhouette
+          ctx.beginPath();
+          ctx.moveTo(0, -32);
+          ctx.lineTo(10, -29);
+          ctx.lineTo(18, -32);
+          ctx.lineTo(26, -21);
+          ctx.lineTo(33, -12);
+          ctx.lineTo(30, -2);
+          ctx.lineTo(37, 8);
+          ctx.lineTo(29, 17);
+          ctx.lineTo(32, 26);
+          ctx.lineTo(18, 32);
+          ctx.lineTo(11, 39);
+          ctx.lineTo(0, 36);
+          ctx.lineTo(-11, 39);
+          ctx.lineTo(-18, 32);
+          ctx.lineTo(-32, 26);
+          ctx.lineTo(-29, 17);
+          ctx.lineTo(-37, 8);
+          ctx.lineTo(-30, -2);
+          ctx.lineTo(-33, -12);
+          ctx.lineTo(-26, -21);
+          ctx.lineTo(-18, -32);
+          ctx.lineTo(-10, -29);
+          ctx.closePath();
+          ctx.fillStyle = '#8b929e';
+          ctx.fill();
+          ctx.stroke();
+
+          // Dark pepper eye masks
+          ctx.beginPath();
+          ctx.ellipse(-14, -8, 12, 11, -0.2, 0, Math.PI * 2);
+          ctx.ellipse(14, -8, 12, 11, 0.2, 0, Math.PI * 2);
+          ctx.fillStyle = '#3c424f';
+          ctx.fill();
+
+          // Shaggy salt-and-pepper beard
+          ctx.lineWidth = 2.6;
+          ctx.beginPath();
+          ctx.moveTo(-24, 11);
+          ctx.lineTo(-12, 5);
+          ctx.lineTo(0, 8);
+          ctx.lineTo(12, 5);
+          ctx.lineTo(24, 11);
+          ctx.lineTo(28, 22);
+          ctx.lineTo(19, 25);
+          ctx.lineTo(14, 36);
+          ctx.lineTo(5, 32);
+          ctx.lineTo(0, 41);
+          ctx.lineTo(-5, 32);
+          ctx.lineTo(-14, 36);
+          ctx.lineTo(-19, 25);
+          ctx.lineTo(-28, 22);
+          ctx.closePath();
+          ctx.fillStyle = '#eef0f4';
+          ctx.fill();
+          ctx.stroke();
+
+          // Eyes
+          [-12.5, 12.5].forEach(function (ex) {
+            ctx.beginPath();
+            ctx.arc(ex, -4, 5, 0, Math.PI * 2);
+            ctx.fillStyle = '#14171f';
+            ctx.fill();
+            ctx.beginPath();
+            ctx.arc(ex + 1.5, -5.6, 1.6, 0, Math.PI * 2);
+            ctx.fillStyle = '#ffffff';
+            ctx.fill();
+          });
+
+          // Shaggy overhanging eyebrows
+          [-1, 1].forEach(function (dir) {
+            ctx.beginPath();
+            ctx.moveTo(dir * 25, -13);
+            ctx.lineTo(dir * 17, -18);
+            ctx.lineTo(dir * 11, -15);
+            ctx.lineTo(dir * 3, -12);
+            ctx.lineTo(dir * 7, -7);
+            ctx.lineTo(dir * 16, -9);
+            ctx.lineTo(dir * 22, -6);
+            ctx.closePath();
+            ctx.fillStyle = '#f3f4f6';
+            ctx.fill();
+            ctx.stroke();
+          });
+
+          // Nose & cheeky smile
+          ctx.beginPath();
+          ctx.ellipse(0, 10, 8, 5.8, 0, 0, Math.PI * 2);
+          ctx.fillStyle = '#181a20';
+          ctx.fill();
+          ctx.stroke();
+
+          ctx.beginPath();
+          ctx.moveTo(-7, 20);
+          ctx.quadraticCurveTo(0, 24.5, 7, 20);
+          ctx.lineWidth = 2.4;
+          ctx.stroke();
+
+          ctx.restore();
+        }
+
+        // 4) FITZ: Dark grey/black short-haired dog with frosted white muzzle, floppy ears, and white chest
+        function drawFitz(ctx, cx, cy, r) {
+          ctx.save();
+          ctx.translate(cx, cy);
+          const s = r / 50;
+          ctx.scale(s, s);
+          ctx.lineJoin = 'round';
+          ctx.lineCap = 'round';
+          ctx.strokeStyle = INK;
+          ctx.lineWidth = 3.2;
+
+          // White chest tuft peeking underneath chin
+          ctx.beginPath();
+          ctx.moveTo(-19, 26);
+          ctx.quadraticCurveTo(-22, 43, 0, 46);
+          ctx.quadraticCurveTo(22, 43, 19, 26);
+          ctx.closePath();
+          ctx.fillStyle = '#ffffff';
+          ctx.fill();
+          ctx.stroke();
+
+          // Soft floppy short-haired ears
+          [-1, 1].forEach(function (dir) {
+            ctx.beginPath();
+            ctx.moveTo(dir * 22, -24);
+            ctx.bezierCurveTo(dir * 44, -22, dir * 44, 6, dir * 32, 16);
+            ctx.quadraticCurveTo(dir * 23, 14, dir * 23, -6);
+            ctx.closePath();
+            ctx.fillStyle = '#272c34';
+            ctx.fill();
+            ctx.stroke();
+          });
+
+          // Dark grey/black short-haired head
+          ctx.beginPath();
+          ctx.moveTo(0, -34);
+          ctx.bezierCurveTo(26, -34, 33, -12, 30, 10);
+          ctx.bezierCurveTo(27, 26, 15, 35, 0, 35);
+          ctx.bezierCurveTo(-15, 35, -27, 26, -30, 10);
+          ctx.bezierCurveTo(-33, -12, -26, -34, 0, -34);
+          ctx.closePath();
+          ctx.fillStyle = '#333944';
+          ctx.fill();
+          ctx.stroke();
+
+          // Frosted white/silver muzzle (distinguished frosted snout)
+          ctx.beginPath();
+          ctx.moveTo(0, 1);
+          ctx.bezierCurveTo(18, 1, 24, 15, 18, 27);
+          ctx.quadraticCurveTo(10, 34, 0, 34);
+          ctx.quadraticCurveTo(-10, 34, -18, 27);
+          ctx.bezierCurveTo(-24, 15, -18, 1, 0, 1);
+          ctx.closePath();
+          ctx.fillStyle = '#e6eaef';
+          ctx.fill();
+
+          // Soft grey frosting speckling along muzzle edge
+          ctx.fillStyle = '#b9c2cc';
+          ctx.beginPath();
+          ctx.ellipse(0, 3, 10, 4, 0, 0, Math.PI * 2);
+          ctx.fill();
+
+          // Warm gentle eyes with frosted eyebrows
+          ctx.strokeStyle = '#cbd2d9';
+          ctx.lineWidth = 2.6;
+          ctx.beginPath();
+          ctx.arc(-13, -14, 5, Math.PI * 1.1, Math.PI * 1.9);
+          ctx.stroke();
+          ctx.beginPath();
+          ctx.arc(13, -14, 5, Math.PI * 1.1, Math.PI * 1.9);
+          ctx.stroke();
+
+          ctx.strokeStyle = INK;
+          [-13, 13].forEach(function (ex) {
+            ctx.beginPath();
+            ctx.ellipse(ex, -6, 6, 6.5, 0, 0, Math.PI * 2);
+            ctx.fillStyle = '#ffffff';
+            ctx.fill();
+            ctx.lineWidth = 2.2;
+            ctx.stroke();
+
+            ctx.beginPath();
+            ctx.arc(ex, -5.5, 4.1, 0, Math.PI * 2);
+            ctx.fillStyle = '#4a3121';
+            ctx.fill();
+
+            ctx.beginPath();
+            ctx.arc(ex + 1.5, -7, 1.5, 0, Math.PI * 2);
+            ctx.fillStyle = '#ffffff';
+            ctx.fill();
+          });
+
+          // Nose & calm smile
+          ctx.beginPath();
+          ctx.ellipse(0, 12, 9, 6.2, 0, 0, Math.PI * 2);
+          ctx.fillStyle = '#181c22';
+          ctx.fill();
+          ctx.stroke();
+
+          ctx.beginPath();
+          ctx.moveTo(0, 18);
+          ctx.lineTo(0, 23);
+          ctx.moveTo(-10, 22);
+          ctx.quadraticCurveTo(-4, 27, 0, 23);
+          ctx.quadraticCurveTo(4, 27, 10, 22);
+          ctx.lineWidth = 2.4;
+          ctx.stroke();
+
+          ctx.restore();
+        }
+
+        // 5) SHINER: Glossy all-black dog with floppy side-folded ears and warm brown eyes
+        function drawShiner(ctx, cx, cy, r) {
+          ctx.save();
+          ctx.translate(cx, cy);
+          const s = r / 50;
+          ctx.scale(s, s);
+          ctx.lineJoin = 'round';
+          ctx.lineCap = 'round';
+          ctx.strokeStyle = INK;
+          ctx.lineWidth = 3.2;
+
+          // Floppy side-folded ears (distinct from Majerle's tall upright ears)
+          [-1, 1].forEach(function (dir) {
+            ctx.beginPath();
+            ctx.moveTo(dir * 22, -24);
+            ctx.bezierCurveTo(dir * 45, -24, dir * 48, 2, dir * 37, 20);
+            ctx.quadraticCurveTo(dir * 28, 24, dir * 24, 8);
+            ctx.quadraticCurveTo(dir * 22, -4, dir * 22, -24);
+            ctx.closePath();
+            ctx.fillStyle = '#13161c';
+            ctx.fill();
+            ctx.stroke();
+
+            // Glossy ear highlight
+            ctx.strokeStyle = '#3b4354';
+            ctx.lineWidth = 2.4;
+            ctx.beginPath();
+            ctx.moveTo(dir * 32, -13);
+            ctx.quadraticCurveTo(dir * 38, -2, dir * 35, 10);
+            ctx.stroke();
+            ctx.strokeStyle = INK;
+            ctx.lineWidth = 3.2;
+          });
+
+          // Glossy all-black round friendly head
+          ctx.beginPath();
+          ctx.moveTo(0, -33);
+          ctx.bezierCurveTo(28, -33, 34, -10, 31, 11);
+          ctx.bezierCurveTo(28, 29, 15, 38, 0, 38);
+          ctx.bezierCurveTo(-15, 38, -28, 29, -31, 11);
+          ctx.bezierCurveTo(-34, -10, -28, -33, 0, -33);
+          ctx.closePath();
+          ctx.fillStyle = '#14171d';
+          ctx.fill();
+          ctx.stroke();
+
+          // Glossy coat sheen arcs
+          ctx.beginPath();
+          ctx.ellipse(-6, -20, 12, 4.5, -0.25, 0, Math.PI * 2);
+          ctx.fillStyle = '#343c4d';
+          ctx.fill();
+
+          ctx.beginPath();
+          ctx.ellipse(0, 15, 17, 14, 0, 0, Math.PI * 2);
+          ctx.fillStyle = '#20252f';
+          ctx.fill();
+
+          // Large warm brown soulful eyes
+          [-13.5, 13.5].forEach(function (ex) {
+            ctx.beginPath();
+            ctx.ellipse(ex, -4, 7.6, 8.2, 0, 0, Math.PI * 2);
+            ctx.fillStyle = '#ffffff';
+            ctx.fill();
+            ctx.lineWidth = 2.2;
+            ctx.stroke();
+
+            ctx.beginPath();
+            ctx.arc(ex, -3.5, 6, 0, Math.PI * 2);
+            ctx.fillStyle = '#a45a28';
+            ctx.fill();
+
+            ctx.beginPath();
+            ctx.arc(ex, -3.5, 3.2, 0, Math.PI * 2);
+            ctx.fillStyle = '#12141a';
+            ctx.fill();
+
+            ctx.beginPath();
+            ctx.arc(ex + 2, -6, 2, 0, Math.PI * 2);
+            ctx.fillStyle = '#ffffff';
+            ctx.fill();
+          });
+
+          // Glossy black nose
+          ctx.beginPath();
+          ctx.ellipse(0, 13, 9.2, 6.4, 0, 0, Math.PI * 2);
+          ctx.fillStyle = '#08090c';
+          ctx.fill();
+          ctx.strokeStyle = '#475166';
+          ctx.lineWidth = 2;
+          ctx.stroke();
+
+          ctx.beginPath();
+          ctx.ellipse(-2.8, 11, 2.8, 1.2, -0.2, 0, Math.PI * 2);
+          ctx.fillStyle = '#738099';
+          ctx.fill();
+
+          // Warm happy smile + tongue
+          ctx.strokeStyle = '#d1d5db';
+          ctx.lineWidth = 2.4;
+          ctx.beginPath();
+          ctx.moveTo(0, 19.5);
+          ctx.lineTo(0, 24);
+          ctx.moveTo(-11, 22.5);
+          ctx.quadraticCurveTo(-5, 29, 0, 24);
+          ctx.quadraticCurveTo(5, 29, 11, 22.5);
+          ctx.stroke();
+
+          ctx.beginPath();
+          ctx.moveTo(-4.5, 26);
+          ctx.quadraticCurveTo(0, 34, 4.5, 26);
+          ctx.closePath();
+          ctx.fillStyle = '#d96b7c';
+          ctx.fill();
+          ctx.strokeStyle = INK;
+          ctx.lineWidth = 1.8;
+          ctx.stroke();
+
+          ctx.restore();
+        }
+
+        // 6) FLINT: Medium scruffy golden-tan terrier mix with floppy ears and fuzzy muzzle
+        function drawFlint(ctx, cx, cy, r) {
+          ctx.save();
+          ctx.translate(cx, cy);
+          const s = r / 50;
+          ctx.scale(s, s);
+          ctx.lineJoin = 'round';
+          ctx.lineCap = 'round';
+          ctx.strokeStyle = INK;
+          ctx.lineWidth = 3;
+
+          // Scruffy golden floppy ears
+          [-1, 1].forEach(function (dir) {
+            ctx.beginPath();
+            ctx.moveTo(dir * 22, -23);
+            ctx.lineTo(dir * 38, -16);
+            ctx.lineTo(dir * 45, 2);
+            ctx.lineTo(dir * 39, 10);
+            ctx.lineTo(dir * 42, 19);
+            ctx.lineTo(dir * 29, 18);
+            ctx.lineTo(dir * 23, 2);
+            ctx.closePath();
+            ctx.fillStyle = '#b9823c';
+            ctx.fill();
+            ctx.stroke();
+          });
+
+          // Scruffy golden-tan head with tufted fur silhouette
+          ctx.beginPath();
+          ctx.moveTo(0, -33);
+          ctx.lineTo(9, -30);
+          ctx.lineTo(17, -33);
+          ctx.lineTo(26, -22);
+          ctx.lineTo(31, -8);
+          ctx.lineTo(35, 6);
+          ctx.lineTo(29, 18);
+          ctx.lineTo(23, 31);
+          ctx.lineTo(11, 36);
+          ctx.lineTo(0, 38);
+          ctx.lineTo(-11, 36);
+          ctx.lineTo(-23, 31);
+          ctx.lineTo(-29, 18);
+          ctx.lineTo(-35, 6);
+          ctx.lineTo(-31, -8);
+          ctx.lineTo(-26, -22);
+          ctx.lineTo(-17, -33);
+          ctx.lineTo(-9, -30);
+          ctx.closePath();
+          ctx.fillStyle = '#d9a452';
+          ctx.fill();
+          ctx.stroke();
+
+          // Fuzzy cream-gold muzzle & scruffy cheek tufts
+          ctx.beginPath();
+          ctx.moveTo(-22, 10);
+          ctx.lineTo(-12, 3);
+          ctx.lineTo(0, 5);
+          ctx.lineTo(12, 3);
+          ctx.lineTo(22, 10);
+          ctx.lineTo(26, 20);
+          ctx.lineTo(17, 25);
+          ctx.lineTo(10, 35);
+          ctx.lineTo(0, 33);
+          ctx.lineTo(-10, 35);
+          ctx.lineTo(-17, 25);
+          ctx.lineTo(-26, 20);
+          ctx.closePath();
+          ctx.fillStyle = '#f2d89b';
+          ctx.fill();
+          ctx.lineWidth = 2.4;
+          ctx.stroke();
+
+          // Scruffy golden eyebrows
+          [-1, 1].forEach(function (dir) {
+            ctx.beginPath();
+            ctx.moveTo(dir * 21, -13);
+            ctx.lineTo(dir * 13, -17);
+            ctx.lineTo(dir * 5, -12);
+            ctx.lineTo(dir * 13, -10);
+            ctx.closePath();
+            ctx.fillStyle = '#f2d89b';
+            ctx.fill();
+            ctx.lineWidth = 2;
+            ctx.stroke();
+          });
+
+          // Bright expressive dark eyes
+          [-12.5, 12.5].forEach(function (ex) {
+            ctx.beginPath();
+            ctx.arc(ex, -5, 5.2, 0, Math.PI * 2);
+            ctx.fillStyle = '#231c15';
+            ctx.fill();
+            ctx.beginPath();
+            ctx.arc(ex + 1.6, -6.6, 1.7, 0, Math.PI * 2);
+            ctx.fillStyle = '#ffffff';
+            ctx.fill();
+          });
+
+          // Dark nose & joyful grin
+          ctx.beginPath();
+          ctx.ellipse(0, 11, 8.2, 5.8, 0, 0, Math.PI * 2);
+          ctx.fillStyle = '#221c18';
+          ctx.fill();
+          ctx.stroke();
+
+          ctx.beginPath();
+          ctx.moveTo(0, 17);
+          ctx.lineTo(0, 21);
+          ctx.moveTo(-9, 20);
+          ctx.quadraticCurveTo(-4, 25, 0, 21);
+          ctx.quadraticCurveTo(4, 25, 9, 20);
+          ctx.lineWidth = 2.4;
+          ctx.stroke();
+
+          ctx.restore();
+        }
+
+        function drawDogCartoon(ctx, dogKey, cx, cy, r) {
+          if (dogKey === 'majerle') drawMajerle(ctx, cx, cy, r);
+          else if (dogKey === 'jamie') drawJamie(ctx, cx, cy, r);
+          else if (dogKey === 'muggsy') drawMuggsy(ctx, cx, cy, r);
+          else if (dogKey === 'fitz') drawFitz(ctx, cx, cy, r);
+          else if (dogKey === 'shiner') drawShiner(ctx, cx, cy, r);
+          else drawFlint(ctx, cx, cy, r);
+        }
+
+        // Draws user-uploaded circular photo if available, otherwise clean cartoon vector head
+        function drawDogHeadOrPhoto(ctx, dogKey, cx, cy, r) {
+          const img = dogPhotoImages[dogKey];
+          if (img && img.complete && img.naturalWidth > 0) {
+            ctx.save();
+            ctx.beginPath();
+            ctx.arc(cx, cy, r, 0, Math.PI * 2);
+            ctx.closePath();
+            ctx.clip();
+            ctx.drawImage(img, cx - r, cy - r, r * 2, r * 2);
+            ctx.restore();
+
+            ctx.save();
+            ctx.beginPath();
+            ctx.arc(cx, cy, r, 0, Math.PI * 2);
+            ctx.lineWidth = Math.max(2, r * 0.08);
+            ctx.strokeStyle = INK;
+            ctx.stroke();
+            ctx.restore();
+          } else {
+            drawDogCartoon(ctx, dogKey, cx, cy, r);
+          }
+        }
+
+        function renderDogAvatar(canvasEl, dogKey, bgHex) {
+          if (!canvasEl) return;
+          const ctx = canvasEl.getContext('2d');
+          const w = canvasEl.width;
+          const h = canvasEl.height;
+          ctx.clearRect(0, 0, w, h);
+          ctx.fillStyle = bgHex || '#E8ECEF';
+          ctx.fillRect(0, 0, w, h);
+          const hasPhoto = Boolean(dogPhotoImages[dogKey]);
+          if (hasPhoto) {
+            drawDogHeadOrPhoto(ctx, dogKey, w / 2, h / 2, w * 0.49);
+          } else {
+            drawDogCartoon(ctx, dogKey, w / 2, h * 0.54, w * 0.36);
+          }
+        }
+
+        /* =========================================================================
+           6. FORBIDDEN WORDS HIGHLIGHTER (FITZ — WATCH YOUR MOUTH)
+           ========================================================================= */
+        function renderTabooPrompt(containerEl, stripEl, promptText) {
+          containerEl.textContent = '';
+          const forbiddenFound = [];
+          const forbiddenLowerSet = new Set();
+
+          // Tokenize preserving whitespace and punctuation
+          const tokens = promptText.split(/([A-Za-z0-9']+)/);
+          // Collect candidate content words first
+          const candidates = [];
+          tokens.forEach(function (tok, idx) {
+            if (!/^[A-Za-z][A-Za-z']*$/.test(tok)) return;
+            const clean = tok.toLowerCase().replace(/'s$/i, '');
+            if (clean.length < 3 || STOP_WORDS.has(clean)) return;
+            candidates.push({ idx: idx, tok: tok, clean: clean });
+          });
+
+          // Highlight up to 5 strongest content words (or at least 1 if short)
+          const pickedIndices = new Set();
+          candidates.forEach(function (c) {
+            if (pickedIndices.size < 5) {
+              pickedIndices.add(c.idx);
+              if (!forbiddenLowerSet.has(c.clean)) {
+                forbiddenLowerSet.add(c.clean);
+                forbiddenFound.push(c.tok.replace(/'s$/i, ''));
+              }
+            }
+          });
+
+          tokens.forEach(function (tok, idx) {
+            if (pickedIndices.has(idx)) {
+              const span = document.createElement('span');
+              span.className = 'forbidden-word';
+              span.textContent = tok;
+              containerEl.appendChild(span);
+            } else {
+              containerEl.appendChild(document.createTextNode(tok));
+            }
+          });
+
+          stripEl.textContent = '';
+          if (forbiddenFound.length > 0) {
+            stripEl.appendChild(document.createTextNode('DO NOT SAY: '));
+            const strong = document.createElement('strong');
+            strong.textContent = forbiddenFound.join(' · ');
+            stripEl.appendChild(strong);
+            stripEl.classList.remove('hidden');
+          } else {
+            stripEl.classList.add('hidden');
+          }
+        }
+
+        /* =========================================================================
+           7. DECK SELECTION, TOKEN SUBSTITUTION & NON-DESTRUCTIVE MERGE
+           ========================================================================= */
+        function getEligibleCards(modeId) {
+          return state.deck.filter(function (c) {
+            if (state.kidsSafe && c.adult) return false;
+            return c.modes.includes(modeId);
+          });
+        }
+
+        function pickRandomCard(modeId) {
+          const pool = getEligibleCards(modeId);
+          if (pool.length === 0) return null;
+          const used = state.usedCards[modeId];
+          let available = pool.filter(function (c) {
+            return !used.has(c.id);
+          });
+          if (available.length === 0) {
+            used.clear();
+            available = pool;
+          }
+          const card = available[Math.floor(Math.random() * available.length)];
+          used.add(card.id);
+          return card;
+        }
+
+        function resolvePromptTokens(template) {
+          const players = state.players;
+          const bday = getBdayPlayer();
+          const bdayName = bday
+            ? bday.name
+            : players.length > 0
+              ? players[Math.floor(Math.random() * players.length)].name
+              : 'the Birthday Star';
+
+          let pool = players.slice();
+          if (/\{BDAY\}/i.test(template) && bday && pool.length >= 3) {
+            pool = pool.filter(function (p) {
+              return p.id !== bday.id;
+            });
+          }
+
+          for (let i = pool.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            const tmp = pool[i];
+            pool[i] = pool[j];
+            pool[j] = tmp;
+          }
+
+          const pA = pool[0] || players[0] || { name: 'Player 1' };
+          const pB =
+            pool[1] ||
+            players.find(function (p) {
+              return p.id !== pA.id;
+            }) || { name: 'Player 2' };
+
+          return template
+            .replace(/\{BDAY\}/gi, bdayName)
+            .replace(/\{A\}/gi, pA.name)
+            .replace(/\{B\}/gi, pB.name);
+        }
+
+        function mergeLinesIntoDeck(rawText, markStarter) {
+          const lines = String(rawText || '').split(/\r?\n/);
+          const existing = new Set(state.deck.map(cardSignature));
+          let added = 0;
+          let duplicates = 0;
+
+          lines.forEach(function (line) {
+            const card = parseDeckLine(line, markStarter);
+            if (!card) return;
+            const sig = cardSignature(card);
+            if (existing.has(sig)) {
+              duplicates++;
+            } else {
+              existing.add(sig);
+              state.deck.push(card);
+              added++;
+            }
+          });
+
+          if (added > 0) {
+            saveState();
+            updateDeckStatsUI();
+          }
+          return { added: added, duplicates: duplicates };
+        }
+
+        function formatMergeToast(res) {
+          if (res.added === 0 && res.duplicates === 0) return 'No valid cards found to add';
+          const cw = res.added === 1 ? 'card' : 'cards';
+          const dw = res.duplicates === 1 ? 'duplicate' : 'duplicates';
+          if (res.duplicates > 0) return 'Added ' + res.added + ' ' + cw + ' (' + res.duplicates + ' ' + dw + ' skipped)';
+          return 'Added ' + res.added + ' ' + cw;
+        }
+
+        function encodeUtf8Base64(str) {
+          const bytes = new TextEncoder().encode(str);
+          let bin = '';
+          for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+          return btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+        }
+
+        function decodeUtf8Base64(b64) {
+          let cleaned = String(b64 || '').trim();
+          try {
+            cleaned = decodeURIComponent(cleaned);
+          } catch (_e) {}
+          cleaned = cleaned.replace(/-/g, '+').replace(/_/g, '/');
+          while (cleaned.length % 4) cleaned += '=';
+          const bin = atob(cleaned);
+          const bytes = new Uint8Array(bin.length);
+          for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+          return new TextDecoder().decode(bytes);
+        }
+
+        /* =========================================================================
+           8. TOAST & CLIPBOARD HELPERS
+           ========================================================================= */
+        function showToast(msg) {
+          const stack = document.getElementById('toastStack');
+          const el = document.createElement('div');
+          el.className = 'toast';
+          el.textContent = msg;
+          stack.appendChild(el);
+          setTimeout(function () {
+            el.style.opacity = '0';
+            el.style.transition = 'opacity 0.22s ease';
+            setTimeout(function () {
+              if (el.parentNode) el.parentNode.removeChild(el);
+            }, 240);
+          }, 2900);
+        }
+
+        async function copyTextSafe(text) {
+          if (navigator.clipboard && window.isSecureContext) {
+            try {
+              await navigator.clipboard.writeText(text);
+              return true;
+            } catch (_e) {}
+          }
+          const ta = document.createElement('textarea');
+          ta.value = text;
+          ta.style.position = 'fixed';
+          ta.style.left = '-9999px';
+          document.body.appendChild(ta);
+          ta.select();
+          let ok = false;
+          try {
+            ok = document.execCommand('copy');
+          } catch (_e) {}
+          document.body.removeChild(ta);
+          return ok;
+        }
+
+        /* =========================================================================
+           9. 6-WEDGE DOG SPINNER WHEEL CANVAS & PHYSICS
+           ========================================================================= */
+        const wheelCanvas = document.getElementById('wheelCanvas');
+        const wheelCtx = wheelCanvas.getContext('2d');
+        let wheelAngle = -Math.PI / 6;
+        let wheelSpinning = false;
+        let flapperAngle = 0;
+        let flapperVel = 0;
+        let lastPegIndex = 0;
+
+        function drawWheel() {
+          const dpr = Math.min(window.devicePixelRatio || 1, 2);
+          const rect = wheelCanvas.getBoundingClientRect();
+          const cssSize = Math.max(260, Math.round(rect.width || 390));
+          if (wheelCanvas.width !== cssSize * dpr || wheelCanvas.height !== cssSize * dpr) {
+            wheelCanvas.width = cssSize * dpr;
+            wheelCanvas.height = cssSize * dpr;
+          }
+
+          const ctx = wheelCtx;
+          ctx.save();
+          ctx.scale(dpr, dpr);
+          ctx.clearRect(0, 0, cssSize, cssSize);
+
+          const cx = cssSize / 2;
+          const cy = cssSize / 2 + 6;
+          const radius = cssSize * 0.43;
+          const segAngle = (Math.PI * 2) / 6;
+
+          // Subtle tabletop base shadow
+          ctx.beginPath();
+          ctx.arc(cx, cy + 5, radius + 10, 0, Math.PI * 2);
+          ctx.fillStyle = '#c8d0d8';
+          ctx.fill();
+
+          // Crisp rim
+          ctx.beginPath();
+          ctx.arc(cx, cy, radius + 10, 0, Math.PI * 2);
+          ctx.fillStyle = '#f4f6f8';
+          ctx.fill();
+          ctx.lineWidth = 3;
+          ctx.strokeStyle = INK;
+          ctx.stroke();
+
+          ctx.save();
+          ctx.translate(cx, cy);
+          ctx.rotate(wheelAngle);
+
+          DOG_DEFS.forEach(function (dog, i) {
+            const start = i * segAngle;
+            const end = start + segAngle;
+            const mid = start + segAngle / 2;
+
+            ctx.beginPath();
+            ctx.moveTo(0, 0);
+            ctx.arc(0, 0, radius, start, end);
+            ctx.closePath();
+            ctx.fillStyle = dog.wedgeColor;
+            ctx.fill();
+            ctx.lineWidth = 2.5;
+            ctx.strokeStyle = INK;
+            ctx.stroke();
+
+            ctx.save();
+            ctx.rotate(mid + Math.PI / 2);
+
+            const dogY = -radius * 0.64;
+            const dogR = radius * 0.21;
+
+            // Medallion backing so both cartoon heads and photos read crisply
+            ctx.beginPath();
+            ctx.arc(0, dogY, dogR + 4, 0, Math.PI * 2);
+            ctx.fillStyle = '#f4f6f8';
+            ctx.fill();
+            ctx.lineWidth = 2;
+            ctx.strokeStyle = INK;
+            ctx.stroke();
+
+            const hasPhoto = Boolean(dogPhotoImages[dog.key]);
+            drawDogHeadOrPhoto(ctx, dog.key, 0, hasPhoto ? dogY : dogY + 2, hasPhoto ? dogR + 2 : dogR * 0.86);
+
+            // Space Mono label (Dog Name + Mode)
+            const nameStr = getDogDisplayName(dog.key).toUpperCase();
+            ctx.fillStyle = '#ffffff';
+            ctx.font = '700 ' + Math.max(10, Math.round(radius * 0.068)) + "px 'Space Mono', monospace";
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText(nameStr, 0, -radius * 0.34);
+
+            ctx.fillStyle = 'rgba(255,255,255,0.88)';
+            ctx.font = '400 ' + Math.max(9, Math.round(radius * 0.052)) + "px 'Space Mono', monospace";
+            ctx.fillText(dog.wedgeLabel, 0, -radius * 0.24);
+
+            ctx.restore();
+          });
+
+          // 12 Perimeter pegs
+          const pegCount = 12;
+          for (let p = 0; p < pegCount; p++) {
+            const a = (p * Math.PI * 2) / pegCount;
+            const px = Math.cos(a) * (radius + 3);
+            const py = Math.sin(a) * (radius + 3);
+            ctx.beginPath();
+            ctx.arc(px, py, 4.2, 0, Math.PI * 2);
+            ctx.fillStyle = '#f4f6f8';
+            ctx.fill();
+            ctx.lineWidth = 2;
+            ctx.strokeStyle = INK;
+            ctx.stroke();
+          }
+
+          ctx.restore();
+
+          // Center Hub
+          ctx.beginPath();
+          ctx.arc(cx, cy, radius * 0.14, 0, Math.PI * 2);
+          ctx.fillStyle = '#f4f6f8';
+          ctx.fill();
+          ctx.lineWidth = 3;
+          ctx.strokeStyle = INK;
+          ctx.stroke();
+
+          ctx.beginPath();
+          ctx.arc(cx, cy, radius * 0.06, 0, Math.PI * 2);
+          ctx.fillStyle = '#b83a2d';
+          ctx.fill();
+          ctx.lineWidth = 2;
+          ctx.stroke();
+
+          // Top Pointer Flapper
+          ctx.save();
+          ctx.translate(cx, cy - radius - 14);
+          ctx.rotate(flapperAngle);
+          ctx.beginPath();
+          ctx.moveTo(-13, -4);
+          ctx.lineTo(13, -4);
+          ctx.lineTo(0, 30);
+          ctx.closePath();
+          ctx.fillStyle = '#b83a2d';
+          ctx.fill();
+          ctx.lineWidth = 2.5;
+          ctx.strokeStyle = INK;
+          ctx.stroke();
+
+          ctx.beginPath();
+          ctx.arc(0, 0, 5.5, 0, Math.PI * 2);
+          ctx.fillStyle = '#f4f6f8';
+          ctx.fill();
+          ctx.lineWidth = 2;
+          ctx.stroke();
+          ctx.restore();
+
+          ctx.restore();
+        }
+
+        function spinWheel() {
+          if (wheelSpinning) return;
+          if (state.players.length === 0) {
+            showToast('Add at least one family member first!');
+            switchMainView('setup');
+            return;
+          }
+
+          Sound.unlock();
+          wheelSpinning = true;
+          document.getElementById('spinBtn').disabled = true;
+
+          const segAngle = (Math.PI * 2) / 6;
+          const targetWedge = Math.floor(Math.random() * 6);
+          const innerOffset = (0.2 + Math.random() * 0.6) * segAngle;
+
+          const desiredMod =
+            ((-Math.PI / 2 - (targetWedge * segAngle + innerOffset)) % (Math.PI * 2) + Math.PI * 2) % (Math.PI * 2);
+          const currentMod = ((wheelAngle % (Math.PI * 2)) + Math.PI * 2) % (Math.PI * 2);
+          let deltaMod = desiredMod - currentMod;
+          if (deltaMod < 0) deltaMod += Math.PI * 2;
+
+          const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+          const extraSpins = reduced ? 2 : 5 + Math.floor(Math.random() * 3);
+          const startAngle = wheelAngle;
+          const totalDelta = extraSpins * Math.PI * 2 + deltaMod;
+          const duration = reduced ? 850 : 3500 + Math.random() * 500;
+          const startTime = performance.now();
+
+          const pegSpacing = (Math.PI * 2) / 12;
+          lastPegIndex = Math.floor((wheelAngle + Math.PI / 2) / pegSpacing);
+
+          function animate(now) {
+            const elapsed = now - startTime;
+            const t = Math.min(1, elapsed / duration);
+            const eased = 1 - Math.pow(1 - t, 4);
+            const prevAngle = wheelAngle;
+            wheelAngle = startAngle + totalDelta * eased;
+
+            const pegIndex = Math.floor((wheelAngle + Math.PI / 2) / pegSpacing);
+            if (pegIndex !== lastPegIndex) {
+              const speedRatio = Math.min(1, Math.abs(wheelAngle - prevAngle) / 0.24);
+              Sound.playTick(speedRatio);
+              flapperAngle = -0.45 - speedRatio * 0.25;
+              flapperVel = 0;
+              lastPegIndex = pegIndex;
+            }
+
+            flapperVel += -flapperAngle * 0.32;
+            flapperVel *= 0.72;
+            flapperAngle += flapperVel;
+
+            drawWheel();
+
+            if (t < 1) {
+              requestAnimationFrame(animate);
+            } else {
+              wheelSpinning = false;
+              flapperAngle = 0;
+              drawWheel();
+              document.getElementById('spinBtn').disabled = false;
+
+              const rel = ((-Math.PI / 2 - wheelAngle) % (Math.PI * 2) + Math.PI * 2) % (Math.PI * 2);
+              const winIdx = Math.floor(rel / segAngle) % 6;
+              const dog = DOG_DEFS[winIdx];
+              Sound.playFanfare();
+              openSplashBanner(dog);
+            }
+          }
+
+          requestAnimationFrame(animate);
+        }
+
+        /* =========================================================================
+           10. SPLASH BANNER & ROUND LAUNCH
+           ========================================================================= */
+        let pendingDog = null;
+
+        function openSplashBanner(dog) {
+          pendingDog = dog;
+          const player = getActivePlayer();
+          renderDogAvatar(document.getElementById('splashDogCanvas'), dog.key, dog.wedgeColor);
+          document.getElementById('splashPlayerLine').textContent =
+            'ACTIVE TURN: ' + (player ? player.name.toUpperCase() : 'FAMILY');
+          document.getElementById('splashModeTitle').textContent =
+            getDogDisplayName(dog.key).toUpperCase() + ' · ' + dog.modeTitle;
+          document.getElementById('splashRules').textContent = dog.rules;
+
+          const tiltBtn = document.getElementById('splashTiltBtn');
+          if (dog.mode === 'FOREHEAD' && !TiltManager.isActive()) {
+            tiltBtn.classList.remove('hidden');
+            tiltBtn.textContent = 'Enable Tilt Controls';
+          } else {
+            tiltBtn.classList.add('hidden');
+          }
+
+          document.getElementById('splashStartBtn').textContent =
+            dog.mode === 'VOTE' ? 'Open Family Sync Card' : 'Start 45s Round';
+
+          document.getElementById('splashOverlay').classList.remove('hidden');
+        }
+
+        function launchDogRound(dog) {
+          document.getElementById('splashOverlay').classList.add('hidden');
+          if (getEligibleCards(dog.mode).length === 0) {
+            showToast('No active cards for ' + dog.modeTitle + '! Add some in the Deck Editor.');
+            openDeckModal('add');
+            return;
+          }
+
+          if (dog.mode === 'SKETCH') startSketchRound(dog);
+          else if (dog.mode === 'VOTE') startSyncRound(dog);
+          else startCardPlayRound(dog);
+        }
+
+        /* =========================================================================
+           11. TILT SENSOR MANAGER (FOREHEAD FRENZY)
+           ========================================================================= */
+        const TiltManager = (function () {
+          let active = false;
+          let attached = false;
+          let neutralReady = true;
+          let cooldownUntil = 0;
+          let callback = null;
+
+          function handleOrientation(e) {
+            if (!active || !callback) return;
+            const now = Date.now();
+            if (now < cooldownUntil) return;
+
+            const beta = typeof e.beta === 'number' ? e.beta : null;
+            const gamma = typeof e.gamma === 'number' ? e.gamma : null;
+            if (beta === null || gamma === null) return;
+
+            const isLandscape = window.innerWidth > window.innerHeight;
+            let action = null;
+            let inNeutral = false;
+
+            if (isLandscape) {
+              const angle =
+                (window.screen && window.screen.orientation && window.screen.orientation.angle) ||
+                window.orientation ||
+                90;
+              const absG = Math.abs(gamma);
+              if (absG > 64) {
+                inNeutral = true;
+              } else if (neutralReady && absG < 46 && absG > 8) {
+                if (angle === 90) action = gamma < 0 ? 'STAR' : 'PASS';
+                else action = gamma > 0 ? 'STAR' : 'PASS';
+              }
+            } else {
+              if (beta >= 65 && beta <= 115) {
+                inNeutral = true;
+              } else if (neutralReady) {
+                if (beta < 42 && beta > -20) action = 'STAR';
+                else if (beta > 132) action = 'PASS';
+              }
+            }
+
+            if (inNeutral) {
+              neutralReady = true;
+            } else if (action) {
+              neutralReady = false;
+              cooldownUntil = now + 1050;
+              callback(action);
+            }
+          }
+
+          async function enable() {
+            if (typeof DeviceOrientationEvent === 'undefined') {
+              showToast('Tilt sensor unavailable on this device — use the tap buttons!');
+              return false;
+            }
+            if (typeof DeviceOrientationEvent.requestPermission === 'function') {
+              try {
+                const res = await DeviceOrientationEvent.requestPermission();
+                if (res !== 'granted') {
+                  showToast('Tilt permission declined — use the tap buttons!');
+                  return false;
+                }
+              } catch (_err) {
+                showToast('Could not enable tilt — use the tap buttons!');
+                return false;
+              }
+            }
+            if (!attached) {
+              window.addEventListener('deviceorientation', handleOrientation);
+              attached = true;
+            }
+            active = true;
+            neutralReady = true;
+            updateUI();
+            showToast('Tilt active! Tilt forward for +1 Star, tilt back to Pass.');
+            return true;
+          }
+
+          function disable() {
+            active = false;
+            updateUI();
+          }
+
+          function setCallback(fn) {
+            callback = fn;
+            neutralReady = true;
+            cooldownUntil = Date.now() + 450;
+          }
+
+          function updateUI() {
+            const btn = document.getElementById('cardSensorBtn');
+            const txt = document.getElementById('tiltStatusText');
+            if (active) {
+              btn.textContent = 'Tilt: ON';
+              btn.classList.remove('btn-surface');
+              btn.classList.add('btn-accent');
+              txt.textContent = 'Tilt forward = +1 Star · Tilt back = Pass';
+            } else {
+              btn.textContent = 'Enable Tilt';
+              btn.classList.remove('btn-accent');
+              btn.classList.add('btn-surface');
+              txt.textContent = 'Tap buttons below, or enable forehead tilt';
+            }
+          }
+
+          return {
+            enable,
+            disable,
+            setCallback,
+            updateUI,
+            isActive: function () {
+              return active;
+            }
+          };
+        })();
+
+        /* =========================================================================
+           12. MODE 1: MAJERLE — SPEED-SKETCH (45s)
+           ========================================================================= */
+        const sketch = {
+          dog: null,
+          timeLeft: 45,
+          timerId: null,
+          stars: 0,
+          currentText: '',
+          history: [],
+          color: '#1E242B',
+          strokes: [],
+          activeStroke: null,
+          isDrawing: false
+        };
+
+        const sketchCanvas = document.getElementById('sketchCanvas');
+        const sketchCtx = sketchCanvas.getContext('2d');
+
+        function resizeSketchCanvas() {
+          const wrap = document.getElementById('sketchCanvasWrap');
+          const rect = wrap.getBoundingClientRect();
+          if (!rect.width || !rect.height) return;
+          const dpr = Math.min(window.devicePixelRatio || 1, 2);
+          sketchCanvas.width = Math.round(rect.width * dpr);
+          sketchCanvas.height = Math.round(rect.height * dpr);
+          redrawSketch();
+        }
+
+        function redrawSketch() {
+          const w = sketchCanvas.width;
+          const h = sketchCanvas.height;
+          const dpr = Math.min(window.devicePixelRatio || 1, 2);
+          sketchCtx.clearRect(0, 0, w, h);
+          sketchCtx.fillStyle = '#ffffff';
+          sketchCtx.fillRect(0, 0, w, h);
+
+          sketchCtx.lineCap = 'round';
+          sketchCtx.lineJoin = 'round';
+          const lw = Math.max(4, Math.min(w, h) * 0.011) * (dpr > 1 ? 1.15 : 1);
+
+          sketch.strokes.forEach(function (st) {
+            if (!st.points.length) return;
+            sketchCtx.strokeStyle = st.color;
+            sketchCtx.fillStyle = st.color;
+            sketchCtx.lineWidth = lw;
+
+            if (st.points.length === 1) {
+              sketchCtx.beginPath();
+              sketchCtx.arc(st.points[0].x * w, st.points[0].y * h, lw / 2, 0, Math.PI * 2);
+              sketchCtx.fill();
+              return;
+            }
+
+            sketchCtx.beginPath();
+            sketchCtx.moveTo(st.points[0].x * w, st.points[0].y * h);
+            for (let i = 1; i < st.points.length - 1; i++) {
+              const xc = ((st.points[i].x + st.points[i + 1].x) / 2) * w;
+              const yc = ((st.points[i].y + st.points[i + 1].y) / 2) * h;
+              sketchCtx.quadraticCurveTo(st.points[i].x * w, st.points[i].y * h, xc, yc);
+            }
+            const last = st.points[st.points.length - 1];
+            sketchCtx.lineTo(last.x * w, last.y * h);
+            sketchCtx.stroke();
+          });
+        }
+
+        function getSketchPt(e) {
+          const rect = sketchCanvas.getBoundingClientRect();
+          return {
+            x: Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width)),
+            y: Math.max(0, Math.min(1, (e.clientY - rect.top) / rect.height))
+          };
+        }
+
+        sketchCanvas.addEventListener('pointerdown', function (e) {
+          e.preventDefault();
+          sketchCanvas.setPointerCapture(e.pointerId);
+          sketch.isDrawing = true;
+          sketch.activeStroke = { color: sketch.color, points: [getSketchPt(e)] };
+          sketch.strokes.push(sketch.activeStroke);
+          redrawSketch();
+        });
+
+        sketchCanvas.addEventListener('pointermove', function (e) {
+          if (!sketch.isDrawing || !sketch.activeStroke) return;
+          e.preventDefault();
+          const pt = getSketchPt(e);
+          const pts = sketch.activeStroke.points;
+          const prev = pts[pts.length - 1];
+          if (Math.hypot(pt.x - prev.x, pt.y - prev.y) > 0.0025) {
+            pts.push(pt);
+            redrawSketch();
+          }
+        });
+
+        function stopSketchDraw() {
+          sketch.isDrawing = false;
+          sketch.activeStroke = null;
+        }
+        sketchCanvas.addEventListener('pointerup', stopSketchDraw);
+        sketchCanvas.addEventListener('pointercancel', stopSketchDraw);
+
+        function startSketchRound(dog) {
+          const player = getActivePlayer();
+          sketch.dog = dog;
+          sketch.timeLeft = 45;
+          sketch.stars = 0;
+          sketch.history = [];
+          sketch.strokes = [];
+
+          renderDogAvatar(document.getElementById('hudSketchDog'), dog.key, dog.wedgeColor);
+          document.getElementById('hudSketchTitle').textContent =
+            getDogDisplayName(dog.key).toUpperCase() + ' · SPEED-SKETCH';
+          document.getElementById('sketchPlayerLabel').textContent = player ? player.name : 'Family';
+          document.getElementById('sketchRoundStars').textContent = '+0 ★';
+          updateSketchTimer();
+          loadNextSketchCard();
+
+          document.getElementById('sketchScreen').classList.remove('hidden');
+          requestAnimationFrame(resizeSketchCanvas);
+
+          clearInterval(sketch.timerId);
+          sketch.timerId = setInterval(function () {
+            sketch.timeLeft--;
+            updateSketchTimer();
+            if (sketch.timeLeft > 0 && sketch.timeLeft <= 5) Sound.playBeep(true);
+            else if (sketch.timeLeft === 10) Sound.playBeep(false);
+            if (sketch.timeLeft <= 0) endSketchRound();
+          }, 1000);
+        }
+
+        function updateSketchTimer() {
+          document.getElementById('sketchTimer').textContent = sketch.timeLeft + 's';
+          document.getElementById('sketchTimerBar').style.width = (sketch.timeLeft / 45) * 100 + '%';
+        }
+
+        function loadNextSketchCard() {
+          const card = pickRandomCard('SKETCH');
+          sketch.currentText = card ? resolvePromptTokens(card.text) : 'Out of Sketch cards!';
+          document.getElementById('sketchPromptText').textContent = sketch.currentText;
+          sketch.strokes = [];
+          redrawSketch();
+        }
+
+        function endSketchRound() {
+          clearInterval(sketch.timerId);
+          Sound.playBuzzer();
+          document.getElementById('sketchScreen').classList.add('hidden');
+          awardFamilyStars(sketch.stars);
+          openRoundSummary(sketch.dog, sketch.stars, sketch.history);
+        }
+
+        /* =========================================================================
+           13. MODES 2, 4, 5, 6: FOREHEAD FRENZY, WATCH YOUR MOUTH, SOLO MIME, SOUND
+           ========================================================================= */
+        const cardRound = {
+          dog: null,
+          timeLeft: 45,
+          timerId: null,
+          stars: 0,
+          currentText: '',
+          history: [],
+          locked: false
+        };
+
+        const MODE_KICKERS = {
+          FOREHEAD: 'HOLD TO FOREHEAD — WHOLE ROOM ACTS IT OUT!',
+          TABOO: 'DESCRIBE IT — DO NOT SAY THE RED WORDS!',
+          MIME: 'SOLO MIME — ACT SILENTLY, ZERO WORDS OR SOUNDS!',
+          SOUND: 'SOUND EFFECTS ONLY — NO REAL WORDS, NO HAND GESTURES!'
+        };
+
+        function startCardPlayRound(dog) {
+          const player = getActivePlayer();
+          cardRound.dog = dog;
+          cardRound.timeLeft = 45;
+          cardRound.stars = 0;
+          cardRound.history = [];
+          cardRound.locked = false;
+
+          const screen = document.getElementById('cardPlayScreen');
+          screen.classList.toggle('forehead-landscape', dog.mode === 'FOREHEAD');
+
+          renderDogAvatar(document.getElementById('hudCardDog'), dog.key, dog.wedgeColor);
+          document.getElementById('hudCardTitle').textContent =
+            getDogDisplayName(dog.key).toUpperCase() + ' · ' + dog.modeTitle;
+          document.getElementById('cardPlayerLabel').textContent = player ? player.name : 'Family';
+          document.getElementById('cardRoundStars').textContent = '+0 ★';
+          document.getElementById('cardModeKicker').textContent = MODE_KICKERS[dog.mode] || dog.modeTitle;
+
+          const sensorBar = document.getElementById('foreheadSensorBar');
+          if (dog.mode === 'FOREHEAD') {
+            sensorBar.classList.remove('hidden');
+            TiltManager.updateUI();
+            TiltManager.setCallback(function (action) {
+              handleCardPlayAction(action === 'STAR');
+            });
+          } else {
+            sensorBar.classList.add('hidden');
+            TiltManager.setCallback(null);
+          }
+
+          updateCardTimer();
+          loadNextCardPlayPrompt();
+          screen.classList.remove('hidden');
+
+          clearInterval(cardRound.timerId);
+          cardRound.timerId = setInterval(function () {
+            cardRound.timeLeft--;
+            updateCardTimer();
+            if (cardRound.timeLeft > 0 && cardRound.timeLeft <= 5) Sound.playBeep(true);
+            else if (cardRound.timeLeft === 10) Sound.playBeep(false);
+            if (cardRound.timeLeft <= 0) endCardPlayRound();
+          }, 1000);
+        }
+
+        function updateCardTimer() {
+          document.getElementById('cardTimer').textContent = cardRound.timeLeft + 's';
+          document.getElementById('cardTimerBar').style.width = (cardRound.timeLeft / 45) * 100 + '%';
+        }
+
+        function loadNextCardPlayPrompt() {
+          const modeId = cardRound.dog.mode;
+          const card = pickRandomCard(modeId);
+          cardRound.currentText = card ? resolvePromptTokens(card.text) : 'Out of cards for this mode!';
+
+          const displayEl = document.getElementById('cardPromptDisplay');
+          const stripEl = document.getElementById('forbiddenWordsStrip');
+
+          if (modeId === 'TABOO') {
+            renderTabooPrompt(displayEl, stripEl, cardRound.currentText);
+          } else {
+            displayEl.textContent = cardRound.currentText;
+            stripEl.classList.add('hidden');
+          }
+        }
+
+        function flashCardFeedback(isStar) {
+          const stage = document.getElementById('cardPlayStage');
+          const div = document.createElement('div');
+          div.className = 'card-flash ' + (isStar ? 'flash-star' : 'flash-pass');
+          div.textContent = isStar ? '+1 LORE STAR ★' : 'PASS';
+          stage.appendChild(div);
+          setTimeout(function () {
+            if (div.parentNode) div.parentNode.removeChild(div);
+          }, 530);
+        }
+
+        function handleCardPlayAction(isStar) {
+          if (cardRound.locked || cardRound.timeLeft <= 0) return;
+          cardRound.locked = true;
+
+          if (isStar) {
+            cardRound.stars++;
+            Sound.playChime();
+            cardRound.history.push({ text: cardRound.currentText, got: true });
+            document.getElementById('cardRoundStars').textContent = '+' + cardRound.stars + ' ★';
+          } else {
+            Sound.playPass();
+            cardRound.history.push({ text: cardRound.currentText, got: false });
+          }
+
+          flashCardFeedback(isStar);
+          setTimeout(function () {
+            if (cardRound.timeLeft > 0) {
+              loadNextCardPlayPrompt();
+              cardRound.locked = false;
+            }
+          }, 380);
+        }
+
+        function endCardPlayRound() {
+          clearInterval(cardRound.timerId);
+          TiltManager.setCallback(null);
+          Sound.playBuzzer();
+          document.getElementById('cardPlayScreen').classList.add('hidden');
+          awardFamilyStars(cardRound.stars);
+          openRoundSummary(cardRound.dog, cardRound.stars, cardRound.history);
+        }
+
+        /* =========================================================================
+           14. MODE 3: MUGGSY — FAMILY SYNC (NO AUTO TIMER!)
+           ========================================================================= */
+        const syncRound = {
+          dog: null,
+          stars: 0,
+          currentText: '',
+          history: [],
+          countdownId: null
+        };
+
+        function startSyncRound(dog) {
+          const player = getActivePlayer();
+          syncRound.dog = dog;
+          syncRound.stars = 0;
+          syncRound.history = [];
+
+          renderDogAvatar(document.getElementById('hudSyncDog'), dog.key, dog.wedgeColor);
+          document.getElementById('hudSyncTitle').textContent =
+            getDogDisplayName(dog.key).toUpperCase() + ' · FAMILY SYNC';
+          document.getElementById('syncPlayerLabel').textContent = 'Reader: ' + (player ? player.name : 'Family');
+          document.getElementById('syncRoundStars').textContent = '+0 ★';
+
+          loadSyncCard();
+          document.getElementById('syncScreen').classList.remove('hidden');
+        }
+
+        function loadSyncCard() {
+          clearInterval(syncRound.countdownId);
+          const card = pickRandomCard('VOTE');
+          syncRound.currentText = card
+            ? resolvePromptTokens(card.text)
+            : 'Who in the family is most likely to tell the best story tonight?';
+          document.getElementById('syncPromptText').textContent = syncRound.currentText;
+
+          // IMPORTANT: Do NOT auto-start countdown — let reader read aloud first!
+          document.getElementById('syncPreCountdown').classList.remove('hidden');
+          document.getElementById('syncDuringCountdown').classList.add('hidden');
+          document.getElementById('syncPostCountdown').classList.add('hidden');
+        }
+
+        function triggerSyncCountdown() {
+          clearInterval(syncRound.countdownId);
+          Sound.unlock();
+
+          document.getElementById('syncPreCountdown').classList.add('hidden');
+          document.getElementById('syncPostCountdown').classList.add('hidden');
+          document.getElementById('syncDuringCountdown').classList.remove('hidden');
+
+          const numEl = document.getElementById('syncCountdownNumber');
+          let count = 3;
+          numEl.textContent = '3';
+          Sound.playBeep(false);
+
+          syncRound.countdownId = setInterval(function () {
+            count--;
+            if (count > 0) {
+              numEl.textContent = String(count);
+              Sound.playBeep(false);
+            } else {
+              clearInterval(syncRound.countdownId);
+              Sound.playChime();
+              document.getElementById('syncDuringCountdown').classList.add('hidden');
+              document.getElementById('syncPostCountdown').classList.remove('hidden');
+            }
+          }, 900);
+        }
+
+        function finishSyncRound() {
+          clearInterval(syncRound.countdownId);
+          document.getElementById('syncScreen').classList.add('hidden');
+          awardFamilyStars(syncRound.stars);
+          openRoundSummary(syncRound.dog, syncRound.stars, syncRound.history);
+        }
+
+        /* =========================================================================
+           15. ROUND SUMMARY & SEQUENTIAL TURN ADVANCE
+           ========================================================================= */
+        function openRoundSummary(dog, starsEarned, history) {
+          renderDogAvatar(document.getElementById('summaryDogCanvas'), dog.key, dog.wedgeColor);
+
+          document.getElementById('summaryTitle').textContent =
+            starsEarned > 0
+              ? '+' + starsEarned + (starsEarned === 1 ? ' Lore Star!' : ' Lore Stars!')
+              : 'Round Complete!';
+
+          const tierInfo = getTierForStars(state.loreStars);
+          const tierNote = tierInfo.current ? ' · ' + tierInfo.current.title : '';
+          document.getElementById('summarySubtitle').textContent =
+            'Family Lore Meter: ' + state.loreStars + ' Stars' + tierNote;
+
+          const list = document.getElementById('summaryCardList');
+          list.textContent = '';
+
+          if (!history || history.length === 0) {
+            const empty = document.createElement('div');
+            empty.className = 'summary-item';
+            empty.textContent = 'Ready for the next spin!';
+            list.appendChild(empty);
+          } else {
+            history.forEach(function (item) {
+              const row = document.createElement('div');
+              row.className = 'summary-item';
+
+              const txt = document.createElement('span');
+              txt.textContent = item.text;
+
+              const st = document.createElement('span');
+              st.className = 'summary-status ' + (item.got ? 'star' : 'pass');
+              st.textContent = item.got ? '+1 ★' : 'PASS';
+
+              row.appendChild(txt);
+              row.appendChild(st);
+              list.appendChild(row);
+            });
+          }
+
+          document.getElementById('summaryOverlay').classList.remove('hidden');
+        }
+
+        function advanceTurnAndReturn() {
+          document.getElementById('summaryOverlay').classList.add('hidden');
+          if (state.players.length > 0) {
+            state.currentTurnIndex = (state.currentTurnIndex + 1) % state.players.length;
+            saveState();
+          }
+          renderWheelTurnUI();
+          drawWheel();
+        }
+
+        /* =========================================================================
+           16. CUSTOMIZE DOGS MODAL (AUTO-CROPPED CIRCULAR PHOTOS IN LOCALSTORAGE)
+           ========================================================================= */
+        function cropAndResizePhoto(file, callback) {
+          const reader = new FileReader();
+          reader.onload = function (ev) {
+            const img = new Image();
+            img.onload = function () {
+              const size = 200;
+              const canvas = document.createElement('canvas');
+              canvas.width = size;
+              canvas.height = size;
+              const ctx = canvas.getContext('2d');
+
+              const side = Math.min(img.width, img.height);
+              const sx = (img.width - side) / 2;
+              const sy = (img.height - side) / 2;
+              ctx.drawImage(img, sx, sy, side, side, 0, 0, size, size);
+
+              const dataUrl = canvas.toDataURL('image/jpeg', 0.8);
+              callback(dataUrl);
+            };
+            img.onerror = function () {
+              showToast('Could not read that image file.');
+            };
+            img.src = ev.target.result;
+          };
+          reader.readAsDataURL(file);
+        }
+
+        function openDogsModal() {
+          renderCustomDogsGrid();
+          document.getElementById('dogsModal').classList.remove('hidden');
+        }
+
+        function closeDogsModal() {
+          document.getElementById('dogsModal').classList.add('hidden');
+          renderDogGuideGrid();
+          drawWheel();
+        }
+
+        function renderCustomDogsGrid() {
+          const grid = document.getElementById('customDogsGrid');
+          grid.textContent = '';
+
+          DOG_DEFS.forEach(function (dog) {
+            const card = document.createElement('div');
+            card.className = 'custom-dog-card';
+
+            const top = document.createElement('div');
+            top.className = 'custom-dog-top';
+
+            const preview = document.createElement('canvas');
+            preview.className = 'custom-dog-preview';
+            preview.width = 132;
+            preview.height = 132;
+            renderDogAvatar(preview, dog.key, dog.wedgeColor);
+
+            const info = document.createElement('div');
+            info.style.flex = '1';
+            info.style.minWidth = '0';
+
+            const modeLbl = document.createElement('div');
+            modeLbl.className = 'meta-line';
+            modeLbl.style.marginBottom = '6px';
+            modeLbl.textContent = dog.modeTitle;
+
+            const nameInput = document.createElement('input');
+            nameInput.type = 'text';
+            nameInput.className = 'text-input';
+            nameInput.style.minHeight = '40px';
+            nameInput.style.padding = '6px 10px';
+            nameInput.maxLength = 16;
+            nameInput.value = getDogDisplayName(dog.key);
+            nameInput.setAttribute('aria-label', dog.defaultName + ' display name');
+            nameInput.addEventListener('input', function () {
+              if (!state.dogCustom[dog.key]) state.dogCustom[dog.key] = {};
+              state.dogCustom[dog.key].name = nameInput.value;
+              saveState();
+              drawWheel();
+              renderDogGuideGrid();
+            });
+
+            info.appendChild(modeLbl);
+            info.appendChild(nameInput);
+            top.appendChild(preview);
+            top.appendChild(info);
+
+            const actions = document.createElement('div');
+            actions.className = 'custom-dog-actions';
+
+            const fileInput = document.createElement('input');
+            fileInput.type = 'file';
+            fileInput.accept = 'image/*';
+            fileInput.className = 'sr-only';
+            const inputId = 'dogUpload_' + dog.key;
+            fileInput.id = inputId;
+            fileInput.addEventListener('change', function () {
+              const file = fileInput.files && fileInput.files[0];
+              if (!file) return;
+              cropAndResizePhoto(file, function (dataUrl) {
+                if (!state.dogCustom[dog.key]) state.dogCustom[dog.key] = {};
+                state.dogCustom[dog.key].photo = dataUrl;
+                saveState();
+                preloadDogPhotos(function () {
+                  renderDogAvatar(preview, dog.key, dog.wedgeColor);
+                  renderDogGuideGrid();
+                  drawWheel();
+                });
+                showToast('Updated photo for ' + getDogDisplayName(dog.key) + '!');
+              });
+            });
+
+            const uploadLabel = document.createElement('label');
+            uploadLabel.className = 'file-upload-label';
+            uploadLabel.setAttribute('for', inputId);
+            uploadLabel.textContent = 'Upload Photo';
+
+            const resetBtn = document.createElement('button');
+            resetBtn.type = 'button';
+            resetBtn.className = 'btn btn-surface btn-sm';
+            resetBtn.textContent = 'Cartoon';
+            resetBtn.addEventListener('click', function () {
+              if (state.dogCustom[dog.key]) {
+                delete state.dogCustom[dog.key].photo;
+                delete state.dogCustom[dog.key].name;
+              }
+              delete dogPhotoImages[dog.key];
+              nameInput.value = dog.defaultName;
+              saveState();
+              renderDogAvatar(preview, dog.key, dog.wedgeColor);
+              renderDogGuideGrid();
+              drawWheel();
+              showToast('Reset ' + dog.defaultName + ' to cartoon illustration');
+            });
+
+            actions.appendChild(fileInput);
+            actions.appendChild(uploadLabel);
+            actions.appendChild(resetBtn);
+
+            card.appendChild(top);
+            card.appendChild(actions);
+            grid.appendChild(card);
+          });
+        }
+
+        /* =========================================================================
+           17. DECK & LORE EDITOR + MAGIC ADD-LINK MODAL
+           ========================================================================= */
+        function openDeckModal(tab) {
+          document.getElementById('deckModal').classList.remove('hidden');
+          switchDeckTab(tab || 'add');
+          updateDeckStatsUI();
+          renderExportPreview();
+          renderBrowseList();
+        }
+
+        function closeDeckModal() {
+          document.getElementById('deckModal').classList.add('hidden');
+        }
+
+        function switchDeckTab(tabName) {
+          document.querySelectorAll('.tab-btn').forEach(function (btn) {
+            const active = btn.dataset.tab === tabName;
+            btn.classList.toggle('active', active);
+            btn.setAttribute('aria-selected', active ? 'true' : 'false');
+          });
+          document.getElementById('deckTabAdd').classList.toggle('hidden', tabName !== 'add');
+          document.getElementById('deckTabShare').classList.toggle('hidden', tabName !== 'share');
+          document.getElementById('deckTabBrowse').classList.toggle('hidden', tabName !== 'browse');
+          if (tabName === 'share') renderExportPreview();
+          if (tabName === 'browse') renderBrowseList();
+        }
+
+        function getMagicLinkCards() {
+          const custom = state.deck.filter(function (c) {
+            return !c.starter;
+          });
+          if (state.magicScope === 'custom' && custom.length > 0) return { cards: custom, fallback: false };
+          if (state.magicScope === 'custom' && custom.length === 0) return { cards: state.deck, fallback: true };
+          return { cards: state.deck, fallback: false };
+        }
+
+        function renderExportPreview() {
+          document.getElementById('exportPreviewTextarea').value = state.deck.map(serializeCard).join('\n');
+          const customCount = state.deck.filter(function (c) {
+            return !c.starter;
+          }).length;
+          document.getElementById('magicScopeCustomBtn').textContent = 'Custom (' + customCount + ')';
+          document.getElementById('magicScopeAllBtn').textContent = 'Entire Deck (' + state.deck.length + ')';
+          document.getElementById('magicScopeCustomBtn').classList.toggle('active', state.magicScope === 'custom');
+          document.getElementById('magicScopeAllBtn').classList.toggle('active', state.magicScope === 'all');
+
+          const info = getMagicLinkCards();
+          document.getElementById('magicScopeNote').textContent = info.fallback
+            ? 'No custom cards yet — link encodes all ' + info.cards.length + ' starter cards.'
+            : 'Link encodes ' + info.cards.length + ' cards ready for one-tap merge.';
+        }
+
+        function formatCardModeTags(card) {
+          const allKey = [...ALL_ACTION_MODES].sort().join(',');
+          const curKey = [...card.modes].sort().join(',');
+          const tags = [];
+          if (curKey === allKey) {
+            tags.push('All Action Modes');
+          } else if (curKey === 'FOREHEAD,MIME') {
+            tags.push('Act (Forehead & Mime)');
+          } else {
+            card.modes.forEach(function (m) {
+              tags.push(m);
+            });
+          }
+          if (card.adult) tags.push('ADULT');
+          if (!card.starter) tags.push('Custom');
+          return tags.join(' · ');
+        }
+
+        function renderBrowseList() {
+          const list = document.getElementById('browseDeckList');
+          list.textContent = '';
+
+          const filtered = state.deck.filter(function (c) {
+            if (state.browseFilter === 'ALL') return true;
+            if (state.browseFilter === 'ADULT') return c.adult;
+            if (state.browseFilter === 'CUSTOM') return !c.starter;
+            return c.modes.includes(state.browseFilter);
+          });
+
+          if (filtered.length === 0) {
+            const p = document.createElement('p');
+            p.className = 'meta-line';
+            p.textContent = 'No cards match this filter.';
+            list.appendChild(p);
+            return;
+          }
+
+          filtered.forEach(function (card) {
+            const row = document.createElement('div');
+            row.className = 'deck-card-row';
+
+            const info = document.createElement('div');
+            info.style.minWidth = '0';
+
+            const txt = document.createElement('div');
+            txt.className = 'deck-card-text';
+            txt.textContent = card.text;
+
+            const meta = document.createElement('div');
+            meta.className = 'deck-card-meta';
+            meta.textContent = formatCardModeTags(card);
+
+            info.appendChild(txt);
+            info.appendChild(meta);
+
+            const del = document.createElement('button');
+            del.type = 'button';
+            del.className = 'icon-action remove-btn';
+            del.setAttribute('aria-label', 'Delete card');
+            del.textContent = '×';
+            del.addEventListener('click', function () {
+              state.deck = state.deck.filter(function (x) {
+                return x.id !== card.id;
+              });
+              saveState();
+              updateDeckStatsUI();
+              renderBrowseList();
+            });
+
+            row.appendChild(info);
+            row.appendChild(del);
+            list.appendChild(row);
+          });
+        }
+
+        let pendingIncomingText = null;
+
+        function clearUrlHash() {
+          try {
+            history.replaceState(null, '', window.location.pathname + window.location.search);
+          } catch (_e) {
+            window.location.hash = '';
+          }
+        }
+
+        function checkIncomingHashLink() {
+          const hash = window.location.hash || '';
+          if (!hash.startsWith('#add=')) return;
+          const payload = hash.slice(5);
+          if (!payload) return;
+
+          try {
+            const decoded = decodeUtf8Base64(payload);
+            const parsed = [];
+            decoded.split(/\r?\n/).forEach(function (line) {
+              const c = parseDeckLine(line, false);
+              if (c) parsed.push(c);
+            });
+            if (parsed.length === 0) {
+              clearUrlHash();
+              return;
+            }
+
+            pendingIncomingText = decoded;
+            const existing = new Set(state.deck.map(cardSignature));
+            const seen = new Set();
+            let newCount = 0;
+            parsed.forEach(function (c) {
+              const sig = cardSignature(c);
+              if (!existing.has(sig) && !seen.has(sig)) newCount++;
+              seen.add(sig);
+            });
+
+            document.getElementById('incomingPromptQuestion').textContent =
+              'Add ' + parsed.length + ' incoming ' + (parsed.length === 1 ? 'card' : 'cards') + ' to your existing deck?';
+            document.getElementById('incomingSubtitle').textContent =
+              newCount + ' new · ' + (parsed.length - newCount) + ' already in your deck';
+
+            const preview = document.getElementById('incomingCardsPreview');
+            preview.textContent = '';
+            parsed.forEach(function (c) {
+              const row = document.createElement('div');
+              row.className = 'deck-card-row';
+              const wrap = document.createElement('div');
+              const t = document.createElement('div');
+              t.className = 'deck-card-text';
+              t.textContent = c.text;
+              const m = document.createElement('div');
+              m.className = 'deck-card-meta';
+              m.textContent = formatCardModeTags(c);
+              wrap.appendChild(t);
+              wrap.appendChild(m);
+              row.appendChild(wrap);
+              preview.appendChild(row);
+            });
+
+            document.getElementById('incomingLinkModal').classList.remove('hidden');
+          } catch (_err) {
+            showToast('Could not read shared KittelLore link.');
+            clearUrlHash();
+          }
+        }
+
+        /* =========================================================================
+           18. UI RENDERERS (LORE METER, ROSTER, TURN QUEUE, DOG GUIDE)
+           ========================================================================= */
+        function renderLoreMeter() {
+          const stars = state.loreStars;
+          const tier = getTierForStars(stars);
+
+          document.getElementById('loreStarBadge').textContent =
+            '★ ' + stars + (stars === 1 ? ' STAR' : ' STARS');
+
+          document.getElementById('loreTierTitle').textContent = tier.current
+            ? tier.current.title
+            : 'Family Lore Meter';
+
+          document.getElementById('loreTierNext').textContent = tier.next
+            ? tier.next.stars - stars + ' more ★ to reach ' + tier.next.title
+            : 'Top tier unlocked — keep the lore rolling!';
+
+          const pct = Math.min(100, (stars / 20) * 100);
+          document.getElementById('loreProgressFill').style.width = pct + '%';
+          document.getElementById('loreProgressBar').setAttribute('aria-valuenow', String(Math.min(20, stars)));
+
+          document.getElementById('ms5').classList.toggle('reached', stars >= 5);
+          document.getElementById('ms12').classList.toggle('reached', stars >= 12);
+          document.getElementById('ms20').classList.toggle('reached', stars >= 20);
+        }
+
+        function renderRoster() {
+          const list = document.getElementById('rosterList');
+          list.textContent = '';
+          document.getElementById('rosterCountText').textContent =
+            state.players.length + (state.players.length === 1 ? ' player' : ' players');
+
+          if (state.players.length === 0) {
+            const empty = document.createElement('li');
+            empty.className = 'meta-line';
+            empty.style.padding = '10px 0';
+            empty.textContent = 'No players yet — add family members above.';
+            list.appendChild(empty);
+            return;
+          }
+
+          state.players.forEach(function (player, idx) {
+            const isBday = player.id === state.bdayPlayerId;
+            const li = document.createElement('li');
+            li.className = 'roster-row' + (isBday ? ' is-bday' : '');
+
+            const ord = document.createElement('span');
+            ord.className = 'roster-order tabular';
+            ord.textContent = String(idx + 1);
+
+            const nameWrap = document.createElement('div');
+            nameWrap.className = 'roster-name-wrap';
+
+            const nameEl = document.createElement('span');
+            nameEl.className = 'roster-name';
+            nameEl.textContent = player.name;
+            nameWrap.appendChild(nameEl);
+
+            if (isBday) {
+              const sub = document.createElement('span');
+              sub.className = 'roster-sub';
+              sub.textContent = 'BIRTHDAY PERSON ({BDAY})';
+              nameWrap.appendChild(sub);
+            }
+
+            const actions = document.createElement('div');
+            actions.className = 'roster-actions';
+
+            const upBtn = document.createElement('button');
+            upBtn.type = 'button';
+            upBtn.className = 'icon-action';
+            upBtn.disabled = idx === 0;
+            upBtn.setAttribute('aria-label', 'Move ' + player.name + ' up');
+            upBtn.textContent = '↑';
+            upBtn.addEventListener('click', function () {
+              if (idx === 0) return;
+              const tmp = state.players[idx - 1];
+              state.players[idx - 1] = state.players[idx];
+              state.players[idx] = tmp;
+              saveState();
+              renderRoster();
+              renderWheelTurnUI();
+            });
+
+            const downBtn = document.createElement('button');
+            downBtn.type = 'button';
+            downBtn.className = 'icon-action';
+            downBtn.disabled = idx === state.players.length - 1;
+            downBtn.setAttribute('aria-label', 'Move ' + player.name + ' down');
+            downBtn.textContent = '↓';
+            downBtn.addEventListener('click', function () {
+              if (idx >= state.players.length - 1) return;
+              const tmp = state.players[idx + 1];
+              state.players[idx + 1] = state.players[idx];
+              state.players[idx] = tmp;
+              saveState();
+              renderRoster();
+              renderWheelTurnUI();
+            });
+
+            const crownBtn = document.createElement('button');
+            crownBtn.type = 'button';
+            crownBtn.className = 'icon-action' + (isBday ? ' crown-on' : '');
+            crownBtn.setAttribute('aria-label', isBday ? 'Remove birthday crown' : 'Crown as Birthday Person');
+            crownBtn.textContent = '👑';
+            crownBtn.addEventListener('click', function () {
+              state.bdayPlayerId = isBday ? null : player.id;
+              saveState();
+              renderRoster();
+              renderWheelTurnUI();
+              showToast(state.bdayPlayerId ? player.name + ' is crowned Birthday Person!' : 'Birthday crown cleared');
+            });
+
+            const removeBtn = document.createElement('button');
+            removeBtn.type = 'button';
+            removeBtn.className = 'icon-action remove-btn';
+            removeBtn.setAttribute('aria-label', 'Remove ' + player.name);
+            removeBtn.textContent = '×';
+            removeBtn.addEventListener('click', function () {
+              state.players = state.players.filter(function (p) {
+                return p.id !== player.id;
+              });
+              if (state.bdayPlayerId === player.id) state.bdayPlayerId = null;
+              if (state.currentTurnIndex >= state.players.length) state.currentTurnIndex = 0;
+              saveState();
+              renderRoster();
+              renderWheelTurnUI();
+            });
+
+            actions.appendChild(upBtn);
+            actions.appendChild(downBtn);
+            actions.appendChild(crownBtn);
+            actions.appendChild(removeBtn);
+
+            li.appendChild(ord);
+            li.appendChild(nameWrap);
+            li.appendChild(actions);
+            list.appendChild(li);
+          });
+        }
+
+        function renderDogGuideGrid() {
+          const grid = document.getElementById('dogGuideGrid');
+          grid.textContent = '';
+
+          DOG_DEFS.forEach(function (dog) {
+            const row = document.createElement('div');
+            row.className = 'dog-guide-row';
+
+            const cv = document.createElement('canvas');
+            cv.className = 'dog-avatar-canvas';
+            cv.width = 112;
+            cv.height = 112;
+            renderDogAvatar(cv, dog.key, dog.wedgeColor);
+
+            const info = document.createElement('div');
+            const title = document.createElement('div');
+            title.className = 'dog-guide-title';
+            title.textContent = getDogDisplayName(dog.key) + ' · ' + dog.modeTitle;
+
+            const desc = document.createElement('div');
+            desc.className = 'dog-guide-desc';
+            desc.textContent = dog.shortDesc;
+
+            info.appendChild(title);
+            info.appendChild(desc);
+            row.appendChild(cv);
+            row.appendChild(info);
+            grid.appendChild(row);
+          });
+        }
+
+        function renderWheelTurnUI() {
+          const active = getActivePlayer();
+          document.getElementById('activePlayerBanner').textContent = active
+            ? active.name + (active.id === state.bdayPlayerId ? ' 👑' : '')
+            : 'Add Family';
+
+          const list = document.getElementById('turnQueueList');
+          list.textContent = '';
+
+          state.players.forEach(function (player, idx) {
+            const isActive = active && active.id === player.id;
+            const li = document.createElement('li');
+            li.className = 'queue-row' + (isActive ? ' active-turn' : '');
+            li.addEventListener('click', function () {
+              if (wheelSpinning) return;
+              state.currentTurnIndex = idx;
+              saveState();
+              renderWheelTurnUI();
+            });
+
+            const name = document.createElement('span');
+            name.className = 'queue-name';
+            name.textContent = player.name + (player.id === state.bdayPlayerId ? ' 👑' : '');
+
+            const tag = document.createElement('span');
+            tag.className = 'queue-tag tabular';
+            tag.textContent = isActive ? 'UP NOW' : '#' + (idx + 1);
+
+            li.appendChild(name);
+            li.appendChild(tag);
+            list.appendChild(li);
+          });
+        }
+
+        function updateDeckStatsUI() {
+          const adultTotal = state.deck.filter(function (c) {
+            return c.adult;
+          }).length;
+          const activeTotal = state.kidsSafe ? state.deck.length - adultTotal : state.deck.length;
+
+          document.getElementById('kidsSafeToggle').setAttribute('aria-checked', state.kidsSafe ? 'true' : 'false');
+          document.getElementById('safeDeckStats').textContent = state.kidsSafe
+            ? 'ON · ' + adultTotal + ' ADULT ' + (adultTotal === 1 ? 'card' : 'cards') + ' hidden'
+            : 'OFF · All ' + state.deck.length + ' cards active (' + adultTotal + ' ADULT)';
+
+          document.getElementById('deckSummaryLine').textContent =
+            activeTotal +
+            ' playable · ' +
+            getEligibleCards('VOTE').length +
+            ' Family Sync · ' +
+            getEligibleCards('SKETCH').length +
+            ' Action/Sketch';
+
+          document.getElementById('deckModalStats').textContent =
+            state.deck.length + ' total · ' + activeTotal + ' active with current safety filter';
+        }
+
+        function switchMainView(target) {
+          if (target === 'wheel' && state.players.length === 0) {
+            showToast('Add at least one player to spin the wheel!');
+            target = 'setup';
+          }
+          state.view = target;
+          document.getElementById('setupView').classList.toggle('hidden', target !== 'setup');
+          document.getElementById('wheelView').classList.toggle('hidden', target !== 'wheel');
+          document.getElementById('navSetupBtn').classList.toggle('active', target === 'setup');
+          document.getElementById('navPlayBtn').classList.toggle('active', target === 'wheel');
+
+          if (target === 'wheel') {
+            renderWheelTurnUI();
+            requestAnimationFrame(drawWheel);
+          } else {
+            renderRoster();
+          }
+        }
+
+        function updateSoundIcon() {
+          document.getElementById('soundIcon').textContent = state.muted ? '🔇' : '🔊';
+        }
+
+        /* =========================================================================
+           19. EVENT WIRING & BOOTSTRAP
+           ========================================================================= */
+        function bindEvents() {
+          // Top nav
+          document.getElementById('brandBtn').addEventListener('click', function () {
+            switchMainView('setup');
+          });
+          document.getElementById('navSetupBtn').addEventListener('click', function () {
+            switchMainView('setup');
+          });
+          document.getElementById('navPlayBtn').addEventListener('click', function () {
+            switchMainView('wheel');
+          });
+          document.getElementById('navDogsBtn').addEventListener('click', openDogsModal);
+          document.getElementById('navDeckBtn').addEventListener('click', function () {
+            openDeckModal('add');
+          });
+          document.getElementById('soundToggleBtn').addEventListener('click', function () {
+            state.muted = !state.muted;
+            saveState();
+            updateSoundIcon();
+            if (!state.muted) Sound.playTick(0.7);
+          });
+
+          // Two-tap Reset Lore Stars
+          (function () {
+            const btn = document.getElementById('resetStarsBtn');
+            let armed = false;
+            let timer = null;
+            btn.addEventListener('click', function () {
+              if (!armed) {
+                armed = true;
+                btn.textContent = 'Tap to Confirm';
+                btn.classList.remove('btn-surface');
+                btn.classList.add('btn-pop');
+                clearTimeout(timer);
+                timer = setTimeout(function () {
+                  armed = false;
+                  btn.textContent = 'Reset Stars';
+                  btn.classList.remove('btn-pop');
+                  btn.classList.add('btn-surface');
+                }, 3000);
+              } else {
+                clearTimeout(timer);
+                armed = false;
+                btn.textContent = 'Reset Stars';
+                btn.classList.remove('btn-pop');
+                btn.classList.add('btn-surface');
+                state.loreStars = 0;
+                saveState();
+                renderLoreMeter();
+                showToast('Family Lore Stars reset to 0 — roster, dogs & deck kept!');
+              }
+            });
+          })();
+
+          // Roster add
+          document.getElementById('addPlayerForm').addEventListener('submit', function (e) {
+            e.preventDefault();
+            const input = document.getElementById('playerNameInput');
+            const name = input.value.trim();
+            if (!name) return;
+            if (
+              state.players.some(function (p) {
+                return p.name.toLowerCase() === name.toLowerCase();
+              })
+            ) {
+              showToast(name + ' is already on the roster!');
+              return;
+            }
+            state.players.push({ id: makeId(), name: name });
+            input.value = '';
+            saveState();
+            renderRoster();
+            renderWheelTurnUI();
+            Sound.playTick(0.8);
+          });
+
+          // Kids Safe toggle
+          document.getElementById('kidsSafeToggle').addEventListener('click', function () {
+            state.kidsSafe = !state.kidsSafe;
+            saveState();
+            updateDeckStatsUI();
+            showToast(state.kidsSafe ? 'Family / Kids Safe ON (ADULT cards hidden)' : 'All cards enabled');
+          });
+
+          document.getElementById('startPlayingBtn').addEventListener('click', function () {
+            Sound.unlock();
+            switchMainView('wheel');
+          });
+          document.getElementById('openDeckFromSetupBtn').addEventListener('click', function () {
+            openDeckModal('add');
+          });
+          document.getElementById('openDeckFromWheelBtn').addEventListener('click', function () {
+            openDeckModal('add');
+          });
+          document.getElementById('openDogsFromSetupBtn').addEventListener('click', openDogsModal);
+          document.getElementById('openDogsFromWheelBtn').addEventListener('click', openDogsModal);
+          document.getElementById('editRosterFromWheelBtn').addEventListener('click', function () {
+            switchMainView('setup');
+          });
+
+          // Wheel controls
+          document.getElementById('spinBtn').addEventListener('click', spinWheel);
+          wheelCanvas.addEventListener('click', spinWheel);
+          document.getElementById('skipTurnBtn').addEventListener('click', function () {
+            if (wheelSpinning || state.players.length === 0) return;
+            state.currentTurnIndex = (state.currentTurnIndex + 1) % state.players.length;
+            saveState();
+            renderWheelTurnUI();
+          });
+
+          // Splash overlay controls
+          document.getElementById('splashStartBtn').addEventListener('click', function () {
+            if (pendingDog) launchDogRound(pendingDog);
+          });
+          document.getElementById('splashTiltBtn').addEventListener('click', async function () {
+            const ok = await TiltManager.enable();
+            if (ok) document.getElementById('splashTiltBtn').textContent = 'Tilt Controls Ready!';
+          });
+
+          // Sketch controls
+          document.querySelectorAll('.ink-btn').forEach(function (btn) {
+            btn.addEventListener('click', function () {
+              sketch.color = btn.dataset.color;
+              document.querySelectorAll('.ink-btn').forEach(function (b) {
+                b.classList.toggle('selected', b === btn);
+              });
+            });
+          });
+          document.getElementById('sketchUndoBtn').addEventListener('click', function () {
+            if (sketch.strokes.length > 0) {
+              sketch.strokes.pop();
+              redrawSketch();
+            }
+          });
+          document.getElementById('sketchClearBtn').addEventListener('click', function () {
+            sketch.strokes = [];
+            redrawSketch();
+          });
+          document.getElementById('sketchGotBtn').addEventListener('click', function () {
+            if (sketch.timeLeft <= 0) return;
+            sketch.stars++;
+            Sound.playChime();
+            sketch.history.push({ text: sketch.currentText, got: true });
+            document.getElementById('sketchRoundStars').textContent = '+' + sketch.stars + ' ★';
+            loadNextSketchCard();
+          });
+          document.getElementById('sketchSkipBtn').addEventListener('click', function () {
+            if (sketch.timeLeft <= 0) return;
+            Sound.playPass();
+            sketch.history.push({ text: sketch.currentText, got: false });
+            loadNextSketchCard();
+          });
+          document.getElementById('sketchEndBtn').addEventListener('click', endSketchRound);
+
+          // Unified Card Play controls (Forehead, Taboo, Mime, Sound)
+          document.getElementById('cardPassBtn').addEventListener('click', function () {
+            handleCardPlayAction(false);
+          });
+          document.getElementById('cardGotBtn').addEventListener('click', function () {
+            handleCardPlayAction(true);
+          });
+          document.getElementById('cardEndBtn').addEventListener('click', endCardPlayRound);
+          document.getElementById('cardSensorBtn').addEventListener('click', function () {
+            if (TiltManager.isActive()) {
+              TiltManager.disable();
+              showToast('Tilt controls turned off');
+            } else {
+              TiltManager.enable();
+            }
+          });
+
+          // Muggsy Family Sync controls (Strictly manual start!)
+          document.getElementById('syncStartCountdownBtn').addEventListener('click', triggerSyncCountdown);
+          document.getElementById('syncReplayBtn').addEventListener('click', triggerSyncCountdown);
+          document.getElementById('syncSkipPreBtn').addEventListener('click', loadSyncCard);
+          document.getElementById('syncAgreedBtn').addEventListener('click', function () {
+            syncRound.stars++;
+            Sound.playChime();
+            syncRound.history.push({ text: syncRound.currentText, got: true });
+            document.getElementById('syncRoundStars').textContent = '+' + syncRound.stars + ' ★';
+            showToast('+1 Lore Star! Tap Next Card or Finish Turn.');
+            loadSyncCard();
+          });
+          document.getElementById('syncNextCardBtn').addEventListener('click', function () {
+            syncRound.history.push({ text: syncRound.currentText, got: false });
+            loadSyncCard();
+          });
+          document.getElementById('syncDoneBtn').addEventListener('click', finishSyncRound);
+
+          // Summary controls
+          document.getElementById('summaryNextBtn').addEventListener('click', advanceTurnAndReturn);
+          document.getElementById('summaryDeckBtn').addEventListener('click', function () {
+            openDeckModal('add');
+          });
+
+          // Customize Dogs Modal
+          document.getElementById('closeDogsModalBtn').addEventListener('click', closeDogsModal);
+          document.getElementById('doneDogsModalBtn').addEventListener('click', closeDogsModal);
+          document.getElementById('dogsModal').addEventListener('click', function (e) {
+            if (e.target === this) closeDogsModal();
+          });
+          document.getElementById('resetAllDogsBtn').addEventListener('click', function () {
+            state.dogCustom = {};
+            Object.keys(dogPhotoImages).forEach(function (k) {
+              delete dogPhotoImages[k];
+            });
+            saveState();
+            renderCustomDogsGrid();
+            renderDogGuideGrid();
+            drawWheel();
+            showToast('All 6 dogs reset to cartoon illustrations');
+          });
+
+          // Deck & Lore Modal
+          document.getElementById('closeDeckModalBtn').addEventListener('click', closeDeckModal);
+          document.getElementById('doneDeckModalBtn').addEventListener('click', closeDeckModal);
+          document.getElementById('deckModal').addEventListener('click', function (e) {
+            if (e.target === this) closeDeckModal();
+          });
+          document.querySelectorAll('.tab-btn').forEach(function (btn) {
+            btn.addEventListener('click', function () {
+              switchDeckTab(btn.dataset.tab);
+            });
+          });
+
+          document.getElementById('singleCardForm').addEventListener('submit', function (e) {
+            e.preventDefault();
+            const input = document.getElementById('singleCardInput');
+            const val = input.value.trim();
+            if (!val) return;
+            const res = mergeLinesIntoDeck(val, false);
+            showToast(formatMergeToast(res));
+            if (res.added > 0) input.value = '';
+          });
+
+          document.getElementById('bulkMergeBtn').addEventListener('click', function () {
+            const ta = document.getElementById('bulkMergeTextarea');
+            const res = mergeLinesIntoDeck(ta.value, false);
+            showToast(formatMergeToast(res));
+            if (res.added > 0) ta.value = '';
+          });
+          document.getElementById('clearBulkBtn').addEventListener('click', function () {
+            document.getElementById('bulkMergeTextarea').value = '';
+          });
+
+          document.getElementById('copyPlainTextBtn').addEventListener('click', async function () {
+            const text = state.deck.map(serializeCard).join('\n');
+            const ok = await copyTextSafe(text);
+            showToast(ok ? 'Copied ' + state.deck.length + ' cards as plain text!' : 'Copy from the preview box below.');
+          });
+
+          document.getElementById('magicScopeCustomBtn').addEventListener('click', function () {
+            state.magicScope = 'custom';
+            renderExportPreview();
+          });
+          document.getElementById('magicScopeAllBtn').addEventListener('click', function () {
+            state.magicScope = 'all';
+            renderExportPreview();
+          });
+
+          document.getElementById('copyMagicLinkBtn').addEventListener('click', async function () {
+            const info = getMagicLinkCards();
+            const encoded = encodeUtf8Base64(info.cards.map(serializeCard).join('\n'));
+            const base =
+              window.location.origin && window.location.origin !== 'null'
+                ? window.location.origin + window.location.pathname
+                : window.location.href.split('#')[0];
+            const ok = await copyTextSafe(base + '#add=' + encoded);
+            showToast(ok ? 'Copied Magic Add-Link (' + info.cards.length + ' cards)!' : 'Could not copy link.');
+          });
+
+          document.getElementById('browseFilterBar').addEventListener('click', function (e) {
+            const btn = e.target.closest('.filter-btn');
+            if (!btn) return;
+            state.browseFilter = btn.dataset.filter;
+            document.querySelectorAll('#browseFilterBar .filter-btn').forEach(function (b) {
+              b.classList.toggle('active', b === btn);
+            });
+            renderBrowseList();
+          });
+
+          document.getElementById('restoreStartersBtn').addEventListener('click', function () {
+            const res = mergeLinesIntoDeck(STARTER_LINES.join('\n'), true);
+            renderBrowseList();
+            showToast(res.added > 0 ? 'Restored ' + res.added + ' starter cards' : 'All starter cards already present');
+          });
+
+          // Incoming Magic Add-Link modal
+          document.getElementById('incomingCancelBtn').addEventListener('click', function () {
+            pendingIncomingText = null;
+            document.getElementById('incomingLinkModal').classList.add('hidden');
+            clearUrlHash();
+          });
+          document.getElementById('incomingMergeBtn').addEventListener('click', function () {
+            if (pendingIncomingText) {
+              const res = mergeLinesIntoDeck(pendingIncomingText, false);
+              showToast(formatMergeToast(res));
+            }
+            pendingIncomingText = null;
+            document.getElementById('incomingLinkModal').classList.add('hidden');
+            clearUrlHash();
+          });
+
+          window.addEventListener('resize', function () {
+            if (state.view === 'wheel') drawWheel();
+            if (!document.getElementById('sketchScreen').classList.contains('hidden')) resizeSketchCanvas();
+          });
+          window.addEventListener('hashchange', checkIncomingHashLink);
+        }
+
+        // Bootstrap
+        loadState();
+        bindEvents();
+        updateSoundIcon();
+        renderLoreMeter();
+        updateDeckStatsUI();
+        renderRoster();
+        renderDogGuideGrid();
+        renderWheelTurnUI();
+        preloadDogPhotos(function () {
+          renderDogGuideGrid();
+          drawWheel();
+        });
+        checkIncomingHashLink();
+      })();
+    </script>
+  </body>
+</html>
