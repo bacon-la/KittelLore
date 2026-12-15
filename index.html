@@ -15,7 +15,7 @@
     />
     <meta property="og:type" content="website" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="theme-color" content="#EFECE6" />
+    <meta name="theme-color" content="#EDF1F4" />
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="default" />
@@ -32,40 +32,40 @@
     />
     <style>
       :root {
-        --bg: #efece6;
-        --surface: #faf7f2;
+        --bg: #edf1f4;
+        --surface: #fafbfd;
         --surface-white: #ffffff;
-        --border: #d6cfc4;
-        --border-strong: #b4aa9c;
-        --ink: #232220;
-        --ink-muted: #5d5852;
-        --accent: #4b708a;
-        --accent-dark: #38576d;
-        --accent-soft: #e7eff4;
-        --cool-grey: #77716a;
-        --pop: #c24133;
-        --pop-dark: #9c3226;
-        --pop-soft: #f9e8e6;
-        --avocado: #688438;
-        --avocado-dark: #536a2b;
-        --avocado-soft: #edf2e4;
-        --orange: #d9621f;
-        --orange-dark: #b84f14;
-        --orange-soft: #fbece3;
-        --lavender: #8a7ca8;
-        --lavender-dark: #736591;
-        --lavender-soft: #efebf5;
-        --ochre: #c98a2c;
-        --ochre-dark: #9c681c;
+        --border: #cbd5df;
+        --border-strong: #9eb0c2;
+        --ink: #1e262e;
+        --ink-muted: #526170;
+        --accent: #3b6e8c;
+        --accent-dark: #2d566e;
+        --accent-soft: #e4eef4;
+        --cool-grey: #6b7b8c;
+        --pop: #bd4337;
+        --pop-dark: #99342a;
+        --pop-soft: #f9e7e5;
+        --avocado: #5b823a;
+        --avocado-dark: #47662d;
+        --avocado-soft: #eaf1e3;
+        --orange: #d46524;
+        --orange-dark: #b35118;
+        --orange-soft: #fbece2;
+        --lavender: #8578a6;
+        --lavender-dark: #6c608c;
+        --lavender-soft: #eeebf5;
+        --ochre: #c78d2e;
+        --ochre-dark: #9c6c1e;
         --ochre-soft: #fbf2e1;
-        --ok: #d9621f;
-        --ok-dark: #b84f14;
+        --ok: #d46524;
+        --ok-dark: #b35118;
 
         --radius-sm: 8px;
         --radius-md: 12px;
         --radius-lg: 16px;
-        --shadow-card: 0 2px 0 #d6cfc4;
-        --shadow-btn: 0 3px 0 #232220;
+        --shadow-card: 0 2px 0 #cbd5df;
+        --shadow-btn: 0 3px 0 #1e262e;
 
         --font-mono: 'Space Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
         --font-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
@@ -125,7 +125,7 @@
       button:focus-visible,
       input:focus-visible,
       textarea:focus-visible {
-        outline: 3px solid var(--orange);
+        outline: 3px solid var(--accent);
         outline-offset: 2px;
       }
 
@@ -194,11 +194,11 @@
         gap: 5px;
         height: 36px;
         padding: 0 9px;
-        background: var(--ink);
-        color: #faf7f2;
-        border: 2px solid var(--orange);
+        background: var(--accent);
+        color: #ffffff;
+        border: 2px solid var(--ink);
         border-radius: var(--radius-sm);
-        box-shadow: 0 2px 0 var(--orange);
+        box-shadow: 0 2px 0 var(--accent-dark);
         font-family: var(--font-mono);
         font-size: 0.96rem;
         font-weight: 700;
@@ -210,7 +210,7 @@
         width: 7px;
         height: 7px;
         background: var(--orange);
-        border: 1.5px solid #faf7f2;
+        border: 1.5px solid #ffffff;
         border-radius: 2px;
         flex-shrink: 0;
       }
@@ -380,12 +380,13 @@
       .star-badge {
         font-family: var(--font-mono);
         font-weight: 700;
-        font-size: 1rem;
-        background: var(--orange);
+        font-size: 1.04rem;
+        background: linear-gradient(135deg, var(--orange) 0%, var(--pop) 100%);
         color: #ffffff;
-        padding: 5px 12px;
+        padding: 6px 13px;
         border-radius: var(--radius-sm);
         border: 2px solid var(--ink);
+        box-shadow: 0 2px 0 var(--pop-dark);
         white-space: nowrap;
       }
 
@@ -414,7 +415,7 @@
 
       .lore-fill {
         height: 100%;
-        background: var(--orange);
+        background: linear-gradient(90deg, var(--orange) 0%, var(--pop) 100%);
         transition: width 0.35s cubic-bezier(0.16, 1, 0.3, 1);
       }
 
@@ -430,7 +431,7 @@
       }
 
       .lore-milestones .reached {
-        background: var(--orange);
+        background: var(--pop);
         color: #ffffff;
         padding: 2px 7px;
         border-radius: 6px;
@@ -887,6 +888,19 @@
         max-width: 420px;
         min-height: 58px;
         font-size: 1.15rem;
+        background: var(--orange);
+        color: #ffffff;
+        border: 2.5px solid var(--pop);
+        box-shadow: 0 3px 0 var(--pop);
+      }
+
+      .spin-btn-big:hover:not(:disabled) {
+        background: var(--orange-dark);
+      }
+
+      .spin-btn-big:active:not(:disabled) {
+        transform: translateY(2px);
+        box-shadow: 0 1px 0 var(--pop);
       }
 
       /* Cooperative Turn Queue Panel */
@@ -1605,11 +1619,11 @@
       }
 
       .card-flash.flash-star {
-        background: rgba(217, 98, 31, 0.94);
+        background: rgba(212, 101, 36, 0.94);
       }
 
       .card-flash.flash-pass {
-        background: rgba(119, 113, 106, 0.92);
+        background: rgba(82, 97, 112, 0.92);
       }
 
       @keyframes flashFade {
@@ -2339,13 +2353,13 @@
         position: relative;
         background-color: var(--surface);
         background-image:
-          linear-gradient(to bottom, transparent 36px, rgba(217, 98, 31, 0.24) 36px, rgba(217, 98, 31, 0.24) 37.5px, transparent 37.5px),
+          linear-gradient(to bottom, transparent 36px, rgba(59, 110, 140, 0.22) 36px, rgba(59, 110, 140, 0.22) 37.5px, transparent 37.5px),
           repeating-linear-gradient(
             to bottom,
             transparent 0px,
             transparent 25px,
-            rgba(120, 108, 92, 0.12) 25px,
-            rgba(120, 108, 92, 0.12) 26px
+            rgba(59, 110, 140, 0.09) 25px,
+            rgba(59, 110, 140, 0.09) 26px
           );
         background-position: 0 0, 0 38px;
         border: 2px solid var(--border);
@@ -2356,20 +2370,20 @@
         flex-direction: column;
         justify-content: space-between;
         gap: 12px;
-        box-shadow: 0 3px 0 rgba(35, 34, 32, 0.1);
+        box-shadow: 0 3px 0 rgba(30, 38, 46, 0.1);
         cursor: pointer;
         transition: transform 0.14s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.14s ease, box-shadow 0.14s ease;
       }
 
       .index-card:hover {
-        border-color: var(--orange);
+        border-color: var(--accent);
         transform: translateY(-2px);
-        box-shadow: 0 5px 0 rgba(35, 34, 32, 0.14);
+        box-shadow: 0 5px 0 rgba(30, 38, 46, 0.14);
       }
 
       .index-card:active {
         transform: translateY(1px);
-        box-shadow: 0 1px 0 rgba(35, 34, 32, 0.12);
+        box-shadow: 0 1px 0 rgba(30, 38, 46, 0.12);
       }
 
       .index-card.card-slip-in {
@@ -2529,7 +2543,7 @@
         gap: 10px;
         padding: 12px 16px;
         background: var(--surface);
-        border-bottom: 2px solid rgba(217, 98, 31, 0.34);
+        border-bottom: 2px solid rgba(59, 110, 140, 0.3);
       }
 
       .composer-body {
@@ -2583,8 +2597,8 @@
           to bottom,
           transparent 0px,
           transparent 27px,
-          rgba(120, 108, 92, 0.15) 27px,
-          rgba(120, 108, 92, 0.15) 28px
+          rgba(59, 110, 140, 0.12) 27px,
+          rgba(59, 110, 140, 0.12) 28px
         );
         font-family: var(--font-sans);
         font-size: 1.12rem;
@@ -2595,7 +2609,7 @@
       }
 
       .composer-textarea:focus {
-        border-color: var(--orange);
+        border-color: var(--accent);
         outline: none;
       }
 
@@ -2895,7 +2909,7 @@
             </div>
             <div class="meta-line tabular" id="cardsActiveCountLine">0 cards shuffled into play</div>
           </div>
-          <button type="button" class="btn btn-avocado cards-play-cta" id="cardsToPlayBtn">
+          <button type="button" class="btn btn-accent cards-play-cta" id="cardsToPlayBtn">
             Spin the Wheel &rarr;
           </button>
         </div>
@@ -3032,7 +3046,7 @@
             </p>
 
             <div style="margin-top: 16px; display: flex; flex-wrap: wrap; gap: 10px">
-              <button type="button" class="btn btn-avocado" id="startPlayingBtn" style="flex: 1">
+              <button type="button" class="btn btn-accent" id="startPlayingBtn" style="flex: 1">
                 Go to Spinner Wheel
               </button>
             </div>
@@ -3164,7 +3178,7 @@
             <button type="button" class="seg-btn active" id="splashPaperOffBtn">On Screen</button>
             <button type="button" class="seg-btn" id="splashPaperOnBtn">Real Paper</button>
           </div>
-          <button type="button" class="btn btn-pop btn-block" id="splashStartBtn">
+          <button type="button" class="btn btn-accent btn-block" id="splashStartBtn">
             Start Round
           </button>
         </div>
@@ -3232,10 +3246,10 @@
       <!-- On-Screen Ink Toolbar -->
       <div class="sketch-toolbar" id="sketchCanvasToolbar">
         <div class="ink-swatches" role="radiogroup" aria-label="Ink color">
-          <button type="button" class="ink-btn selected" data-color="#232220" style="background: #232220" aria-label="Charcoal ink"></button>
-          <button type="button" class="ink-btn" data-color="#D9621F" style="background: #d9621f" aria-label="Burnt orange ink"></button>
-          <button type="button" class="ink-btn" data-color="#688438" style="background: #688438" aria-label="Avocado green ink"></button>
-          <button type="button" class="ink-btn" data-color="#4B708A" style="background: #4b708a" aria-label="Teal-slate ink"></button>
+          <button type="button" class="ink-btn selected" data-color="#1E262E" style="background: #1e262e" aria-label="Charcoal ink"></button>
+          <button type="button" class="ink-btn" data-color="#D46524" style="background: #d46524" aria-label="Burnt orange ink"></button>
+          <button type="button" class="ink-btn" data-color="#5B823A" style="background: #5b823a" aria-label="Avocado green ink"></button>
+          <button type="button" class="ink-btn" data-color="#3B6E8C" style="background: #3b6e8c" aria-label="Cerulean blue ink"></button>
         </div>
         <div style="display: flex; gap: 6px">
           <button type="button" class="btn btn-surface btn-sm" id="sketchUndoBtn">Undo</button>
@@ -3335,7 +3349,7 @@
 
           <!-- Step 1: Ready to count down -->
           <div id="syncPreCountdown" style="width: 100%; margin-top: 8px; display: flex; flex-direction: column; align-items: center; gap: 8px">
-            <button type="button" class="btn btn-pop btn-block" id="syncStartCountdownBtn" style="min-height: 58px; font-size: 1rem">
+            <button type="button" class="btn btn-accent btn-block" id="syncStartCountdownBtn" style="min-height: 58px; font-size: 1rem">
               Start 3-2-1 POINT / VOTE
             </button>
             <button type="button" class="swap-link-btn" id="syncSwapBtn">↻ Swap Card</button>
@@ -3375,7 +3389,7 @@
           <button type="button" class="btn btn-surface" id="summaryDeckBtn" style="flex: 1">
             Write a Card
           </button>
-          <button type="button" class="btn btn-pop" id="summaryNextBtn" style="flex: 1.4">
+          <button type="button" class="btn btn-accent" id="summaryNextBtn" style="flex: 1.4">
             Next Turn
           </button>
         </div>
@@ -3455,7 +3469,7 @@
           </label>
 
           <div class="composer-actions">
-            <button type="submit" class="btn btn-ok btn-block" id="slipCardSubmitBtn" style="min-height: 52px; font-size: 0.94rem">
+            <button type="submit" class="btn btn-accent btn-block" id="slipCardSubmitBtn" style="min-height: 52px; font-size: 0.94rem">
               Slip Card Into Box
             </button>
             <button type="button" class="btn-danger-outline hidden" id="removeCardBtn">
@@ -3483,7 +3497,7 @@
         </div>
         <div class="modal-footer">
           <button type="button" class="btn btn-surface" id="incomingCancelBtn">Cancel</button>
-          <button type="button" class="btn btn-pop" id="incomingMergeBtn">Add to Existing Deck</button>
+          <button type="button" class="btn btn-accent" id="incomingMergeBtn">Add to Existing Deck</button>
         </div>
       </div>
     </div>
@@ -3543,9 +3557,9 @@
             mode: 'VOTE',
             modeTitle: 'FAMILY VERDICT',
             wedgeLabel: 'VERDICT',
-            wedgeColor: '#8A7CA8',
-            tintColor: '#EFEBF5',
-            textColor: '#736591',
+            wedgeColor: '#8578A6',
+            tintColor: '#EEEBF5',
+            textColor: '#6C608C',
             shortDesc: 'Read aloud and point on 3-2-1',
             rules: 'Read aloud and point on 3-2-1.'
           },
@@ -3555,9 +3569,9 @@
             mode: 'SKETCH',
             modeTitle: 'SPEED-SKETCH',
             wedgeLabel: 'SKETCH',
-            wedgeColor: '#D9621F',
-            tintColor: '#FBECE3',
-            textColor: '#B84F14',
+            wedgeColor: '#D46524',
+            tintColor: '#FBECE2',
+            textColor: '#B35118',
             shortDesc: 'Draw it without words or letters',
             rules: 'Draw the prompt on screen or real paper without words or letters while the family guesses.'
           },
@@ -3567,9 +3581,9 @@
             mode: 'FOREHEAD',
             modeTitle: 'FOREHEAD FRENZY',
             wedgeLabel: 'FOREHEAD',
-            wedgeColor: '#688438',
-            tintColor: '#EDF2E4',
-            textColor: '#536A2B',
+            wedgeColor: '#5B823A',
+            tintColor: '#EAF1E3',
+            textColor: '#47662D',
             shortDesc: 'Hold on forehead while the room acts it out',
             rules: 'Hold the phone to your forehead while the whole room acts it out for you to guess.'
           },
@@ -3579,9 +3593,9 @@
             mode: 'TABOO',
             modeTitle: 'WATCH YOUR MOUTH',
             wedgeLabel: 'TABOO',
-            wedgeColor: '#C24133',
-            tintColor: '#F9E8E6',
-            textColor: '#9C3226',
+            wedgeColor: '#BD4337',
+            tintColor: '#F9E7E5',
+            textColor: '#99342A',
             shortDesc: 'Describe without saying the red words',
             rules: 'Describe the prompt so the family guesses it without saying any of the red forbidden words.'
           },
@@ -3591,9 +3605,9 @@
             mode: 'MIME',
             modeTitle: 'SOLO MIME',
             wedgeLabel: 'MIME',
-            wedgeColor: '#4B708A',
-            tintColor: '#E7EFF4',
-            textColor: '#38576D',
+            wedgeColor: '#3B6E8C',
+            tintColor: '#E4EEF4',
+            textColor: '#2D566E',
             shortDesc: 'Act it out silently',
             rules: 'Act out the prompt silently all by yourself — no words and no sound effects.'
           },
@@ -3603,9 +3617,9 @@
             mode: 'SOUND',
             modeTitle: 'SOUND EFFECTS ONLY',
             wedgeLabel: 'SOUND',
-            wedgeColor: '#C98A2C',
+            wedgeColor: '#C78D2E',
             tintColor: '#FBF2E1',
-            textColor: '#9C681C',
+            textColor: '#9C6C1E',
             shortDesc: 'Clue using sound effects only',
             rules: 'Give clues using only sound effects, voices, and noises — no real words and no hand gestures.'
           }
@@ -4404,7 +4418,7 @@
         /* =========================================================================
            5. SIX DISTINCT CARTOON DOG CANVAS ARTISTS (+ PHOTO OVERRIDE)
            ========================================================================= */
-        const INK = '#232220';
+        const INK = '#1E262E';
 
         // 1) MAJERLE: Sleek black dog with large upright pointed ears & expressive brown eyes
         function drawMajerle(ctx, cx, cy, r) {
@@ -5119,7 +5133,7 @@
           const w = canvasEl.width;
           const h = canvasEl.height;
           ctx.clearRect(0, 0, w, h);
-          ctx.fillStyle = bgHex || '#EFECE6';
+          ctx.fillStyle = bgHex || '#EDF1F4';
           ctx.fillRect(0, 0, w, h);
           const hasPhoto = Boolean(dogPhotoImages[dogKey]);
           if (hasPhoto) {
@@ -5508,13 +5522,13 @@
           // Subtle tabletop base shadow
           ctx.beginPath();
           ctx.arc(cx, cy + 5, radius + 10, 0, Math.PI * 2);
-          ctx.fillStyle = '#d6cfc4';
+          ctx.fillStyle = '#cbd5df';
           ctx.fill();
 
           // Crisp rim
           ctx.beginPath();
           ctx.arc(cx, cy, radius + 10, 0, Math.PI * 2);
-          ctx.fillStyle = '#faf7f2';
+          ctx.fillStyle = '#fafbfd';
           ctx.fill();
           ctx.lineWidth = 3;
           ctx.strokeStyle = INK;
@@ -5548,7 +5562,7 @@
             // Medallion backing so both cartoon heads and photos read crisply
             ctx.beginPath();
             ctx.arc(0, dogY, dogR + 4, 0, Math.PI * 2);
-            ctx.fillStyle = '#faf7f2';
+            ctx.fillStyle = '#fafbfd';
             ctx.fill();
             ctx.lineWidth = 2;
             ctx.strokeStyle = INK;
@@ -5580,7 +5594,7 @@
             const py = Math.sin(a) * (radius + 3);
             ctx.beginPath();
             ctx.arc(px, py, 4.2, 0, Math.PI * 2);
-            ctx.fillStyle = '#faf7f2';
+            ctx.fillStyle = '#fafbfd';
             ctx.fill();
             ctx.lineWidth = 2;
             ctx.strokeStyle = INK;
@@ -5592,7 +5606,7 @@
           // Center Hub
           ctx.beginPath();
           ctx.arc(cx, cy, radius * 0.14, 0, Math.PI * 2);
-          ctx.fillStyle = '#faf7f2';
+          ctx.fillStyle = '#fafbfd';
           ctx.fill();
           ctx.lineWidth = 3;
           ctx.strokeStyle = INK;
@@ -5600,7 +5614,7 @@
 
           ctx.beginPath();
           ctx.arc(cx, cy, radius * 0.06, 0, Math.PI * 2);
-          ctx.fillStyle = '#d9621f';
+          ctx.fillStyle = '#d46524';
           ctx.fill();
           ctx.lineWidth = 2;
           ctx.stroke();
@@ -5614,7 +5628,7 @@
           ctx.lineTo(13, -4);
           ctx.lineTo(0, 30);
           ctx.closePath();
-          ctx.fillStyle = '#d9621f';
+          ctx.fillStyle = '#bd4337';
           ctx.fill();
           ctx.lineWidth = 2.5;
           ctx.strokeStyle = INK;
@@ -5622,7 +5636,7 @@
 
           ctx.beginPath();
           ctx.arc(0, 0, 5.5, 0, Math.PI * 2);
-          ctx.fillStyle = '#faf7f2';
+          ctx.fillStyle = '#fafbfd';
           ctx.fill();
           ctx.lineWidth = 2;
           ctx.stroke();
@@ -5774,7 +5788,7 @@
         const sketch = {
           dog: null,
           currentText: '',
-          color: '#232220',
+          color: '#1E262E',
           strokes: [],
           activeStroke: null,
           isDrawing: false,
@@ -6394,7 +6408,7 @@
         /* =========================================================================
            17. TABLETOP CARD BOXES, INDEX CARD STACK & BLANK CARD COMPOSER
            ========================================================================= */
-        const BOX_BAND_PALETTE = ['#D9621F', '#8A7CA8', '#C98A2C', '#4B708A', '#688438'];
+        const BOX_BAND_PALETTE = ['#5B823A', '#3B6E8C', '#8578A6', '#C78D2E', '#D46524'];
 
         function getBoxCardCount(boxKind, specKey) {
           const allCards = getMasterCards().concat(state.scratchpadCards);
@@ -6472,7 +6486,7 @@
               title: 'All Family Lore',
               count: getBoxCardCount('allFamily'),
               active: Boolean(state.activePills.allFamily),
-              bandColor: '#688438',
+              bandColor: '#3B6E8C',
               onToggle: function () {
                 state.activePills.allFamily = !state.activePills.allFamily;
                 saveState();
@@ -6514,7 +6528,7 @@
                 title: 'Written Cards',
                 count: getBoxCardCount('scratchpad'),
                 active: spOn,
-                bandColor: '#D9621F',
+                bandColor: '#5B823A',
                 onToggle: function () {
                   state.activePills.scratchpad = !spOn;
                   saveState();
@@ -6532,7 +6546,7 @@
           const allKey = [...ALL_ACTION_MODES].sort().join(',');
           const curKey = [...card.modes].sort().join(',');
           if (curKey === allKey) {
-            return { label: 'ANY DOG', color: '#536A2B', isDogStamp: false };
+            return { label: 'ANY DOG', color: '#3B6E8C', isDogStamp: false };
           }
           if (card.modes.length === 1) {
             const dog = DOG_DEFS.find(function (d) {
@@ -6551,7 +6565,7 @@
               };
             }
           }
-          return { label: card.modes.join(' / '), color: '#5D5852', isDogStamp: false };
+          return { label: card.modes.join(' / '), color: '#526170', isDogStamp: false };
         }
 
         function formatIndexCardFoot(card) {
