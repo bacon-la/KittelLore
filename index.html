@@ -1906,89 +1906,730 @@
         }
       }
 
-      /* Dynamic Deck Pills Bar */
-      .deck-pills-panel {
-        background: var(--surface);
-        border: 2px solid var(--border);
-        border-radius: var(--radius-lg);
-        box-shadow: var(--shadow-card);
-        padding: 12px 16px;
-        margin-bottom: 18px;
-        display: flex;
-        flex-direction: column;
-        gap: 10px;
-      }
-
-      .deck-pills-head {
+      /* =========================================================================
+         TABLETOP CARDS LANDING VIEW (PHYSICAL CARD BOXES & INDEX CARD STACK)
+         ========================================================================= */
+      .cards-table-header {
         display: flex;
         flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        margin-bottom: 16px;
+      }
+
+      .cards-title-group {
+        display: flex;
+        flex-direction: column;
+        gap: 3px;
+        min-width: 0;
+      }
+
+      .cards-title-line {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+
+      .cards-heading {
+        font-size: clamp(1.2rem, 3.8vw, 1.5rem);
+        letter-spacing: -0.02em;
+      }
+
+      .sync-status-tiny {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        font-family: var(--font-mono);
+        font-size: 0.7rem;
+        font-weight: 700;
+        color: var(--ink-muted);
+        white-space: nowrap;
+      }
+
+      .sync-dot {
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: var(--avocado);
+        flex-shrink: 0;
+      }
+
+      .sync-dot.is-offline {
+        background: var(--cool-grey);
+      }
+
+      .cards-play-cta {
+        min-height: 48px;
+        padding: 10px 18px;
+        font-size: 0.9rem;
+        white-space: nowrap;
+        flex-shrink: 0;
+      }
+
+      @media (max-width: 520px) {
+        .cards-play-cta {
+          width: 100%;
+        }
+      }
+
+      /* Physical Card Boxes */
+      .table-section-label {
+        font-family: var(--font-mono);
+        font-size: 0.78rem;
+        font-weight: 700;
+        color: var(--ink-muted);
+        margin-bottom: 10px;
+        display: flex;
         align-items: center;
         justify-content: space-between;
         gap: 8px;
       }
 
-      .deck-pills-row {
+      .card-boxes-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(154px, 1fr));
+        gap: 18px 14px;
+        margin-bottom: 26px;
+        padding-bottom: 8px;
+      }
+
+      @media (min-width: 720px) {
+        .card-boxes-grid {
+          grid-template-columns: repeat(auto-fill, minmax(186px, 1fr));
+          gap: 20px 18px;
+        }
+      }
+
+      .card-box {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        text-align: left;
+        min-height: 122px;
+        padding: 0;
+        border-radius: 10px;
+        border: 2px solid var(--border-strong);
+        background: #faf8f5;
+        color: var(--ink);
+        overflow: visible;
+        cursor: pointer;
+        opacity: 0.72;
+        transform: translateY(3px);
+        box-shadow: 0 2px 0 rgba(30, 36, 43, 0.16);
+        transition: transform 0.16s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+      }
+
+      .card-box:hover {
+        opacity: 0.94;
+        transform: translateY(0);
+      }
+
+      .card-box.in-play {
+        opacity: 1;
+        border-color: var(--ink);
+        transform: translateY(0);
+        box-shadow:
+          0 3px 0 #faf8f5,
+          0 5px 0 var(--ink),
+          0 8px 0 #faf8f5,
+          0 10px 0 rgba(30, 36, 43, 0.32);
+      }
+
+      .card-box.in-play:active {
+        transform: translateY(2px);
+        box-shadow:
+          0 2px 0 #faf8f5,
+          0 4px 0 var(--ink),
+          0 6px 0 rgba(30, 36, 43, 0.25);
+      }
+
+      .card-box-band {
+        position: relative;
+        height: 22px;
+        border-radius: 8px 8px 0 0;
+        background: var(--accent);
+        border-bottom: 2px solid var(--ink);
+      }
+
+      .card-box-band::after {
+        content: '';
+        position: absolute;
+        left: 50%;
+        bottom: -2px;
+        transform: translateX(-50%);
+        width: 28px;
+        height: 11px;
+        border-radius: 14px 14px 0 0;
+        background: #faf8f5;
+        border: 2px solid var(--ink);
+        border-bottom: none;
+      }
+
+      .card-box:not(.in-play) .card-box-band {
+        border-bottom-color: var(--border-strong);
+      }
+
+      .card-box:not(.in-play) .card-box-band::after {
+        border-color: var(--border-strong);
+      }
+
+      .card-box-inner {
+        flex: 1;
+        padding: 12px 12px 11px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        gap: 12px;
+      }
+
+      .card-box-title {
+        font-family: var(--font-mono);
+        font-size: 0.88rem;
+        font-weight: 700;
+        line-height: 1.25;
+        color: var(--ink);
+        text-wrap: balance;
+        word-break: break-word;
+      }
+
+      .card-box-foot {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 6px;
+        padding-top: 8px;
+        border-top: 1px dashed var(--border-strong);
+      }
+
+      .card-box-count {
+        font-family: var(--font-mono);
+        font-size: 0.7rem;
+        font-weight: 700;
+        color: var(--ink-muted);
+        white-space: nowrap;
+      }
+
+      .card-box-stamp {
+        font-family: var(--font-mono);
+        font-size: 0.66rem;
+        font-weight: 700;
+        padding: 2px 6px;
+        border-radius: 4px;
+        letter-spacing: 0.03em;
+        white-space: nowrap;
+        background: var(--bg);
+        color: var(--ink-muted);
+        border: 1.5px solid var(--border-strong);
+      }
+
+      .card-box.in-play .card-box-stamp {
+        background: var(--avocado);
+        color: #ffffff;
+        border-color: var(--ink);
+      }
+
+      /* Tabletop Action Strip: Write a Card + Kids Safe + Filters */
+      .table-action-strip {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        margin-bottom: 12px;
+      }
+
+      .write-card-pull-btn {
+        position: relative;
+        min-height: 48px;
+        padding: 10px 16px;
+        border-radius: 8px;
+        border: 2px dashed var(--accent);
+        background: #faf8f5;
+        background-image: linear-gradient(to bottom, transparent 7px, rgba(184, 58, 45, 0.28) 7px, rgba(184, 58, 45, 0.28) 8.5px, transparent 8.5px);
+        color: var(--ink);
+        font-family: var(--font-mono);
+        font-size: 0.86rem;
+        font-weight: 700;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        box-shadow: 0 3px 0 rgba(74, 96, 122, 0.24);
+        white-space: nowrap;
+        transition: transform 0.15s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.15s ease, box-shadow 0.15s ease;
+      }
+
+      .write-card-pull-btn:hover {
+        border-color: var(--ink);
+        border-style: solid;
+        transform: translateY(-2px);
+        box-shadow: 0 5px 0 rgba(30, 36, 43, 0.22);
+      }
+
+      .write-card-pull-btn:active {
+        transform: translateY(1px);
+        box-shadow: 0 1px 0 rgba(30, 36, 43, 0.22);
+      }
+
+      .write-card-plus {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 22px;
+        height: 22px;
+        border-radius: 5px;
+        background: var(--orange);
+        color: #ffffff;
+        font-size: 1rem;
+        line-height: 1;
+      }
+
+      .kids-safe-pill-btn {
+        min-height: 44px;
+        padding: 8px 13px;
+        border-radius: 999px;
+        border: 2px solid var(--border-strong);
+        background: var(--surface-white);
+        color: var(--ink-muted);
+        font-family: var(--font-mono);
+        font-size: 0.78rem;
+        font-weight: 700;
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        white-space: nowrap;
+        transition: background-color 0.14s ease, border-color 0.14s ease, color 0.14s ease;
+      }
+
+      .kids-safe-pill-btn.active {
+        background: var(--avocado);
+        border-color: var(--ink);
+        color: #ffffff;
+        box-shadow: 0 2px 0 var(--ink);
+      }
+
+      .table-filter-scroll {
+        display: flex;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        gap: 6px;
+        padding-bottom: 4px;
+        margin-bottom: 14px;
+      }
+
+      .table-filter-scroll .filter-btn {
+        flex-shrink: 0;
+        min-height: 38px;
+        padding: 5px 11px;
+        font-size: 0.76rem;
+      }
+
+      /* Physical Ruled Index Cards Stack */
+      .index-card-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 12px;
+      }
+
+      @media (min-width: 620px) {
+        .index-card-grid {
+          grid-template-columns: repeat(2, 1fr);
+          gap: 14px;
+        }
+      }
+
+      @media (min-width: 980px) {
+        .index-card-grid {
+          grid-template-columns: repeat(3, 1fr);
+        }
+      }
+
+      .index-card {
+        position: relative;
+        background-color: #faf8f5;
+        background-image:
+          linear-gradient(to bottom, transparent 36px, rgba(184, 58, 45, 0.3) 36px, rgba(184, 58, 45, 0.3) 37.5px, transparent 37.5px),
+          repeating-linear-gradient(
+            to bottom,
+            transparent 0px,
+            transparent 25px,
+            rgba(74, 96, 122, 0.1) 25px,
+            rgba(74, 96, 122, 0.1) 26px
+          );
+        background-position: 0 0, 0 38px;
+        border: 2px solid #cfd8e0;
+        border-radius: 8px;
+        padding: 10px 14px 12px;
+        min-height: 136px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        gap: 12px;
+        box-shadow: 0 3px 0 rgba(30, 36, 43, 0.12);
+      }
+
+      .index-card.card-slip-in {
+        animation: cardSlipIn 0.34s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      }
+
+      @keyframes cardSlipIn {
+        0% {
+          opacity: 0;
+          transform: translateY(-18px) scale(0.96);
+        }
+        100% {
+          opacity: 1;
+          transform: translateY(0) scale(1);
+        }
+      }
+
+      .index-card-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        min-height: 22px;
+      }
+
+      .index-card-stamp {
+        font-family: var(--font-mono);
+        font-size: 0.68rem;
+        font-weight: 700;
+        letter-spacing: 0.04em;
+        color: var(--accent-dark);
+        text-transform: uppercase;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      .index-card-del {
+        min-width: 28px;
+        min-height: 28px;
+        border-radius: 6px;
+        border: 1.5px solid transparent;
+        color: var(--ink-muted);
+        font-family: var(--font-mono);
+        font-weight: 700;
+        font-size: 1rem;
+        line-height: 1;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        transition: background-color 0.12s ease, color 0.12s ease, border-color 0.12s ease;
+      }
+
+      .index-card-del:hover {
+        background: var(--pop-soft);
+        border-color: var(--pop);
+        color: var(--pop);
+      }
+
+      .index-card-body {
+        font-family: var(--font-sans);
+        font-size: 1.02rem;
+        font-weight: 600;
+        line-height: 1.44;
+        color: var(--ink);
+        padding-top: 4px;
+        word-break: break-word;
+      }
+
+      .index-card-foot {
+        font-family: var(--font-mono);
+        font-size: 0.7rem;
+        color: var(--ink-muted);
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 5px;
+      }
+
+      .cards-empty-table {
+        background: #faf8f5;
+        border: 2px dashed var(--border-strong);
+        border-radius: var(--radius-md);
+        padding: 28px 18px;
+        text-align: center;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .cards-more-wrap {
+        margin-top: 14px;
+        display: flex;
+        justify-content: center;
+      }
+
+      /* Tactile "Write a Blank Card" Composer Modal */
+      .composer-card {
+        width: min(100%, 560px);
+        max-height: 92vh;
+        background-color: #faf8f5;
+        border: 2px solid var(--ink);
+        border-radius: 12px;
+        box-shadow: 0 18px 46px rgba(30, 36, 43, 0.34), 0 5px 0 #e6e0d6, 0 7px 0 var(--ink);
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+        transition: transform 0.26s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.24s ease;
+      }
+
+      .composer-card.sliding-out {
+        transform: translateY(72px) scale(0.88);
+        opacity: 0;
+      }
+
+      .composer-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        padding: 12px 16px;
+        background: #faf8f5;
+        border-bottom: 2px solid rgba(184, 58, 45, 0.42);
+      }
+
+      .composer-body {
+        padding: 14px 16px 16px;
+        overflow-y: auto;
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+      }
+
+      .composer-prompt-wrap {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+      }
+
+      .composer-prompt-bar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+      }
+
+      .composer-token-btn {
+        font-family: var(--font-mono);
+        font-size: 0.72rem;
+        font-weight: 700;
+        padding: 4px 9px;
+        min-height: 30px;
+        border-radius: 6px;
+        border: 1.5px solid var(--avocado);
+        background: var(--avocado-soft);
+        color: var(--avocado-dark);
+        white-space: nowrap;
+      }
+
+      .composer-token-btn:hover {
+        background: var(--avocado);
+        color: #ffffff;
+      }
+
+      .composer-textarea {
+        width: 100%;
+        min-height: 118px;
+        padding: 6px 10px;
+        border: 2px solid #d5dce2;
+        border-radius: 8px;
+        background-color: #ffffff;
+        background-image: repeating-linear-gradient(
+          to bottom,
+          transparent 0px,
+          transparent 27px,
+          rgba(74, 96, 122, 0.13) 27px,
+          rgba(74, 96, 122, 0.13) 28px
+        );
+        font-family: var(--font-sans);
+        font-size: 1.12rem;
+        font-weight: 600;
+        line-height: 28px;
+        color: var(--ink);
+        resize: vertical;
+      }
+
+      .composer-textarea:focus {
+        border-color: var(--accent);
+        outline: none;
+      }
+
+      .dog-stamp-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(106px, 1fr));
+        gap: 7px;
+      }
+
+      .dog-stamp-btn {
+        min-height: 46px;
+        padding: 6px 8px;
+        border-radius: 8px;
+        border: 2px solid #cfd8e0;
+        background: #ffffff;
+        color: var(--ink);
+        display: flex;
+        align-items: center;
+        gap: 7px;
+        text-align: left;
+        transition: border-color 0.12s ease, background-color 0.12s ease, transform 0.1s ease;
+      }
+
+      .dog-stamp-btn:active {
+        transform: translateY(1px);
+      }
+
+      .dog-stamp-btn.selected {
+        border-color: var(--ink);
+        background: var(--accent-soft);
+        box-shadow: 0 2px 0 var(--ink);
+      }
+
+      .dog-stamp-avatar {
+        width: 28px;
+        height: 28px;
+        border-radius: 50%;
+        border: 1.5px solid var(--ink);
+        flex-shrink: 0;
+        background: var(--surface);
+      }
+
+      .dog-stamp-any {
+        width: 28px;
+        height: 28px;
+        border-radius: 50%;
+        border: 1.5px solid var(--ink);
+        background: var(--accent);
+        color: #ffffff;
+        font-family: var(--font-mono);
+        font-size: 0.72rem;
+        font-weight: 700;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+      }
+
+      .dog-stamp-labels {
+        min-width: 0;
+        display: flex;
+        flex-direction: column;
+        line-height: 1.15;
+      }
+
+      .dog-stamp-name {
+        font-family: var(--font-mono);
+        font-size: 0.72rem;
+        font-weight: 700;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      .dog-stamp-mode {
+        font-family: var(--font-sans);
+        font-size: 0.68rem;
+        color: var(--ink-muted);
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      .box-stamp-grid {
         display: flex;
         flex-wrap: wrap;
         gap: 8px;
       }
 
-      .deck-pill {
-        min-height: 40px;
-        padding: 7px 14px;
-        border-radius: 999px;
-        border: 2px solid var(--border-strong);
-        background: var(--surface-white);
-        color: var(--ink);
-        font-family: var(--font-mono);
-        font-size: 0.8rem;
-        font-weight: 700;
-        white-space: nowrap;
+      .box-stamp-option {
         display: inline-flex;
         align-items: center;
-        gap: 6px;
-        transition: background-color 0.14s ease, color 0.14s ease, border-color 0.14s ease, transform 0.1s ease;
-      }
-
-      .deck-pill:active {
-        transform: translateY(1px);
-      }
-
-      .deck-pill.active {
-        background: var(--accent);
-        color: #ffffff;
-        border-color: var(--ink);
-        box-shadow: 0 2px 0 var(--ink);
-      }
-
-      .deck-pill.scratchpad-pill.active {
-        background: var(--pop);
-        color: #ffffff;
-        border-color: var(--ink);
-      }
-
-      .offline-badge {
+        gap: 7px;
+        min-height: 38px;
+        padding: 6px 11px;
+        border-radius: 8px;
+        border: 2px solid #cfd8e0;
+        background: #ffffff;
         font-family: var(--font-mono);
-        font-size: 0.72rem;
+        font-size: 0.76rem;
         font-weight: 700;
-        padding: 3px 8px;
-        border-radius: 6px;
-        background: var(--pop-soft);
-        color: var(--pop);
-        border: 1.5px solid var(--pop);
-        white-space: nowrap;
+        color: var(--ink);
+        cursor: pointer;
+        user-select: none;
       }
 
-      .sync-badge-ok {
-        font-family: var(--font-mono);
-        font-size: 0.72rem;
-        font-weight: 700;
-        padding: 3px 8px;
-        border-radius: 6px;
+      .box-stamp-option input[type='checkbox'] {
+        width: 17px;
+        height: 17px;
+        accent-color: var(--accent);
+        cursor: pointer;
+      }
+
+      .box-stamp-option:has(input:checked) {
+        border-color: var(--ink);
         background: var(--accent-soft);
-        color: var(--accent-dark);
-        border: 1.5px solid var(--accent);
-        white-space: nowrap;
+      }
+
+      /* Hidden Host & Sheet Settings Accordion */
+      .host-accordion {
+        margin-top: 28px;
+        border-top: 1.5px solid var(--border);
+        padding-top: 14px;
+      }
+
+      .host-accordion > summary {
+        list-style: none;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        min-height: 44px;
+        padding: 6px 10px;
+        border-radius: var(--radius-sm);
+        font-family: var(--font-mono);
+        font-size: 0.78rem;
+        font-weight: 700;
+        color: var(--ink-muted);
+        transition: background-color 0.14s ease, color 0.14s ease;
+      }
+
+      .host-accordion > summary::-webkit-details-marker {
+        display: none;
+      }
+
+      .host-accordion > summary:hover {
+        background: var(--surface);
+        color: var(--ink);
+      }
+
+      .host-chevron {
+        transition: transform 0.18s ease;
+        display: inline-block;
+      }
+
+      .host-accordion[open] .host-chevron {
+        transform: rotate(90deg);
+      }
+
+      .host-accordion-body {
+        margin-top: 10px;
+        background: var(--surface);
+        border: 2px solid var(--border);
+        border-radius: var(--radius-md);
+        padding: 14px;
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
       }
 
       .form-stack {
@@ -2005,22 +2646,9 @@
 
       .field-label {
         font-family: var(--font-mono);
-        font-size: 0.78rem;
+        font-size: 0.76rem;
         font-weight: 700;
         color: var(--ink-muted);
-      }
-
-      .select-input {
-        width: 100%;
-        min-height: 46px;
-        padding: 10px 12px;
-        border: 2px solid var(--border);
-        border-radius: var(--radius-sm);
-        background: var(--surface-white);
-        font-family: var(--font-mono);
-        font-size: 0.88rem;
-        font-weight: 700;
-        color: var(--ink);
       }
 
       .check-row {
@@ -2029,7 +2657,7 @@
         gap: 10px;
         min-height: 40px;
         font-family: var(--font-mono);
-        font-size: 0.84rem;
+        font-size: 0.82rem;
         font-weight: 700;
         cursor: pointer;
       }
@@ -2037,7 +2665,7 @@
       .check-row input[type='checkbox'] {
         width: 20px;
         height: 20px;
-        accent-color: var(--accent);
+        accent-color: var(--avocado);
         cursor: pointer;
       }
 
@@ -2053,16 +2681,16 @@
     </style>
   </head>
   <body>
-    <!-- Compact Top Bar (KL badge + 3 streamlined tabs: Play, Decks, Roster) -->
+    <!-- Compact Top Bar (KL badge + 3 streamlined tabs: Cards, Play, Roster) -->
     <header class="topbar" id="topBar">
       <div class="topbar-inner">
-        <button type="button" class="brand" id="brandBtn" aria-label="KittelLore Home" title="KittelLore">
+        <button type="button" class="brand" id="brandBtn" aria-label="KittelLore Cards" title="KittelLore">
           <span class="brand-badge">KL<span class="brand-accent-dot" aria-hidden="true"></span></span>
         </button>
         <nav class="topbar-nav" aria-label="Primary">
+          <button type="button" class="nav-btn active" id="navCardsBtn">Cards</button>
           <button type="button" class="nav-btn" id="navPlayBtn">Play</button>
-          <button type="button" class="nav-btn" id="navDeckBtn">Decks</button>
-          <button type="button" class="nav-btn active" id="navSetupBtn">Roster</button>
+          <button type="button" class="nav-btn" id="navSetupBtn">Roster</button>
           <button type="button" class="nav-btn nav-btn-icon" id="soundToggleBtn" aria-label="Toggle sound effects" title="Toggle sound">
             <span id="soundIcon" aria-hidden="true">🔊</span>
           </button>
@@ -2093,24 +2721,125 @@
         </div>
       </section>
 
-      <!-- Dynamic Active Deck Pills Bar -->
-      <section class="deck-pills-panel" aria-label="Active Card Decks">
-        <div class="deck-pills-head">
-          <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px">
-            <span class="mono" style="font-size: 0.84rem; font-weight: 700">ACTIVE DECKS</span>
-            <span class="meta-line tabular" id="activePoolCountText">0 active cards</span>
-            <span class="offline-badge hidden" id="offlineCacheBadge">Offline Cache</span>
-            <span class="sync-badge-ok hidden" id="sheetSyncedBadge">Sheet Synced</span>
+      <!-- VIEW 0 (DEFAULT): PHYSICAL TABLETOP CARDS & DECK BOXES -->
+      <section id="cardsView" aria-label="Card Table">
+        <div class="cards-table-header">
+          <div class="cards-title-group">
+            <div class="cards-title-line">
+              <h1 class="cards-heading">Card Table</h1>
+              <span class="sync-status-tiny" id="syncStatusTiny" title="Card deck sync status">
+                <span class="sync-dot" id="syncStatusDot" aria-hidden="true"></span>
+                <span id="syncStatusLabel">Live</span>
+              </span>
+            </div>
+            <div class="meta-line tabular" id="cardsActiveCountLine">0 cards shuffled into play</div>
           </div>
-          <button type="button" class="btn btn-surface btn-sm" id="openDecksFromBarBtn" style="min-height: 38px; padding: 4px 10px">
-            Decks &amp; Cards
+          <button type="button" class="btn btn-pop cards-play-cta" id="cardsToPlayBtn">
+            Spin the Wheel &rarr;
           </button>
         </div>
-        <div class="deck-pills-row" id="deckPillsContainer"></div>
+
+        <!-- Physical Card Boxes -->
+        <div class="table-section-label">
+          <span>Card Boxes</span>
+          <span>Tap a box to shuffle in or set aside</span>
+        </div>
+        <div class="card-boxes-grid" id="cardBoxesGrid"></div>
+
+        <!-- Write a Card + Kids Safe Toggle + Mode Filters -->
+        <div class="table-action-strip">
+          <button type="button" class="write-card-pull-btn" id="openWriteCardBtn">
+            <span class="write-card-plus" aria-hidden="true">+</span>
+            <span>Write a Card</span>
+          </button>
+          <button
+            type="button"
+            class="kids-safe-pill-btn"
+            id="cardsKidsSafeBtn"
+            aria-pressed="false"
+          >
+            <span id="cardsKidsSafeLabel">Kids Safe: OFF</span>
+          </button>
+        </div>
+
+        <div class="table-filter-scroll" id="browseFilterBar" role="group" aria-label="Filter cards by dog">
+          <button type="button" class="filter-btn active" data-filter="ALL">All In Play</button>
+          <button type="button" class="filter-btn" data-filter="SKETCH">Majerle</button>
+          <button type="button" class="filter-btn" data-filter="FOREHEAD">Jamie</button>
+          <button type="button" class="filter-btn" data-filter="VOTE">Muggsy</button>
+          <button type="button" class="filter-btn" data-filter="TABOO">Fitz</button>
+          <button type="button" class="filter-btn" data-filter="MIME">Shiner</button>
+          <button type="button" class="filter-btn" data-filter="SOUND">Flint</button>
+          <button type="button" class="filter-btn" data-filter="SCRATCHPAD">Written</button>
+        </div>
+
+        <!-- Browsable Physical Index Card Stack -->
+        <div class="index-card-grid" id="indexCardStack"></div>
+        <div class="cards-more-wrap hidden" id="cardsMoreWrap">
+          <button type="button" class="btn btn-surface btn-sm" id="showMoreCardsBtn">Show More Cards</button>
+        </div>
+
+        <!-- Collapsed Host & Sheet Settings Accordion (Hidden by default) -->
+        <details class="host-accordion" id="hostSettingsAccordion">
+          <summary>
+            <span>Host &amp; Sheet Settings</span>
+            <span class="host-chevron" aria-hidden="true">&#9656;</span>
+          </summary>
+          <div class="host-accordion-body">
+            <div class="status-box">
+              <div class="mono" style="font-size: 0.84rem; font-weight: 700" id="sheetStatusHeadline">Master Card Deck</div>
+              <div class="meta-line" id="sheetStatusDetail">Syncs silently when online and caches locally for offline play.</div>
+            </div>
+
+            <form id="sheetSyncForm" class="form-stack">
+              <div class="form-field">
+                <label for="sheetUrlInput" class="field-label">GOOGLE SHEET CSV URL</label>
+                <input
+                  type="url"
+                  id="sheetUrlInput"
+                  class="text-input"
+                  placeholder="https://docs.google.com/spreadsheets/d/e/.../pub?output=csv"
+                  autocomplete="off"
+                />
+              </div>
+              <div style="display: flex; flex-wrap: wrap; gap: 8px">
+                <button type="submit" class="btn btn-accent btn-sm" id="syncNowBtn" style="flex: 1">
+                  Sync Now
+                </button>
+                <button type="button" class="btn btn-surface btn-sm" id="clearSheetUrlBtn">
+                  Use Starter Cards
+                </button>
+              </div>
+            </form>
+
+            <div style="border-top: 1.5px solid var(--border); padding-top: 12px; display: flex; flex-direction: column; gap: 8px">
+              <div class="field-label" id="scratchpadCountTitle">NEW CARDS WRITTEN ON THIS PHONE (0)</div>
+              <div style="display: flex; flex-wrap: wrap; gap: 8px">
+                <button type="button" class="btn btn-surface btn-sm" id="copyScratchpadTsvBtn" style="flex: 1">
+                  Copy New Cards for Sheet
+                </button>
+                <button type="button" class="btn btn-surface btn-sm" id="clearScratchpadBtn">
+                  Clear Written
+                </button>
+              </div>
+            </div>
+
+            <div class="status-box" style="background: var(--bg)">
+              <div class="mono" style="font-size: 0.76rem; font-weight: 700">5-COLUMN SHEET FORMAT</div>
+              <div class="meta-line" style="font-family: var(--font-sans); font-size: 0.84rem; line-height: 1.48">
+                1) <strong>Prompt</strong> ({X} inserts the Special Person) ·
+                2) <strong>Mode</strong> (blank = Any Dog, or VOTE, SKETCH, FOREHEAD, TABOO, MIME, SOUND) ·
+                3) <strong>SpecialtyDeck</strong> (comma-separated box names) ·
+                4) <strong>AllFamilyLore</strong> (Yes/No) ·
+                5) <strong>KidsSafe</strong> (Yes/No)
+              </div>
+            </div>
+          </div>
+        </details>
       </section>
 
       <!-- VIEW 1: FAMILY ROSTER & SETUP -->
-      <section id="setupView">
+      <section id="setupView" class="hidden">
         <div class="two-col">
           <!-- Left: Family Roster -->
           <div class="panel">
@@ -2177,11 +2906,11 @@
 
             <div class="toggle-row">
               <div>
-                <span class="toggle-label">Decks &amp; Cards</span>
-                <p class="toggle-desc" id="deckSummaryLine">Google Sheet sync &amp; phone scratchpad</p>
+                <span class="toggle-label">Card Table</span>
+                <p class="toggle-desc" id="deckSummaryLine">Pick card boxes &amp; write blank cards</p>
               </div>
               <button type="button" class="btn btn-surface btn-sm" id="openDeckFromSetupBtn">
-                Decks &amp; Cards
+                View Cards
               </button>
             </div>
 
@@ -2240,7 +2969,7 @@
           <div class="panel">
             <div class="section-head">
               <h2 class="section-title">Turn Order</h2>
-              <button type="button" class="btn btn-surface btn-sm" id="openDeckFromWheelBtn">Deck</button>
+              <button type="button" class="btn btn-surface btn-sm" id="openDeckFromWheelBtn">Cards</button>
             </div>
             <p class="meta-line" style="margin-bottom: 10px">
               <span>Tap any name to pass the phone straight to them</span>
@@ -2480,7 +3209,7 @@
         <div class="summary-card-list" id="summaryCardList"></div>
         <div style="width: 100%; display: flex; flex-wrap: wrap; gap: 10px; margin-top: 6px">
           <button type="button" class="btn btn-surface" id="summaryDeckBtn" style="flex: 1">
-            Deck Editor
+            Write a Card
           </button>
           <button type="button" class="btn btn-pop" id="summaryNextBtn" style="flex: 1.4">
             Next Turn
@@ -2509,164 +3238,60 @@
       </div>
     </div>
 
-    <!-- DECKS & CARDS MODAL (GOOGLE SHEETS CSV + PHONE SCRATCHPAD) -->
-    <div class="modal-backdrop hidden" id="deckModal" role="dialog" aria-modal="true" aria-labelledby="deckModalTitle">
-      <div class="modal-sheet">
-        <div class="modal-header">
+    <!-- TACTILE "WRITE A BLANK CARD" COMPOSER MODAL -->
+    <div class="modal-backdrop hidden" id="writeCardModal" role="dialog" aria-modal="true" aria-labelledby="writeCardTitle">
+      <form class="composer-card" id="writeCardForm">
+        <div class="composer-head">
           <div>
-            <h2 id="deckModalTitle" style="font-size: 1.2rem">Decks &amp; Cards</h2>
-            <div class="meta-line tabular" id="deckModalStats">0 cards active</div>
+            <h2 id="writeCardTitle" style="font-size: 1.08rem">Write a Blank Card</h2>
+            <div class="meta-line">Slips right into the active stack for tonight's game</div>
           </div>
-          <button type="button" class="icon-action" id="closeDeckModalBtn" aria-label="Close decks and cards">&times;</button>
+          <button type="button" class="icon-action" id="closeWriteCardBtn" aria-label="Close blank card composer">&times;</button>
         </div>
 
-        <div class="modal-tabs" role="tablist">
-          <button type="button" class="tab-btn active" data-tab="sheet" role="tab" aria-selected="true">Google Sheet</button>
-          <button type="button" class="tab-btn" data-tab="scratchpad" role="tab" aria-selected="false">Scratchpad</button>
-          <button type="button" class="tab-btn" data-tab="browse" role="tab" aria-selected="false">Browse Pool</button>
-        </div>
-
-        <div class="modal-body">
-          <!-- TAB 1: GOOGLE SHEETS 5-COLUMN CSV SYNC -->
-          <div id="deckTabSheet" class="form-stack">
-            <div class="status-box">
-              <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px">
-                <span class="mono" style="font-size: 0.86rem; font-weight: 700" id="sheetStatusHeadline">Using Built-in Starter Cards</span>
-                <span class="offline-badge hidden" id="modalOfflineBadge">Offline Cache</span>
-              </div>
-              <div class="meta-line" id="sheetStatusDetail">Link a published Google Sheets CSV URL below to sync your master family decks.</div>
+        <div class="composer-body">
+          <div class="composer-prompt-wrap">
+            <div class="composer-prompt-bar">
+              <label for="composerPromptInput" class="field-label">CARD PROMPT</label>
+              <button type="button" class="composer-token-btn" id="insertSpecialTokenBtn">+ Insert {X}</button>
             </div>
-
-            <form id="sheetSyncForm" class="form-stack">
-              <div class="form-field">
-                <label for="sheetUrlInput" class="field-label">GOOGLE SHEET CSV URL</label>
-                <input
-                  type="url"
-                  id="sheetUrlInput"
-                  class="text-input"
-                  placeholder="https://docs.google.com/spreadsheets/d/e/.../pub?output=csv"
-                  autocomplete="off"
-                />
-              </div>
-              <div style="display: flex; flex-wrap: wrap; gap: 10px">
-                <button type="submit" class="btn btn-pop" id="syncNowBtn" style="flex: 1">
-                  Sync Now
-                </button>
-                <button type="button" class="btn btn-surface btn-sm" id="clearSheetUrlBtn">
-                  Disconnect Sheet
-                </button>
-              </div>
-            </form>
-
-            <div class="status-box" style="background: var(--bg)">
-              <div class="mono" style="font-size: 0.8rem; font-weight: 700">EXPECTED 5 SHEET COLUMNS (CASE-INSENSITIVE)</div>
-              <div class="meta-line" style="font-family: var(--font-sans); font-size: 0.86rem; line-height: 1.5">
-                1) <strong>Prompt</strong> (required; supports {X} for the Special Person)<br />
-                2) <strong>Mode</strong> (blank = all 5 non-vote modes; or VOTE, SKETCH, FOREHEAD/ACT, TABOO, MIME, SOUND)<br />
-                3) <strong>SpecialtyDeck</strong> (blank or comma-separated names like "South Dakota, Kid Cousins")<br />
-                4) <strong>AllFamilyLore</strong> (Yes/blank = True; No/False = specialty only; forced True if SpecialtyDeck is blank)<br />
-                5) <strong>KidsSafe</strong> (Yes/blank = True; No/False = hidden when Kids Safe is ON)
-              </div>
-            </div>
+            <textarea
+              id="composerPromptInput"
+              class="composer-textarea"
+              placeholder="Write a family joke, memory, or clue...&#10;Use {X} for the Special Person"
+              required
+            ></textarea>
           </div>
 
-          <!-- TAB 2: LIVE PHONE SCRATCHPAD (5 COLUMNS + TSV COPY) -->
-          <div id="deckTabScratchpad" class="hidden form-stack">
-            <div>
-              <h3 style="font-size: 0.98rem; margin-bottom: 4px">Add Card on Phone</h3>
-              <p class="meta-line">Saved locally for live game-night play and ready to paste into your Google Sheet later.</p>
-            </div>
-
-            <form id="scratchpadForm" class="form-stack">
-              <div class="form-field">
-                <label for="spPromptInput" class="field-label">PROMPT *</label>
-                <input
-                  type="text"
-                  id="spPromptInput"
-                  class="text-input"
-                  placeholder="e.g. {X} telling the pontoon boat story again"
-                  required
-                />
-              </div>
-
-              <div class="two-col" style="gap: 10px">
-                <div class="form-field">
-                  <label for="spModeSelect" class="field-label">MODE</label>
-                  <select id="spModeSelect" class="select-input">
-                    <option value="">Any Non-Vote Mode</option>
-                    <option value="VOTE">Vote / Muggsy</option>
-                    <option value="SKETCH">Sketch / Majerle</option>
-                    <option value="FOREHEAD">Forehead / Jamie</option>
-                    <option value="TABOO">Taboo / Fitz</option>
-                    <option value="MIME">Mime / Shiner</option>
-                    <option value="SOUND">Sound / Flint</option>
-                  </select>
-                </div>
-
-                <div class="form-field">
-                  <label for="spSpecialtyInput" class="field-label">SPECIALTY DECK (OPTIONAL)</label>
-                  <input
-                    type="text"
-                    id="spSpecialtyInput"
-                    class="text-input"
-                    list="specialtyDeckSuggestions"
-                    placeholder="Blank = general card"
-                    autocomplete="off"
-                  />
-                  <datalist id="specialtyDeckSuggestions"></datalist>
-                </div>
-              </div>
-
-              <div style="display: flex; flex-wrap: wrap; gap: 16px">
-                <label class="check-row">
-                  <input type="checkbox" id="spAllFamilyCheck" checked />
-                  <span>Also include in All Family Lore</span>
-                </label>
-                <label class="check-row">
-                  <input type="checkbox" id="spKidsSafeCheck" checked />
-                  <span>Kids Safe</span>
-                </label>
-              </div>
-
-              <button type="submit" class="btn btn-pop btn-block">Add Card to Scratchpad</button>
-            </form>
-
-            <div style="border-top: 2px solid var(--border); padding-top: 14px; display: flex; flex-direction: column; gap: 10px">
-              <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px">
-                <h3 style="font-size: 0.94rem" id="scratchpadCountTitle">Saved Scratchpad Cards (0)</h3>
-                <div style="display: flex; gap: 8px; flex-wrap: wrap">
-                  <button type="button" class="btn btn-accent btn-sm" id="copyScratchpadTsvBtn">
-                    Copy Scratchpad as Sheet Rows
-                  </button>
-                  <button type="button" class="btn btn-surface btn-sm" id="clearScratchpadBtn">
-                    Clear Scratchpad
-                  </button>
-                </div>
-              </div>
-              <div class="deck-list" id="scratchpadList"></div>
-            </div>
+          <div class="form-field">
+            <span class="field-label">WHICH DOG?</span>
+            <div class="dog-stamp-grid" id="composerDogStamps" role="radiogroup" aria-label="Choose dog mode"></div>
           </div>
 
-          <!-- TAB 3: BROWSE ACTIVE DECK POOL -->
-          <div id="deckTabBrowse" class="hidden" style="display: flex; flex-direction: column; gap: 12px">
-            <div class="filter-bar" id="browseFilterBar">
-              <button type="button" class="filter-btn active" data-filter="ALL">Active Pool</button>
-              <button type="button" class="filter-btn" data-filter="SKETCH">Sketch</button>
-              <button type="button" class="filter-btn" data-filter="FOREHEAD">Forehead</button>
-              <button type="button" class="filter-btn" data-filter="VOTE">Vote</button>
-              <button type="button" class="filter-btn" data-filter="TABOO">Taboo</button>
-              <button type="button" class="filter-btn" data-filter="MIME">Mime</button>
-              <button type="button" class="filter-btn" data-filter="SOUND">Sound</button>
-              <button type="button" class="filter-btn" data-filter="SCRATCHPAD">Scratchpad</button>
-            </div>
-            <div class="deck-list" id="browseDeckList"></div>
+          <div class="form-field">
+            <span class="field-label">SLIP INTO CARD BOXES</span>
+            <div class="box-stamp-grid" id="composerBoxChoices"></div>
+            <input
+              type="text"
+              id="composerNewBoxInput"
+              class="text-input"
+              style="min-height: 40px; font-size: 0.88rem; margin-top: 4px"
+              placeholder="Optional: create a new box name..."
+              maxlength="36"
+              autocomplete="off"
+            />
           </div>
-        </div>
 
-        <div class="modal-footer">
-          <button type="button" class="btn btn-accent btn-sm" id="doneDeckModalBtn">Done</button>
+          <label class="check-row" style="min-height: 36px">
+            <input type="checkbox" id="composerKidsSafeCheck" checked />
+            <span>Kids Safe</span>
+          </label>
+
+          <button type="submit" class="btn btn-ok btn-block" id="slipCardSubmitBtn" style="min-height: 52px; font-size: 0.94rem">
+            Slip Card Into Box
+          </button>
         </div>
-      </div>
+      </form>
     </div>
 
     <!-- INCOMING MAGIC ADD-LINK MODAL -->
@@ -3127,7 +3752,7 @@
           dogCustom: {},
           currentTurnIndex: 0,
           muted: false,
-          view: 'setup',
+          view: 'cards',
           usedCards: {
             SKETCH: new Set(),
             FOREHEAD: new Set(),
@@ -3136,7 +3761,12 @@
             MIME: new Set(),
             SOUND: new Set()
           },
-          browseFilter: 'ALL'
+          browseFilter: 'ALL',
+          cardsVisibleLimit: 24,
+          lastAddedCardId: null,
+          composerMode: '',
+          lastSyncAttemptAt: 0,
+          isSyncingSheet: false
         };
 
         // Cached loaded Image objects for user-uploaded dog photos
@@ -3482,6 +4112,50 @@
             });
           }
 
+          function playCardSlide() {
+            const c = ensureCtx();
+            if (!c) return;
+            const now = c.currentTime;
+            // Soft paper friction swoosh (short filtered white noise)
+            const dur = 0.16;
+            const bufferSize = Math.max(1, Math.floor(c.sampleRate * dur));
+            const noiseBuffer = c.createBuffer(1, bufferSize, c.sampleRate);
+            const data = noiseBuffer.getChannelData(0);
+            for (let i = 0; i < bufferSize; i++) {
+              data[i] = (Math.random() * 2 - 1) * (1 - i / bufferSize);
+            }
+            const noise = c.createBufferSource();
+            noise.buffer = noiseBuffer;
+            const filter = c.createBiquadFilter();
+            filter.type = 'bandpass';
+            filter.frequency.setValueAtTime(1600, now);
+            filter.frequency.exponentialRampToValueAtTime(650, now + dur);
+            filter.Q.value = 1.4;
+            const gain = c.createGain();
+            gain.gain.setValueAtTime(0.001, now);
+            gain.gain.linearRampToValueAtTime(0.14, now + 0.03);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + dur);
+            noise.connect(filter);
+            filter.connect(gain);
+            gain.connect(c.destination);
+            noise.start(now);
+            noise.stop(now + dur + 0.01);
+
+            // Subtle cardboard tuck tap at the end of the slide
+            const osc = c.createOscillator();
+            const tapGain = c.createGain();
+            osc.type = 'triangle';
+            osc.frequency.setValueAtTime(240, now + 0.11);
+            osc.frequency.exponentialRampToValueAtTime(110, now + 0.18);
+            tapGain.gain.setValueAtTime(0.001, now + 0.11);
+            tapGain.gain.linearRampToValueAtTime(0.11, now + 0.12);
+            tapGain.gain.exponentialRampToValueAtTime(0.001, now + 0.19);
+            osc.connect(tapGain);
+            tapGain.connect(c.destination);
+            osc.start(now + 0.11);
+            osc.stop(now + 0.2);
+          }
+
           return {
             unlock: ensureCtx,
             playTick,
@@ -3490,7 +4164,8 @@
             playPass,
             playFanfare,
             playMilestone,
-            playBuzzer
+            playBuzzer,
+            playCardSlide
           };
         })();
 
@@ -4382,6 +5057,10 @@
             return false;
           }
 
+          if (state.isSyncingSheet) return false;
+          state.isSyncingSheet = true;
+          state.lastSyncAttemptAt = Date.now();
+
           const btn = document.getElementById('syncNowBtn');
           if (btn) {
             btn.disabled = true;
@@ -4408,8 +5087,8 @@
               state.usedCards[k].clear();
             });
             updateDeckStatsUI();
-            renderDeckPills();
-            renderBrowseList();
+            renderCardBoxes();
+            renderIndexCardStack();
 
             if (userInitiated) {
               showToast('Synced ' + parsed.length + ' cards from Google Sheet!');
@@ -4420,9 +5099,10 @@
               state.usingOfflineCache = true;
               state.sheetLiveSynced = false;
               updateDeckStatsUI();
-              renderDeckPills();
+              renderCardBoxes();
+              renderIndexCardStack();
               if (userInitiated) {
-                showToast('Offline or unreachable — using ' + state.sheetCards.length + ' cached Sheet cards.');
+                showToast('Offline — using ' + state.sheetCards.length + ' cached cards.');
               }
             } else {
               state.usingOfflineCache = false;
@@ -4434,11 +5114,18 @@
             }
             return false;
           } finally {
+            state.isSyncingSheet = false;
             if (btn) {
               btn.disabled = false;
               btn.textContent = 'Sync Now';
             }
           }
+        }
+
+        function maybeSilentAutoSync() {
+          if (!navigator.onLine || !state.sheetUrl || state.isSyncingSheet) return;
+          if (Date.now() - state.lastSyncAttemptAt < 15000) return;
+          syncGoogleSheet(false);
         }
 
         function formatScratchpadAsTSV() {
@@ -4776,8 +5463,8 @@
         function launchDogRound(dog) {
           document.getElementById('splashOverlay').classList.add('hidden');
           if (getEligibleCards(dog.mode).length === 0) {
-            showToast('No active cards for ' + dog.modeTitle + '! Toggle a deck pill or add cards in Decks & Cards.');
-            openDeckModal('sheet');
+            showToast('No active cards for ' + dog.modeTitle + '! Tap a card box on the Card Table to shuffle it in.');
+            switchMainView('cards');
             return;
           }
 
@@ -5406,204 +6093,419 @@
         }
 
         /* =========================================================================
-           17. DECKS & CARDS MODAL + DYNAMIC DECK PILLS + SCRATCHPAD
+           17. TABLETOP CARD BOXES, INDEX CARD STACK & BLANK CARD COMPOSER
            ========================================================================= */
-        function openDeckModal(tab) {
-          document.getElementById('deckModal').classList.remove('hidden');
-          document.getElementById('sheetUrlInput').value = state.sheetUrl || '';
-          switchDeckTab(tab || 'sheet');
-          updateDeckStatsUI();
-          renderScratchpadList();
-          renderBrowseList();
-        }
+        const BOX_BAND_PALETTE = ['#5E7338', '#C85A17', '#B83A2D', '#6C7A89', '#4A607A'];
 
-        function closeDeckModal() {
-          document.getElementById('deckModal').classList.add('hidden');
-        }
+        function getBoxCardCount(boxKind, specKey) {
+          const allCards = getMasterCards().concat(state.scratchpadCards);
+          const seen = new Set();
+          let count = 0;
 
-        function switchDeckTab(tabName) {
-          document.querySelectorAll('.tab-btn').forEach(function (btn) {
-            const active = btn.dataset.tab === tabName;
-            btn.classList.toggle('active', active);
-            btn.setAttribute('aria-selected', active ? 'true' : 'false');
+          allCards.forEach(function (card) {
+            if (state.kidsSafe && card.kidsSafe === false) return;
+            let matches = false;
+            if (boxKind === 'allFamily') {
+              matches = card.allFamilyLore !== false;
+            } else if (boxKind === 'scratchpad') {
+              matches = card.source === 'scratchpad';
+            } else if (boxKind === 'specialty') {
+              matches = (card.specialtyDecks || []).some(function (d) {
+                return d.toLowerCase() === specKey;
+              });
+            }
+            if (!matches) return;
+            const sig = cardDedupSignature(card);
+            if (seen.has(sig)) return;
+            seen.add(sig);
+            count++;
           });
-          document.getElementById('deckTabSheet').classList.toggle('hidden', tabName !== 'sheet');
-          document.getElementById('deckTabScratchpad').classList.toggle('hidden', tabName !== 'scratchpad');
-          document.getElementById('deckTabBrowse').classList.toggle('hidden', tabName !== 'browse');
-          if (tabName === 'scratchpad') renderScratchpadList();
-          if (tabName === 'browse') renderBrowseList();
+
+          return count;
         }
 
-        function renderDeckPills() {
-          const container = document.getElementById('deckPillsContainer');
-          container.textContent = '';
+        function createPhysicalCardBox(opts) {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'card-box' + (opts.active ? ' in-play' : '');
+          btn.setAttribute('aria-pressed', opts.active ? 'true' : 'false');
 
-          // 1) Always show "All Family Lore" pill (active by default)
-          const allBtn = document.createElement('button');
-          allBtn.type = 'button';
-          allBtn.className = 'deck-pill' + (state.activePills.allFamily ? ' active' : '');
-          allBtn.setAttribute('aria-pressed', state.activePills.allFamily ? 'true' : 'false');
-          allBtn.textContent = 'All Family Lore';
-          allBtn.addEventListener('click', function () {
-            state.activePills.allFamily = !state.activePills.allFamily;
-            saveState();
-            renderDeckPills();
-            updateDeckStatsUI();
-            renderBrowseList();
-          });
-          container.appendChild(allBtn);
+          const band = document.createElement('div');
+          band.className = 'card-box-band';
+          band.style.background = opts.bandColor;
 
-          // 2) Auto-generated Specialty Deck pills from synced Sheet / Scratchpad
+          const inner = document.createElement('div');
+          inner.className = 'card-box-inner';
+
+          const title = document.createElement('div');
+          title.className = 'card-box-title';
+          title.textContent = opts.title;
+
+          const foot = document.createElement('div');
+          foot.className = 'card-box-foot';
+
+          const countEl = document.createElement('span');
+          countEl.className = 'card-box-count tabular';
+          countEl.textContent = opts.count + (opts.count === 1 ? ' CARD' : ' CARDS');
+
+          const stampEl = document.createElement('span');
+          stampEl.className = 'card-box-stamp';
+          stampEl.textContent = opts.active ? 'IN PLAY' : 'IN BOX';
+
+          foot.appendChild(countEl);
+          foot.appendChild(stampEl);
+          inner.appendChild(title);
+          inner.appendChild(foot);
+          btn.appendChild(band);
+          btn.appendChild(inner);
+
+          btn.addEventListener('click', opts.onToggle);
+          return btn;
+        }
+
+        function renderCardBoxes() {
+          const grid = document.getElementById('cardBoxesGrid');
+          grid.textContent = '';
+
+          // 1) Core "All Family Lore" physical card box
+          grid.appendChild(
+            createPhysicalCardBox({
+              title: 'All Family Lore',
+              count: getBoxCardCount('allFamily'),
+              active: Boolean(state.activePills.allFamily),
+              bandColor: '#4A607A',
+              onToggle: function () {
+                state.activePills.allFamily = !state.activePills.allFamily;
+                saveState();
+                Sound.playTick(0.65);
+                renderCardBoxes();
+                updateDeckStatsUI();
+                renderIndexCardStack();
+              }
+            })
+          );
+
+          // 2) Specialty Deck physical card boxes from Google Sheet / Written Cards
           const specialties = getUniqueSpecialtyDecks();
-          const datalist = document.getElementById('specialtyDeckSuggestions');
-          datalist.textContent = '';
-
-          specialties.forEach(function (spec) {
-            const opt = document.createElement('option');
-            opt.value = spec.label;
-            datalist.appendChild(opt);
-
+          specialties.forEach(function (spec, idx) {
             const isOn = Boolean(state.activePills.specialties[spec.key]);
-            const btn = document.createElement('button');
-            btn.type = 'button';
-            btn.className = 'deck-pill' + (isOn ? ' active' : '');
-            btn.setAttribute('aria-pressed', isOn ? 'true' : 'false');
-            btn.textContent = spec.label;
-            btn.addEventListener('click', function () {
-              state.activePills.specialties[spec.key] = !isOn;
-              saveState();
-              renderDeckPills();
-              updateDeckStatsUI();
-              renderBrowseList();
-            });
-            container.appendChild(btn);
+            grid.appendChild(
+              createPhysicalCardBox({
+                title: spec.label,
+                count: getBoxCardCount('specialty', spec.key),
+                active: isOn,
+                bandColor: BOX_BAND_PALETTE[idx % BOX_BAND_PALETTE.length],
+                onToggle: function () {
+                  state.activePills.specialties[spec.key] = !isOn;
+                  saveState();
+                  Sound.playTick(0.65);
+                  renderCardBoxes();
+                  updateDeckStatsUI();
+                  renderIndexCardStack();
+                }
+              })
+            );
           });
 
-          // 3) "Live Party Scratchpad" pill when local phone cards exist
+          // 3) "Written Tonight" box when local phone cards exist
           if (state.scratchpadCards.length > 0) {
             const spOn = Boolean(state.activePills.scratchpad);
-            const spBtn = document.createElement('button');
-            spBtn.type = 'button';
-            spBtn.className = 'deck-pill scratchpad-pill' + (spOn ? ' active' : '');
-            spBtn.setAttribute('aria-pressed', spOn ? 'true' : 'false');
-            spBtn.textContent = 'Live Party Scratchpad (' + state.scratchpadCards.length + ')';
-            spBtn.addEventListener('click', function () {
-              state.activePills.scratchpad = !spOn;
-              saveState();
-              renderDeckPills();
-              updateDeckStatsUI();
-              renderBrowseList();
-            });
-            container.appendChild(spBtn);
+            grid.appendChild(
+              createPhysicalCardBox({
+                title: 'Written Cards',
+                count: getBoxCardCount('scratchpad'),
+                active: spOn,
+                bandColor: '#C85A17',
+                onToggle: function () {
+                  state.activePills.scratchpad = !spOn;
+                  saveState();
+                  Sound.playTick(0.65);
+                  renderCardBoxes();
+                  updateDeckStatsUI();
+                  renderIndexCardStack();
+                }
+              })
+            );
           }
         }
 
-        function formatCardMeta(card) {
-          const tags = [];
+        function getCardDogStamp(card) {
           const allKey = [...ALL_ACTION_MODES].sort().join(',');
           const curKey = [...card.modes].sort().join(',');
-          tags.push(curKey === allKey ? 'Any Non-Vote' : card.modes.join(', '));
-          if (card.specialtyDecks && card.specialtyDecks.length > 0) {
-            tags.push(card.specialtyDecks.join(', '));
+          if (curKey === allKey) {
+            return { label: 'ANY DOG', color: '#4A607A' };
           }
-          if (card.allFamilyLore !== false) tags.push('All Family Lore');
-          if (card.kidsSafe === false) tags.push('Adult Only');
-          if (card.source === 'scratchpad') tags.push('Scratchpad');
-          return tags.join(' · ');
-        }
-
-        function renderScratchpadList() {
-          const list = document.getElementById('scratchpadList');
-          list.textContent = '';
-          document.getElementById('scratchpadCountTitle').textContent =
-            'Saved Scratchpad Cards (' + state.scratchpadCards.length + ')';
-
-          if (state.scratchpadCards.length === 0) {
-            const p = document.createElement('p');
-            p.className = 'meta-line';
-            p.textContent = 'No phone scratchpad cards yet — add live family jokes above!';
-            list.appendChild(p);
-            return;
-          }
-
-          state.scratchpadCards.forEach(function (card) {
-            const row = document.createElement('div');
-            row.className = 'deck-card-row';
-
-            const info = document.createElement('div');
-            info.style.minWidth = '0';
-
-            const txt = document.createElement('div');
-            txt.className = 'deck-card-text';
-            txt.textContent = card.text;
-
-            const meta = document.createElement('div');
-            meta.className = 'deck-card-meta';
-            meta.textContent = formatCardMeta(card);
-
-            info.appendChild(txt);
-            info.appendChild(meta);
-
-            const del = document.createElement('button');
-            del.type = 'button';
-            del.className = 'icon-action remove-btn';
-            del.setAttribute('aria-label', 'Delete scratchpad card');
-            del.textContent = '×';
-            del.addEventListener('click', function () {
-              state.scratchpadCards = state.scratchpadCards.filter(function (x) {
-                return x.id !== card.id;
-              });
-              saveScratchpad();
-              renderScratchpadList();
-              renderDeckPills();
-              updateDeckStatsUI();
-              renderBrowseList();
+          if (card.modes.length === 1) {
+            const dog = DOG_DEFS.find(function (d) {
+              return d.mode === card.modes[0];
             });
-
-            row.appendChild(info);
-            row.appendChild(del);
-            list.appendChild(row);
-          });
+            if (dog) {
+              return {
+                label: getDogDisplayName(dog.key).toUpperCase() + ' · ' + dog.wedgeLabel,
+                color: dog.wedgeColor
+              };
+            }
+          }
+          return { label: card.modes.join(' / '), color: '#4A607A' };
         }
 
-        function renderBrowseList() {
-          const list = document.getElementById('browseDeckList');
-          list.textContent = '';
+        function formatIndexCardFoot(card) {
+          const parts = [];
+          if (card.specialtyDecks && card.specialtyDecks.length > 0) {
+            parts.push(card.specialtyDecks.join(', '));
+          }
+          if (card.allFamilyLore !== false) {
+            parts.push('All Family Lore');
+          }
+          if (card.source === 'scratchpad') {
+            parts.push('Written on phone');
+          }
+          if (card.kidsSafe === false) {
+            parts.push('18+');
+          }
+          return parts.join(' · ');
+        }
 
-          const pool = state.browseFilter === 'SCRATCHPAD' ? state.scratchpadCards : getActiveDeckPool();
+        function renderIndexCardStack() {
+          const stack = document.getElementById('indexCardStack');
+          const moreWrap = document.getElementById('cardsMoreWrap');
+          const moreBtn = document.getElementById('showMoreCardsBtn');
+          stack.textContent = '';
+
+          let pool;
+          if (state.browseFilter === 'SCRATCHPAD') {
+            pool = state.scratchpadCards.filter(function (c) {
+              return !state.kidsSafe || c.kidsSafe !== false;
+            });
+          } else {
+            const activePool = getActiveDeckPool();
+            // Place phone-written cards first so newly slipped cards appear at the top of the table
+            const written = [];
+            const master = [];
+            activePool.forEach(function (c) {
+              if (c.source === 'scratchpad') written.push(c);
+              else master.push(c);
+            });
+            pool = written.concat(master);
+          }
+
           const filtered = pool.filter(function (c) {
             if (state.browseFilter === 'ALL' || state.browseFilter === 'SCRATCHPAD') return true;
             return c.modes.includes(state.browseFilter);
           });
 
           if (filtered.length === 0) {
-            const p = document.createElement('p');
-            p.className = 'meta-line';
-            p.textContent = 'No cards match this filter in your active deck pills.';
-            list.appendChild(p);
+            moreWrap.classList.add('hidden');
+            const empty = document.createElement('div');
+            empty.className = 'cards-empty-table';
+            empty.style.gridColumn = '1 / -1';
+
+            const msg = document.createElement('p');
+            msg.className = 'meta-line';
+            msg.style.justifyContent = 'center';
+            msg.textContent =
+              state.browseFilter === 'SCRATCHPAD'
+                ? 'No cards written on this phone yet — pull a blank card to add one!'
+                : 'No cards on the table match this selection. Tap a card box above to shuffle one in!';
+
+            const cta = document.createElement('button');
+            cta.type = 'button';
+            cta.className = 'btn btn-surface btn-sm';
+            cta.textContent = '+ Write a Card';
+            cta.addEventListener('click', openWriteCardModal);
+
+            empty.appendChild(msg);
+            empty.appendChild(cta);
+            stack.appendChild(empty);
             return;
           }
 
-          filtered.forEach(function (card) {
-            const row = document.createElement('div');
-            row.className = 'deck-card-row';
+          const visibleCards = filtered.slice(0, state.cardsVisibleLimit);
+          visibleCards.forEach(function (card) {
+            const el = document.createElement('article');
+            el.className = 'index-card' + (state.lastAddedCardId === card.id ? ' card-slip-in' : '');
 
-            const info = document.createElement('div');
-            info.style.minWidth = '0';
+            const head = document.createElement('div');
+            head.className = 'index-card-head';
 
-            const txt = document.createElement('div');
-            txt.className = 'deck-card-text';
-            txt.textContent = card.text;
+            const stampInfo = getCardDogStamp(card);
+            const stamp = document.createElement('span');
+            stamp.className = 'index-card-stamp';
+            stamp.style.color = stampInfo.color;
+            stamp.textContent = stampInfo.label;
+            head.appendChild(stamp);
 
-            const meta = document.createElement('div');
-            meta.className = 'deck-card-meta';
-            meta.textContent = formatCardMeta(card);
+            if (card.source === 'scratchpad') {
+              const delBtn = document.createElement('button');
+              delBtn.type = 'button';
+              delBtn.className = 'index-card-del';
+              delBtn.setAttribute('aria-label', 'Remove written card');
+              delBtn.title = 'Remove written card';
+              delBtn.textContent = '×';
+              delBtn.addEventListener('click', function () {
+                state.scratchpadCards = state.scratchpadCards.filter(function (x) {
+                  return x.id !== card.id;
+                });
+                saveScratchpad();
+                renderCardBoxes();
+                updateDeckStatsUI();
+                renderIndexCardStack();
+                showToast('Removed card from stack');
+              });
+              head.appendChild(delBtn);
+            }
 
-            info.appendChild(txt);
-            info.appendChild(meta);
-            row.appendChild(info);
-            list.appendChild(row);
+            const body = document.createElement('div');
+            body.className = 'index-card-body';
+            body.textContent = card.text;
+
+            const foot = document.createElement('div');
+            foot.className = 'index-card-foot';
+            foot.textContent = formatIndexCardFoot(card);
+
+            el.appendChild(head);
+            el.appendChild(body);
+            el.appendChild(foot);
+            stack.appendChild(el);
           });
+
+          if (state.lastAddedCardId) {
+            setTimeout(function () {
+              state.lastAddedCardId = null;
+            }, 420);
+          }
+
+          const remaining = filtered.length - visibleCards.length;
+          if (remaining > 0) {
+            moreWrap.classList.remove('hidden');
+            moreBtn.textContent = 'Show More Cards (' + remaining + ' left in stack)';
+          } else {
+            moreWrap.classList.add('hidden');
+          }
+        }
+
+        function renderComposerDogStamps() {
+          const grid = document.getElementById('composerDogStamps');
+          grid.textContent = '';
+
+          // Default: Any Dog (maps to blank Mode -> all 5 non-vote modes)
+          const anyBtn = document.createElement('button');
+          anyBtn.type = 'button';
+          anyBtn.className = 'dog-stamp-btn' + (state.composerMode === '' ? ' selected' : '');
+          anyBtn.setAttribute('role', 'radio');
+          anyBtn.setAttribute('aria-checked', state.composerMode === '' ? 'true' : 'false');
+
+          const anyIcon = document.createElement('span');
+          anyIcon.className = 'dog-stamp-any';
+          anyIcon.textContent = '★';
+
+          const anyLabels = document.createElement('span');
+          anyLabels.className = 'dog-stamp-labels';
+          const anyName = document.createElement('span');
+          anyName.className = 'dog-stamp-name';
+          anyName.textContent = 'Any Dog';
+          const anySub = document.createElement('span');
+          anySub.className = 'dog-stamp-mode';
+          anySub.textContent = 'Default';
+          anyLabels.appendChild(anyName);
+          anyLabels.appendChild(anySub);
+
+          anyBtn.appendChild(anyIcon);
+          anyBtn.appendChild(anyLabels);
+          anyBtn.addEventListener('click', function () {
+            state.composerMode = '';
+            renderComposerDogStamps();
+          });
+          grid.appendChild(anyBtn);
+
+          DOG_DEFS.forEach(function (dog) {
+            const isSel = state.composerMode === dog.mode;
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'dog-stamp-btn' + (isSel ? ' selected' : '');
+            btn.setAttribute('role', 'radio');
+            btn.setAttribute('aria-checked', isSel ? 'true' : 'false');
+
+            const cv = document.createElement('canvas');
+            cv.className = 'dog-stamp-avatar';
+            cv.width = 56;
+            cv.height = 56;
+            renderDogAvatar(cv, dog.key, dog.wedgeColor);
+
+            const labels = document.createElement('span');
+            labels.className = 'dog-stamp-labels';
+            const nm = document.createElement('span');
+            nm.className = 'dog-stamp-name';
+            nm.textContent = getDogDisplayName(dog.key);
+            const md = document.createElement('span');
+            md.className = 'dog-stamp-mode';
+            md.textContent = dog.wedgeLabel;
+            labels.appendChild(nm);
+            labels.appendChild(md);
+
+            btn.appendChild(cv);
+            btn.appendChild(labels);
+            btn.addEventListener('click', function () {
+              state.composerMode = dog.mode;
+              renderComposerDogStamps();
+            });
+            grid.appendChild(btn);
+          });
+        }
+
+        function renderComposerBoxChoices() {
+          const wrap = document.getElementById('composerBoxChoices');
+          wrap.textContent = '';
+
+          // All Family Lore (checked by default)
+          const allLabel = document.createElement('label');
+          allLabel.className = 'box-stamp-option';
+          const allCb = document.createElement('input');
+          allCb.type = 'checkbox';
+          allCb.id = 'composerAllFamilyCheck';
+          allCb.checked = true;
+          const allTxt = document.createElement('span');
+          allTxt.textContent = 'All Family Lore';
+          allLabel.appendChild(allCb);
+          allLabel.appendChild(allTxt);
+          wrap.appendChild(allLabel);
+
+          // Existing Specialty Boxes
+          getUniqueSpecialtyDecks().forEach(function (spec) {
+            const lbl = document.createElement('label');
+            lbl.className = 'box-stamp-option';
+            const cb = document.createElement('input');
+            cb.type = 'checkbox';
+            cb.className = 'composer-spec-box-cb';
+            cb.value = spec.label;
+            cb.checked = false;
+            const txt = document.createElement('span');
+            txt.textContent = spec.label;
+            lbl.appendChild(cb);
+            lbl.appendChild(txt);
+            wrap.appendChild(lbl);
+          });
+        }
+
+        function openWriteCardModal() {
+          const modal = document.getElementById('writeCardModal');
+          const cardEl = document.getElementById('writeCardForm');
+          cardEl.classList.remove('sliding-out');
+          state.composerMode = '';
+          document.getElementById('composerPromptInput').value = '';
+          document.getElementById('composerNewBoxInput').value = '';
+          document.getElementById('composerKidsSafeCheck').checked = true;
+          renderComposerDogStamps();
+          renderComposerBoxChoices();
+          modal.classList.remove('hidden');
+          setTimeout(function () {
+            document.getElementById('composerPromptInput').focus();
+          }, 40);
+        }
+
+        function closeWriteCardModal() {
+          document.getElementById('writeCardModal').classList.add('hidden');
+          document.getElementById('writeCardForm').classList.remove('sliding-out');
         }
 
         let pendingIncomingText = null;
@@ -5909,37 +6811,46 @@
             return c.kidsSafe === false;
           }).length;
           const activePool = getActiveDeckPool();
-          const showOfflineBadge =
-            state.sheetCards.length > 0 && (state.usingOfflineCache || !navigator.onLine);
-          const showSyncedBadge =
-            state.sheetCards.length > 0 && !showOfflineBadge && state.sheetLiveSynced;
+          const isOffline = !navigator.onLine || state.usingOfflineCache;
 
+          // Sync Kids Safe controls on both Cards screen and Roster screen
           document.getElementById('kidsSafeToggle').setAttribute('aria-checked', state.kidsSafe ? 'true' : 'false');
           document.getElementById('safeDeckStats').textContent = state.kidsSafe
             ? 'ON · ' + adultTotal + ' non-KidsSafe ' + (adultTotal === 1 ? 'card' : 'cards') + ' hidden'
-            : 'OFF · All cards included (' + adultTotal + ' marked KidsSafe = No)';
+            : 'OFF · All cards included (' + adultTotal + ' marked 18+)';
 
-          document.getElementById('activePoolCountText').textContent =
-            activePool.length + (activePool.length === 1 ? ' active card' : ' active cards');
+          const cardsKidsBtn = document.getElementById('cardsKidsSafeBtn');
+          cardsKidsBtn.classList.toggle('active', state.kidsSafe);
+          cardsKidsBtn.setAttribute('aria-pressed', state.kidsSafe ? 'true' : 'false');
+          document.getElementById('cardsKidsSafeLabel').textContent = state.kidsSafe ? 'Kids Safe: ON' : 'Kids Safe: OFF';
 
-          document.getElementById('offlineCacheBadge').classList.toggle('hidden', !showOfflineBadge);
-          document.getElementById('modalOfflineBadge').classList.toggle('hidden', !showOfflineBadge);
-          document.getElementById('sheetSyncedBadge').classList.toggle('hidden', !showSyncedBadge);
+          // Tabletop header active count & tiny Live / Offline corner dot
+          document.getElementById('cardsActiveCountLine').textContent =
+            activePool.length + (activePool.length === 1 ? ' card shuffled into play' : ' cards shuffled into play');
 
+          document.getElementById('syncStatusDot').classList.toggle('is-offline', isOffline);
+          document.getElementById('syncStatusLabel').textContent = isOffline ? 'Offline' : 'Live';
+
+          // Roster screen card table summary
           document.getElementById('deckSummaryLine').textContent =
             activePool.length +
-            ' active · ' +
-            getEligibleCards('VOTE').length +
-            ' Vote · ' +
-            getEligibleCards('SKETCH').length +
-            ' Sketch · ' +
+            ' in play · ' +
             state.scratchpadCards.length +
-            ' Scratchpad';
+            ' written on this phone';
 
-          document.getElementById('deckModalStats').textContent =
-            activePool.length + ' active in shuffle pool · ' + state.scratchpadCards.length + ' on scratchpad';
+          // Hidden Host & Sheet Settings accordion details
+          const urlInput = document.getElementById('sheetUrlInput');
+          if (urlInput && document.activeElement !== urlInput) {
+            urlInput.value = state.sheetUrl || '';
+          }
 
-          // Update Google Sheet status box inside modal
+          document.getElementById('scratchpadCountTitle').textContent =
+            'NEW CARDS WRITTEN ON THIS PHONE (' + state.scratchpadCards.length + ')';
+          document.getElementById('copyScratchpadTsvBtn').textContent =
+            state.scratchpadCards.length > 0
+              ? 'Copy New Cards for Sheet (' + state.scratchpadCards.length + ')'
+              : 'Copy New Cards for Sheet';
+
           const headline = document.getElementById('sheetStatusHeadline');
           const detail = document.getElementById('sheetStatusDetail');
           if (state.sheetCards.length > 0) {
@@ -5947,14 +6858,14 @@
             const timeStr = state.sheetSyncedAt
               ? new Date(state.sheetSyncedAt).toLocaleString([], { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' })
               : 'Cached locally';
-            headline.textContent = showOfflineBadge
-              ? 'Google Sheet (' + state.sheetCards.length + ' cards — Offline Cache)'
-              : 'Google Sheet Linked (' + state.sheetCards.length + ' cards)';
+            headline.textContent = isOffline
+              ? 'Offline Cache (' + state.sheetCards.length + ' cards)'
+              : 'Google Sheet Live (' + state.sheetCards.length + ' cards)';
             detail.textContent =
-              'Last synced: ' + timeStr + (specs > 0 ? ' · ' + specs + ' specialty ' + (specs === 1 ? 'deck' : 'decks') + ' found' : '');
+              'Last synced: ' + timeStr + (specs > 0 ? ' · ' + specs + ' specialty ' + (specs === 1 ? 'box' : 'boxes') : '');
           } else {
-            headline.textContent = 'Using Built-in Starter Cards (' + state.starterCards.length + ')';
-            detail.textContent = 'Paste a published Google Sheets CSV URL below to load your master family decks.';
+            headline.textContent = 'Built-in Starter Cards (' + state.starterCards.length + ')';
+            detail.textContent = 'Paste a published Google Sheets CSV URL below to sync your master family decks.';
           }
         }
 
@@ -5964,17 +6875,32 @@
             target = 'setup';
           }
           state.view = target;
-          document.getElementById('setupView').classList.toggle('hidden', target !== 'setup');
+          document.getElementById('cardsView').classList.toggle('hidden', target !== 'cards');
           document.getElementById('wheelView').classList.toggle('hidden', target !== 'wheel');
-          document.getElementById('navSetupBtn').classList.toggle('active', target === 'setup');
+          document.getElementById('setupView').classList.toggle('hidden', target !== 'setup');
+
+          document.getElementById('navCardsBtn').classList.toggle('active', target === 'cards');
           document.getElementById('navPlayBtn').classList.toggle('active', target === 'wheel');
+          document.getElementById('navSetupBtn').classList.toggle('active', target === 'setup');
 
           if (target === 'wheel') {
             renderWheelTurnUI();
             requestAnimationFrame(drawWheel);
-          } else {
+          } else if (target === 'setup') {
             renderRoster();
+          } else {
+            renderCardBoxes();
+            renderIndexCardStack();
           }
+        }
+
+        function toggleKidsSafePreference() {
+          state.kidsSafe = !state.kidsSafe;
+          saveState();
+          renderCardBoxes();
+          updateDeckStatsUI();
+          renderIndexCardStack();
+          showToast(state.kidsSafe ? 'Kids Safe ON' : 'Kids Safe OFF — all cards in play');
         }
 
         function updateSoundIcon() {
@@ -5985,27 +6911,40 @@
            19. EVENT WIRING & BOOTSTRAP
            ========================================================================= */
         function bindEvents() {
-          // Top nav (KL badge + Play, Decks, Roster)
+          // Top nav (KL badge + Cards, Play, Roster)
           document.getElementById('brandBtn').addEventListener('click', function () {
+            switchMainView('cards');
+          });
+          document.getElementById('navCardsBtn').addEventListener('click', function () {
+            switchMainView('cards');
+          });
+          document.getElementById('navPlayBtn').addEventListener('click', function () {
+            Sound.unlock();
             switchMainView('wheel');
           });
           document.getElementById('navSetupBtn').addEventListener('click', function () {
             switchMainView('setup');
-          });
-          document.getElementById('navPlayBtn').addEventListener('click', function () {
-            switchMainView('wheel');
-          });
-          document.getElementById('navDeckBtn').addEventListener('click', function () {
-            openDeckModal('sheet');
-          });
-          document.getElementById('openDecksFromBarBtn').addEventListener('click', function () {
-            openDeckModal('sheet');
           });
           document.getElementById('soundToggleBtn').addEventListener('click', function () {
             state.muted = !state.muted;
             saveState();
             updateSoundIcon();
             if (!state.muted) Sound.playTick(0.7);
+          });
+
+          // Cards screen primary CTAs
+          document.getElementById('cardsToPlayBtn').addEventListener('click', function () {
+            Sound.unlock();
+            switchMainView('wheel');
+          });
+          document.getElementById('openWriteCardBtn').addEventListener('click', function () {
+            Sound.unlock();
+            openWriteCardModal();
+          });
+          document.getElementById('cardsKidsSafeBtn').addEventListener('click', toggleKidsSafePreference);
+          document.getElementById('showMoreCardsBtn').addEventListener('click', function () {
+            state.cardsVisibleLimit += 36;
+            renderIndexCardStack();
           });
 
           // Two-tap Reset Lore Stars
@@ -6035,7 +6974,7 @@
                 state.loreStars = 0;
                 saveState();
                 renderLoreMeter();
-                showToast('Family Lore Stars reset to 0 — roster, dogs & deck kept!');
+                showToast('Family Lore Stars reset to 0 — roster, dogs & cards kept!');
               }
             });
           })();
@@ -6062,24 +7001,18 @@
             Sound.playTick(0.8);
           });
 
-          // Kids Safe toggle
-          document.getElementById('kidsSafeToggle').addEventListener('click', function () {
-            state.kidsSafe = !state.kidsSafe;
-            saveState();
-            updateDeckStatsUI();
-            renderBrowseList();
-            showToast(state.kidsSafe ? 'Family / Kids Safe ON (non-kids cards hidden)' : 'All cards enabled');
-          });
+          // Kids Safe toggle on Roster view
+          document.getElementById('kidsSafeToggle').addEventListener('click', toggleKidsSafePreference);
 
           document.getElementById('startPlayingBtn').addEventListener('click', function () {
             Sound.unlock();
             switchMainView('wheel');
           });
           document.getElementById('openDeckFromSetupBtn').addEventListener('click', function () {
-            openDeckModal('sheet');
+            switchMainView('cards');
           });
           document.getElementById('openDeckFromWheelBtn').addEventListener('click', function () {
-            openDeckModal('sheet');
+            switchMainView('cards');
           });
           document.getElementById('openDogsFromSetupBtn').addEventListener('click', openDogsModal);
           document.getElementById('openDogsFromWheelBtn').addEventListener('click', openDogsModal);
@@ -6213,7 +7146,7 @@
           // Summary controls
           document.getElementById('summaryNextBtn').addEventListener('click', advanceTurnAndReturn);
           document.getElementById('summaryDeckBtn').addEventListener('click', function () {
-            openDeckModal('scratchpad');
+            openWriteCardModal();
           });
 
           // Customize Dogs Modal
@@ -6234,22 +7167,87 @@
             showToast('All 6 dogs reset to cartoon illustrations');
           });
 
-          // Decks & Cards Modal
-          document.getElementById('closeDeckModalBtn').addEventListener('click', closeDeckModal);
-          document.getElementById('doneDeckModalBtn').addEventListener('click', closeDeckModal);
-          document.getElementById('deckModal').addEventListener('click', function (e) {
-            if (e.target === this) closeDeckModal();
+          // Tactile Blank Card Composer Modal
+          document.getElementById('closeWriteCardBtn').addEventListener('click', closeWriteCardModal);
+          document.getElementById('writeCardModal').addEventListener('click', function (e) {
+            if (e.target === this) closeWriteCardModal();
           });
-          document.querySelectorAll('.tab-btn').forEach(function (btn) {
-            btn.addEventListener('click', function () {
-              switchDeckTab(btn.dataset.tab);
-            });
+          document.getElementById('insertSpecialTokenBtn').addEventListener('click', function () {
+            const ta = document.getElementById('composerPromptInput');
+            const start = ta.selectionStart != null ? ta.selectionStart : ta.value.length;
+            const end = ta.selectionEnd != null ? ta.selectionEnd : ta.value.length;
+            const before = ta.value.slice(0, start);
+            const after = ta.value.slice(end);
+            const spacer = before.length > 0 && !/\s$/.test(before) ? ' ' : '';
+            ta.value = before + spacer + '{X}' + after;
+            const cursor = (before + spacer + '{X}').length;
+            ta.focus();
+            ta.setSelectionRange(cursor, cursor);
           });
 
-          // Google Sheet CSV Sync Form
+          document.getElementById('writeCardForm').addEventListener('submit', function (e) {
+            e.preventDefault();
+            const promptEl = document.getElementById('composerPromptInput');
+            const promptText = promptEl.value.trim();
+            if (!promptText) {
+              promptEl.focus();
+              return;
+            }
+
+            const allFamCb = document.getElementById('composerAllFamilyCheck');
+            const allFamilyChecked = allFamCb ? allFamCb.checked : true;
+            const chosenSpecs = [];
+            document.querySelectorAll('.composer-spec-box-cb').forEach(function (cb) {
+              if (cb.checked) chosenSpecs.push(cb.value);
+            });
+            const newBoxRaw = document.getElementById('composerNewBoxInput').value.trim();
+            if (newBoxRaw) {
+              newBoxRaw.split(',').forEach(function (part) {
+                const clean = part.trim();
+                if (clean && !chosenSpecs.some(function (s) { return s.toLowerCase() === clean.toLowerCase(); })) {
+                  chosenSpecs.push(clean);
+                }
+              });
+            }
+
+            const kidsSafeChecked = document.getElementById('composerKidsSafeCheck').checked;
+            const card = buildCardFromColumns(
+              promptText,
+              state.composerMode,
+              chosenSpecs.join(', '),
+              allFamilyChecked ? 'Yes' : 'No',
+              kidsSafeChecked ? 'Yes' : 'No',
+              'scratchpad'
+            );
+            if (!card) return;
+
+            state.scratchpadCards.unshift(card);
+            state.activePills.scratchpad = true;
+            chosenSpecs.forEach(function (specName) {
+              state.activePills.specialties[specName.toLowerCase()] = true;
+            });
+            state.lastAddedCardId = card.id;
+            saveScratchpad();
+            saveState();
+
+            Sound.playCardSlide();
+            const cardFormEl = document.getElementById('writeCardForm');
+            cardFormEl.classList.add('sliding-out');
+
+            setTimeout(function () {
+              closeWriteCardModal();
+              renderCardBoxes();
+              updateDeckStatsUI();
+              renderIndexCardStack();
+              showToast('Slipped card into the box!');
+            }, 250);
+          });
+
+          // Hidden Host & Sheet Settings Controls
           document.getElementById('sheetSyncForm').addEventListener('submit', function (e) {
             e.preventDefault();
-            state.sheetUrl = normalizeSheetCsvUrl(document.getElementById('sheetUrlInput').value);
+            const raw = document.getElementById('sheetUrlInput').value.trim();
+            state.sheetUrl = raw ? normalizeSheetCsvUrl(raw) : DEFAULT_SHEET_URL;
             document.getElementById('sheetUrlInput').value = state.sheetUrl;
             saveState();
             syncGoogleSheet(true);
@@ -6264,48 +7262,15 @@
             document.getElementById('sheetUrlInput').value = '';
             saveState();
             saveCachedSheet();
-            renderDeckPills();
+            renderCardBoxes();
             updateDeckStatsUI();
-            renderBrowseList();
-            showToast('Disconnected Sheet — switched back to built-in starter cards.');
-          });
-
-          // 5-Column Phone Scratchpad Form
-          document.getElementById('scratchpadForm').addEventListener('submit', function (e) {
-            e.preventDefault();
-            const promptEl = document.getElementById('spPromptInput');
-            const modeEl = document.getElementById('spModeSelect');
-            const specEl = document.getElementById('spSpecialtyInput');
-            const allFamEl = document.getElementById('spAllFamilyCheck');
-            const safeEl = document.getElementById('spKidsSafeCheck');
-
-            const card = buildCardFromColumns(
-              promptEl.value,
-              modeEl.value,
-              specEl.value,
-              allFamEl.checked ? 'Yes' : 'No',
-              safeEl.checked ? 'Yes' : 'No',
-              'scratchpad'
-            );
-            if (!card) return;
-
-            state.scratchpadCards.unshift(card);
-            state.activePills.scratchpad = true;
-            saveScratchpad();
-            saveState();
-
-            promptEl.value = '';
-            renderScratchpadList();
-            renderDeckPills();
-            updateDeckStatsUI();
-            renderBrowseList();
-            Sound.playChime();
-            showToast('Added to Live Party Scratchpad!');
+            renderIndexCardStack();
+            showToast('Switched to built-in starter cards.');
           });
 
           document.getElementById('copyScratchpadTsvBtn').addEventListener('click', async function () {
             if (state.scratchpadCards.length === 0) {
-              showToast('Scratchpad is empty — add a card first!');
+              showToast('No written cards yet — write a blank card first!');
               return;
             }
             const tsv = formatScratchpadAsTSV();
@@ -6331,23 +7296,22 @@
                 clearTimeout(timer);
                 timer = setTimeout(function () {
                   armed = false;
-                  clearBtn.textContent = 'Clear Scratchpad';
+                  clearBtn.textContent = 'Clear Written';
                   clearBtn.classList.remove('btn-pop');
                   clearBtn.classList.add('btn-surface');
                 }, 3000);
               } else {
                 clearTimeout(timer);
                 armed = false;
-                clearBtn.textContent = 'Clear Scratchpad';
+                clearBtn.textContent = 'Clear Written';
                 clearBtn.classList.remove('btn-pop');
                 clearBtn.classList.add('btn-surface');
                 state.scratchpadCards = [];
                 saveScratchpad();
-                renderScratchpadList();
-                renderDeckPills();
+                renderCardBoxes();
                 updateDeckStatsUI();
-                renderBrowseList();
-                showToast('Scratchpad cleared!');
+                renderIndexCardStack();
+                showToast('Written cards cleared!');
               }
             });
           })();
@@ -6356,13 +7320,14 @@
             const btn = e.target.closest('.filter-btn');
             if (!btn) return;
             state.browseFilter = btn.dataset.filter;
+            state.cardsVisibleLimit = 24;
             document.querySelectorAll('#browseFilterBar .filter-btn').forEach(function (b) {
               b.classList.toggle('active', b === btn);
             });
-            renderBrowseList();
+            renderIndexCardStack();
           });
 
-          // Incoming Magic Add-Link modal -> merges into Scratchpad
+          // Incoming Magic Add-Link modal -> merges into Written Cards (kittellore_scratchpad)
           document.getElementById('incomingCancelBtn').addEventListener('click', function () {
             pendingIncomingText = null;
             document.getElementById('incomingLinkModal').classList.add('hidden');
@@ -6374,7 +7339,7 @@
               pendingIncomingText.split(/\r?\n/).forEach(function (line) {
                 const c = parseDeckLine(line, false);
                 if (c) {
-                  state.scratchpadCards.push(c);
+                  state.scratchpadCards.unshift(c);
                   count++;
                 }
               });
@@ -6382,10 +7347,10 @@
                 state.activePills.scratchpad = true;
                 saveScratchpad();
                 saveState();
-                renderScratchpadList();
-                renderDeckPills();
+                renderCardBoxes();
                 updateDeckStatsUI();
-                showToast('Added ' + count + ' shared cards to Live Party Scratchpad!');
+                renderIndexCardStack();
+                showToast('Added ' + count + ' shared cards to your table!');
               }
             }
             pendingIncomingText = null;
@@ -6398,6 +7363,10 @@
             if (!document.getElementById('sketchScreen').classList.contains('hidden') && !state.majerlePaperMode) {
               resizeSketchCanvas();
             }
+          });
+          window.addEventListener('focus', maybeSilentAutoSync);
+          document.addEventListener('visibilitychange', function () {
+            if (document.visibilityState === 'visible') maybeSilentAutoSync();
           });
           window.addEventListener('hashchange', checkIncomingHashLink);
         }
@@ -6494,23 +7463,25 @@
             showToast('Offline Mode — KittelLore stays playable with cached decks!');
           });
           window.addEventListener('online', function () {
-            showToast('Back online!');
+            updateDeckStatsUI();
             if (state.sheetUrl) syncGoogleSheet(false);
           });
         }
 
-        // Bootstrap
+        // Bootstrap (Starts on the physical Cards tabletop view)
         loadState();
         bindEvents();
         initPWA();
         updateSoundIcon();
         applyMajerlePaperModeUI();
         renderLoreMeter();
-        renderDeckPills();
+        renderCardBoxes();
         updateDeckStatsUI();
+        renderIndexCardStack();
         renderRoster();
         renderDogGuideGrid();
         renderWheelTurnUI();
+        switchMainView('cards');
         preloadDogPhotos(function () {
           renderDogGuideGrid();
           drawWheel();
