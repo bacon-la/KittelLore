@@ -46,8 +46,11 @@
         --pop: #b83a2d;
         --pop-dark: #942d22;
         --pop-soft: #f9e6e4;
-        --ok: #2e6f4e;
-        --ok-dark: #22553b;
+        --avocado: #5e7338;
+        --avocado-dark: #4a5c2b;
+        --avocado-soft: #e7edd9;
+        --ok: #5e7338;
+        --ok-dark: #4a5c2b;
 
         --radius-sm: 8px;
         --radius-md: 12px;
@@ -402,21 +405,26 @@
 
       .lore-fill {
         height: 100%;
-        background: var(--accent);
+        background: var(--avocado);
         transition: width 0.35s cubic-bezier(0.16, 1, 0.3, 1);
       }
 
       .lore-milestones {
         display: flex;
+        flex-wrap: wrap;
+        align-items: center;
         justify-content: space-between;
-        gap: 8px;
+        gap: 6px 8px;
         font-family: var(--font-mono);
         font-size: 0.72rem;
         color: var(--ink-muted);
       }
 
       .lore-milestones .reached {
-        color: var(--pop);
+        background: var(--avocado);
+        color: #ffffff;
+        padding: 2px 7px;
+        border-radius: 6px;
         font-weight: 700;
       }
 
@@ -1391,8 +1399,13 @@
       }
 
       .big-got-btn {
-        background: var(--accent);
+        background: var(--avocado);
         color: #ffffff;
+      }
+
+      .big-got-btn:hover,
+      .big-got-btn:active {
+        background: var(--avocado-dark);
       }
 
       .big-sub {
@@ -2039,7 +2052,7 @@
             <ul class="roster-list" id="rosterList"></ul>
 
             <p class="meta-line" style="margin-top: 12px">
-              <span>Use ↑/↓ to reorder turns · Tap 👑 for Birthday Person ({BDAY})</span>
+              <span>Use ↑/↓ to reorder turns · Tap 👑 for Special Person ({X})</span>
             </p>
 
             <div style="margin-top: 16px; display: flex; flex-wrap: wrap; gap: 10px">
@@ -2170,7 +2183,11 @@
         <div class="meta-line" id="splashPlayerLine">UP NEXT: GRANDPA</div>
         <h2 class="splash-mode-title" id="splashModeTitle">MAJERLE · SPEED-SKETCH</h2>
         <p class="splash-rules" id="splashRules"></p>
-        <div style="width: 100%; display: flex; flex-direction: column; gap: 10px; margin-top: 6px">
+        <div style="width: 100%; display: flex; flex-direction: column; align-items: center; gap: 10px; margin-top: 6px">
+          <div class="seg-switch hidden" id="splashSketchModeWrap" role="group" aria-label="Choose On Screen canvas or Real Paper">
+            <button type="button" class="seg-btn active" id="splashPaperOffBtn">On Screen</button>
+            <button type="button" class="seg-btn" id="splashPaperOnBtn">Real Paper</button>
+          </div>
           <button type="button" class="btn btn-surface btn-block hidden" id="splashTiltBtn">
             Enable Tilt Controls
           </button>
@@ -2224,13 +2241,13 @@
           <button type="button" class="ink-btn selected" data-color="#1E242B" style="background: #1e242b" aria-label="Charcoal ink"></button>
           <button type="button" class="ink-btn" data-color="#B83A2D" style="background: #b83a2d" aria-label="Bacon red ink"></button>
           <button type="button" class="ink-btn" data-color="#4A607A" style="background: #4a607a" aria-label="Slate blue ink"></button>
-          <button type="button" class="ink-btn" data-color="#2E6F4E" style="background: #2e6f4e" aria-label="Forest green ink"></button>
+          <button type="button" class="ink-btn" data-color="#5E7338" style="background: #5e7338" aria-label="Avocado green ink"></button>
         </div>
         <div style="display: flex; gap: 6px">
           <button type="button" class="btn btn-surface btn-sm" id="sketchUndoBtn">Undo</button>
           <button type="button" class="btn btn-surface btn-sm" id="sketchClearBtn">Clear</button>
         </div>
-        <button type="button" class="btn btn-pop sketch-got-btn" id="sketchGotBtn">
+        <button type="button" class="btn btn-ok sketch-got-btn" id="sketchGotBtn">
           We Got It! (+1 Star)
         </button>
       </div>
@@ -2257,7 +2274,7 @@
       <!-- Physical Paper Mode Bottom Action Buttons -->
       <div class="paper-footer hidden" id="sketchPaperFooter">
         <button type="button" class="btn btn-surface" id="sketchPaperPassBtn">Pass</button>
-        <button type="button" class="btn btn-pop" id="sketchPaperGotBtn">We Got It! (+1 Star)</button>
+        <button type="button" class="btn btn-ok" id="sketchPaperGotBtn">We Got It! (+1 Star)</button>
       </div>
     </section>
 
@@ -2346,14 +2363,14 @@
           <div id="syncPostCountdown" class="hidden" style="width: 100%; display: flex; flex-direction: column; gap: 12px">
             <div class="sync-countdown-box" style="min-height: 44px; font-size: 1.9rem">POINT!</div>
             <div class="sync-actions-grid">
-              <button type="button" class="btn btn-pop" id="syncAgreedBtn">We Agreed! (+1 Star)</button>
+              <button type="button" class="btn btn-ok" id="syncAgreedBtn">We Agreed! (+1 Star)</button>
               <button type="button" class="btn btn-surface" id="syncSplitBtn">Split Vote / End Turn</button>
             </div>
           </div>
 
           <!-- Step 4: Brief +1 Star! confirmation before returning to wheel -->
           <div id="syncStarConfirm" class="hidden" style="width: 100%; padding: 8px 0">
-            <div class="sync-countdown-box" style="font-size: 2.1rem; color: var(--pop)">★ +1 STAR! ★</div>
+            <div class="sync-countdown-box" style="font-size: 2.1rem; color: var(--avocado)">★ +1 STAR! ★</div>
             <p class="meta-line" style="justify-content: center; margin-top: 6px">Added to the Family Lore Meter</p>
           </div>
         </div>
@@ -2450,7 +2467,7 @@
             <div class="status-box" style="background: var(--bg)">
               <div class="mono" style="font-size: 0.8rem; font-weight: 700">EXPECTED 5 SHEET COLUMNS (CASE-INSENSITIVE)</div>
               <div class="meta-line" style="font-family: var(--font-sans); font-size: 0.86rem; line-height: 1.5">
-                1) <strong>Prompt</strong> (required; supports {A}, {B}, {BDAY})<br />
+                1) <strong>Prompt</strong> (required; supports {X} for the Special Person)<br />
                 2) <strong>Mode</strong> (blank = all 5 non-vote modes; or VOTE, SKETCH, FOREHEAD/ACT, TABOO, MIME, SOUND)<br />
                 3) <strong>SpecialtyDeck</strong> (blank or comma-separated names like "South Dakota, Kid Cousins")<br />
                 4) <strong>AllFamilyLore</strong> (Yes/blank = True; No/False = specialty only; forced True if SpecialtyDeck is blank)<br />
@@ -2473,7 +2490,7 @@
                   type="text"
                   id="spPromptInput"
                   class="text-input"
-                  placeholder="e.g. {BDAY} telling the pontoon boat story again"
+                  placeholder="e.g. {X} telling the pontoon boat story again"
                   required
                 />
               </div>
@@ -2644,7 +2661,7 @@
             mode: 'FOREHEAD',
             modeTitle: 'FOREHEAD FRENZY',
             wedgeLabel: 'FOREHEAD',
-            wedgeColor: '#6C7A89',
+            wedgeColor: '#5E7338',
             shortDesc: '60s Forehead Frenzy — hold phone to forehead while the WHOLE ROOM acts it out!',
             rules: '1 minute (60s)! Hold the phone up to your forehead while the WHOLE ROOM acts out the card! Tilt forward (or tap right) for +1 Star, tilt back (or tap left) to Pass.'
           },
@@ -2656,7 +2673,7 @@
             wedgeLabel: 'SYNC',
             wedgeColor: '#B83A2D',
             shortDesc: 'Read "Most Likely To" aloud first, then tap Start 3-2-1 POINT / VOTE!',
-            rules: 'Read the prompt out loud first — no timer runs automatically! When everyone is ready, press "Start 3-2-1 POINT / VOTE" and point together.'
+            rules: 'Read the prompt out loud first — no timer runs automatically! When everyone is ready, press "Start 3-2-1 POINT / VOTE" and everyone points to anyone in the room.'
           },
           {
             key: 'fitz',
@@ -2664,7 +2681,7 @@
             mode: 'TABOO',
             modeTitle: 'WATCH YOUR MOUTH',
             wedgeLabel: 'TABOO',
-            wedgeColor: '#4A607A',
+            wedgeColor: '#6C7A89',
             shortDesc: '60s verbal clues without saying any of the red forbidden words!',
             rules: '1 minute (60s)! Describe the prompt so the family guesses it — WITHOUT saying any of the red forbidden words.'
           },
@@ -2674,7 +2691,7 @@
             mode: 'MIME',
             modeTitle: 'SOLO MIME',
             wedgeLabel: 'MIME',
-            wedgeColor: '#6C7A89',
+            wedgeColor: '#5E7338',
             shortDesc: '60s silent acting alone while the rest of the family guesses!',
             rules: '1 minute (60s)! Silently act out the prompt all by yourself — no words and no sound effects — while the family guesses.'
           },
@@ -2698,26 +2715,27 @@
 
         const BUILTIN_STARTER_ROWS = [
           // [Prompt, Mode, SpecialtyDeck, AllFamilyLore, KidsSafe]
-          ['{BDAY} blowing out trick birthday candles that keep relighting', '', '', 'Yes', 'Yes'],
-          ['{A} sneaking into the kitchen at midnight for shredded cheese', '', '', 'Yes', 'Yes'],
+          ['{X} blowing out trick birthday candles that keep relighting', '', '', 'Yes', 'Yes'],
+          ['Sneaking into the kitchen at midnight for shredded cheese', '', '', 'Yes', 'Yes'],
           ['A dog realizing the car ride is actually going to the vet', '', '', 'Yes', 'Yes'],
-          ['{A} and {B} trying to fold a fitted bedsheet neatly', '', '', 'Yes', 'Yes'],
+          ['Trying to fold a fitted bedsheet neatly without losing your cool', '', '', 'Yes', 'Yes'],
           ['Stepping on a Lego in the dark without waking the house', '', '', 'Yes', 'Yes'],
           ['Parallel parking while the whole family watches from the porch', '', '', 'Yes', 'Yes'],
           ['Carrying fourteen grocery bags inside in one heroic trip', '', '', 'Yes', 'Yes'],
-          ['{BDAY} riding a giant waffle down a river', 'SKETCH', '', 'Yes', 'Yes'],
+          ['{X} riding a giant waffle down a river', 'SKETCH', '', 'Yes', 'Yes'],
           ['A giraffe trying to order at a drive-thru window', 'SKETCH', '', 'Yes', 'Yes'],
-          ['{BDAY} pretending to love a truly awful sweater gift', 'FOREHEAD', '', 'Yes', 'Yes'],
+          ['{X} pretending to love a truly awful sweater gift', 'FOREHEAD', '', 'Yes', 'Yes'],
           ['Thanksgiving turkey carving disaster at the dining table', 'TABOO', '', 'Yes', 'Yes'],
           ['Burnt bacon setting off the kitchen smoke detector', 'TABOO', '', 'Yes', 'Yes'],
           ['Trying to sneeze silently during a quiet family photo', 'MIME', '', 'Yes', 'Yes'],
           ['A stubborn lawnmower refusing to start on Saturday morning', 'SOUND', '', 'Yes', 'Yes'],
           ['Popcorn exploding inside a microwave right before movie night', 'SOUND', '', 'Yes', 'Yes'],
-          ['Who is more likely to take a scenic shortcut that adds 40 minutes — {A} or {B}?', 'VOTE', '', 'Yes', 'Yes'],
-          ['Who is most likely to adopt three stray dogs on a weekend trip — {A} or {B}?', 'VOTE', '', 'Yes', 'Yes'],
-          ['Between {A} and {B}, who would spend the longest arguing with a GPS?', 'VOTE', '', 'Yes', 'Yes'],
-          ['Who is more likely to overshare a family secret after two glasses of wine — {A} or {B}?', 'VOTE', '', 'Yes', 'No'],
-          ['{A} explaining a mysterious 2 AM taco receipt the next morning', '', '', 'Yes', 'No']
+          ['Who is most likely to survive a bear attack using only sarcasm?', 'VOTE', '', 'Yes', 'Yes'],
+          ['Who is most likely to take a scenic shortcut that adds 40 minutes?', 'VOTE', '', 'Yes', 'Yes'],
+          ['Who is most likely to adopt three stray dogs on a weekend trip?', 'VOTE', '', 'Yes', 'Yes'],
+          ['Who is most likely to spend the longest arguing with a GPS?', 'VOTE', '', 'Yes', 'Yes'],
+          ['Who is most likely to overshare a family secret after two glasses of wine?', 'VOTE', '', 'Yes', 'No'],
+          ['{X} explaining a mysterious 2 AM taco receipt the next morning', '', '', 'Yes', 'No']
         ];
 
         const STOP_WORDS = new Set([
@@ -4253,38 +4271,14 @@
 
         function resolvePromptTokens(template) {
           const players = state.players;
-          const bday = getBdayPlayer();
-          const bdayName = bday
-            ? bday.name
+          const special = getBdayPlayer();
+          const specialName = special
+            ? special.name
             : players.length > 0
               ? players[Math.floor(Math.random() * players.length)].name
-              : 'the Birthday Star';
+              : 'someone in the room';
 
-          let pool = players.slice();
-          if (/\{BDAY\}/i.test(template) && bday && pool.length >= 3) {
-            pool = pool.filter(function (p) {
-              return p.id !== bday.id;
-            });
-          }
-
-          for (let i = pool.length - 1; i > 0; i--) {
-            const j = Math.floor(Math.random() * (i + 1));
-            const tmp = pool[i];
-            pool[i] = pool[j];
-            pool[j] = tmp;
-          }
-
-          const pA = pool[0] || players[0] || { name: 'Player 1' };
-          const pB =
-            pool[1] ||
-            players.find(function (p) {
-              return p.id !== pA.id;
-            }) || { name: 'Player 2' };
-
-          return template
-            .replace(/\{BDAY\}/gi, bdayName)
-            .replace(/\{A\}/gi, pA.name)
-            .replace(/\{B\}/gi, pB.name);
+          return String(template || '').replace(/\{X\}/gi, specialName);
         }
 
         async function syncGoogleSheet(userInitiated) {
@@ -4653,6 +4647,13 @@
            ========================================================================= */
         let pendingDog = null;
 
+        function updateMajerleSplashRules() {
+          if (!pendingDog || pendingDog.mode !== 'SKETCH') return;
+          document.getElementById('splashRules').textContent = state.majerlePaperMode
+            ? '1 minute (60s) on real paper! Keep the prompt hidden from guessers — tap "We Got It! (+1 Star)" for every sketch guessed.'
+            : pendingDog.rules;
+        }
+
         function openSplashBanner(dog) {
           pendingDog = dog;
           const player = getActivePlayer();
@@ -4662,6 +4663,14 @@
           document.getElementById('splashModeTitle').textContent =
             getDogDisplayName(dog.key).toUpperCase() + ' · ' + dog.modeTitle;
           document.getElementById('splashRules').textContent = dog.rules;
+
+          const sketchWrap = document.getElementById('splashSketchModeWrap');
+          if (dog.mode === 'SKETCH') {
+            sketchWrap.classList.remove('hidden');
+            updateMajerleSplashRules();
+          } else {
+            sketchWrap.classList.add('hidden');
+          }
 
           const tiltBtn = document.getElementById('splashTiltBtn');
           if (dog.mode === 'FOREHEAD' && !TiltManager.isActive()) {
@@ -4930,11 +4939,17 @@
         function applyMajerlePaperModeUI() {
           const isPaper = Boolean(state.majerlePaperMode);
 
-          // Sync segmented switches (in-round + settings)
+          // Sync segmented switches (in-round + splash + settings)
           document.getElementById('sketchModeScreenBtn').classList.toggle('active', !isPaper);
           document.getElementById('sketchModePaperBtn').classList.toggle('active', isPaper);
           document.getElementById('sketchModeScreenBtn').setAttribute('aria-pressed', !isPaper ? 'true' : 'false');
           document.getElementById('sketchModePaperBtn').setAttribute('aria-pressed', isPaper ? 'true' : 'false');
+
+          document.getElementById('splashPaperOffBtn').classList.toggle('active', !isPaper);
+          document.getElementById('splashPaperOnBtn').classList.toggle('active', isPaper);
+          document.getElementById('splashPaperOffBtn').setAttribute('aria-pressed', !isPaper ? 'true' : 'false');
+          document.getElementById('splashPaperOnBtn').setAttribute('aria-pressed', isPaper ? 'true' : 'false');
+          updateMajerleSplashRules();
 
           document.getElementById('setupPaperOffBtn').classList.toggle('active', !isPaper);
           document.getElementById('setupPaperOnBtn').classList.toggle('active', isPaper);
@@ -5773,7 +5788,7 @@
             if (isBday) {
               const sub = document.createElement('span');
               sub.className = 'roster-sub';
-              sub.textContent = 'BIRTHDAY PERSON ({BDAY})';
+              sub.textContent = 'SPECIAL PERSON ({X})';
               nameWrap.appendChild(sub);
             }
 
@@ -5815,14 +5830,14 @@
             const crownBtn = document.createElement('button');
             crownBtn.type = 'button';
             crownBtn.className = 'icon-action' + (isBday ? ' crown-on' : '');
-            crownBtn.setAttribute('aria-label', isBday ? 'Remove birthday crown' : 'Crown as Birthday Person');
+            crownBtn.setAttribute('aria-label', isBday ? 'Remove Special Person crown' : 'Crown as Special Person ({X})');
             crownBtn.textContent = '👑';
             crownBtn.addEventListener('click', function () {
               state.bdayPlayerId = isBday ? null : player.id;
               saveState();
               renderRoster();
               renderWheelTurnUI();
-              showToast(state.bdayPlayerId ? player.name + ' is crowned Birthday Person!' : 'Birthday crown cleared');
+              showToast(state.bdayPlayerId ? player.name + ' is crowned Special Person ({X})!' : 'Special Person crown cleared');
             });
 
             const removeBtn = document.createElement('button');
@@ -6122,11 +6137,17 @@
             if (ok) document.getElementById('splashTiltBtn').textContent = 'Tilt Controls Ready!';
           });
 
-          // Majerle On-Screen vs Real Paper segmented switches (settings + in-round)
+          // Majerle On-Screen vs Real Paper segmented switches (settings + splash + in-round)
           document.getElementById('setupPaperOffBtn').addEventListener('click', function () {
             setMajerlePaperMode(false);
           });
           document.getElementById('setupPaperOnBtn').addEventListener('click', function () {
+            setMajerlePaperMode(true);
+          });
+          document.getElementById('splashPaperOffBtn').addEventListener('click', function () {
+            setMajerlePaperMode(false);
+          });
+          document.getElementById('splashPaperOnBtn').addEventListener('click', function () {
             setMajerlePaperMode(true);
           });
           document.getElementById('sketchModeScreenBtn').addEventListener('click', function () {
