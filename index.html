@@ -1093,6 +1093,179 @@
         min-height: 50px;
       }
 
+      /* Compact Segmented Pill Switch (On Screen | Real Paper) */
+      .seg-switch {
+        display: inline-flex;
+        align-items: center;
+        background: var(--bg);
+        border: 2px solid var(--border);
+        border-radius: 999px;
+        padding: 3px;
+        gap: 3px;
+        flex-shrink: 0;
+      }
+
+      .seg-btn {
+        font-family: var(--font-mono);
+        font-size: 0.74rem;
+        font-weight: 700;
+        padding: 6px 11px;
+        min-height: 32px;
+        border-radius: 999px;
+        border: 1.5px solid transparent;
+        color: var(--ink-muted);
+        white-space: nowrap;
+        transition: background-color 0.14s ease, color 0.14s ease, border-color 0.14s ease;
+      }
+
+      .seg-btn:hover {
+        color: var(--ink);
+      }
+
+      .seg-btn.active {
+        background: var(--accent);
+        color: #ffffff;
+        border-color: var(--ink);
+      }
+
+      .sketch-mode-bar {
+        flex-shrink: 0;
+        background: var(--surface);
+        border-bottom: 2px solid var(--border);
+        padding: 7px 14px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+      }
+
+      .sketch-mode-label {
+        font-family: var(--font-mono);
+        font-size: 0.74rem;
+        font-weight: 700;
+        color: var(--ink-muted);
+        letter-spacing: 0.03em;
+        white-space: nowrap;
+      }
+
+      /* Physical Paper Mode Stage */
+      .sketch-paper-stage {
+        flex: 1;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 18px 14px;
+        min-height: 0;
+        overflow-y: auto;
+        background: var(--bg);
+      }
+
+      .paper-prompt-card {
+        width: 100%;
+        max-width: 600px;
+        background: var(--surface-white);
+        border: 3px solid var(--accent);
+        border-radius: var(--radius-lg);
+        box-shadow: 0 5px 0 var(--border);
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+      }
+
+      .paper-reminder-banner {
+        background: var(--accent);
+        color: #ffffff;
+        padding: 11px 16px;
+        font-family: var(--font-mono);
+        font-size: 0.78rem;
+        font-weight: 700;
+        text-align: center;
+        letter-spacing: 0.02em;
+        border-bottom: 3px solid var(--pop);
+      }
+
+      .paper-prompt-body {
+        padding: 26px 20px 20px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        gap: 20px;
+        min-height: 220px;
+      }
+
+      .paper-prompt-text {
+        font-family: var(--font-sans);
+        font-size: clamp(1.75rem, 6vw, 2.75rem);
+        font-weight: 800;
+        color: var(--ink);
+        line-height: 1.22;
+        word-break: break-word;
+      }
+
+      .paper-privacy-shield {
+        width: 100%;
+        padding: 28px 18px;
+        border-radius: var(--radius-md);
+        background: var(--surface);
+        border: 2px dashed var(--accent);
+        color: var(--accent);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        cursor: pointer;
+      }
+
+      .paper-privacy-title {
+        font-family: var(--font-mono);
+        font-size: 1.05rem;
+        font-weight: 700;
+        color: var(--pop);
+        letter-spacing: 0.04em;
+      }
+
+      .paper-privacy-sub {
+        font-family: var(--font-mono);
+        font-size: 0.78rem;
+        color: var(--ink-muted);
+      }
+
+      .paper-peek-btn {
+        font-family: var(--font-mono);
+        font-size: 0.8rem;
+        font-weight: 700;
+        min-height: 44px;
+        padding: 8px 16px;
+        border-radius: var(--radius-sm);
+        background: var(--surface);
+        color: var(--accent);
+        border: 2px solid var(--accent);
+        transition: background-color 0.14s ease, color 0.14s ease;
+      }
+
+      .paper-peek-btn:hover {
+        background: var(--accent);
+        color: #ffffff;
+      }
+
+      .paper-footer {
+        flex-shrink: 0;
+        background: var(--surface);
+        border-top: 2px solid var(--border);
+        padding: 12px 14px calc(14px + env(safe-area-inset-bottom, 0px));
+        display: grid;
+        grid-template-columns: 1fr 1.6fr;
+        gap: 10px;
+      }
+
+      .paper-footer .btn {
+        min-height: 56px;
+        font-size: 0.94rem;
+      }
+
       /* CARD PLAY STAGE (FOREHEAD FRENZY, WATCH YOUR MOUTH, SOLO MIME, SOUND EFFECTS) */
       .cardplay-body {
         flex: 1;
@@ -1897,6 +2070,17 @@
 
             <div class="toggle-row">
               <div>
+                <span class="toggle-label">Majerle Drawing Mode</span>
+                <p class="toggle-desc">Draw on the phone canvas or on real paper</p>
+              </div>
+              <div class="seg-switch" role="group" aria-label="Majerle drawing mode setting">
+                <button type="button" class="seg-btn active" id="setupPaperOffBtn">On Screen</button>
+                <button type="button" class="seg-btn" id="setupPaperOnBtn">Real Paper</button>
+              </div>
+            </div>
+
+            <div class="toggle-row">
+              <div>
                 <span class="toggle-label">Decks &amp; Cards</span>
                 <p class="toggle-desc" id="deckSummaryLine">Google Sheet sync &amp; phone scratchpad</p>
               </div>
@@ -2015,16 +2199,27 @@
       </div>
       <div class="timer-strip"><div class="timer-strip-fill" id="sketchTimerBar"></div></div>
 
-      <div class="sketch-prompt-bar">
+      <div class="sketch-mode-bar" id="sketchModeBar">
+        <span class="sketch-mode-label">SKETCH MODE</span>
+        <div class="seg-switch" role="group" aria-label="Switch between On Screen canvas and Real Paper">
+          <button type="button" class="seg-btn active" id="sketchModeScreenBtn">On Screen</button>
+          <button type="button" class="seg-btn" id="sketchModePaperBtn">Real Paper</button>
+        </div>
+      </div>
+
+      <!-- On-Screen Canvas Prompt Bar -->
+      <div class="sketch-prompt-bar" id="sketchPromptBar">
         <div class="sketch-prompt-text" id="sketchPromptText">Prompt</div>
         <button type="button" class="btn btn-surface btn-sm" id="sketchSkipBtn">Pass</button>
       </div>
 
+      <!-- On-Screen HTML5 Drawing Canvas -->
       <div class="sketch-canvas-wrap" id="sketchCanvasWrap">
         <canvas id="sketchCanvas"></canvas>
       </div>
 
-      <div class="sketch-toolbar">
+      <!-- On-Screen Ink Toolbar -->
+      <div class="sketch-toolbar" id="sketchCanvasToolbar">
         <div class="ink-swatches" role="radiogroup" aria-label="Ink color">
           <button type="button" class="ink-btn selected" data-color="#1E242B" style="background: #1e242b" aria-label="Charcoal ink"></button>
           <button type="button" class="ink-btn" data-color="#B83A2D" style="background: #b83a2d" aria-label="Bacon red ink"></button>
@@ -2038,6 +2233,31 @@
         <button type="button" class="btn btn-pop sketch-got-btn" id="sketchGotBtn">
           We Got It! (+1 Star)
         </button>
+      </div>
+
+      <!-- Physical Paper Mode Prompt Stage -->
+      <div class="sketch-paper-stage hidden" id="sketchPaperStage">
+        <div class="paper-prompt-card">
+          <div class="paper-reminder-banner">
+            Draw on real paper! Keep screen hidden from guessers.
+          </div>
+          <div class="paper-prompt-body">
+            <div class="paper-prompt-text" id="sketchPaperPromptText">Prompt</div>
+            <button type="button" class="paper-privacy-shield hidden" id="sketchPrivacyShield" aria-label="Reveal hidden prompt">
+              <span class="paper-privacy-title">PROMPT HIDDEN</span>
+              <span class="paper-privacy-sub">Tap anywhere here to peek</span>
+            </button>
+            <button type="button" class="paper-peek-btn" id="sketchPeekToggleBtn">
+              Hide Prompt (Tap to Peek)
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Physical Paper Mode Bottom Action Buttons -->
+      <div class="paper-footer hidden" id="sketchPaperFooter">
+        <button type="button" class="btn btn-surface" id="sketchPaperPassBtn">Pass</button>
+        <button type="button" class="btn btn-pop" id="sketchPaperGotBtn">We Got It! (+1 Star)</button>
       </div>
     </section>
 
@@ -2088,7 +2308,7 @@
       </div>
     </section>
 
-    <!-- MODE 3: MUGGSY — FAMILY SYNC (NO AUTO TIMER!) -->
+    <!-- MODE 3: MUGGSY — FAMILY SYNC (SINGLE QUESTION, NO AUTO TIMER) -->
     <section class="game-fullscreen hidden" id="syncScreen" aria-label="Family Sync">
       <div class="round-hud">
         <div class="hud-left">
@@ -2099,8 +2319,7 @@
           </div>
         </div>
         <div class="hud-right">
-          <span class="hud-stars tabular" id="syncRoundStars">+0 ★</span>
-          <button type="button" class="btn btn-surface btn-sm" id="syncDoneBtn">Finish Turn</button>
+          <button type="button" class="btn btn-surface btn-sm" id="syncDoneBtn">End Turn</button>
         </div>
       </div>
 
@@ -2116,9 +2335,6 @@
             <button type="button" class="btn btn-pop btn-block" id="syncStartCountdownBtn" style="min-height: 58px; font-size: 1rem">
               Start 3-2-1 POINT / VOTE
             </button>
-            <button type="button" class="btn btn-surface btn-sm btn-block" id="syncSkipPreBtn">
-              Different Prompt
-            </button>
           </div>
 
           <!-- Step 2: Active 3-2-1-POINT countdown -->
@@ -2126,16 +2342,19 @@
             <div class="sync-countdown-box tabular" id="syncCountdownNumber">3</div>
           </div>
 
-          <!-- Step 3: Post-countdown decision buttons -->
+          <!-- Step 3: Post-countdown decision buttons (ONLY 2 turn-ending choices) -->
           <div id="syncPostCountdown" class="hidden" style="width: 100%; display: flex; flex-direction: column; gap: 12px">
             <div class="sync-countdown-box" style="min-height: 44px; font-size: 1.9rem">POINT!</div>
             <div class="sync-actions-grid">
               <button type="button" class="btn btn-pop" id="syncAgreedBtn">We Agreed! (+1 Star)</button>
-              <button type="button" class="btn btn-accent" id="syncNextCardBtn">Next Card</button>
+              <button type="button" class="btn btn-surface" id="syncSplitBtn">Split Vote / End Turn</button>
             </div>
-            <button type="button" class="btn btn-surface btn-sm btn-block" id="syncReplayBtn">
-              Replay 3-2-1 Countdown
-            </button>
+          </div>
+
+          <!-- Step 4: Brief +1 Star! confirmation before returning to wheel -->
+          <div id="syncStarConfirm" class="hidden" style="width: 100%; padding: 8px 0">
+            <div class="sync-countdown-box" style="font-size: 2.1rem; color: var(--pop)">★ +1 STAR! ★</div>
+            <p class="meta-line" style="justify-content: center; margin-top: 6px">Added to the Family Lore Meter</p>
           </div>
         </div>
       </div>
@@ -2780,6 +2999,7 @@
           players: [],
           bdayPlayerId: null,
           kidsSafe: false,
+          majerlePaperMode: false,
           loreStars: 0,
           sheetUrl: DEFAULT_SHEET_URL,
           sheetCards: [],        // Cached from Google Sheet (kittellore_cached_sheet)
@@ -2878,6 +3098,14 @@
             }
           } catch (_e) {}
 
+          // Load Majerle physical paper mode preference
+          try {
+            const pmRaw = localStorage.getItem('majerlePaperMode');
+            if (pmRaw !== null) {
+              state.majerlePaperMode = pmRaw === 'true';
+            }
+          } catch (_e) {}
+
           // Load main app state
           try {
             const raw = localStorage.getItem(STORAGE_KEY);
@@ -2886,6 +3114,9 @@
               if (Array.isArray(parsed.players)) state.players = parsed.players;
               state.bdayPlayerId = parsed.bdayPlayerId || null;
               state.kidsSafe = Boolean(parsed.kidsSafe);
+              if (typeof parsed.majerlePaperMode === 'boolean' && localStorage.getItem('majerlePaperMode') === null) {
+                state.majerlePaperMode = parsed.majerlePaperMode;
+              }
               state.loreStars = typeof parsed.loreStars === 'number' && parsed.loreStars >= 0 ? parsed.loreStars : 0;
               state.currentTurnIndex = Number.isInteger(parsed.currentTurnIndex) ? parsed.currentTurnIndex : 0;
               state.muted = Boolean(parsed.muted);
@@ -2924,12 +3155,14 @@
 
         function saveState() {
           try {
+            localStorage.setItem('majerlePaperMode', state.majerlePaperMode ? 'true' : 'false');
             localStorage.setItem(
               STORAGE_KEY,
               JSON.stringify({
                 players: state.players,
                 bdayPlayerId: state.bdayPlayerId,
                 kidsSafe: state.kidsSafe,
+                majerlePaperMode: state.majerlePaperMode,
                 loreStars: state.loreStars,
                 sheetUrl: state.sheetUrl,
                 activePills: state.activePills,
@@ -4679,6 +4912,72 @@
         sketchCanvas.addEventListener('pointerup', stopSketchDraw);
         sketchCanvas.addEventListener('pointercancel', stopSketchDraw);
 
+        function renderPaperPrivacyState() {
+          const promptEl = document.getElementById('sketchPaperPromptText');
+          const shieldEl = document.getElementById('sketchPrivacyShield');
+          const btnEl = document.getElementById('sketchPeekToggleBtn');
+          if (sketch.promptHidden) {
+            promptEl.classList.add('hidden');
+            shieldEl.classList.remove('hidden');
+            btnEl.textContent = 'Peek at Prompt';
+          } else {
+            promptEl.classList.remove('hidden');
+            shieldEl.classList.add('hidden');
+            btnEl.textContent = 'Hide Prompt (Tap to Peek)';
+          }
+        }
+
+        function applyMajerlePaperModeUI() {
+          const isPaper = Boolean(state.majerlePaperMode);
+
+          // Sync segmented switches (in-round + settings)
+          document.getElementById('sketchModeScreenBtn').classList.toggle('active', !isPaper);
+          document.getElementById('sketchModePaperBtn').classList.toggle('active', isPaper);
+          document.getElementById('sketchModeScreenBtn').setAttribute('aria-pressed', !isPaper ? 'true' : 'false');
+          document.getElementById('sketchModePaperBtn').setAttribute('aria-pressed', isPaper ? 'true' : 'false');
+
+          document.getElementById('setupPaperOffBtn').classList.toggle('active', !isPaper);
+          document.getElementById('setupPaperOnBtn').classList.toggle('active', isPaper);
+          document.getElementById('setupPaperOffBtn').setAttribute('aria-pressed', !isPaper ? 'true' : 'false');
+          document.getElementById('setupPaperOnBtn').setAttribute('aria-pressed', isPaper ? 'true' : 'false');
+
+          // Toggle canvas vs physical paper views without touching the active 60s timer
+          document.getElementById('sketchPromptBar').classList.toggle('hidden', isPaper);
+          document.getElementById('sketchCanvasWrap').classList.toggle('hidden', isPaper);
+          document.getElementById('sketchCanvasToolbar').classList.toggle('hidden', isPaper);
+
+          document.getElementById('sketchPaperStage').classList.toggle('hidden', !isPaper);
+          document.getElementById('sketchPaperFooter').classList.toggle('hidden', !isPaper);
+
+          if (!isPaper && !document.getElementById('sketchScreen').classList.contains('hidden')) {
+            requestAnimationFrame(resizeSketchCanvas);
+          } else if (isPaper) {
+            renderPaperPrivacyState();
+          }
+        }
+
+        function setMajerlePaperMode(isPaper) {
+          state.majerlePaperMode = Boolean(isPaper);
+          saveState();
+          applyMajerlePaperModeUI();
+        }
+
+        function scoreSketchCard() {
+          if (sketch.timeLeft <= 0) return;
+          sketch.stars++;
+          Sound.playChime();
+          sketch.history.push({ text: sketch.currentText, got: true });
+          document.getElementById('sketchRoundStars').textContent = '+' + sketch.stars + ' ★';
+          loadNextSketchCard();
+        }
+
+        function passSketchCard() {
+          if (sketch.timeLeft <= 0) return;
+          Sound.playPass();
+          sketch.history.push({ text: sketch.currentText, got: false });
+          loadNextSketchCard();
+        }
+
         function startSketchRound(dog) {
           const player = getActivePlayer();
           sketch.dog = dog;
@@ -4686,6 +4985,7 @@
           sketch.stars = 0;
           sketch.history = [];
           sketch.strokes = [];
+          sketch.promptHidden = false;
 
           renderDogAvatar(document.getElementById('hudSketchDog'), dog.key, dog.wedgeColor);
           document.getElementById('hudSketchTitle').textContent =
@@ -4696,7 +4996,7 @@
           loadNextSketchCard();
 
           document.getElementById('sketchScreen').classList.remove('hidden');
-          requestAnimationFrame(resizeSketchCanvas);
+          applyMajerlePaperModeUI();
 
           clearInterval(sketch.timerId);
           sketch.timerId = setInterval(function () {
@@ -4716,9 +5016,12 @@
         function loadNextSketchCard() {
           const card = pickRandomCard('SKETCH');
           sketch.currentText = card ? resolvePromptTokens(card.text) : 'Out of Sketch cards!';
+          sketch.promptHidden = false;
           document.getElementById('sketchPromptText').textContent = sketch.currentText;
+          document.getElementById('sketchPaperPromptText').textContent = sketch.currentText;
+          renderPaperPrivacyState();
           sketch.strokes = [];
-          redrawSketch();
+          if (!state.majerlePaperMode) redrawSketch();
         }
 
         function endSketchRound() {
@@ -4858,34 +5161,28 @@
         }
 
         /* =========================================================================
-           14. MODE 3: MUGGSY — FAMILY SYNC (NO AUTO TIMER!)
+           14. MODE 3: MUGGSY — FAMILY SYNC (SINGLE QUESTION, NO AUTO TIMER)
            ========================================================================= */
         const syncRound = {
           dog: null,
-          stars: 0,
           currentText: '',
-          history: [],
-          countdownId: null
+          countdownId: null,
+          confirmTimeoutId: null,
+          closing: false
         };
 
         function startSyncRound(dog) {
           const player = getActivePlayer();
+          clearInterval(syncRound.countdownId);
+          clearTimeout(syncRound.confirmTimeoutId);
           syncRound.dog = dog;
-          syncRound.stars = 0;
-          syncRound.history = [];
+          syncRound.closing = false;
 
           renderDogAvatar(document.getElementById('hudSyncDog'), dog.key, dog.wedgeColor);
           document.getElementById('hudSyncTitle').textContent =
             getDogDisplayName(dog.key).toUpperCase() + ' · FAMILY SYNC';
           document.getElementById('syncPlayerLabel').textContent = 'Reader: ' + (player ? player.name : 'Family');
-          document.getElementById('syncRoundStars').textContent = '+0 ★';
 
-          loadSyncCard();
-          document.getElementById('syncScreen').classList.remove('hidden');
-        }
-
-        function loadSyncCard() {
-          clearInterval(syncRound.countdownId);
           const card = pickRandomCard('VOTE');
           syncRound.currentText = card
             ? resolvePromptTokens(card.text)
@@ -4896,14 +5193,18 @@
           document.getElementById('syncPreCountdown').classList.remove('hidden');
           document.getElementById('syncDuringCountdown').classList.add('hidden');
           document.getElementById('syncPostCountdown').classList.add('hidden');
+          document.getElementById('syncStarConfirm').classList.add('hidden');
+          document.getElementById('syncScreen').classList.remove('hidden');
         }
 
         function triggerSyncCountdown() {
+          if (syncRound.closing) return;
           clearInterval(syncRound.countdownId);
           Sound.unlock();
 
           document.getElementById('syncPreCountdown').classList.add('hidden');
           document.getElementById('syncPostCountdown').classList.add('hidden');
+          document.getElementById('syncStarConfirm').classList.add('hidden');
           document.getElementById('syncDuringCountdown').classList.remove('hidden');
 
           const numEl = document.getElementById('syncCountdownNumber');
@@ -4918,18 +5219,36 @@
               Sound.playBeep(false);
             } else {
               clearInterval(syncRound.countdownId);
-              Sound.playChime();
+              Sound.playBeep(true);
               document.getElementById('syncDuringCountdown').classList.add('hidden');
               document.getElementById('syncPostCountdown').classList.remove('hidden');
             }
           }, 900);
         }
 
-        function finishSyncRound() {
+        function completeSyncTurn(agreed) {
+          if (syncRound.closing) return;
+          syncRound.closing = true;
           clearInterval(syncRound.countdownId);
-          document.getElementById('syncScreen').classList.add('hidden');
-          awardFamilyStars(syncRound.stars);
-          openRoundSummary(syncRound.dog, syncRound.stars, syncRound.history);
+          clearTimeout(syncRound.confirmTimeoutId);
+
+          if (agreed) {
+            Sound.playChime();
+            awardFamilyStars(1);
+            document.getElementById('syncPreCountdown').classList.add('hidden');
+            document.getElementById('syncDuringCountdown').classList.add('hidden');
+            document.getElementById('syncPostCountdown').classList.add('hidden');
+            document.getElementById('syncStarConfirm').classList.remove('hidden');
+            showToast('+1 Star!');
+
+            syncRound.confirmTimeoutId = setTimeout(function () {
+              document.getElementById('syncScreen').classList.add('hidden');
+              advanceTurnAndReturn();
+            }, 950);
+          } else {
+            document.getElementById('syncScreen').classList.add('hidden');
+            advanceTurnAndReturn();
+          }
         }
 
         /* =========================================================================
@@ -5803,7 +6122,31 @@
             if (ok) document.getElementById('splashTiltBtn').textContent = 'Tilt Controls Ready!';
           });
 
-          // Sketch controls
+          // Majerle On-Screen vs Real Paper segmented switches (settings + in-round)
+          document.getElementById('setupPaperOffBtn').addEventListener('click', function () {
+            setMajerlePaperMode(false);
+          });
+          document.getElementById('setupPaperOnBtn').addEventListener('click', function () {
+            setMajerlePaperMode(true);
+          });
+          document.getElementById('sketchModeScreenBtn').addEventListener('click', function () {
+            setMajerlePaperMode(false);
+          });
+          document.getElementById('sketchModePaperBtn').addEventListener('click', function () {
+            setMajerlePaperMode(true);
+          });
+
+          // Physical paper privacy shield / peek toggle
+          document.getElementById('sketchPeekToggleBtn').addEventListener('click', function () {
+            sketch.promptHidden = !sketch.promptHidden;
+            renderPaperPrivacyState();
+          });
+          document.getElementById('sketchPrivacyShield').addEventListener('click', function () {
+            sketch.promptHidden = false;
+            renderPaperPrivacyState();
+          });
+
+          // Sketch controls (both on-screen canvas and physical paper buttons)
           document.querySelectorAll('.ink-btn').forEach(function (btn) {
             btn.addEventListener('click', function () {
               sketch.color = btn.dataset.color;
@@ -5822,20 +6165,10 @@
             sketch.strokes = [];
             redrawSketch();
           });
-          document.getElementById('sketchGotBtn').addEventListener('click', function () {
-            if (sketch.timeLeft <= 0) return;
-            sketch.stars++;
-            Sound.playChime();
-            sketch.history.push({ text: sketch.currentText, got: true });
-            document.getElementById('sketchRoundStars').textContent = '+' + sketch.stars + ' ★';
-            loadNextSketchCard();
-          });
-          document.getElementById('sketchSkipBtn').addEventListener('click', function () {
-            if (sketch.timeLeft <= 0) return;
-            Sound.playPass();
-            sketch.history.push({ text: sketch.currentText, got: false });
-            loadNextSketchCard();
-          });
+          document.getElementById('sketchGotBtn').addEventListener('click', scoreSketchCard);
+          document.getElementById('sketchSkipBtn').addEventListener('click', passSketchCard);
+          document.getElementById('sketchPaperGotBtn').addEventListener('click', scoreSketchCard);
+          document.getElementById('sketchPaperPassBtn').addEventListener('click', passSketchCard);
           document.getElementById('sketchEndBtn').addEventListener('click', endSketchRound);
 
           // Unified Card Play controls (Forehead, Taboo, Mime, Sound)
@@ -5855,23 +6188,17 @@
             }
           });
 
-          // Muggsy Family Sync controls (Strictly manual start!)
+          // Muggsy Family Sync controls (Strictly single question, manual start, auto turn-end!)
           document.getElementById('syncStartCountdownBtn').addEventListener('click', triggerSyncCountdown);
-          document.getElementById('syncReplayBtn').addEventListener('click', triggerSyncCountdown);
-          document.getElementById('syncSkipPreBtn').addEventListener('click', loadSyncCard);
           document.getElementById('syncAgreedBtn').addEventListener('click', function () {
-            syncRound.stars++;
-            Sound.playChime();
-            syncRound.history.push({ text: syncRound.currentText, got: true });
-            document.getElementById('syncRoundStars').textContent = '+' + syncRound.stars + ' ★';
-            showToast('+1 Lore Star! Tap Next Card or Finish Turn.');
-            loadSyncCard();
+            completeSyncTurn(true);
           });
-          document.getElementById('syncNextCardBtn').addEventListener('click', function () {
-            syncRound.history.push({ text: syncRound.currentText, got: false });
-            loadSyncCard();
+          document.getElementById('syncSplitBtn').addEventListener('click', function () {
+            completeSyncTurn(false);
           });
-          document.getElementById('syncDoneBtn').addEventListener('click', finishSyncRound);
+          document.getElementById('syncDoneBtn').addEventListener('click', function () {
+            completeSyncTurn(false);
+          });
 
           // Summary controls
           document.getElementById('summaryNextBtn').addEventListener('click', advanceTurnAndReturn);
@@ -6058,7 +6385,9 @@
 
           window.addEventListener('resize', function () {
             if (state.view === 'wheel') drawWheel();
-            if (!document.getElementById('sketchScreen').classList.contains('hidden')) resizeSketchCanvas();
+            if (!document.getElementById('sketchScreen').classList.contains('hidden') && !state.majerlePaperMode) {
+              resizeSketchCanvas();
+            }
           });
           window.addEventListener('hashchange', checkIncomingHashLink);
         }
@@ -6165,6 +6494,7 @@
         bindEvents();
         initPWA();
         updateSoundIcon();
+        applyMajerlePaperModeUI();
         renderLoreMeter();
         renderDeckPills();
         updateDeckStatsUI();
