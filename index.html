@@ -2263,10 +2263,9 @@
         min-height: 48px;
         padding: 10px 16px;
         border-radius: 8px;
-        border: 2px dashed var(--avocado);
-        background: var(--surface);
-        background-image: linear-gradient(to bottom, transparent 7px, rgba(104, 132, 56, 0.26) 7px, rgba(104, 132, 56, 0.26) 8.5px, transparent 8.5px);
-        color: var(--ink);
+        border: 2px dashed #bd4337;
+        background: #fafbfd;
+        color: #bd4337;
         font-family: var(--font-mono);
         font-size: 0.86rem;
         font-weight: 700;
@@ -2274,22 +2273,27 @@
         align-items: center;
         justify-content: center;
         gap: 8px;
-        box-shadow: 0 3px 0 rgba(104, 132, 56, 0.26);
+        box-shadow: 0 3px 0 #3b6e8c;
         white-space: nowrap;
-        transition: transform 0.15s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.15s ease, box-shadow 0.15s ease;
+        transition: transform 0.15s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
       }
 
       .write-card-pull-btn:hover {
-        border-color: var(--ink);
+        border-color: #9c3329;
         border-style: solid;
-        background-color: var(--avocado-soft);
+        background-color: #fdf2f1;
+        color: #9c3329;
         transform: translateY(-2px);
-        box-shadow: 0 5px 0 rgba(35, 34, 32, 0.2);
+        box-shadow: 0 5px 0 #2d566e;
+      }
+
+      .write-card-pull-btn:hover .write-card-plus {
+        background: #2d566e;
       }
 
       .write-card-pull-btn:active {
         transform: translateY(1px);
-        box-shadow: 0 1px 0 rgba(35, 34, 32, 0.2);
+        box-shadow: 0 1px 0 #2d566e;
       }
 
       .write-card-plus {
@@ -2298,11 +2302,12 @@
         justify-content: center;
         width: 22px;
         height: 22px;
-        border-radius: 5px;
-        background: var(--avocado);
+        border-radius: 4px;
+        background: #3b6e8c;
         color: #ffffff;
         font-size: 1rem;
         line-height: 1;
+        transition: background-color 0.15s ease;
       }
 
       .kids-safe-pill-btn {
@@ -4874,7 +4879,7 @@
           ctx.restore();
         }
 
-        // 5) SHINER: Alert, friendly all-black lab/shepherd mix with perked ears folded forward at the tips
+        // 5) SHINER: Alert, friendly all-black lab/shepherd mix with perked forward-folded ears and slim athletic neck
         function drawShiner(ctx, cx, cy, r) {
           ctx.save();
           ctx.translate(cx, cy);
@@ -4885,14 +4890,36 @@
           ctx.strokeStyle = INK;
           ctx.lineWidth = 2.9;
 
+          // Slim, tapered athletic neck beneath the jawline
+          ctx.beginPath();
+          ctx.moveTo(-13, 25);
+          ctx.quadraticCurveTo(-11.8, 35, -15, 43.5);
+          ctx.quadraticCurveTo(0, 46.8, 15, 43.5);
+          ctx.quadraticCurveTo(11.8, 35, 13, 25);
+          ctx.closePath();
+          ctx.fillStyle = '#12161d';
+          ctx.fill();
+          ctx.stroke();
+
+          // Subtle throat highlight & shadow under chin for crisp head-to-neck separation
+          ctx.beginPath();
+          ctx.ellipse(0, 39.5, 6.2, 3.6, 0, 0, Math.PI * 2);
+          ctx.fillStyle = '#232b37';
+          ctx.fill();
+
+          ctx.beginPath();
+          ctx.ellipse(0, 31.5, 11, 3.4, 0, 0, Math.PI * 2);
+          ctx.fillStyle = '#0a0d12';
+          ctx.fill();
+
           // Perked ears folded forward at the tips (semi-prick / button-fold silhouette)
           [-1, 1].forEach(function (dir) {
             // Upright perked ear base rising from upper skull
             ctx.beginPath();
-            ctx.moveTo(dir * 16, -33);
-            ctx.quadraticCurveTo(dir * 26, -46, dir * 36, -37);
-            ctx.quadraticCurveTo(dir * 42, -27, dir * 36, -11);
-            ctx.quadraticCurveTo(dir * 31, -6, dir * 24, -14);
+            ctx.moveTo(dir * 16, -35);
+            ctx.quadraticCurveTo(dir * 26, -47, dir * 36, -38);
+            ctx.quadraticCurveTo(dir * 42, -28, dir * 35, -13);
+            ctx.quadraticCurveTo(dir * 30, -8, dir * 23, -16);
             ctx.closePath();
             ctx.fillStyle = '#151a22';
             ctx.fill();
@@ -4900,20 +4927,20 @@
 
             // Subtle dark recess beneath the forward-folded flap
             ctx.beginPath();
-            ctx.moveTo(dir * 27, -23);
-            ctx.quadraticCurveTo(dir * 33, -18, dir * 33, -10);
-            ctx.quadraticCurveTo(dir * 28, -9, dir * 25, -16);
+            ctx.moveTo(dir * 26, -25);
+            ctx.quadraticCurveTo(dir * 33, -20, dir * 32, -12);
+            ctx.quadraticCurveTo(dir * 27, -11, dir * 24, -18);
             ctx.closePath();
             ctx.fillStyle = '#0c1015';
             ctx.fill();
 
             // Forward-folded ear tip overlapping the front edge
             ctx.beginPath();
-            ctx.moveTo(dir * 22, -37);
-            ctx.quadraticCurveTo(dir * 34, -44, dir * 42, -30);
-            ctx.quadraticCurveTo(dir * 43, -18, dir * 33, -10);
-            ctx.quadraticCurveTo(dir * 29, -18, dir * 26, -26);
-            ctx.quadraticCurveTo(dir * 23, -32, dir * 22, -37);
+            ctx.moveTo(dir * 21, -39);
+            ctx.quadraticCurveTo(dir * 33, -45, dir * 41, -31);
+            ctx.quadraticCurveTo(dir * 42, -19, dir * 32, -12);
+            ctx.quadraticCurveTo(dir * 28, -20, dir * 25, -28);
+            ctx.quadraticCurveTo(dir * 22, -34, dir * 21, -39);
             ctx.closePath();
             ctx.fillStyle = '#1d242f';
             ctx.fill();
@@ -4923,20 +4950,22 @@
             ctx.strokeStyle = '#475569';
             ctx.lineWidth = 2.1;
             ctx.beginPath();
-            ctx.moveTo(dir * 26, -36);
-            ctx.quadraticCurveTo(dir * 35, -39, dir * 40, -29);
+            ctx.moveTo(dir * 25, -38);
+            ctx.quadraticCurveTo(dir * 34, -40, dir * 39, -30);
             ctx.stroke();
             ctx.strokeStyle = INK;
             ctx.lineWidth = 2.9;
           });
 
-          // Sleek all-black athletic lab/shepherd head
+          // Sleek all-black athletic head with crisp tapered jawline separating head from neck
           ctx.beginPath();
-          ctx.moveTo(0, -37);
-          ctx.bezierCurveTo(28, -37, 36, -17, 35, 3);
-          ctx.bezierCurveTo(34, 24, 20, 41, 0, 41);
-          ctx.bezierCurveTo(-20, 41, -34, 24, -35, 3);
-          ctx.bezierCurveTo(-36, -17, -28, -37, 0, -37);
+          ctx.moveTo(0, -38);
+          ctx.bezierCurveTo(27, -38, 34, -19, 32, -1);
+          ctx.bezierCurveTo(30, 14, 21, 25, 13.5, 30.5);
+          ctx.quadraticCurveTo(6.5, 35.2, 0, 35.2);
+          ctx.quadraticCurveTo(-6.5, 35.2, -13.5, 30.5);
+          ctx.bezierCurveTo(-21, 25, -30, 14, -32, -1);
+          ctx.bezierCurveTo(-34, -19, -27, -38, 0, -38);
           ctx.closePath();
           ctx.fillStyle = '#171c24';
           ctx.fill();
@@ -4944,48 +4973,56 @@
 
           // Sleek coat shading & crown sheen so all-black silhouette reads with depth
           ctx.beginPath();
-          ctx.ellipse(-7, -25, 13, 4.6, -0.22, 0, Math.PI * 2);
+          ctx.ellipse(-6.5, -26.5, 12.5, 4.4, -0.22, 0, Math.PI * 2);
           ctx.fillStyle = '#364152';
           ctx.fill();
 
           [-1, 1].forEach(function (dir) {
             ctx.beginPath();
-            ctx.ellipse(dir * 23, 8, 6.2, 11.5, dir * 0.24, 0, Math.PI * 2);
+            ctx.ellipse(dir * 21.5, 5, 5.4, 10, dir * 0.28, 0, Math.PI * 2);
             ctx.fillStyle = '#242c38';
             ctx.fill();
           });
 
           // Sculpted defined black snout & bridge
           ctx.beginPath();
-          ctx.moveTo(0, -4);
-          ctx.bezierCurveTo(13, -3, 21, 7, 20, 20);
-          ctx.bezierCurveTo(19, 31, 10, 36, 0, 36);
-          ctx.bezierCurveTo(-10, 36, -19, 31, -20, 20);
-          ctx.bezierCurveTo(-21, 7, -13, -3, 0, -4);
+          ctx.moveTo(0, -6.5);
+          ctx.bezierCurveTo(12, -5.5, 19.5, 3.5, 18.2, 15.5);
+          ctx.bezierCurveTo(17, 25.5, 9, 31, 0, 31);
+          ctx.bezierCurveTo(-9, 31, -17, 25.5, -18.2, 15.5);
+          ctx.bezierCurveTo(-19.5, 3.5, -12, -5.5, 0, -6.5);
           ctx.closePath();
           ctx.fillStyle = '#222a36';
           ctx.fill();
 
           // Delicate highlight along the top bridge of the snout
           ctx.beginPath();
-          ctx.ellipse(0, 3.5, 5.2, 7.2, 0, 0, Math.PI * 2);
+          ctx.ellipse(0, 1, 5, 6.8, 0, 0, Math.PI * 2);
           ctx.fillStyle = '#333e4f';
           ctx.fill();
+
+          // Clean subtle jawline rim accent separating cheeks/chin from the slim neck
+          ctx.strokeStyle = '#374355';
+          ctx.lineWidth = 1.6;
+          ctx.beginPath();
+          ctx.moveTo(-18.5, 24.5);
+          ctx.quadraticCurveTo(0, 36.2, 18.5, 24.5);
+          ctx.stroke();
 
           // Subtle expressive brow arcs above the eyes
           ctx.strokeStyle = '#475569';
           ctx.lineWidth = 2.1;
           [-1, 1].forEach(function (dir) {
             ctx.beginPath();
-            ctx.moveTo(dir * 9.5, -17.5);
-            ctx.quadraticCurveTo(dir * 15.5, -20, dir * 21.5, -16);
+            ctx.moveTo(dir * 9, -19.5);
+            ctx.quadraticCurveTo(dir * 15, -22, dir * 20.5, -18);
             ctx.stroke();
           });
 
           // Expressive warm dark eyes with crisp white catchlights
-          [-15, 15].forEach(function (ex) {
+          [-14.5, 14.5].forEach(function (ex) {
             ctx.beginPath();
-            ctx.ellipse(ex, -6.5, 7.2, 7.8, 0, 0, Math.PI * 2);
+            ctx.ellipse(ex, -8.5, 7, 7.5, 0, 0, Math.PI * 2);
             ctx.fillStyle = '#f8fafc';
             ctx.fill();
             ctx.strokeStyle = INK;
@@ -4994,40 +5031,40 @@
 
             // Warm dark espresso-amber iris
             ctx.beginPath();
-            ctx.arc(ex, -6, 5.7, 0, Math.PI * 2);
+            ctx.arc(ex, -8, 5.5, 0, Math.PI * 2);
             ctx.fillStyle = '#5c3317';
             ctx.fill();
 
             ctx.beginPath();
-            ctx.arc(ex, -4.6, 3.9, 0, Math.PI * 2);
+            ctx.arc(ex, -6.6, 3.8, 0, Math.PI * 2);
             ctx.fillStyle = '#854c24';
             ctx.fill();
 
             // Deep dark pupil
             ctx.beginPath();
-            ctx.arc(ex, -6, 3.3, 0, Math.PI * 2);
+            ctx.arc(ex, -8, 3.2, 0, Math.PI * 2);
             ctx.fillStyle = '#0d1015';
             ctx.fill();
 
             // Crisp primary & secondary white catchlights
             ctx.beginPath();
-            ctx.arc(ex + 2.1, -8.3, 2.0, 0, Math.PI * 2);
+            ctx.arc(ex + 2.0, -10.2, 1.95, 0, Math.PI * 2);
             ctx.fillStyle = '#ffffff';
             ctx.fill();
 
             ctx.beginPath();
-            ctx.arc(ex - 1.9, -4.1, 0.95, 0, Math.PI * 2);
+            ctx.arc(ex - 1.8, -6.1, 0.9, 0, Math.PI * 2);
             ctx.fillStyle = 'rgba(255,255,255,0.85)';
             ctx.fill();
           });
 
           // Defined black nose with crisp nostrils & subtle top sheen
           ctx.beginPath();
-          ctx.moveTo(-9.5, 10.5);
-          ctx.quadraticCurveTo(0, 6.5, 9.5, 10.5);
-          ctx.quadraticCurveTo(11.5, 16.5, 5, 19.8);
-          ctx.quadraticCurveTo(0, 21.6, -5, 19.8);
-          ctx.quadraticCurveTo(-11.5, 16.5, -9.5, 10.5);
+          ctx.moveTo(-9, 8);
+          ctx.quadraticCurveTo(0, 4.2, 9, 8);
+          ctx.quadraticCurveTo(10.8, 13.8, 4.8, 17);
+          ctx.quadraticCurveTo(0, 18.8, -4.8, 17);
+          ctx.quadraticCurveTo(-10.8, 13.8, -9, 8);
           ctx.closePath();
           ctx.fillStyle = '#090b0f';
           ctx.fill();
@@ -5037,37 +5074,37 @@
 
           // Subtle glossy bridge highlight on nose
           ctx.beginPath();
-          ctx.ellipse(-2.8, 11.2, 3.3, 1.35, -0.18, 0, Math.PI * 2);
+          ctx.ellipse(-2.6, 8.7, 3.1, 1.3, -0.18, 0, Math.PI * 2);
           ctx.fillStyle = '#7c8ca6';
           ctx.fill();
 
           // Softly defined nostrils
           ctx.fillStyle = '#252d3a';
-          [-3.8, 3.8].forEach(function (nx) {
+          [-3.6, 3.6].forEach(function (nx) {
             ctx.beginPath();
-            ctx.ellipse(nx, 15.2, 1.6, 1.1, nx < 0 ? 0.3 : -0.3, 0, Math.PI * 2);
+            ctx.ellipse(nx, 12.6, 1.5, 1.05, nx < 0 ? 0.3 : -0.3, 0, Math.PI * 2);
             ctx.fill();
           });
 
-          // Friendly smile + happy pink tongue
+          // Friendly smile + happy pink tongue neatly framed inside jawline
           ctx.strokeStyle = '#cbd5e1';
-          ctx.lineWidth = 2.4;
+          ctx.lineWidth = 2.3;
           ctx.beginPath();
-          ctx.moveTo(0, 21);
-          ctx.lineTo(0, 25.5);
-          ctx.moveTo(-12.5, 24);
-          ctx.quadraticCurveTo(-5.5, 31, 0, 25.5);
-          ctx.quadraticCurveTo(5.5, 31, 12.5, 24);
+          ctx.moveTo(0, 18.2);
+          ctx.lineTo(0, 22.2);
+          ctx.moveTo(-11.5, 20.8);
+          ctx.quadraticCurveTo(-5, 27.2, 0, 22.2);
+          ctx.quadraticCurveTo(5, 27.2, 11.5, 20.8);
           ctx.stroke();
 
           ctx.beginPath();
-          ctx.moveTo(-4.8, 27.6);
-          ctx.quadraticCurveTo(0, 36.8, 4.8, 27.6);
+          ctx.moveTo(-4.4, 24.2);
+          ctx.quadraticCurveTo(0, 32.2, 4.4, 24.2);
           ctx.closePath();
           ctx.fillStyle = '#e06d80';
           ctx.fill();
           ctx.strokeStyle = INK;
-          ctx.lineWidth = 1.8;
+          ctx.lineWidth = 1.7;
           ctx.stroke();
 
           ctx.restore();
