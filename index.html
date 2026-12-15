@@ -49,6 +49,9 @@
         --avocado: #5e7338;
         --avocado-dark: #4a5c2b;
         --avocado-soft: #e7edd9;
+        --orange: #c85a17;
+        --orange-dark: #a3460e;
+        --orange-soft: #f9ebe1;
         --ok: #5e7338;
         --ok-dark: #4a5c2b;
 
@@ -612,8 +615,8 @@
       }
 
       .roster-row.is-bday {
-        border-color: var(--pop);
-        background: var(--pop-soft);
+        border-color: var(--orange);
+        background: var(--orange-soft);
       }
 
       .roster-order {
@@ -644,8 +647,25 @@
       .roster-sub {
         font-family: var(--font-mono);
         font-size: 0.72rem;
-        color: var(--pop);
+        color: var(--orange-dark);
         font-weight: 700;
+      }
+
+      .special-crown-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 3px;
+        margin-left: 6px;
+        padding: 2px 7px;
+        border-radius: 999px;
+        background: var(--orange);
+        color: #ffffff;
+        border: 1.5px solid var(--ink);
+        font-family: var(--font-mono);
+        font-size: 0.7rem;
+        font-weight: 700;
+        vertical-align: middle;
+        line-height: 1.2;
       }
 
       .roster-actions {
@@ -682,9 +702,14 @@
       }
 
       .icon-action.crown-on {
-        background: var(--pop);
+        background: var(--orange);
         border-color: var(--ink);
         color: #ffffff;
+      }
+
+      .icon-action.crown-on:hover:not(:disabled) {
+        background: var(--orange-dark);
+        border-color: var(--ink);
       }
 
       .icon-action.remove-btn:hover {
@@ -980,23 +1005,22 @@
         text-overflow: ellipsis;
       }
 
+      .round-hud.mode-orange {
+        border-bottom: 3px solid var(--orange);
+      }
+
+      .round-hud.mode-orange .hud-mode-name {
+        color: var(--orange);
+      }
+
+      .mode-orange-text {
+        color: var(--orange) !important;
+      }
+
       .hud-player-sub {
         font-family: var(--font-mono);
         font-size: 0.76rem;
         color: var(--ink-muted);
-      }
-
-      .hud-timer {
-        font-family: var(--font-mono);
-        font-size: 1.4rem;
-        font-weight: 700;
-        min-width: 68px;
-        text-align: center;
-        padding: 4px 10px;
-        border-radius: var(--radius-sm);
-        border: 2px solid var(--ink);
-        background: var(--pop);
-        color: #ffffff;
       }
 
       .hud-right {
@@ -1006,26 +1030,27 @@
         flex-shrink: 0;
       }
 
-      .hud-stars {
+      .swap-link-btn {
         font-family: var(--font-mono);
+        font-size: 0.76rem;
         font-weight: 700;
-        font-size: 0.92rem;
-        color: var(--pop);
+        color: var(--ink-muted);
+        padding: 6px 10px;
+        min-height: 36px;
+        border-radius: var(--radius-sm);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 4px;
         white-space: nowrap;
+        text-decoration: underline;
+        text-underline-offset: 3px;
+        transition: color 0.14s ease, background-color 0.14s ease;
       }
 
-      .timer-strip {
-        height: 5px;
-        width: 100%;
-        background: var(--border);
-        flex-shrink: 0;
-      }
-
-      .timer-strip-fill {
-        height: 100%;
-        width: 100%;
-        background: var(--pop);
-        transition: width 0.25s linear;
+      .swap-link-btn:hover {
+        color: var(--accent);
+        background: var(--bg);
       }
 
       /* SPEED-SKETCH (MAJERLE) */
@@ -2052,7 +2077,7 @@
             <ul class="roster-list" id="rosterList"></ul>
 
             <p class="meta-line" style="margin-top: 12px">
-              <span>Use ↑/↓ to reorder turns · Tap 👑 for Special Person ({X})</span>
+              <span>Use ↑/↓ to reorder turns · Tap <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true" style="display: inline-block; vertical-align: -3px; color: var(--orange)"><path d="M3 18h18v2H3v-2zm0-11 5 4 4-6 4 6 5-4-2 9H5L3 7z" /></svg> for Special Person ({X})</span>
             </p>
 
             <div style="margin-top: 16px; display: flex; flex-wrap: wrap; gap: 10px">
@@ -2198,7 +2223,7 @@
       </div>
     </div>
 
-    <!-- MODE 1: MAJERLE — SPEED-SKETCH (60s) -->
+    <!-- MODE 1: MAJERLE — SPEED-SKETCH (SINGLE PROMPT, UNTIMED) -->
     <section class="game-fullscreen hidden" id="sketchScreen" aria-label="Speed-Sketch">
       <div class="round-hud">
         <div class="hud-left">
@@ -2208,13 +2233,10 @@
             <div class="hud-player-sub" id="sketchPlayerLabel">Grandpa</div>
           </div>
         </div>
-        <div class="hud-timer tabular" id="sketchTimer">60s</div>
         <div class="hud-right">
-          <span class="hud-stars tabular" id="sketchRoundStars">+0 ★</span>
-          <button type="button" class="btn btn-surface btn-sm" id="sketchEndBtn">End</button>
+          <button type="button" class="swap-link-btn" id="sketchSwapBtn">↻ Swap Card</button>
         </div>
       </div>
-      <div class="timer-strip"><div class="timer-strip-fill" id="sketchTimerBar"></div></div>
 
       <div class="sketch-mode-bar" id="sketchModeBar">
         <span class="sketch-mode-label">SKETCH MODE</span>
@@ -2227,7 +2249,7 @@
       <!-- On-Screen Canvas Prompt Bar -->
       <div class="sketch-prompt-bar" id="sketchPromptBar">
         <div class="sketch-prompt-text" id="sketchPromptText">Prompt</div>
-        <button type="button" class="btn btn-surface btn-sm" id="sketchSkipBtn">Pass</button>
+        <button type="button" class="btn btn-surface btn-sm" id="sketchSkipBtn">Pass / End Turn</button>
       </div>
 
       <!-- On-Screen HTML5 Drawing Canvas -->
@@ -2273,14 +2295,14 @@
 
       <!-- Physical Paper Mode Bottom Action Buttons -->
       <div class="paper-footer hidden" id="sketchPaperFooter">
-        <button type="button" class="btn btn-surface" id="sketchPaperPassBtn">Pass</button>
+        <button type="button" class="btn btn-surface" id="sketchPaperPassBtn">Pass / End Turn</button>
         <button type="button" class="btn btn-ok" id="sketchPaperGotBtn">We Got It! (+1 Star)</button>
       </div>
     </section>
 
-    <!-- MODES 2, 4, 5, 6: UNIFIED TIMED CARD PLAY (FOREHEAD FRENZY, WATCH YOUR MOUTH, SOLO MIME, SOUND EFFECTS) -->
-    <section class="game-fullscreen hidden" id="cardPlayScreen" aria-label="Timed Party Round">
-      <div class="round-hud">
+    <!-- MODES 2, 4, 5, 6: SINGLE-PROMPT UNTIMED CARD PLAY (FOREHEAD FRENZY, WATCH YOUR MOUTH, SOLO MIME, SOUND EFFECTS) -->
+    <section class="game-fullscreen hidden" id="cardPlayScreen" aria-label="Party Turn">
+      <div class="round-hud" id="cardPlayHud">
         <div class="hud-left">
           <canvas class="hud-dog-mini" id="hudCardDog" width="84" height="84"></canvas>
           <div style="min-width: 0">
@@ -2288,17 +2310,14 @@
             <div class="hud-player-sub" id="cardPlayerLabel">Grandpa</div>
           </div>
         </div>
-        <div class="hud-timer tabular" id="cardTimer">60s</div>
         <div class="hud-right">
-          <span class="hud-stars tabular" id="cardRoundStars">+0 ★</span>
-          <button type="button" class="btn btn-surface btn-sm" id="cardEndBtn">End</button>
+          <button type="button" class="swap-link-btn" id="cardSwapBtn">↻ Swap Card</button>
         </div>
       </div>
-      <div class="timer-strip"><div class="timer-strip-fill" id="cardTimerBar"></div></div>
 
       <div class="cardplay-body">
         <div class="sensor-bar hidden" id="foreheadSensorBar">
-          <span class="meta-line" id="tiltStatusText">Tilt forward = +1 Star · Tilt back = Pass</span>
+          <span class="meta-line" id="tiltStatusText">Tilt forward = +1 Star · Tilt back = Pass / End Turn</span>
           <button type="button" class="btn btn-surface btn-sm" id="cardSensorBtn">Enable Tilt</button>
         </div>
 
@@ -2313,12 +2332,12 @@
 
           <div class="cardplay-controls">
             <button type="button" class="big-action-btn big-pass-btn" id="cardPassBtn">
-              <span>PASS</span>
-              <span class="big-sub">Skip to next card</span>
+              <span id="cardPassLabel">Pass / End Turn</span>
+              <span class="big-sub" id="cardPassSub">Advance to next player</span>
             </button>
             <button type="button" class="big-action-btn big-got-btn" id="cardGotBtn">
               <span>We Got It! (+1 Star)</span>
-              <span class="big-sub">Add to Family Lore Meter</span>
+              <span class="big-sub">Add Star &amp; end turn</span>
             </button>
           </div>
         </div>
@@ -2348,10 +2367,11 @@
           </div>
 
           <!-- Step 1: Ready to count down -->
-          <div id="syncPreCountdown" style="width: 100%; margin-top: 8px; display: flex; flex-direction: column; gap: 10px">
+          <div id="syncPreCountdown" style="width: 100%; margin-top: 8px; display: flex; flex-direction: column; align-items: center; gap: 8px">
             <button type="button" class="btn btn-pop btn-block" id="syncStartCountdownBtn" style="min-height: 58px; font-size: 1rem">
               Start 3-2-1 POINT / VOTE
             </button>
+            <button type="button" class="swap-link-btn" id="syncSwapBtn">↻ Swap Card</button>
           </div>
 
           <!-- Step 2: Active 3-2-1-POINT countdown -->
@@ -2638,7 +2658,6 @@
         const SHEET_CACHE_KEY = 'kittellore_cached_sheet';
         const SCRATCHPAD_KEY = 'kittellore_scratchpad';
         const DEFAULT_SHEET_URL = "https://" + "docs.google.com/spreadsheets/d/e/2PACX-1vT5-RBDW_RfD99CfilavO00US1B6TGRQv25kY5AHka5N58P9WY-kYBLE8-79QXFkMELmWLTdRcwq7LC/pub?gid=0&single=true&output=csv";
-        const ROUND_DURATION_SECONDS = 60;
 
         const DEFAULT_FAMILY = ['Grandpa', 'Lou', 'Dan', 'Liz', 'Thea', 'Arlo', 'Christian', 'Allison'];
 
@@ -2652,8 +2671,8 @@
             modeTitle: 'SPEED-SKETCH',
             wedgeLabel: 'SKETCH',
             wedgeColor: '#4A607A',
-            shortDesc: '60s drawing pad with 4 ink colors. Draw fast while the family guesses!',
-            rules: '1 minute (60s) on the drawing pad! Sketch the prompt using the 4 ink colors — tap "We Got It! (+1 Star)" for every guess.'
+            shortDesc: 'One untimed prompt to draw on screen or real paper while the family guesses!',
+            rules: 'One prompt, no timer! Sketch it on screen (4 ink colors) or on real paper until the family guesses — then tap "We Got It! (+1 Star)" or "Pass / End Turn".'
           },
           {
             key: 'jamie',
@@ -2661,9 +2680,9 @@
             mode: 'FOREHEAD',
             modeTitle: 'FOREHEAD FRENZY',
             wedgeLabel: 'FOREHEAD',
-            wedgeColor: '#5E7338',
-            shortDesc: '60s Forehead Frenzy — hold phone to forehead while the WHOLE ROOM acts it out!',
-            rules: '1 minute (60s)! Hold the phone up to your forehead while the WHOLE ROOM acts out the card! Tilt forward (or tap right) for +1 Star, tilt back (or tap left) to Pass.'
+            wedgeColor: '#C85A17',
+            shortDesc: 'One untimed prompt on your forehead while the WHOLE ROOM acts it out!',
+            rules: 'One prompt, no timer! Hold the phone to your forehead while the WHOLE ROOM acts it out. Tilt forward (or tap "We Got It!") for +1 Star, or tilt back to Pass / End Turn.'
           },
           {
             key: 'muggsy',
@@ -2672,8 +2691,8 @@
             modeTitle: 'FAMILY SYNC',
             wedgeLabel: 'SYNC',
             wedgeColor: '#B83A2D',
-            shortDesc: 'Read "Most Likely To" aloud first, then tap Start 3-2-1 POINT / VOTE!',
-            rules: 'Read the prompt out loud first — no timer runs automatically! When everyone is ready, press "Start 3-2-1 POINT / VOTE" and everyone points to anyone in the room.'
+            shortDesc: 'One "Most Likely To" prompt — read aloud, tap 3-2-1 POINT / VOTE, and point!',
+            rules: 'One prompt, no timer! Read it out loud first, then tap "Start 3-2-1 POINT / VOTE" so everyone points to anyone in the room together.'
           },
           {
             key: 'fitz',
@@ -2682,8 +2701,8 @@
             modeTitle: 'WATCH YOUR MOUTH',
             wedgeLabel: 'TABOO',
             wedgeColor: '#6C7A89',
-            shortDesc: '60s verbal clues without saying any of the red forbidden words!',
-            rules: '1 minute (60s)! Describe the prompt so the family guesses it — WITHOUT saying any of the red forbidden words.'
+            shortDesc: 'One untimed verbal clue prompt without saying any red forbidden words!',
+            rules: 'One prompt, no timer! Describe the card so the family guesses it — WITHOUT saying any of the red forbidden words. Tap "We Got It!" or "Oops / End Turn".'
           },
           {
             key: 'shiner',
@@ -2692,8 +2711,8 @@
             modeTitle: 'SOLO MIME',
             wedgeLabel: 'MIME',
             wedgeColor: '#5E7338',
-            shortDesc: '60s silent acting alone while the rest of the family guesses!',
-            rules: '1 minute (60s)! Silently act out the prompt all by yourself — no words and no sound effects — while the family guesses.'
+            shortDesc: 'One untimed prompt to silently act out alone while the family guesses!',
+            rules: 'One prompt, no timer! Silently act out the card all by yourself — no words and no sound effects — while the family guesses.'
           },
           {
             key: 'flint',
@@ -2701,9 +2720,9 @@
             mode: 'SOUND',
             modeTitle: 'SOUND EFFECTS ONLY',
             wedgeLabel: 'SOUND',
-            wedgeColor: '#B83A2D',
-            shortDesc: '60s using ONLY noises, voices, and sound effects — no words or gestures!',
-            rules: '1 minute (60s)! Make the family guess using ONLY sound effects, voices, and noises — no real words and no hand gestures!'
+            wedgeColor: '#C85A17',
+            shortDesc: 'One untimed prompt using ONLY noises and sound effects — no words or gestures!',
+            rules: 'One prompt, no timer! Make the family guess using ONLY sound effects, voices, and noises — no real words and no hand gestures!'
           }
         ];
 
@@ -4650,18 +4669,20 @@
         function updateMajerleSplashRules() {
           if (!pendingDog || pendingDog.mode !== 'SKETCH') return;
           document.getElementById('splashRules').textContent = state.majerlePaperMode
-            ? '1 minute (60s) on real paper! Keep the prompt hidden from guessers — tap "We Got It! (+1 Star)" for every sketch guessed.'
+            ? 'One prompt, no timer! Draw on real paper while keeping the screen hidden from guessers — then tap "We Got It! (+1 Star)" or "Pass / End Turn".'
             : pendingDog.rules;
         }
 
         function openSplashBanner(dog) {
           pendingDog = dog;
           const player = getActivePlayer();
+          const isOrangeMode = dog.mode === 'FOREHEAD' || dog.mode === 'SOUND';
           renderDogAvatar(document.getElementById('splashDogCanvas'), dog.key, dog.wedgeColor);
           document.getElementById('splashPlayerLine').textContent =
             'ACTIVE TURN: ' + (player ? player.name.toUpperCase() : 'FAMILY');
-          document.getElementById('splashModeTitle').textContent =
-            getDogDisplayName(dog.key).toUpperCase() + ' · ' + dog.modeTitle;
+          const titleEl = document.getElementById('splashModeTitle');
+          titleEl.textContent = getDogDisplayName(dog.key).toUpperCase() + ' · ' + dog.modeTitle;
+          titleEl.classList.toggle('mode-orange-text', isOrangeMode);
           document.getElementById('splashRules').textContent = dog.rules;
 
           const sketchWrap = document.getElementById('splashSketchModeWrap');
@@ -4681,7 +4702,7 @@
           }
 
           document.getElementById('splashStartBtn').textContent =
-            dog.mode === 'VOTE' ? 'Open Family Sync Card' : 'Start 60s Round';
+            dog.mode === 'VOTE' ? 'Open Family Sync Card' : 'Show Prompt';
 
           document.getElementById('splashOverlay').classList.remove('hidden');
         }
@@ -4819,19 +4840,17 @@
         })();
 
         /* =========================================================================
-           12. MODE 1: MAJERLE — SPEED-SKETCH (60s)
+           12. MODE 1: MAJERLE — SPEED-SKETCH (SINGLE PROMPT, UNTIMED)
            ========================================================================= */
         const sketch = {
           dog: null,
-          timeLeft: ROUND_DURATION_SECONDS,
-          timerId: null,
-          stars: 0,
           currentText: '',
-          history: [],
           color: '#1E242B',
           strokes: [],
           activeStroke: null,
-          isDrawing: false
+          isDrawing: false,
+          promptHidden: false,
+          closing: false
         };
 
         const sketchCanvas = document.getElementById('sketchCanvas');
@@ -4956,7 +4975,7 @@
           document.getElementById('setupPaperOffBtn').setAttribute('aria-pressed', !isPaper ? 'true' : 'false');
           document.getElementById('setupPaperOnBtn').setAttribute('aria-pressed', isPaper ? 'true' : 'false');
 
-          // Toggle canvas vs physical paper views without touching the active 60s timer
+          // Toggle canvas vs physical paper views without resetting the current prompt
           document.getElementById('sketchPromptBar').classList.toggle('hidden', isPaper);
           document.getElementById('sketchCanvasWrap').classList.toggle('hidden', isPaper);
           document.getElementById('sketchCanvasToolbar').classList.toggle('hidden', isPaper);
@@ -4977,55 +4996,37 @@
           applyMajerlePaperModeUI();
         }
 
-        function scoreSketchCard() {
-          if (sketch.timeLeft <= 0) return;
-          sketch.stars++;
-          Sound.playChime();
-          sketch.history.push({ text: sketch.currentText, got: true });
-          document.getElementById('sketchRoundStars').textContent = '+' + sketch.stars + ' ★';
-          loadNextSketchCard();
-        }
+        function resolveSketchTurn(gotStar) {
+          if (sketch.closing) return;
+          sketch.closing = true;
 
-        function passSketchCard() {
-          if (sketch.timeLeft <= 0) return;
-          Sound.playPass();
-          sketch.history.push({ text: sketch.currentText, got: false });
-          loadNextSketchCard();
+          if (gotStar) {
+            Sound.playChime();
+            awardFamilyStars(1);
+            showToast('+1 Star!');
+          } else {
+            Sound.playPass();
+          }
+
+          document.getElementById('sketchScreen').classList.add('hidden');
+          advanceTurnAndReturn();
         }
 
         function startSketchRound(dog) {
           const player = getActivePlayer();
           sketch.dog = dog;
-          sketch.timeLeft = ROUND_DURATION_SECONDS;
-          sketch.stars = 0;
-          sketch.history = [];
           sketch.strokes = [];
           sketch.promptHidden = false;
+          sketch.closing = false;
 
           renderDogAvatar(document.getElementById('hudSketchDog'), dog.key, dog.wedgeColor);
           document.getElementById('hudSketchTitle').textContent =
             getDogDisplayName(dog.key).toUpperCase() + ' · SPEED-SKETCH';
           document.getElementById('sketchPlayerLabel').textContent = player ? player.name : 'Family';
-          document.getElementById('sketchRoundStars').textContent = '+0 ★';
-          updateSketchTimer();
           loadNextSketchCard();
 
           document.getElementById('sketchScreen').classList.remove('hidden');
           applyMajerlePaperModeUI();
-
-          clearInterval(sketch.timerId);
-          sketch.timerId = setInterval(function () {
-            sketch.timeLeft--;
-            updateSketchTimer();
-            if (sketch.timeLeft > 0 && sketch.timeLeft <= 5) Sound.playBeep(true);
-            else if (sketch.timeLeft === 10) Sound.playBeep(false);
-            if (sketch.timeLeft <= 0) endSketchRound();
-          }, 1000);
-        }
-
-        function updateSketchTimer() {
-          document.getElementById('sketchTimer').textContent = sketch.timeLeft + 's';
-          document.getElementById('sketchTimerBar').style.width = (sketch.timeLeft / ROUND_DURATION_SECONDS) * 100 + '%';
         }
 
         function loadNextSketchCard() {
@@ -5039,25 +5040,14 @@
           if (!state.majerlePaperMode) redrawSketch();
         }
 
-        function endSketchRound() {
-          clearInterval(sketch.timerId);
-          Sound.playBuzzer();
-          document.getElementById('sketchScreen').classList.add('hidden');
-          awardFamilyStars(sketch.stars);
-          openRoundSummary(sketch.dog, sketch.stars, sketch.history);
-        }
-
         /* =========================================================================
            13. MODES 2, 4, 5, 6: FOREHEAD FRENZY, WATCH YOUR MOUTH, SOLO MIME, SOUND
+               (SINGLE PROMPT, UNTIMED)
            ========================================================================= */
         const cardRound = {
           dog: null,
-          timeLeft: ROUND_DURATION_SECONDS,
-          timerId: null,
-          stars: 0,
           currentText: '',
-          history: [],
-          locked: false
+          closing: false
         };
 
         const MODE_KICKERS = {
@@ -5069,21 +5059,28 @@
 
         function startCardPlayRound(dog) {
           const player = getActivePlayer();
+          const isOrangeMode = dog.mode === 'FOREHEAD' || dog.mode === 'SOUND';
           cardRound.dog = dog;
-          cardRound.timeLeft = ROUND_DURATION_SECONDS;
-          cardRound.stars = 0;
-          cardRound.history = [];
-          cardRound.locked = false;
+          cardRound.closing = false;
 
           const screen = document.getElementById('cardPlayScreen');
           screen.classList.toggle('forehead-landscape', dog.mode === 'FOREHEAD');
 
+          document.getElementById('cardPlayHud').classList.toggle('mode-orange', isOrangeMode);
           renderDogAvatar(document.getElementById('hudCardDog'), dog.key, dog.wedgeColor);
           document.getElementById('hudCardTitle').textContent =
             getDogDisplayName(dog.key).toUpperCase() + ' · ' + dog.modeTitle;
           document.getElementById('cardPlayerLabel').textContent = player ? player.name : 'Family';
-          document.getElementById('cardRoundStars').textContent = '+0 ★';
-          document.getElementById('cardModeKicker').textContent = MODE_KICKERS[dog.mode] || dog.modeTitle;
+
+          const kickerEl = document.getElementById('cardModeKicker');
+          kickerEl.textContent = MODE_KICKERS[dog.mode] || dog.modeTitle;
+          kickerEl.classList.toggle('mode-orange-text', isOrangeMode);
+
+          const isTaboo = dog.mode === 'TABOO';
+          document.getElementById('cardPassLabel').textContent = isTaboo ? 'Oops / End Turn' : 'Pass / End Turn';
+          document.getElementById('cardPassSub').textContent = isTaboo
+            ? 'Said a red word · End turn'
+            : 'Advance to next player';
 
           const sensorBar = document.getElementById('foreheadSensorBar');
           if (dog.mode === 'FOREHEAD') {
@@ -5097,23 +5094,8 @@
             TiltManager.setCallback(null);
           }
 
-          updateCardTimer();
           loadNextCardPlayPrompt();
           screen.classList.remove('hidden');
-
-          clearInterval(cardRound.timerId);
-          cardRound.timerId = setInterval(function () {
-            cardRound.timeLeft--;
-            updateCardTimer();
-            if (cardRound.timeLeft > 0 && cardRound.timeLeft <= 5) Sound.playBeep(true);
-            else if (cardRound.timeLeft === 10) Sound.playBeep(false);
-            if (cardRound.timeLeft <= 0) endCardPlayRound();
-          }, 1000);
-        }
-
-        function updateCardTimer() {
-          document.getElementById('cardTimer').textContent = cardRound.timeLeft + 's';
-          document.getElementById('cardTimerBar').style.width = (cardRound.timeLeft / ROUND_DURATION_SECONDS) * 100 + '%';
         }
 
         function loadNextCardPlayPrompt() {
@@ -5136,43 +5118,32 @@
           const stage = document.getElementById('cardPlayStage');
           const div = document.createElement('div');
           div.className = 'card-flash ' + (isStar ? 'flash-star' : 'flash-pass');
-          div.textContent = isStar ? '+1 LORE STAR ★' : 'PASS';
+          div.textContent = isStar ? '+1 LORE STAR ★' : cardRound.dog && cardRound.dog.mode === 'TABOO' ? 'OOPS!' : 'PASS';
           stage.appendChild(div);
           setTimeout(function () {
             if (div.parentNode) div.parentNode.removeChild(div);
-          }, 530);
+          }, 520);
         }
 
         function handleCardPlayAction(isStar) {
-          if (cardRound.locked || cardRound.timeLeft <= 0) return;
-          cardRound.locked = true;
+          if (cardRound.closing) return;
+          cardRound.closing = true;
+          TiltManager.setCallback(null);
 
           if (isStar) {
-            cardRound.stars++;
             Sound.playChime();
-            cardRound.history.push({ text: cardRound.currentText, got: true });
-            document.getElementById('cardRoundStars').textContent = '+' + cardRound.stars + ' ★';
+            awardFamilyStars(1);
+            showToast('+1 Star!');
+            flashCardFeedback(true);
+            setTimeout(function () {
+              document.getElementById('cardPlayScreen').classList.add('hidden');
+              advanceTurnAndReturn();
+            }, 460);
           } else {
             Sound.playPass();
-            cardRound.history.push({ text: cardRound.currentText, got: false });
+            document.getElementById('cardPlayScreen').classList.add('hidden');
+            advanceTurnAndReturn();
           }
-
-          flashCardFeedback(isStar);
-          setTimeout(function () {
-            if (cardRound.timeLeft > 0) {
-              loadNextCardPlayPrompt();
-              cardRound.locked = false;
-            }
-          }, 380);
-        }
-
-        function endCardPlayRound() {
-          clearInterval(cardRound.timerId);
-          TiltManager.setCallback(null);
-          Sound.playBuzzer();
-          document.getElementById('cardPlayScreen').classList.add('hidden');
-          awardFamilyStars(cardRound.stars);
-          openRoundSummary(cardRound.dog, cardRound.stars, cardRound.history);
         }
 
         /* =========================================================================
@@ -5186,6 +5157,14 @@
           closing: false
         };
 
+        function loadSyncPromptCard() {
+          const card = pickRandomCard('VOTE');
+          syncRound.currentText = card
+            ? resolvePromptTokens(card.text)
+            : 'Who in the family is most likely to tell the best story tonight?';
+          document.getElementById('syncPromptText').textContent = syncRound.currentText;
+        }
+
         function startSyncRound(dog) {
           const player = getActivePlayer();
           clearInterval(syncRound.countdownId);
@@ -5198,11 +5177,7 @@
             getDogDisplayName(dog.key).toUpperCase() + ' · FAMILY SYNC';
           document.getElementById('syncPlayerLabel').textContent = 'Reader: ' + (player ? player.name : 'Family');
 
-          const card = pickRandomCard('VOTE');
-          syncRound.currentText = card
-            ? resolvePromptTokens(card.text)
-            : 'Who in the family is most likely to tell the best story tonight?';
-          document.getElementById('syncPromptText').textContent = syncRound.currentText;
+          loadSyncPromptCard();
 
           // IMPORTANT: Do NOT auto-start countdown — let reader read aloud first!
           document.getElementById('syncPreCountdown').classList.remove('hidden');
@@ -5831,7 +5806,7 @@
             crownBtn.type = 'button';
             crownBtn.className = 'icon-action' + (isBday ? ' crown-on' : '');
             crownBtn.setAttribute('aria-label', isBday ? 'Remove Special Person crown' : 'Crown as Special Person ({X})');
-            crownBtn.textContent = '👑';
+            crownBtn.appendChild(CrownIcon(18));
             crownBtn.addEventListener('click', function () {
               state.bdayPlayerId = isBday ? null : player.id;
               saveState();
@@ -5899,11 +5874,36 @@
           });
         }
 
+        function CrownIcon(size) {
+          const px = String(size || 18);
+          const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+          svg.setAttribute('viewBox', '0 0 24 24');
+          svg.setAttribute('width', px);
+          svg.setAttribute('height', px);
+          svg.setAttribute('fill', 'currentColor');
+          svg.setAttribute('aria-hidden', 'true');
+          const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+          path.setAttribute('d', 'M3 18h18v2H3v-2zm0-11 5 4 4-6 4 6 5-4-2 9H5L3 7z');
+          svg.appendChild(path);
+          return svg;
+        }
+
         function renderWheelTurnUI() {
           const active = getActivePlayer();
-          document.getElementById('activePlayerBanner').textContent = active
-            ? active.name + (active.id === state.bdayPlayerId ? ' 👑' : '')
-            : 'Add Family';
+          const bannerEl = document.getElementById('activePlayerBanner');
+          bannerEl.textContent = '';
+          if (active) {
+            bannerEl.appendChild(document.createTextNode(active.name));
+            if (active.id === state.bdayPlayerId) {
+              const badge = document.createElement('span');
+              badge.className = 'special-crown-badge';
+              badge.appendChild(CrownIcon(14));
+              badge.appendChild(document.createTextNode(' {X}'));
+              bannerEl.appendChild(badge);
+            }
+          } else {
+            bannerEl.textContent = 'Add Family';
+          }
 
           const list = document.getElementById('turnQueueList');
           list.textContent = '';
@@ -5921,7 +5921,13 @@
 
             const name = document.createElement('span');
             name.className = 'queue-name';
-            name.textContent = player.name + (player.id === state.bdayPlayerId ? ' 👑' : '');
+            name.appendChild(document.createTextNode(player.name));
+            if (player.id === state.bdayPlayerId) {
+              const badge = document.createElement('span');
+              badge.className = 'special-crown-badge';
+              badge.appendChild(CrownIcon(14));
+              name.appendChild(badge);
+            }
 
             const tag = document.createElement('span');
             tag.className = 'queue-tag tabular';
@@ -6186,20 +6192,36 @@
             sketch.strokes = [];
             redrawSketch();
           });
-          document.getElementById('sketchGotBtn').addEventListener('click', scoreSketchCard);
-          document.getElementById('sketchSkipBtn').addEventListener('click', passSketchCard);
-          document.getElementById('sketchPaperGotBtn').addEventListener('click', scoreSketchCard);
-          document.getElementById('sketchPaperPassBtn').addEventListener('click', passSketchCard);
-          document.getElementById('sketchEndBtn').addEventListener('click', endSketchRound);
+          document.getElementById('sketchGotBtn').addEventListener('click', function () {
+            resolveSketchTurn(true);
+          });
+          document.getElementById('sketchSkipBtn').addEventListener('click', function () {
+            resolveSketchTurn(false);
+          });
+          document.getElementById('sketchPaperGotBtn').addEventListener('click', function () {
+            resolveSketchTurn(true);
+          });
+          document.getElementById('sketchPaperPassBtn').addEventListener('click', function () {
+            resolveSketchTurn(false);
+          });
+          document.getElementById('sketchSwapBtn').addEventListener('click', function () {
+            if (sketch.closing) return;
+            loadNextSketchCard();
+            Sound.playTick(0.8);
+          });
 
-          // Unified Card Play controls (Forehead, Taboo, Mime, Sound)
+          // Unified Card Play controls (Forehead, Taboo, Mime, Sound — untimed single prompt)
           document.getElementById('cardPassBtn').addEventListener('click', function () {
             handleCardPlayAction(false);
           });
           document.getElementById('cardGotBtn').addEventListener('click', function () {
             handleCardPlayAction(true);
           });
-          document.getElementById('cardEndBtn').addEventListener('click', endCardPlayRound);
+          document.getElementById('cardSwapBtn').addEventListener('click', function () {
+            if (cardRound.closing) return;
+            loadNextCardPlayPrompt();
+            Sound.playTick(0.8);
+          });
           document.getElementById('cardSensorBtn').addEventListener('click', function () {
             if (TiltManager.isActive()) {
               TiltManager.disable();
@@ -6211,6 +6233,11 @@
 
           // Muggsy Family Sync controls (Strictly single question, manual start, auto turn-end!)
           document.getElementById('syncStartCountdownBtn').addEventListener('click', triggerSyncCountdown);
+          document.getElementById('syncSwapBtn').addEventListener('click', function () {
+            if (syncRound.closing) return;
+            loadSyncPromptCard();
+            Sound.playTick(0.8);
+          });
           document.getElementById('syncAgreedBtn').addEventListener('click', function () {
             completeSyncTurn(true);
           });
