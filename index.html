@@ -15,6 +15,15 @@
     />
     <meta property="og:type" content="website" />
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#4A607A" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="KittelLore" />
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png" />
+    <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+    <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -1541,6 +1550,151 @@
           transition-duration: 0.01ms !important;
         }
       }
+
+      /* Dynamic Deck Pills Bar */
+      .deck-pills-panel {
+        background: var(--surface);
+        border: 2px solid var(--border);
+        border-radius: var(--radius-lg);
+        box-shadow: var(--shadow-card);
+        padding: 12px 16px;
+        margin-bottom: 18px;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      .deck-pills-head {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+      }
+
+      .deck-pills-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+
+      .deck-pill {
+        min-height: 40px;
+        padding: 7px 14px;
+        border-radius: 999px;
+        border: 2px solid var(--border-strong);
+        background: var(--surface-white);
+        color: var(--ink);
+        font-family: var(--font-mono);
+        font-size: 0.8rem;
+        font-weight: 700;
+        white-space: nowrap;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        transition: background-color 0.14s ease, color 0.14s ease, border-color 0.14s ease, transform 0.1s ease;
+      }
+
+      .deck-pill:active {
+        transform: translateY(1px);
+      }
+
+      .deck-pill.active {
+        background: var(--accent);
+        color: #ffffff;
+        border-color: var(--ink);
+        box-shadow: 0 2px 0 var(--ink);
+      }
+
+      .deck-pill.scratchpad-pill.active {
+        background: var(--pop);
+        color: #ffffff;
+        border-color: var(--ink);
+      }
+
+      .offline-badge {
+        font-family: var(--font-mono);
+        font-size: 0.72rem;
+        font-weight: 700;
+        padding: 3px 8px;
+        border-radius: 6px;
+        background: var(--pop-soft);
+        color: var(--pop);
+        border: 1.5px solid var(--pop);
+        white-space: nowrap;
+      }
+
+      .sync-badge-ok {
+        font-family: var(--font-mono);
+        font-size: 0.72rem;
+        font-weight: 700;
+        padding: 3px 8px;
+        border-radius: 6px;
+        background: var(--accent-soft);
+        color: var(--accent-dark);
+        border: 1.5px solid var(--accent);
+        white-space: nowrap;
+      }
+
+      .form-stack {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+
+      .form-field {
+        display: flex;
+        flex-direction: column;
+        gap: 5px;
+      }
+
+      .field-label {
+        font-family: var(--font-mono);
+        font-size: 0.78rem;
+        font-weight: 700;
+        color: var(--ink-muted);
+      }
+
+      .select-input {
+        width: 100%;
+        min-height: 46px;
+        padding: 10px 12px;
+        border: 2px solid var(--border);
+        border-radius: var(--radius-sm);
+        background: var(--surface-white);
+        font-family: var(--font-mono);
+        font-size: 0.88rem;
+        font-weight: 700;
+        color: var(--ink);
+      }
+
+      .check-row {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        min-height: 40px;
+        font-family: var(--font-mono);
+        font-size: 0.84rem;
+        font-weight: 700;
+        cursor: pointer;
+      }
+
+      .check-row input[type='checkbox'] {
+        width: 20px;
+        height: 20px;
+        accent-color: var(--accent);
+        cursor: pointer;
+      }
+
+      .status-box {
+        background: var(--surface-white);
+        border: 2px solid var(--border);
+        border-radius: var(--radius-md);
+        padding: 12px 14px;
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+      }
     </style>
   </head>
   <body>
@@ -1555,7 +1709,10 @@
           <button type="button" class="nav-btn active" id="navSetupBtn">Family</button>
           <button type="button" class="nav-btn" id="navPlayBtn">Wheel</button>
           <button type="button" class="nav-btn" id="navDogsBtn">Dogs</button>
-          <button type="button" class="nav-btn" id="navDeckBtn">Deck</button>
+          <button type="button" class="nav-btn" id="navDeckBtn">Decks</button>
+          <button type="button" class="nav-btn hidden" id="navInstallBtn" style="background: var(--accent); color: #ffffff; border-color: var(--ink)">
+            Install
+          </button>
           <button type="button" class="nav-btn nav-btn-icon" id="soundToggleBtn" aria-label="Toggle sound effects" title="Toggle sound">
             <span id="soundIcon" aria-hidden="true">🔊</span>
           </button>
@@ -1584,6 +1741,22 @@
           <span id="ms12">12 ★ Certified Kittelsons</span>
           <span id="ms20">20 ★ Legendary Lore Masters</span>
         </div>
+      </section>
+
+      <!-- Dynamic Active Deck Pills Bar -->
+      <section class="deck-pills-panel" aria-label="Active Card Decks">
+        <div class="deck-pills-head">
+          <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px">
+            <span class="mono" style="font-size: 0.84rem; font-weight: 700">ACTIVE DECKS</span>
+            <span class="meta-line tabular" id="activePoolCountText">0 active cards</span>
+            <span class="offline-badge hidden" id="offlineCacheBadge">Offline Cache</span>
+            <span class="sync-badge-ok hidden" id="sheetSyncedBadge">Sheet Synced</span>
+          </div>
+          <button type="button" class="btn btn-surface btn-sm" id="openDecksFromBarBtn" style="min-height: 38px; padding: 4px 10px">
+            Decks &amp; Cards
+          </button>
+        </div>
+        <div class="deck-pills-row" id="deckPillsContainer"></div>
       </section>
 
       <!-- VIEW 1: FAMILY ROSTER & SETUP -->
@@ -1627,7 +1800,7 @@
             <div class="toggle-row">
               <div>
                 <span class="toggle-label">Family / Kids Safe</span>
-                <p class="toggle-desc" id="safeDeckStats">Hides cards prefixed with ADULT:</p>
+                <p class="toggle-desc" id="safeDeckStats">Hides cards where KidsSafe is No / False</p>
               </div>
               <button
                 type="button"
@@ -1643,11 +1816,11 @@
 
             <div class="toggle-row">
               <div>
-                <span class="toggle-label">Deck &amp; Lore Editor</span>
-                <p class="toggle-desc" id="deckSummaryLine">34 prompts ready</p>
+                <span class="toggle-label">Decks &amp; Cards</span>
+                <p class="toggle-desc" id="deckSummaryLine">Google Sheet sync &amp; phone scratchpad</p>
               </div>
               <button type="button" class="btn btn-surface btn-sm" id="openDeckFromSetupBtn">
-                Edit Deck
+                Decks &amp; Cards
               </button>
             </div>
 
@@ -1658,6 +1831,16 @@
               </div>
               <button type="button" class="btn btn-surface btn-sm" id="openDogsFromSetupBtn">
                 Customize
+              </button>
+            </div>
+
+            <div class="toggle-row hidden" id="pwaInstallRow">
+              <div>
+                <span class="toggle-label">Install KittelLore App</span>
+                <p class="toggle-desc" id="pwaInstallDesc">Add to your home screen for full-screen offline play</p>
+              </div>
+              <button type="button" class="btn btn-accent btn-sm" id="setupInstallBtn">
+                Install App
               </button>
             </div>
 
@@ -1918,110 +2101,155 @@
       </div>
     </div>
 
-    <!-- DECK & LORE EDITOR MODAL -->
+    <!-- DECKS & CARDS MODAL (GOOGLE SHEETS CSV + PHONE SCRATCHPAD) -->
     <div class="modal-backdrop hidden" id="deckModal" role="dialog" aria-modal="true" aria-labelledby="deckModalTitle">
       <div class="modal-sheet">
         <div class="modal-header">
           <div>
-            <h2 id="deckModalTitle" style="font-size: 1.2rem">Deck &amp; Lore Editor</h2>
-            <div class="meta-line tabular" id="deckModalStats">0 cards total</div>
+            <h2 id="deckModalTitle" style="font-size: 1.2rem">Decks &amp; Cards</h2>
+            <div class="meta-line tabular" id="deckModalStats">0 cards active</div>
           </div>
-          <button type="button" class="icon-action" id="closeDeckModalBtn" aria-label="Close deck editor">&times;</button>
+          <button type="button" class="icon-action" id="closeDeckModalBtn" aria-label="Close decks and cards">&times;</button>
         </div>
 
         <div class="modal-tabs" role="tablist">
-          <button type="button" class="tab-btn active" data-tab="add" role="tab" aria-selected="true">Add Cards</button>
-          <button type="button" class="tab-btn" data-tab="share" role="tab" aria-selected="false">Share &amp; Link</button>
-          <button type="button" class="tab-btn" data-tab="browse" role="tab" aria-selected="false">Browse Deck</button>
+          <button type="button" class="tab-btn active" data-tab="sheet" role="tab" aria-selected="true">Google Sheet</button>
+          <button type="button" class="tab-btn" data-tab="scratchpad" role="tab" aria-selected="false">Scratchpad</button>
+          <button type="button" class="tab-btn" data-tab="browse" role="tab" aria-selected="false">Browse Pool</button>
         </div>
 
         <div class="modal-body">
-          <!-- TAB 1: SINGLE & BULK MERGE -->
-          <div id="deckTabAdd" style="display: flex; flex-direction: column; gap: 18px">
+          <!-- TAB 1: GOOGLE SHEETS 5-COLUMN CSV SYNC -->
+          <div id="deckTabSheet" class="form-stack">
+            <div class="status-box">
+              <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px">
+                <span class="mono" style="font-size: 0.86rem; font-weight: 700" id="sheetStatusHeadline">Using Built-in Starter Cards</span>
+                <span class="offline-badge hidden" id="modalOfflineBadge">Offline Cache</span>
+              </div>
+              <div class="meta-line" id="sheetStatusDetail">Link a published Google Sheets CSV URL below to sync your master family decks.</div>
+            </div>
+
+            <form id="sheetSyncForm" class="form-stack">
+              <div class="form-field">
+                <label for="sheetUrlInput" class="field-label">GOOGLE SHEET CSV URL</label>
+                <input
+                  type="url"
+                  id="sheetUrlInput"
+                  class="text-input"
+                  placeholder="https://docs.google.com/spreadsheets/d/e/.../pub?output=csv"
+                  autocomplete="off"
+                />
+              </div>
+              <div style="display: flex; flex-wrap: wrap; gap: 10px">
+                <button type="submit" class="btn btn-pop" id="syncNowBtn" style="flex: 1">
+                  Sync Now
+                </button>
+                <button type="button" class="btn btn-surface btn-sm" id="clearSheetUrlBtn">
+                  Disconnect Sheet
+                </button>
+              </div>
+            </form>
+
+            <div class="status-box" style="background: var(--bg)">
+              <div class="mono" style="font-size: 0.8rem; font-weight: 700">EXPECTED 5 SHEET COLUMNS (CASE-INSENSITIVE)</div>
+              <div class="meta-line" style="font-family: var(--font-sans); font-size: 0.86rem; line-height: 1.5">
+                1) <strong>Prompt</strong> (required; supports {A}, {B}, {BDAY})<br />
+                2) <strong>Mode</strong> (blank = all 5 non-vote modes; or VOTE, SKETCH, FOREHEAD/ACT, TABOO, MIME, SOUND)<br />
+                3) <strong>SpecialtyDeck</strong> (blank or comma-separated names like "South Dakota, Kid Cousins")<br />
+                4) <strong>AllFamilyLore</strong> (Yes/blank = True; No/False = specialty only; forced True if SpecialtyDeck is blank)<br />
+                5) <strong>KidsSafe</strong> (Yes/blank = True; No/False = hidden when Kids Safe is ON)
+              </div>
+            </div>
+          </div>
+
+          <!-- TAB 2: LIVE PHONE SCRATCHPAD (5 COLUMNS + TSV COPY) -->
+          <div id="deckTabScratchpad" class="hidden form-stack">
             <div>
-              <h3 style="font-size: 0.98rem; margin-bottom: 6px">Quick Single-Card Input</h3>
-              <p class="meta-line" style="margin-bottom: 10px">
-                <span>Tokens: {A}, {B}, {BDAY}. Prefixes: VOTE:, SKETCH:, ACT:, TABOO:, SOUND:, ADULT:</span>
-              </p>
-              <form id="singleCardForm" style="display: flex; gap: 8px">
-                <label for="singleCardInput" class="sr-only">New card prompt</label>
+              <h3 style="font-size: 0.98rem; margin-bottom: 4px">Add Card on Phone</h3>
+              <p class="meta-line">Saved locally for live game-night play and ready to paste into your Google Sheet later.</p>
+            </div>
+
+            <form id="scratchpadForm" class="form-stack">
+              <div class="form-field">
+                <label for="spPromptInput" class="field-label">PROMPT *</label>
                 <input
                   type="text"
-                  id="singleCardInput"
+                  id="spPromptInput"
                   class="text-input"
-                  placeholder="e.g. Grandpa telling a 10-minute story about a shortcut"
+                  placeholder="e.g. {BDAY} telling the pontoon boat story again"
+                  required
                 />
-                <button type="submit" class="btn btn-accent">Add to Deck</button>
-              </form>
-            </div>
-
-            <div style="border-top: 2px solid var(--border); padding-top: 16px">
-              <h3 style="font-size: 0.98rem; margin-bottom: 6px">Plain-Text Bulk Merge</h3>
-              <p class="meta-line" style="margin-bottom: 10px">
-                <span>Paste one card per line from email or text. Appends safely and skips duplicates.</span>
-              </p>
-              <label for="bulkMergeTextarea" class="sr-only">Paste multiple cards, one per line</label>
-              <textarea
-                id="bulkMergeTextarea"
-                class="text-area"
-                placeholder="No prefix = Sketch, Forehead, Taboo, Mime &amp; Sound&#10;VOTE: Who is more likely to take a wrong turn — {A} or {B}?&#10;SKETCH: {BDAY} cooking giant pancakes&#10;TABOO: Thanksgiving turkey carving disaster&#10;SOUND: A lawnmower refusing to start&#10;ADULT: Late-night porch debate after two glasses of wine"
-              ></textarea>
-              <div style="display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px">
-                <button type="button" class="btn btn-pop" id="bulkMergeBtn" style="flex: 1">
-                  Add to Existing Deck
-                </button>
-                <button type="button" class="btn btn-surface btn-sm" id="clearBulkBtn">Clear</button>
               </div>
+
+              <div class="two-col" style="gap: 10px">
+                <div class="form-field">
+                  <label for="spModeSelect" class="field-label">MODE</label>
+                  <select id="spModeSelect" class="select-input">
+                    <option value="">Any Non-Vote Mode</option>
+                    <option value="VOTE">Vote / Muggsy</option>
+                    <option value="SKETCH">Sketch / Majerle</option>
+                    <option value="FOREHEAD">Forehead / Jamie</option>
+                    <option value="TABOO">Taboo / Fitz</option>
+                    <option value="MIME">Mime / Shiner</option>
+                    <option value="SOUND">Sound / Flint</option>
+                  </select>
+                </div>
+
+                <div class="form-field">
+                  <label for="spSpecialtyInput" class="field-label">SPECIALTY DECK (OPTIONAL)</label>
+                  <input
+                    type="text"
+                    id="spSpecialtyInput"
+                    class="text-input"
+                    list="specialtyDeckSuggestions"
+                    placeholder="Blank = general card"
+                    autocomplete="off"
+                  />
+                  <datalist id="specialtyDeckSuggestions"></datalist>
+                </div>
+              </div>
+
+              <div style="display: flex; flex-wrap: wrap; gap: 16px">
+                <label class="check-row">
+                  <input type="checkbox" id="spAllFamilyCheck" checked />
+                  <span>Also include in All Family Lore</span>
+                </label>
+                <label class="check-row">
+                  <input type="checkbox" id="spKidsSafeCheck" checked />
+                  <span>Kids Safe</span>
+                </label>
+              </div>
+
+              <button type="submit" class="btn btn-pop btn-block">Add Card to Scratchpad</button>
+            </form>
+
+            <div style="border-top: 2px solid var(--border); padding-top: 14px; display: flex; flex-direction: column; gap: 10px">
+              <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px">
+                <h3 style="font-size: 0.94rem" id="scratchpadCountTitle">Saved Scratchpad Cards (0)</h3>
+                <div style="display: flex; gap: 8px; flex-wrap: wrap">
+                  <button type="button" class="btn btn-accent btn-sm" id="copyScratchpadTsvBtn">
+                    Copy Scratchpad as Sheet Rows
+                  </button>
+                  <button type="button" class="btn btn-surface btn-sm" id="clearScratchpadBtn">
+                    Clear Scratchpad
+                  </button>
+                </div>
+              </div>
+              <div class="deck-list" id="scratchpadList"></div>
             </div>
           </div>
 
-          <!-- TAB 2: SHARE & MAGIC ADD-LINK -->
-          <div id="deckTabShare" class="hidden" style="display: flex; flex-direction: column; gap: 16px">
-            <div>
-              <h3 style="font-size: 0.98rem; margin-bottom: 6px">Copy Deck as Plain Text</h3>
-              <p class="meta-line" style="margin-bottom: 10px">
-                <span>One line per card with prefixes so anyone can paste it into Bulk Merge.</span>
-              </p>
-              <button type="button" class="btn btn-accent btn-block" id="copyPlainTextBtn">
-                Copy Deck as Plain Text
-              </button>
-            </div>
-
-            <div style="border-top: 2px solid var(--border); padding-top: 16px">
-              <h3 style="font-size: 0.98rem; margin-bottom: 6px">Copy Magic Add-Link</h3>
-              <p class="meta-line" style="margin-bottom: 10px">
-                <span>Encodes cards in the URL hash (#add=...) so family members tap once to merge.</span>
-              </p>
-              <div class="filter-bar" style="margin-bottom: 10px">
-                <button type="button" class="filter-btn active" id="magicScopeCustomBtn">Custom Cards</button>
-                <button type="button" class="filter-btn" id="magicScopeAllBtn">Entire Deck</button>
-              </div>
-              <button type="button" class="btn btn-pop btn-block" id="copyMagicLinkBtn">
-                Copy Magic Add-Link
-              </button>
-              <p class="meta-line" id="magicScopeNote" style="margin-top: 8px"></p>
-            </div>
-
-            <div style="border-top: 2px solid var(--border); padding-top: 14px">
-              <div class="meta-line" style="margin-bottom: 6px">Plain-Text Export Preview</div>
-              <textarea id="exportPreviewTextarea" class="text-area" readonly style="min-height: 120px"></textarea>
-            </div>
-          </div>
-
-          <!-- TAB 3: BROWSE DECK -->
+          <!-- TAB 3: BROWSE ACTIVE DECK POOL -->
           <div id="deckTabBrowse" class="hidden" style="display: flex; flex-direction: column; gap: 12px">
-            <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px">
-              <div class="filter-bar" id="browseFilterBar">
-                <button type="button" class="filter-btn active" data-filter="ALL">All</button>
-                <button type="button" class="filter-btn" data-filter="SKETCH">Sketch</button>
-                <button type="button" class="filter-btn" data-filter="FOREHEAD">Act</button>
-                <button type="button" class="filter-btn" data-filter="VOTE">Vote</button>
-                <button type="button" class="filter-btn" data-filter="TABOO">Taboo</button>
-                <button type="button" class="filter-btn" data-filter="SOUND">Sound</button>
-                <button type="button" class="filter-btn" data-filter="ADULT">Adult</button>
-                <button type="button" class="filter-btn" data-filter="CUSTOM">Custom</button>
-              </div>
-              <button type="button" class="btn btn-surface btn-sm" id="restoreStartersBtn">Restore Starters</button>
+            <div class="filter-bar" id="browseFilterBar">
+              <button type="button" class="filter-btn active" data-filter="ALL">Active Pool</button>
+              <button type="button" class="filter-btn" data-filter="SKETCH">Sketch</button>
+              <button type="button" class="filter-btn" data-filter="FOREHEAD">Forehead</button>
+              <button type="button" class="filter-btn" data-filter="VOTE">Vote</button>
+              <button type="button" class="filter-btn" data-filter="TABOO">Taboo</button>
+              <button type="button" class="filter-btn" data-filter="MIME">Mime</button>
+              <button type="button" class="filter-btn" data-filter="SOUND">Sound</button>
+              <button type="button" class="filter-btn" data-filter="SCRATCHPAD">Scratchpad</button>
             </div>
             <div class="deck-list" id="browseDeckList"></div>
           </div>
@@ -2055,6 +2283,33 @@
       </div>
     </div>
 
+    <!-- iOS SAFARI INSTALL GUIDE MODAL -->
+    <div class="modal-backdrop hidden" id="iosInstallModal" role="dialog" aria-modal="true" aria-labelledby="iosInstallTitle">
+      <div class="modal-sheet" style="max-width: 460px">
+        <div class="modal-header">
+          <div>
+            <h2 id="iosInstallTitle" style="font-size: 1.1rem">Install KittelLore on iOS</h2>
+            <div class="meta-line">Add to Home Screen in Safari</div>
+          </div>
+          <button type="button" class="icon-action" id="closeIosInstallBtn" aria-label="Close install instructions">&times;</button>
+        </div>
+        <div class="modal-body">
+          <p style="font-weight: 600; color: var(--ink)">
+            1. Tap the <strong>Share</strong> button in Safari's bottom toolbar (the square with an upward arrow).
+          </p>
+          <p style="font-weight: 600; color: var(--ink)">
+            2. Scroll down and tap <strong>Add to Home Screen</strong>.
+          </p>
+          <p style="font-weight: 600; color: var(--ink)">
+            3. Tap <strong>Add</strong> — KittelLore will open full-screen like a native app!
+          </p>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-accent btn-sm" id="doneIosInstallBtn">Got It</button>
+        </div>
+      </div>
+    </div>
+
     <!-- Toast Notifications -->
     <div class="toast-stack" id="toastStack" aria-live="polite"></div>
 
@@ -2066,6 +2321,8 @@
            1. CONFIGURATION, 6 DOGS, MILESTONES & STARTER DECK
            ========================================================================= */
         const STORAGE_KEY = 'kittellore_state_v1';
+        const SHEET_CACHE_KEY = 'kittellore_cached_sheet';
+        const SCRATCHPAD_KEY = 'kittellore_scratchpad';
 
         const DEFAULT_FAMILY = ['Grandpa', 'Lou', 'Dan', 'Liz', 'Thea', 'Arlo', 'Christian', 'Allison'];
 
@@ -2140,59 +2397,28 @@
           { stars: 20, title: 'Legendary Lore Masters' }
         ];
 
-        const STARTER_LINES = [
-          // General unprefixed -> Eligible for Sketch, Forehead, Taboo, Solo Mime & Sound Effects
-          '{BDAY} blowing out trick birthday candles that keep relighting',
-          '{A} sneaking into the kitchen at midnight for shredded cheese',
-          'A dog realizing the car ride is actually going to the vet',
-          '{A} and {B} trying to fold a fitted bedsheet neatly',
-          'Stepping on a Lego in the dark without waking the house',
-          'Parallel parking while the whole family watches from the porch',
-          '{BDAY} assembling flat-pack furniture with two mystery screws left over',
-          'Carrying fourteen grocery bags inside in a single heroic trip',
-          'Walking face-first into an invisible spiderweb on the porch',
-          'A raccoon raiding a backyard pancake breakfast',
-          '{A} waving back at someone who was waving at {B} behind them',
-          'Trying to open a stubborn pickle jar with everyone watching',
-
-          // SKETCH only (Majerle)
-          'SKETCH: {BDAY} riding a giant waffle down a river',
-          'SKETCH: A giraffe trying to order at a drive-thru window',
-          'SKETCH: {A} and {B} stuck in a tandem kayak spinning in circles',
-          'SKETCH: An octopus putting on roller skates',
-
-          // ACT only (Jamie & Shiner)
-          'ACT: {BDAY} pretending to love a truly terrible sweater gift',
-          'ACT: Trying to sneeze silently during a quiet family photo',
-          'ACT: Pulling on tight jeans fresh out of the hot dryer',
-          'ACT: {A} walking into a glass patio door and playing it cool',
-
-          // TABOO only (Fitz — Watch Your Mouth)
-          'TABOO: Thanksgiving turkey carving disaster at the dining table',
-          'TABOO: Road trip bathroom emergency ten miles past the last exit',
-          'TABOO: Burnt bacon setting off the kitchen smoke detector',
-          'TABOO: {BDAY} cutting a crooked slice from the birthday cake',
-
-          // SOUND only (Flint — Sound Effects Only)
-          'SOUND: A stubborn lawnmower refusing to start on Saturday morning',
-          'SOUND: Popcorn exploding inside a microwave right before movie night',
-          'SOUND: A haunted grandfather clock striking midnight during a thunderstorm',
-          'SOUND: Sizzling bacon flipping in a cast-iron skillet',
-          'SOUND: A cat knocking a glass mug off the kitchen counter',
-
-          // VOTE only (Muggsy — Family Sync / Most Likely To)
-          'VOTE: Who is more likely to take a "scenic shortcut" that adds 40 minutes — {A} or {B}?',
-          'VOTE: Who is most likely to adopt three stray dogs on a weekend trip — {A} or {B}?',
-          'VOTE: Who is most likely to cry first during a heartwarming dog commercial?',
-          'VOTE: Between {A} and {B}, who would spend the longest arguing with a GPS?',
-          "VOTE: Who is most likely to eat the last piece of {BDAY}'s leftover cake for breakfast?",
-          'VOTE: Who is more likely to survive a backyard camping trip with zero gear — {A} or {B}?',
-
-          // ADULT tagged cards (hidden when Family / Kids Safe is ON)
-          'ADULT: VOTE: Who is more likely to overshare a family secret after two glasses of wine — {A} or {B}?',
-          'ADULT: {A} explaining a mysterious 2 AM taco receipt the next morning',
-          'ADULT: TABOO: Hangover brunch sunglasses indoors after a wild wedding',
-          'ADULT: ACT: Trying to sound completely sober when the rideshare driver asks about your night'
+        const BUILTIN_STARTER_ROWS = [
+          // [Prompt, Mode, SpecialtyDeck, AllFamilyLore, KidsSafe]
+          ['{BDAY} blowing out trick birthday candles that keep relighting', '', '', 'Yes', 'Yes'],
+          ['{A} sneaking into the kitchen at midnight for shredded cheese', '', '', 'Yes', 'Yes'],
+          ['A dog realizing the car ride is actually going to the vet', '', '', 'Yes', 'Yes'],
+          ['{A} and {B} trying to fold a fitted bedsheet neatly', '', '', 'Yes', 'Yes'],
+          ['Stepping on a Lego in the dark without waking the house', '', '', 'Yes', 'Yes'],
+          ['Parallel parking while the whole family watches from the porch', '', '', 'Yes', 'Yes'],
+          ['Carrying fourteen grocery bags inside in one heroic trip', '', '', 'Yes', 'Yes'],
+          ['{BDAY} riding a giant waffle down a river', 'SKETCH', '', 'Yes', 'Yes'],
+          ['A giraffe trying to order at a drive-thru window', 'SKETCH', '', 'Yes', 'Yes'],
+          ['{BDAY} pretending to love a truly awful sweater gift', 'FOREHEAD', '', 'Yes', 'Yes'],
+          ['Thanksgiving turkey carving disaster at the dining table', 'TABOO', '', 'Yes', 'Yes'],
+          ['Burnt bacon setting off the kitchen smoke detector', 'TABOO', '', 'Yes', 'Yes'],
+          ['Trying to sneeze silently during a quiet family photo', 'MIME', '', 'Yes', 'Yes'],
+          ['A stubborn lawnmower refusing to start on Saturday morning', 'SOUND', '', 'Yes', 'Yes'],
+          ['Popcorn exploding inside a microwave right before movie night', 'SOUND', '', 'Yes', 'Yes'],
+          ['Who is more likely to take a scenic shortcut that adds 40 minutes — {A} or {B}?', 'VOTE', '', 'Yes', 'Yes'],
+          ['Who is most likely to adopt three stray dogs on a weekend trip — {A} or {B}?', 'VOTE', '', 'Yes', 'Yes'],
+          ['Between {A} and {B}, who would spend the longest arguing with a GPS?', 'VOTE', '', 'Yes', 'Yes'],
+          ['Who is more likely to overshare a family secret after two glasses of wine — {A} or {B}?', 'VOTE', '', 'Yes', 'No'],
+          ['{A} explaining a mysterious 2 AM taco receipt the next morning', '', '', 'Yes', 'No']
         ];
 
         const STOP_WORDS = new Set([
@@ -2228,97 +2454,243 @@
         }
 
         /* =========================================================================
-           2. DECK PARSER & SERIALIZER
+           2. RFC-4180 CSV PARSER & 5-COLUMN CARD MODEL
            ========================================================================= */
+        function parseCSV(text) {
+          const input = String(text || '').replace(/^\uFEFF/, '');
+          const rows = [];
+          let row = [];
+          let field = '';
+          let inQuotes = false;
+
+          for (let i = 0; i < input.length; i++) {
+            const ch = input[i];
+            if (inQuotes) {
+              if (ch === '"') {
+                if (i + 1 < input.length && input[i + 1] === '"') {
+                  field += '"';
+                  i++;
+                } else {
+                  inQuotes = false;
+                }
+              } else {
+                field += ch;
+              }
+            } else {
+              if (ch === '"') {
+                inQuotes = true;
+              } else if (ch === ',') {
+                row.push(field);
+                field = '';
+              } else if (ch === '\r') {
+                if (i + 1 < input.length && input[i + 1] === '\n') i++;
+                row.push(field);
+                rows.push(row);
+                row = [];
+                field = '';
+              } else if (ch === '\n') {
+                row.push(field);
+                rows.push(row);
+                row = [];
+                field = '';
+              } else {
+                field += ch;
+              }
+            }
+          }
+
+          if (field.length > 0 || row.length > 0) {
+            row.push(field);
+            rows.push(row);
+          }
+
+          return rows;
+        }
+
+        function parseBoolDefaultTrue(raw) {
+          const val = String(raw == null ? '' : raw).trim().toLowerCase();
+          if (!val) return true;
+          if (val === 'no' || val === 'false' || val === 'n' || val === '0') return false;
+          return true;
+        }
+
+        function resolveModesFromColumn(modeRaw) {
+          const cleaned = String(modeRaw == null ? '' : modeRaw).trim().toUpperCase();
+          if (!cleaned) {
+            return { modeRaw: '', modes: ALL_ACTION_MODES.slice() };
+          }
+          const tokens = cleaned
+            .split(/[,/|]+/)
+            .map(function (t) {
+              return t.trim();
+            })
+            .filter(Boolean);
+
+          const set = new Set();
+          let normalizedRaw = '';
+          tokens.forEach(function (tok) {
+            if (tok === 'VOTE' || tok === 'SYNC' || tok === 'MUGGSY') {
+              set.add('VOTE');
+              if (!normalizedRaw) normalizedRaw = 'VOTE';
+            } else if (tok === 'SKETCH' || tok === 'DRAW' || tok === 'MAJERLE') {
+              set.add('SKETCH');
+              if (!normalizedRaw) normalizedRaw = 'SKETCH';
+            } else if (tok === 'FOREHEAD' || tok === 'ACT' || tok === 'JAMIE') {
+              set.add('FOREHEAD');
+              if (!normalizedRaw) normalizedRaw = tok === 'ACT' ? 'FOREHEAD' : 'FOREHEAD';
+            } else if (tok === 'TABOO' || tok === 'FITZ') {
+              set.add('TABOO');
+              if (!normalizedRaw) normalizedRaw = 'TABOO';
+            } else if (tok === 'MIME' || tok === 'SHINER') {
+              set.add('MIME');
+              if (!normalizedRaw) normalizedRaw = 'MIME';
+            } else if (tok === 'SOUND' || tok === 'FLINT') {
+              set.add('SOUND');
+              if (!normalizedRaw) normalizedRaw = 'SOUND';
+            }
+          });
+
+          if (set.size === 0) {
+            return { modeRaw: '', modes: ALL_ACTION_MODES.slice() };
+          }
+          return {
+            modeRaw: tokens.length > 1 ? Array.from(set).join(', ') : normalizedRaw,
+            modes: Array.from(set).sort()
+          };
+        }
+
+        function parseSpecialtyList(raw) {
+          const str = String(raw == null ? '' : raw).trim();
+          if (!str) return [];
+          const out = [];
+          const seen = new Set();
+          str.split(',').forEach(function (part) {
+            const name = part.trim();
+            if (!name) return;
+            const key = name.toLowerCase();
+            if (!seen.has(key)) {
+              seen.add(key);
+              out.push(name);
+            }
+          });
+          return out;
+        }
+
+        function buildCardFromColumns(promptRaw, modeRaw, specialtyRaw, allFamilyRaw, kidsSafeRaw, source) {
+          const text = String(promptRaw == null ? '' : promptRaw).trim();
+          if (!text) return null;
+
+          const modeInfo = resolveModesFromColumn(modeRaw);
+          const specialtyDecks = parseSpecialtyList(specialtyRaw);
+          let allFamilyLore = parseBoolDefaultTrue(allFamilyRaw);
+          // Force AllFamilyLore to TRUE if SpecialtyDeck is blank so no card is ever orphaned
+          if (specialtyDecks.length === 0) {
+            allFamilyLore = true;
+          }
+          const kidsSafe = parseBoolDefaultTrue(kidsSafeRaw);
+
+          return {
+            id: makeId(),
+            text: text,
+            modeRaw: modeInfo.modeRaw,
+            modes: modeInfo.modes,
+            specialtyDecks: specialtyDecks,
+            allFamilyLore: allFamilyLore,
+            kidsSafe: kidsSafe,
+            source: source || 'sheet'
+          };
+        }
+
+        function parseSheetCsvToCards(csvText) {
+          const rows = parseCSV(csvText);
+          if (rows.length === 0) return [];
+
+          // Detect case-insensitive 5-column header row
+          const normHeader = rows[0].map(function (h) {
+            return String(h || '').trim().toLowerCase().replace(/[\s_-]+/g, '');
+          });
+
+          let idxPrompt = normHeader.indexOf('prompt');
+          let idxMode = normHeader.indexOf('mode');
+          let idxSpecialty = normHeader.indexOf('specialtydeck');
+          let idxAllFamily = normHeader.indexOf('allfamilylore');
+          let idxKidsSafe = normHeader.indexOf('kidssafe');
+
+          const hasHeader =
+            idxPrompt !== -1 ||
+            idxMode !== -1 ||
+            idxSpecialty !== -1 ||
+            idxAllFamily !== -1 ||
+            idxKidsSafe !== -1;
+
+          if (!hasHeader) {
+            idxPrompt = 0;
+            idxMode = 1;
+            idxSpecialty = 2;
+            idxAllFamily = 3;
+            idxKidsSafe = 4;
+          } else {
+            if (idxPrompt === -1) idxPrompt = 0;
+          }
+
+          const startRow = hasHeader ? 1 : 0;
+          const cards = [];
+          for (let r = startRow; r < rows.length; r++) {
+            const cols = rows[r];
+            if (!cols || cols.length === 0) continue;
+            const card = buildCardFromColumns(
+              cols[idxPrompt],
+              idxMode >= 0 ? cols[idxMode] : '',
+              idxSpecialty >= 0 ? cols[idxSpecialty] : '',
+              idxAllFamily >= 0 ? cols[idxAllFamily] : '',
+              idxKidsSafe >= 0 ? cols[idxKidsSafe] : '',
+              'sheet'
+            );
+            if (card) cards.push(card);
+          }
+          return cards;
+        }
+
+        function normalizeSheetCsvUrl(rawUrl) {
+          let url = String(rawUrl || '').trim();
+          if (!url) return '';
+          // Friendly helper if someone pastes a /pubhtml link instead of /pub?output=csv
+          if (/docs\.google\.com\/spreadsheets/i.test(url) && /\/pubhtml(\?|$)/i.test(url)) {
+            url = url.replace(/\/pubhtml(\?.*)?$/i, '/pub?output=csv');
+          }
+          return url;
+        }
+
+        function buildStarterCards() {
+          return BUILTIN_STARTER_ROWS.map(function (r) {
+            return buildCardFromColumns(r[0], r[1], r[2], r[3], r[4], 'starter');
+          }).filter(Boolean);
+        }
+
+        function cardDedupSignature(card) {
+          const modesKey = [...card.modes].sort().join(',');
+          const bodyKey = card.text.trim().toLowerCase().replace(/\s+/g, ' ');
+          return modesKey + '|' + bodyKey;
+        }
+
         function parseDeckLine(rawLine, isStarter) {
           let line = String(rawLine || '').trim();
           if (!line) return null;
-
-          let adult = false;
-          const explicitModes = new Set();
-
+          let kidsSafe = true;
+          let modeRaw = '';
           let matched = true;
           while (matched) {
             matched = false;
-            const m = line.match(/^(ADULT|VOTE|SKETCH|DRAW|ACT|TABOO|SOUND)\s*:\s*/i);
+            const m = line.match(/^(ADULT|VOTE|SKETCH|DRAW|FOREHEAD|ACT|TABOO|MIME|SOUND)\s*:\s*/i);
             if (m) {
               const tag = m[1].toUpperCase();
-              if (tag === 'ADULT') {
-                adult = true;
-              } else if (tag === 'VOTE') {
-                explicitModes.add('VOTE');
-              } else if (tag === 'SKETCH' || tag === 'DRAW') {
-                explicitModes.add('SKETCH');
-              } else if (tag === 'ACT') {
-                explicitModes.add('FOREHEAD');
-                explicitModes.add('MIME');
-              } else if (tag === 'TABOO') {
-                explicitModes.add('TABOO');
-              } else if (tag === 'SOUND') {
-                explicitModes.add('SOUND');
-              }
+              if (tag === 'ADULT') kidsSafe = false;
+              else modeRaw = tag === 'DRAW' ? 'SKETCH' : tag === 'ACT' ? 'FOREHEAD' : tag;
               line = line.slice(m[0].length).trim();
               matched = true;
             }
           }
-
-          if (!line) return null;
-
-          const modes = explicitModes.size > 0 ? Array.from(explicitModes) : ALL_ACTION_MODES.slice();
-          modes.sort();
-          return {
-            id: makeId(),
-            text: line,
-            modes: modes,
-            adult: adult,
-            starter: Boolean(isStarter)
-          };
-        }
-
-        function cardSignature(card) {
-          const modesKey = [...card.modes].sort().join(',');
-          const bodyKey = card.text.trim().toLowerCase().replace(/\s+/g, ' ');
-          return (card.adult ? '1' : '0') + '|' + modesKey + '|' + bodyKey;
-        }
-
-        function serializeCard(card) {
-          const parts = [];
-          if (card.adult) parts.push('ADULT:');
-          const sorted = [...card.modes].sort();
-          const allKey = [...ALL_ACTION_MODES].sort().join(',');
-          const curKey = sorted.join(',');
-
-          if (curKey !== allKey) {
-            if (curKey === 'FOREHEAD,MIME') {
-              parts.push('ACT:');
-            } else {
-              const handledAct = sorted.includes('FOREHEAD') && sorted.includes('MIME');
-              if (handledAct) parts.push('ACT:');
-              sorted.forEach(function (m) {
-                if (handledAct && (m === 'FOREHEAD' || m === 'MIME')) return;
-                if (m === 'FOREHEAD' || m === 'MIME') parts.push('ACT:');
-                else parts.push(m + ':');
-              });
-            }
-          }
-          parts.push(card.text.trim());
-          return parts.join(' ');
-        }
-
-        function buildStarterDeck() {
-          const cards = [];
-          const seen = new Set();
-          STARTER_LINES.forEach(function (line) {
-            const c = parseDeckLine(line, true);
-            if (c) {
-              const sig = cardSignature(c);
-              if (!seen.has(sig)) {
-                seen.add(sig);
-                cards.push(c);
-              }
-            }
-          });
-          return cards;
+          return buildCardFromColumns(line, modeRaw, '', 'Yes', kidsSafe ? 'Yes' : 'No', isStarter ? 'starter' : 'scratchpad');
         }
 
         /* =========================================================================
@@ -2329,8 +2701,19 @@
           bdayPlayerId: null,
           kidsSafe: false,
           loreStars: 0,
-          deck: [],
-          dogCustom: {}, // { majerle: { name: '', photo: 'data:image/jpeg;...' }, ... }
+          sheetUrl: '',
+          sheetCards: [],        // Cached from Google Sheet (kittellore_cached_sheet)
+          sheetSyncedAt: null,
+          usingOfflineCache: false,
+          sheetLiveSynced: false,
+          starterCards: buildStarterCards(),
+          scratchpadCards: [],   // Phone-added cards (kittellore_scratchpad)
+          activePills: {
+            allFamily: true,
+            scratchpad: true,
+            specialties: {}      // { 'south dakota': true }
+          },
+          dogCustom: {},
           currentTurnIndex: 0,
           muted: false,
           view: 'setup',
@@ -2342,8 +2725,7 @@
             MIME: new Set(),
             SOUND: new Set()
           },
-          browseFilter: 'ALL',
-          magicScope: 'custom'
+          browseFilter: 'ALL'
         };
 
         // Cached loaded Image objects for user-uploaded dog photos
@@ -2365,7 +2747,58 @@
           });
         }
 
+        function saveScratchpad() {
+          try {
+            localStorage.setItem(SCRATCHPAD_KEY, JSON.stringify(state.scratchpadCards));
+          } catch (_err) {
+            showToast('Could not save scratchpad to storage.');
+          }
+        }
+
+        function saveCachedSheet() {
+          try {
+            if (state.sheetCards.length > 0) {
+              localStorage.setItem(
+                SHEET_CACHE_KEY,
+                JSON.stringify({
+                  url: state.sheetUrl,
+                  cards: state.sheetCards,
+                  syncedAt: state.sheetSyncedAt
+                })
+              );
+            } else {
+              localStorage.removeItem(SHEET_CACHE_KEY);
+            }
+          } catch (_err) {
+            showToast('Could not cache Sheet cards locally.');
+          }
+        }
+
         function loadState() {
+          // Load cached Google Sheet cards
+          try {
+            const cachedRaw = localStorage.getItem(SHEET_CACHE_KEY);
+            if (cachedRaw) {
+              const cached = JSON.parse(cachedRaw);
+              if (cached && Array.isArray(cached.cards) && cached.cards.length > 0) {
+                state.sheetCards = cached.cards;
+                state.sheetSyncedAt = cached.syncedAt || null;
+                if (cached.url && !state.sheetUrl) state.sheetUrl = cached.url;
+                state.usingOfflineCache = !navigator.onLine;
+              }
+            }
+          } catch (_e) {}
+
+          // Load phone scratchpad cards
+          try {
+            const spRaw = localStorage.getItem(SCRATCHPAD_KEY);
+            if (spRaw) {
+              const spParsed = JSON.parse(spRaw);
+              if (Array.isArray(spParsed)) state.scratchpadCards = spParsed;
+            }
+          } catch (_e) {}
+
+          // Load main app state
           try {
             const raw = localStorage.getItem(STORAGE_KEY);
             if (raw) {
@@ -2377,16 +2810,18 @@
               state.currentTurnIndex = Number.isInteger(parsed.currentTurnIndex) ? parsed.currentTurnIndex : 0;
               state.muted = Boolean(parsed.muted);
               state.dogCustom = parsed.dogCustom && typeof parsed.dogCustom === 'object' ? parsed.dogCustom : {};
-              if (Array.isArray(parsed.deck) && parsed.deck.length > 0) {
-                state.deck = parsed.deck;
-              } else {
-                state.deck = buildStarterDeck();
+              if (typeof parsed.sheetUrl === 'string') state.sheetUrl = parsed.sheetUrl;
+              if (parsed.activePills && typeof parsed.activePills === 'object') {
+                state.activePills.allFamily = parsed.activePills.allFamily !== false;
+                state.activePills.scratchpad = parsed.activePills.scratchpad !== false;
+                state.activePills.specialties =
+                  parsed.activePills.specialties && typeof parsed.activePills.specialties === 'object'
+                    ? parsed.activePills.specialties
+                    : {};
               }
               return;
             }
-          } catch (_err) {
-            // Fall through to defaults
-          }
+          } catch (_err) {}
 
           state.players = DEFAULT_FAMILY.map(function (name) {
             return { id: makeId(), name: name };
@@ -2394,7 +2829,6 @@
           state.bdayPlayerId = null;
           state.kidsSafe = false;
           state.loreStars = 0;
-          state.deck = buildStarterDeck();
           state.dogCustom = {};
           state.currentTurnIndex = 0;
           saveState();
@@ -2409,7 +2843,8 @@
                 bdayPlayerId: state.bdayPlayerId,
                 kidsSafe: state.kidsSafe,
                 loreStars: state.loreStars,
-                deck: state.deck,
+                sheetUrl: state.sheetUrl,
+                activePills: state.activePills,
                 dogCustom: state.dogCustom,
                 currentTurnIndex: state.currentTurnIndex,
                 muted: state.muted
@@ -3410,11 +3845,71 @@
         }
 
         /* =========================================================================
-           7. DECK SELECTION, TOKEN SUBSTITUTION & NON-DESTRUCTIVE MERGE
+           7. MASTER DECK POOL, GOOGLE SHEET SYNC & TOKEN SUBSTITUTION
            ========================================================================= */
+        function getMasterCards() {
+          return state.sheetCards.length > 0 ? state.sheetCards : state.starterCards;
+        }
+
+        function getUniqueSpecialtyDecks() {
+          const map = new Map();
+          const allCards = getMasterCards().concat(state.scratchpadCards);
+          allCards.forEach(function (card) {
+            (card.specialtyDecks || []).forEach(function (name) {
+              const key = name.toLowerCase();
+              if (!map.has(key)) map.set(key, name);
+            });
+          });
+          return Array.from(map.entries()).map(function (entry) {
+            return { key: entry[0], label: entry[1] };
+          });
+        }
+
+        // Deduplicated union of all cards matching currently toggled pills + KidsSafe filter
+        function getActiveDeckPool() {
+          const result = [];
+          const seenSigs = new Set();
+
+          function tryPush(card) {
+            if (state.kidsSafe && card.kidsSafe === false) return;
+            const sig = cardDedupSignature(card);
+            if (seenSigs.has(sig)) return;
+            seenSigs.add(sig);
+            result.push(card);
+          }
+
+          function cardMatchesSpecialtyPill(card) {
+            const specs = card.specialtyDecks || [];
+            for (let i = 0; i < specs.length; i++) {
+              if (state.activePills.specialties[specs[i].toLowerCase()]) return true;
+            }
+            return false;
+          }
+
+          // Master cards (Sheet or built-in starters)
+          getMasterCards().forEach(function (card) {
+            const matchAll = state.activePills.allFamily && card.allFamilyLore !== false;
+            const matchSpec = cardMatchesSpecialtyPill(card);
+            if (matchAll || matchSpec) {
+              tryPush(card);
+            }
+          });
+
+          // Live Phone Scratchpad cards
+          state.scratchpadCards.forEach(function (card) {
+            const matchScratchpadPill = state.activePills.scratchpad;
+            const matchAll = state.activePills.allFamily && card.allFamilyLore !== false;
+            const matchSpec = cardMatchesSpecialtyPill(card);
+            if (matchScratchpadPill || matchAll || matchSpec) {
+              tryPush(card);
+            }
+          });
+
+          return result;
+        }
+
         function getEligibleCards(modeId) {
-          return state.deck.filter(function (c) {
-            if (state.kidsSafe && c.adult) return false;
+          return getActiveDeckPool().filter(function (c) {
             return c.modes.includes(modeId);
           });
         }
@@ -3471,45 +3966,84 @@
             .replace(/\{B\}/gi, pB.name);
         }
 
-        function mergeLinesIntoDeck(rawText, markStarter) {
-          const lines = String(rawText || '').split(/\r?\n/);
-          const existing = new Set(state.deck.map(cardSignature));
-          let added = 0;
-          let duplicates = 0;
-
-          lines.forEach(function (line) {
-            const card = parseDeckLine(line, markStarter);
-            if (!card) return;
-            const sig = cardSignature(card);
-            if (existing.has(sig)) {
-              duplicates++;
-            } else {
-              existing.add(sig);
-              state.deck.push(card);
-              added++;
-            }
-          });
-
-          if (added > 0) {
-            saveState();
+        async function syncGoogleSheet(userInitiated) {
+          const url = normalizeSheetCsvUrl(state.sheetUrl);
+          if (!url) {
+            if (userInitiated) showToast('Paste a published Google Sheets CSV URL first.');
             updateDeckStatsUI();
+            return false;
           }
-          return { added: added, duplicates: duplicates };
+
+          const btn = document.getElementById('syncNowBtn');
+          if (btn) {
+            btn.disabled = true;
+            btn.textContent = 'Syncing...';
+          }
+
+          try {
+            const response = await fetch(url, { cache: 'no-store' });
+            if (!response.ok) throw new Error('HTTP ' + response.status);
+            const csvText = await response.text();
+            const parsed = parseSheetCsvToCards(csvText);
+            if (parsed.length === 0) {
+              throw new Error('No cards found in CSV');
+            }
+
+            state.sheetUrl = url;
+            state.sheetCards = parsed;
+            state.sheetSyncedAt = new Date().toISOString();
+            state.usingOfflineCache = false;
+            state.sheetLiveSynced = true;
+            saveState();
+            saveCachedSheet();
+            Object.keys(state.usedCards).forEach(function (k) {
+              state.usedCards[k].clear();
+            });
+            updateDeckStatsUI();
+            renderDeckPills();
+            renderBrowseList();
+
+            if (userInitiated) {
+              showToast('Synced ' + parsed.length + ' cards from Google Sheet!');
+            }
+            return true;
+          } catch (_err) {
+            if (state.sheetCards.length > 0) {
+              state.usingOfflineCache = true;
+              state.sheetLiveSynced = false;
+              updateDeckStatsUI();
+              renderDeckPills();
+              if (userInitiated) {
+                showToast('Offline or unreachable — using ' + state.sheetCards.length + ' cached Sheet cards.');
+              }
+            } else {
+              state.usingOfflineCache = false;
+              state.sheetLiveSynced = false;
+              updateDeckStatsUI();
+              if (userInitiated) {
+                showToast('Could not fetch CSV. Check that the Sheet is published to web as CSV.');
+              }
+            }
+            return false;
+          } finally {
+            if (btn) {
+              btn.disabled = false;
+              btn.textContent = 'Sync Now';
+            }
+          }
         }
 
-        function formatMergeToast(res) {
-          if (res.added === 0 && res.duplicates === 0) return 'No valid cards found to add';
-          const cw = res.added === 1 ? 'card' : 'cards';
-          const dw = res.duplicates === 1 ? 'duplicate' : 'duplicates';
-          if (res.duplicates > 0) return 'Added ' + res.added + ' ' + cw + ' (' + res.duplicates + ' ' + dw + ' skipped)';
-          return 'Added ' + res.added + ' ' + cw;
-        }
-
-        function encodeUtf8Base64(str) {
-          const bytes = new TextEncoder().encode(str);
-          let bin = '';
-          for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
-          return btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+        function formatScratchpadAsTSV() {
+          return state.scratchpadCards
+            .map(function (card) {
+              const cleanPrompt = card.text.replace(/[\t\r\n]+/g, ' ').trim();
+              const modeCol = card.modeRaw || '';
+              const specCol = (card.specialtyDecks || []).join(', ');
+              const allFamCol = card.allFamilyLore !== false ? 'Yes' : 'No';
+              const safeCol = card.kidsSafe !== false ? 'Yes' : 'No';
+              return [cleanPrompt, modeCol, specCol, allFamCol, safeCol].join('\t');
+            })
+            .join('\n');
         }
 
         function decodeUtf8Base64(b64) {
@@ -3825,8 +4359,8 @@
         function launchDogRound(dog) {
           document.getElementById('splashOverlay').classList.add('hidden');
           if (getEligibleCards(dog.mode).length === 0) {
-            showToast('No active cards for ' + dog.modeTitle + '! Add some in the Deck Editor.');
-            openDeckModal('add');
+            showToast('No active cards for ' + dog.modeTitle + '! Toggle a deck pill or add cards in Decks & Cards.');
+            openDeckModal('sheet');
             return;
           }
 
@@ -4512,13 +5046,14 @@
         }
 
         /* =========================================================================
-           17. DECK & LORE EDITOR + MAGIC ADD-LINK MODAL
+           17. DECKS & CARDS MODAL + DYNAMIC DECK PILLS + SCRATCHPAD
            ========================================================================= */
         function openDeckModal(tab) {
           document.getElementById('deckModal').classList.remove('hidden');
-          switchDeckTab(tab || 'add');
+          document.getElementById('sheetUrlInput').value = state.sheetUrl || '';
+          switchDeckTab(tab || 'sheet');
           updateDeckStatsUI();
-          renderExportPreview();
+          renderScratchpadList();
           renderBrowseList();
         }
 
@@ -4532,71 +5067,159 @@
             btn.classList.toggle('active', active);
             btn.setAttribute('aria-selected', active ? 'true' : 'false');
           });
-          document.getElementById('deckTabAdd').classList.toggle('hidden', tabName !== 'add');
-          document.getElementById('deckTabShare').classList.toggle('hidden', tabName !== 'share');
+          document.getElementById('deckTabSheet').classList.toggle('hidden', tabName !== 'sheet');
+          document.getElementById('deckTabScratchpad').classList.toggle('hidden', tabName !== 'scratchpad');
           document.getElementById('deckTabBrowse').classList.toggle('hidden', tabName !== 'browse');
-          if (tabName === 'share') renderExportPreview();
+          if (tabName === 'scratchpad') renderScratchpadList();
           if (tabName === 'browse') renderBrowseList();
         }
 
-        function getMagicLinkCards() {
-          const custom = state.deck.filter(function (c) {
-            return !c.starter;
+        function renderDeckPills() {
+          const container = document.getElementById('deckPillsContainer');
+          container.textContent = '';
+
+          // 1) Always show "All Family Lore" pill (active by default)
+          const allBtn = document.createElement('button');
+          allBtn.type = 'button';
+          allBtn.className = 'deck-pill' + (state.activePills.allFamily ? ' active' : '');
+          allBtn.setAttribute('aria-pressed', state.activePills.allFamily ? 'true' : 'false');
+          allBtn.textContent = 'All Family Lore';
+          allBtn.addEventListener('click', function () {
+            state.activePills.allFamily = !state.activePills.allFamily;
+            saveState();
+            renderDeckPills();
+            updateDeckStatsUI();
+            renderBrowseList();
           });
-          if (state.magicScope === 'custom' && custom.length > 0) return { cards: custom, fallback: false };
-          if (state.magicScope === 'custom' && custom.length === 0) return { cards: state.deck, fallback: true };
-          return { cards: state.deck, fallback: false };
+          container.appendChild(allBtn);
+
+          // 2) Auto-generated Specialty Deck pills from synced Sheet / Scratchpad
+          const specialties = getUniqueSpecialtyDecks();
+          const datalist = document.getElementById('specialtyDeckSuggestions');
+          datalist.textContent = '';
+
+          specialties.forEach(function (spec) {
+            const opt = document.createElement('option');
+            opt.value = spec.label;
+            datalist.appendChild(opt);
+
+            const isOn = Boolean(state.activePills.specialties[spec.key]);
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'deck-pill' + (isOn ? ' active' : '');
+            btn.setAttribute('aria-pressed', isOn ? 'true' : 'false');
+            btn.textContent = spec.label;
+            btn.addEventListener('click', function () {
+              state.activePills.specialties[spec.key] = !isOn;
+              saveState();
+              renderDeckPills();
+              updateDeckStatsUI();
+              renderBrowseList();
+            });
+            container.appendChild(btn);
+          });
+
+          // 3) "Live Party Scratchpad" pill when local phone cards exist
+          if (state.scratchpadCards.length > 0) {
+            const spOn = Boolean(state.activePills.scratchpad);
+            const spBtn = document.createElement('button');
+            spBtn.type = 'button';
+            spBtn.className = 'deck-pill scratchpad-pill' + (spOn ? ' active' : '');
+            spBtn.setAttribute('aria-pressed', spOn ? 'true' : 'false');
+            spBtn.textContent = 'Live Party Scratchpad (' + state.scratchpadCards.length + ')';
+            spBtn.addEventListener('click', function () {
+              state.activePills.scratchpad = !spOn;
+              saveState();
+              renderDeckPills();
+              updateDeckStatsUI();
+              renderBrowseList();
+            });
+            container.appendChild(spBtn);
+          }
         }
 
-        function renderExportPreview() {
-          document.getElementById('exportPreviewTextarea').value = state.deck.map(serializeCard).join('\n');
-          const customCount = state.deck.filter(function (c) {
-            return !c.starter;
-          }).length;
-          document.getElementById('magicScopeCustomBtn').textContent = 'Custom (' + customCount + ')';
-          document.getElementById('magicScopeAllBtn').textContent = 'Entire Deck (' + state.deck.length + ')';
-          document.getElementById('magicScopeCustomBtn').classList.toggle('active', state.magicScope === 'custom');
-          document.getElementById('magicScopeAllBtn').classList.toggle('active', state.magicScope === 'all');
-
-          const info = getMagicLinkCards();
-          document.getElementById('magicScopeNote').textContent = info.fallback
-            ? 'No custom cards yet — link encodes all ' + info.cards.length + ' starter cards.'
-            : 'Link encodes ' + info.cards.length + ' cards ready for one-tap merge.';
-        }
-
-        function formatCardModeTags(card) {
+        function formatCardMeta(card) {
+          const tags = [];
           const allKey = [...ALL_ACTION_MODES].sort().join(',');
           const curKey = [...card.modes].sort().join(',');
-          const tags = [];
-          if (curKey === allKey) {
-            tags.push('All Action Modes');
-          } else if (curKey === 'FOREHEAD,MIME') {
-            tags.push('Act (Forehead & Mime)');
-          } else {
-            card.modes.forEach(function (m) {
-              tags.push(m);
-            });
+          tags.push(curKey === allKey ? 'Any Non-Vote' : card.modes.join(', '));
+          if (card.specialtyDecks && card.specialtyDecks.length > 0) {
+            tags.push(card.specialtyDecks.join(', '));
           }
-          if (card.adult) tags.push('ADULT');
-          if (!card.starter) tags.push('Custom');
+          if (card.allFamilyLore !== false) tags.push('All Family Lore');
+          if (card.kidsSafe === false) tags.push('Adult Only');
+          if (card.source === 'scratchpad') tags.push('Scratchpad');
           return tags.join(' · ');
+        }
+
+        function renderScratchpadList() {
+          const list = document.getElementById('scratchpadList');
+          list.textContent = '';
+          document.getElementById('scratchpadCountTitle').textContent =
+            'Saved Scratchpad Cards (' + state.scratchpadCards.length + ')';
+
+          if (state.scratchpadCards.length === 0) {
+            const p = document.createElement('p');
+            p.className = 'meta-line';
+            p.textContent = 'No phone scratchpad cards yet — add live family jokes above!';
+            list.appendChild(p);
+            return;
+          }
+
+          state.scratchpadCards.forEach(function (card) {
+            const row = document.createElement('div');
+            row.className = 'deck-card-row';
+
+            const info = document.createElement('div');
+            info.style.minWidth = '0';
+
+            const txt = document.createElement('div');
+            txt.className = 'deck-card-text';
+            txt.textContent = card.text;
+
+            const meta = document.createElement('div');
+            meta.className = 'deck-card-meta';
+            meta.textContent = formatCardMeta(card);
+
+            info.appendChild(txt);
+            info.appendChild(meta);
+
+            const del = document.createElement('button');
+            del.type = 'button';
+            del.className = 'icon-action remove-btn';
+            del.setAttribute('aria-label', 'Delete scratchpad card');
+            del.textContent = '×';
+            del.addEventListener('click', function () {
+              state.scratchpadCards = state.scratchpadCards.filter(function (x) {
+                return x.id !== card.id;
+              });
+              saveScratchpad();
+              renderScratchpadList();
+              renderDeckPills();
+              updateDeckStatsUI();
+              renderBrowseList();
+            });
+
+            row.appendChild(info);
+            row.appendChild(del);
+            list.appendChild(row);
+          });
         }
 
         function renderBrowseList() {
           const list = document.getElementById('browseDeckList');
           list.textContent = '';
 
-          const filtered = state.deck.filter(function (c) {
-            if (state.browseFilter === 'ALL') return true;
-            if (state.browseFilter === 'ADULT') return c.adult;
-            if (state.browseFilter === 'CUSTOM') return !c.starter;
+          const pool = state.browseFilter === 'SCRATCHPAD' ? state.scratchpadCards : getActiveDeckPool();
+          const filtered = pool.filter(function (c) {
+            if (state.browseFilter === 'ALL' || state.browseFilter === 'SCRATCHPAD') return true;
             return c.modes.includes(state.browseFilter);
           });
 
           if (filtered.length === 0) {
             const p = document.createElement('p');
             p.className = 'meta-line';
-            p.textContent = 'No cards match this filter.';
+            p.textContent = 'No cards match this filter in your active deck pills.';
             list.appendChild(p);
             return;
           }
@@ -4614,27 +5237,11 @@
 
             const meta = document.createElement('div');
             meta.className = 'deck-card-meta';
-            meta.textContent = formatCardModeTags(card);
+            meta.textContent = formatCardMeta(card);
 
             info.appendChild(txt);
             info.appendChild(meta);
-
-            const del = document.createElement('button');
-            del.type = 'button';
-            del.className = 'icon-action remove-btn';
-            del.setAttribute('aria-label', 'Delete card');
-            del.textContent = '×';
-            del.addEventListener('click', function () {
-              state.deck = state.deck.filter(function (x) {
-                return x.id !== card.id;
-              });
-              saveState();
-              updateDeckStatsUI();
-              renderBrowseList();
-            });
-
             row.appendChild(info);
-            row.appendChild(del);
             list.appendChild(row);
           });
         }
@@ -4668,19 +5275,9 @@
             }
 
             pendingIncomingText = decoded;
-            const existing = new Set(state.deck.map(cardSignature));
-            const seen = new Set();
-            let newCount = 0;
-            parsed.forEach(function (c) {
-              const sig = cardSignature(c);
-              if (!existing.has(sig) && !seen.has(sig)) newCount++;
-              seen.add(sig);
-            });
-
             document.getElementById('incomingPromptQuestion').textContent =
-              'Add ' + parsed.length + ' incoming ' + (parsed.length === 1 ? 'card' : 'cards') + ' to your existing deck?';
-            document.getElementById('incomingSubtitle').textContent =
-              newCount + ' new · ' + (parsed.length - newCount) + ' already in your deck';
+              'Add ' + parsed.length + ' shared ' + (parsed.length === 1 ? 'card' : 'cards') + ' to your Live Party Scratchpad?';
+            document.getElementById('incomingSubtitle').textContent = parsed.length + ' cards ready to merge';
 
             const preview = document.getElementById('incomingCardsPreview');
             preview.textContent = '';
@@ -4693,7 +5290,7 @@
               t.textContent = c.text;
               const m = document.createElement('div');
               m.className = 'deck-card-meta';
-              m.textContent = formatCardModeTags(c);
+              m.textContent = formatCardMeta(c);
               wrap.appendChild(t);
               wrap.appendChild(m);
               row.appendChild(wrap);
@@ -4915,26 +5512,59 @@
         }
 
         function updateDeckStatsUI() {
-          const adultTotal = state.deck.filter(function (c) {
-            return c.adult;
+          const master = getMasterCards();
+          const combinedAll = master.concat(state.scratchpadCards);
+          const adultTotal = combinedAll.filter(function (c) {
+            return c.kidsSafe === false;
           }).length;
-          const activeTotal = state.kidsSafe ? state.deck.length - adultTotal : state.deck.length;
+          const activePool = getActiveDeckPool();
+          const showOfflineBadge =
+            state.sheetCards.length > 0 && (state.usingOfflineCache || !navigator.onLine);
+          const showSyncedBadge =
+            state.sheetCards.length > 0 && !showOfflineBadge && state.sheetLiveSynced;
 
           document.getElementById('kidsSafeToggle').setAttribute('aria-checked', state.kidsSafe ? 'true' : 'false');
           document.getElementById('safeDeckStats').textContent = state.kidsSafe
-            ? 'ON · ' + adultTotal + ' ADULT ' + (adultTotal === 1 ? 'card' : 'cards') + ' hidden'
-            : 'OFF · All ' + state.deck.length + ' cards active (' + adultTotal + ' ADULT)';
+            ? 'ON · ' + adultTotal + ' non-KidsSafe ' + (adultTotal === 1 ? 'card' : 'cards') + ' hidden'
+            : 'OFF · All cards included (' + adultTotal + ' marked KidsSafe = No)';
+
+          document.getElementById('activePoolCountText').textContent =
+            activePool.length + (activePool.length === 1 ? ' active card' : ' active cards');
+
+          document.getElementById('offlineCacheBadge').classList.toggle('hidden', !showOfflineBadge);
+          document.getElementById('modalOfflineBadge').classList.toggle('hidden', !showOfflineBadge);
+          document.getElementById('sheetSyncedBadge').classList.toggle('hidden', !showSyncedBadge);
 
           document.getElementById('deckSummaryLine').textContent =
-            activeTotal +
-            ' playable · ' +
+            activePool.length +
+            ' active · ' +
             getEligibleCards('VOTE').length +
-            ' Family Sync · ' +
+            ' Vote · ' +
             getEligibleCards('SKETCH').length +
-            ' Action/Sketch';
+            ' Sketch · ' +
+            state.scratchpadCards.length +
+            ' Scratchpad';
 
           document.getElementById('deckModalStats').textContent =
-            state.deck.length + ' total · ' + activeTotal + ' active with current safety filter';
+            activePool.length + ' active in shuffle pool · ' + state.scratchpadCards.length + ' on scratchpad';
+
+          // Update Google Sheet status box inside modal
+          const headline = document.getElementById('sheetStatusHeadline');
+          const detail = document.getElementById('sheetStatusDetail');
+          if (state.sheetCards.length > 0) {
+            const specs = getUniqueSpecialtyDecks().length;
+            const timeStr = state.sheetSyncedAt
+              ? new Date(state.sheetSyncedAt).toLocaleString([], { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' })
+              : 'Cached locally';
+            headline.textContent = showOfflineBadge
+              ? 'Google Sheet (' + state.sheetCards.length + ' cards — Offline Cache)'
+              : 'Google Sheet Linked (' + state.sheetCards.length + ' cards)';
+            detail.textContent =
+              'Last synced: ' + timeStr + (specs > 0 ? ' · ' + specs + ' specialty ' + (specs === 1 ? 'deck' : 'decks') + ' found' : '');
+          } else {
+            headline.textContent = 'Using Built-in Starter Cards (' + state.starterCards.length + ')';
+            detail.textContent = 'Paste a published Google Sheets CSV URL below to load your master family decks.';
+          }
         }
 
         function switchMainView(target) {
@@ -4976,7 +5606,10 @@
           });
           document.getElementById('navDogsBtn').addEventListener('click', openDogsModal);
           document.getElementById('navDeckBtn').addEventListener('click', function () {
-            openDeckModal('add');
+            openDeckModal('sheet');
+          });
+          document.getElementById('openDecksFromBarBtn').addEventListener('click', function () {
+            openDeckModal('sheet');
           });
           document.getElementById('soundToggleBtn').addEventListener('click', function () {
             state.muted = !state.muted;
@@ -5044,7 +5677,8 @@
             state.kidsSafe = !state.kidsSafe;
             saveState();
             updateDeckStatsUI();
-            showToast(state.kidsSafe ? 'Family / Kids Safe ON (ADULT cards hidden)' : 'All cards enabled');
+            renderBrowseList();
+            showToast(state.kidsSafe ? 'Family / Kids Safe ON (non-kids cards hidden)' : 'All cards enabled');
           });
 
           document.getElementById('startPlayingBtn').addEventListener('click', function () {
@@ -5052,10 +5686,10 @@
             switchMainView('wheel');
           });
           document.getElementById('openDeckFromSetupBtn').addEventListener('click', function () {
-            openDeckModal('add');
+            openDeckModal('sheet');
           });
           document.getElementById('openDeckFromWheelBtn').addEventListener('click', function () {
-            openDeckModal('add');
+            openDeckModal('sheet');
           });
           document.getElementById('openDogsFromSetupBtn').addEventListener('click', openDogsModal);
           document.getElementById('openDogsFromWheelBtn').addEventListener('click', openDogsModal);
@@ -5155,7 +5789,7 @@
           // Summary controls
           document.getElementById('summaryNextBtn').addEventListener('click', advanceTurnAndReturn);
           document.getElementById('summaryDeckBtn').addEventListener('click', function () {
-            openDeckModal('add');
+            openDeckModal('scratchpad');
           });
 
           // Customize Dogs Modal
@@ -5176,7 +5810,7 @@
             showToast('All 6 dogs reset to cartoon illustrations');
           });
 
-          // Deck & Lore Modal
+          // Decks & Cards Modal
           document.getElementById('closeDeckModalBtn').addEventListener('click', closeDeckModal);
           document.getElementById('doneDeckModalBtn').addEventListener('click', closeDeckModal);
           document.getElementById('deckModal').addEventListener('click', function (e) {
@@ -5188,51 +5822,111 @@
             });
           });
 
-          document.getElementById('singleCardForm').addEventListener('submit', function (e) {
+          // Google Sheet CSV Sync Form
+          document.getElementById('sheetSyncForm').addEventListener('submit', function (e) {
             e.preventDefault();
-            const input = document.getElementById('singleCardInput');
-            const val = input.value.trim();
-            if (!val) return;
-            const res = mergeLinesIntoDeck(val, false);
-            showToast(formatMergeToast(res));
-            if (res.added > 0) input.value = '';
+            state.sheetUrl = normalizeSheetCsvUrl(document.getElementById('sheetUrlInput').value);
+            document.getElementById('sheetUrlInput').value = state.sheetUrl;
+            saveState();
+            syncGoogleSheet(true);
           });
 
-          document.getElementById('bulkMergeBtn').addEventListener('click', function () {
-            const ta = document.getElementById('bulkMergeTextarea');
-            const res = mergeLinesIntoDeck(ta.value, false);
-            showToast(formatMergeToast(res));
-            if (res.added > 0) ta.value = '';
-          });
-          document.getElementById('clearBulkBtn').addEventListener('click', function () {
-            document.getElementById('bulkMergeTextarea').value = '';
-          });
-
-          document.getElementById('copyPlainTextBtn').addEventListener('click', async function () {
-            const text = state.deck.map(serializeCard).join('\n');
-            const ok = await copyTextSafe(text);
-            showToast(ok ? 'Copied ' + state.deck.length + ' cards as plain text!' : 'Copy from the preview box below.');
-          });
-
-          document.getElementById('magicScopeCustomBtn').addEventListener('click', function () {
-            state.magicScope = 'custom';
-            renderExportPreview();
-          });
-          document.getElementById('magicScopeAllBtn').addEventListener('click', function () {
-            state.magicScope = 'all';
-            renderExportPreview();
+          document.getElementById('clearSheetUrlBtn').addEventListener('click', function () {
+            state.sheetUrl = '';
+            state.sheetCards = [];
+            state.sheetSyncedAt = null;
+            state.usingOfflineCache = false;
+            state.sheetLiveSynced = false;
+            document.getElementById('sheetUrlInput').value = '';
+            saveState();
+            saveCachedSheet();
+            renderDeckPills();
+            updateDeckStatsUI();
+            renderBrowseList();
+            showToast('Disconnected Sheet — switched back to built-in starter cards.');
           });
 
-          document.getElementById('copyMagicLinkBtn').addEventListener('click', async function () {
-            const info = getMagicLinkCards();
-            const encoded = encodeUtf8Base64(info.cards.map(serializeCard).join('\n'));
-            const base =
-              window.location.origin && window.location.origin !== 'null'
-                ? window.location.origin + window.location.pathname
-                : window.location.href.split('#')[0];
-            const ok = await copyTextSafe(base + '#add=' + encoded);
-            showToast(ok ? 'Copied Magic Add-Link (' + info.cards.length + ' cards)!' : 'Could not copy link.');
+          // 5-Column Phone Scratchpad Form
+          document.getElementById('scratchpadForm').addEventListener('submit', function (e) {
+            e.preventDefault();
+            const promptEl = document.getElementById('spPromptInput');
+            const modeEl = document.getElementById('spModeSelect');
+            const specEl = document.getElementById('spSpecialtyInput');
+            const allFamEl = document.getElementById('spAllFamilyCheck');
+            const safeEl = document.getElementById('spKidsSafeCheck');
+
+            const card = buildCardFromColumns(
+              promptEl.value,
+              modeEl.value,
+              specEl.value,
+              allFamEl.checked ? 'Yes' : 'No',
+              safeEl.checked ? 'Yes' : 'No',
+              'scratchpad'
+            );
+            if (!card) return;
+
+            state.scratchpadCards.unshift(card);
+            state.activePills.scratchpad = true;
+            saveScratchpad();
+            saveState();
+
+            promptEl.value = '';
+            renderScratchpadList();
+            renderDeckPills();
+            updateDeckStatsUI();
+            renderBrowseList();
+            Sound.playChime();
+            showToast('Added to Live Party Scratchpad!');
           });
+
+          document.getElementById('copyScratchpadTsvBtn').addEventListener('click', async function () {
+            if (state.scratchpadCards.length === 0) {
+              showToast('Scratchpad is empty — add a card first!');
+              return;
+            }
+            const tsv = formatScratchpadAsTSV();
+            const ok = await copyTextSafe(tsv);
+            showToast(
+              ok
+                ? 'Copied ' + state.scratchpadCards.length + ' tab-separated rows ready to paste into Google Sheets!'
+                : 'Could not copy automatically.'
+            );
+          });
+
+          (function () {
+            const clearBtn = document.getElementById('clearScratchpadBtn');
+            let armed = false;
+            let timer = null;
+            clearBtn.addEventListener('click', function () {
+              if (state.scratchpadCards.length === 0) return;
+              if (!armed) {
+                armed = true;
+                clearBtn.textContent = 'Tap to Clear';
+                clearBtn.classList.remove('btn-surface');
+                clearBtn.classList.add('btn-pop');
+                clearTimeout(timer);
+                timer = setTimeout(function () {
+                  armed = false;
+                  clearBtn.textContent = 'Clear Scratchpad';
+                  clearBtn.classList.remove('btn-pop');
+                  clearBtn.classList.add('btn-surface');
+                }, 3000);
+              } else {
+                clearTimeout(timer);
+                armed = false;
+                clearBtn.textContent = 'Clear Scratchpad';
+                clearBtn.classList.remove('btn-pop');
+                clearBtn.classList.add('btn-surface');
+                state.scratchpadCards = [];
+                saveScratchpad();
+                renderScratchpadList();
+                renderDeckPills();
+                updateDeckStatsUI();
+                renderBrowseList();
+                showToast('Scratchpad cleared!');
+              }
+            });
+          })();
 
           document.getElementById('browseFilterBar').addEventListener('click', function (e) {
             const btn = e.target.closest('.filter-btn');
@@ -5244,13 +5938,7 @@
             renderBrowseList();
           });
 
-          document.getElementById('restoreStartersBtn').addEventListener('click', function () {
-            const res = mergeLinesIntoDeck(STARTER_LINES.join('\n'), true);
-            renderBrowseList();
-            showToast(res.added > 0 ? 'Restored ' + res.added + ' starter cards' : 'All starter cards already present');
-          });
-
-          // Incoming Magic Add-Link modal
+          // Incoming Magic Add-Link modal -> merges into Scratchpad
           document.getElementById('incomingCancelBtn').addEventListener('click', function () {
             pendingIncomingText = null;
             document.getElementById('incomingLinkModal').classList.add('hidden');
@@ -5258,8 +5946,23 @@
           });
           document.getElementById('incomingMergeBtn').addEventListener('click', function () {
             if (pendingIncomingText) {
-              const res = mergeLinesIntoDeck(pendingIncomingText, false);
-              showToast(formatMergeToast(res));
+              let count = 0;
+              pendingIncomingText.split(/\r?\n/).forEach(function (line) {
+                const c = parseDeckLine(line, false);
+                if (c) {
+                  state.scratchpadCards.push(c);
+                  count++;
+                }
+              });
+              if (count > 0) {
+                state.activePills.scratchpad = true;
+                saveScratchpad();
+                saveState();
+                renderScratchpadList();
+                renderDeckPills();
+                updateDeckStatsUI();
+                showToast('Added ' + count + ' shared cards to Live Party Scratchpad!');
+              }
             }
             pendingIncomingText = null;
             document.getElementById('incomingLinkModal').classList.add('hidden');
@@ -5273,11 +5976,114 @@
           window.addEventListener('hashchange', checkIncomingHashLink);
         }
 
+        /* =========================================================================
+           20. PWA SERVICE WORKER & IN-APP INSTALL PROMPT
+           ========================================================================= */
+        function initPWA() {
+          // Register lightweight service worker for offline caching & Chrome installability
+          if ('serviceWorker' in navigator) {
+            window.addEventListener('load', function () {
+              navigator.serviceWorker.register('./sw.js', { scope: './' }).catch(function () {});
+            });
+          }
+
+          const navInstallBtn = document.getElementById('navInstallBtn');
+          const setupInstallRow = document.getElementById('pwaInstallRow');
+          const setupInstallBtn = document.getElementById('setupInstallBtn');
+          const installDesc = document.getElementById('pwaInstallDesc');
+          const iosModal = document.getElementById('iosInstallModal');
+
+          const isStandalone =
+            (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) ||
+            window.navigator.standalone === true;
+
+          const ua = (window.navigator.userAgent || '').toLowerCase();
+          const isIOS = /iphone|ipad|ipod/.test(ua);
+
+          let deferredPrompt = null;
+
+          function hideInstallControls() {
+            navInstallBtn.classList.add('hidden');
+            setupInstallRow.classList.add('hidden');
+          }
+
+          function showInstallControls(iosMode) {
+            if (isStandalone) {
+              hideInstallControls();
+              return;
+            }
+            navInstallBtn.classList.remove('hidden');
+            setupInstallRow.classList.remove('hidden');
+            if (iosMode) {
+              setupInstallBtn.textContent = 'Install on iOS';
+              installDesc.textContent = 'Use Safari Share -> Add to Home Screen for full-screen play';
+            } else {
+              setupInstallBtn.textContent = 'Install App';
+              installDesc.textContent = 'Add to your home screen for full-screen offline play';
+            }
+          }
+
+          if (!isStandalone && isIOS) {
+            showInstallControls(true);
+          }
+
+          window.addEventListener('beforeinstallprompt', function (e) {
+            e.preventDefault();
+            deferredPrompt = e;
+            showInstallControls(false);
+          });
+
+          window.addEventListener('appinstalled', function () {
+            deferredPrompt = null;
+            hideInstallControls();
+            showToast('KittelLore installed on your device!');
+          });
+
+          async function triggerInstallFlow() {
+            if (deferredPrompt) {
+              deferredPrompt.prompt();
+              try {
+                const choice = await deferredPrompt.userChoice;
+                if (choice && choice.outcome === 'accepted') {
+                  deferredPrompt = null;
+                  hideInstallControls();
+                }
+              } catch (_err) {}
+            } else if (isIOS) {
+              iosModal.classList.remove('hidden');
+            }
+          }
+
+          navInstallBtn.addEventListener('click', triggerInstallFlow);
+          setupInstallBtn.addEventListener('click', triggerInstallFlow);
+
+          function closeIosModal() {
+            iosModal.classList.add('hidden');
+          }
+          document.getElementById('closeIosInstallBtn').addEventListener('click', closeIosModal);
+          document.getElementById('doneIosInstallBtn').addEventListener('click', closeIosModal);
+          iosModal.addEventListener('click', function (e) {
+            if (e.target === this) closeIosModal();
+          });
+
+          window.addEventListener('offline', function () {
+            if (state.sheetCards.length > 0) state.usingOfflineCache = true;
+            updateDeckStatsUI();
+            showToast('Offline Mode — KittelLore stays playable with cached decks!');
+          });
+          window.addEventListener('online', function () {
+            showToast('Back online!');
+            if (state.sheetUrl) syncGoogleSheet(false);
+          });
+        }
+
         // Bootstrap
         loadState();
         bindEvents();
+        initPWA();
         updateSoundIcon();
         renderLoreMeter();
+        renderDeckPills();
         updateDeckStatsUI();
         renderRoster();
         renderDogGuideGrid();
@@ -5287,6 +6093,9 @@
           drawWheel();
         });
         checkIncomingHashLink();
+        if (state.sheetUrl) {
+          syncGoogleSheet(false);
+        }
       })();
     </script>
   </body>
