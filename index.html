@@ -2529,6 +2529,34 @@
         transform: translateY(1px);
       }
 
+      .btn-avocado-outline {
+        min-height: 46px;
+        padding: 10px 16px;
+        border-radius: var(--radius-sm);
+        border: 2px solid #5b823a;
+        background: var(--surface);
+        color: #5b823a;
+        font-family: var(--font-mono);
+        font-size: 0.86rem;
+        font-weight: 700;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        box-shadow: 0 2px 0 rgba(91, 130, 58, 0.24);
+        transition: background-color 0.14s ease, color 0.14s ease, border-color 0.14s ease, transform 0.1s ease;
+      }
+
+      .btn-avocado-outline:hover:not(:disabled) {
+        background: var(--avocado-soft);
+        border-color: #47662d;
+        color: #47662d;
+      }
+
+      .btn-avocado-outline:active:not(:disabled) {
+        transform: translateY(1px);
+      }
+
       .index-card-body {
         font-family: var(--font-sans);
         font-size: 1.02rem;
@@ -3038,12 +3066,61 @@
             </form>
 
             <div style="border-top: 1.5px solid var(--border); padding-top: 12px; display: flex; flex-direction: column; gap: 10px">
+              <div class="field-label">MASTER GOOGLE SHEET</div>
+              <div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: stretch">
+                <a
+                  id="openMasterSheetLink"
+                  class="btn-accent-outline"
+                  href="https://docs.google.com/spreadsheets/d/16QzrK2zNwjVHJZKIKGmDn0TAUR2KkrzkoCkX-IMxCIs/edit?usp=sharing"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  style="flex: 1; min-width: 200px; text-decoration: none"
+                >
+                  Open Master Google Sheet &#8599;
+                </a>
+                <button
+                  type="button"
+                  class="btn btn-surface btn-sm"
+                  id="copyMasterSheetLinkBtn"
+                  style="min-height: 46px; white-space: nowrap"
+                >
+                  Copy Link
+                </button>
+              </div>
+              <div class="form-field">
+                <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px">
+                  <label for="editSheetUrlInput" class="field-label">EDITABLE MASTER SHEET URL</label>
+                  <button
+                    type="button"
+                    id="resetEditSheetUrlBtn"
+                    class="subtle-link-btn hidden"
+                    style="padding: 2px 4px; font-size: 0.72rem; color: var(--accent)"
+                  >
+                    Reset to Default Link
+                  </button>
+                </div>
+                <input
+                  type="url"
+                  id="editSheetUrlInput"
+                  class="text-input"
+                  placeholder="https://docs.google.com/spreadsheets/d/.../edit"
+                  autocomplete="off"
+                />
+              </div>
+            </div>
+
+            <div style="border-top: 1.5px solid var(--border); padding-top: 12px; display: flex; flex-direction: column; gap: 10px">
               <div class="field-label" id="scratchpadCountTitle">LOCAL CARD CHANGES (0 WRITTEN · 0 EDITED · 0 REMOVED)</div>
-              <button type="button" class="btn-accent-outline" id="copyNewAndEditedTsvBtn" style="width: 100%">
-                Copy New &amp; Edited Cards Only
-              </button>
+              <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 8px">
+                <button type="button" class="btn-avocado-outline" id="copyNewOnlyTsvBtn" style="width: 100%">
+                  Copy New
+                </button>
+                <button type="button" class="btn-accent-outline" id="copyNewAndEditedTsvBtn" style="width: 100%">
+                  Copy New &amp; Edited
+                </button>
+              </div>
               <button type="button" class="btn btn-accent" id="copyAllMasterTsvBtn" style="width: 100%">
-                Copy All Cards for Master Sheet
+                Copy All Cards
               </button>
               <div
                 id="masterExportConfirm"
@@ -3606,7 +3683,9 @@
         const SCRATCHPAD_KEY = 'kittellore_scratchpad';
         const CARD_OVERRIDES_KEY = 'kittellore_card_overrides';
         const DELETED_CARDS_KEY = 'kittellore_deleted_cards';
+        const EDIT_SHEET_URL_KEY = 'kittellore_edit_sheet_url';
         const DEFAULT_SHEET_URL = "https://" + "docs.google.com/spreadsheets/d/e/2PACX-1vT5-RBDW_RfD99CfilavO00US1B6TGRQv25kY5AHka5N58P9WY-kYBLE8-79QXFkMELmWLTdRcwq7LC/pub?gid=0&single=true&output=csv";
+        const DEFAULT_EDIT_SHEET_URL = "https://" + "docs.google.com/spreadsheets/d/16QzrK2zNwjVHJZKIKGmDn0TAUR2KkrzkoCkX-IMxCIs/edit?usp=sharing";
 
         const DEFAULT_FAMILY = ['Grandpa', 'Lou', 'Dan', 'Liz', 'Thea', 'Arlo', 'Christian', 'Allison'];
 
@@ -4000,6 +4079,7 @@
           majerlePaperMode: false,
           loreStars: 0,
           sheetUrl: DEFAULT_SHEET_URL,
+          editSheetUrl: DEFAULT_EDIT_SHEET_URL,
           sheetCards: [],        // Cached from Google Sheet (kittellore_cached_sheet)
           sheetSyncedAt: null,
           usingOfflineCache: false,
@@ -4108,7 +4188,32 @@
           }
         }
 
+        function getSafeEditSheetUrl() {
+          const candidate = String(state.editSheetUrl || '').trim();
+          if (/^https?:\/\//i.test(candidate)) return candidate;
+          return DEFAULT_EDIT_SHEET_URL;
+        }
+
+        function saveEditSheetUrl() {
+          try {
+            const trimmed = String(state.editSheetUrl || '').trim();
+            if (trimmed && trimmed !== DEFAULT_EDIT_SHEET_URL) {
+              localStorage.setItem(EDIT_SHEET_URL_KEY, trimmed);
+            } else {
+              localStorage.removeItem(EDIT_SHEET_URL_KEY);
+            }
+          } catch (_err) {}
+        }
+
         function loadState() {
+          // Load editable Master Google Sheet URL (defaults to built-in shared sheet for all users)
+          try {
+            const savedEditUrl = localStorage.getItem(EDIT_SHEET_URL_KEY);
+            state.editSheetUrl = (savedEditUrl && savedEditUrl.trim()) || DEFAULT_EDIT_SHEET_URL;
+          } catch (_e) {
+            state.editSheetUrl = DEFAULT_EDIT_SHEET_URL;
+          }
+
           // Load cached Google Sheet cards
           try {
             const cachedRaw = localStorage.getItem(SHEET_CACHE_KEY);
@@ -5663,7 +5768,12 @@
           return merged;
         }
 
-        // ONLY locally edited Sheet cards (kittellore_card_overrides) + newly written scratchpad cards (kittellore_scratchpad)
+        // ONLY newly written scratchpad cards (kittellore_scratchpad) whose normalized prompt is not already in synced Sheet
+        function getNewOnlyExportRows() {
+          return getActiveScratchpadCards().slice().reverse();
+        }
+
+        // BOTH newly written scratchpad cards (kittellore_scratchpad) AND locally edited Sheet cards (kittellore_card_overrides)
         function getNewAndEditedExportRows() {
           const deletedSet = new Set(state.deletedCards);
           const rows = [];
@@ -7589,8 +7699,27 @@
             urlInput.value = state.sheetUrl || '';
           }
 
+          const resolvedEditUrl = getSafeEditSheetUrl();
+          const openSheetLink = document.getElementById('openMasterSheetLink');
+          if (openSheetLink) {
+            openSheetLink.href = resolvedEditUrl;
+          }
+          const editUrlInput = document.getElementById('editSheetUrlInput');
+          if (editUrlInput && document.activeElement !== editUrlInput) {
+            editUrlInput.value = state.editSheetUrl || DEFAULT_EDIT_SHEET_URL;
+          }
+          const resetEditLinkBtn = document.getElementById('resetEditSheetUrlBtn');
+          if (resetEditLinkBtn) {
+            resetEditLinkBtn.classList.toggle(
+              'hidden',
+              String(state.editSheetUrl || DEFAULT_EDIT_SHEET_URL).trim() === DEFAULT_EDIT_SHEET_URL
+            );
+          }
+
           const editedCount = Object.keys(state.cardOverrides).length;
           const deletedCount = state.deletedCards.length;
+          const newOnlyCount = getNewOnlyExportRows().length;
+          const newAndEditedCount = getNewAndEditedExportRows().length;
           const mergedTotalCount = getMergedMasterExportRows().length;
           const hasAnyLocalState =
             state.scratchpadCards.length > 0 || editedCount > 0 || deletedCount > 0;
@@ -7599,12 +7728,27 @@
             'MASTER EXPORT · ' +
             mergedTotalCount +
             ' TOTAL (' +
-            activeScratchpad.length +
-            ' WRITTEN · ' +
+            newOnlyCount +
+            ' NEW · ' +
             editedCount +
             ' EDITED · ' +
             deletedCount +
             ' REMOVED)';
+
+          const copyNewBtn = document.getElementById('copyNewOnlyTsvBtn');
+          if (copyNewBtn) {
+            copyNewBtn.textContent = newOnlyCount > 0 ? 'Copy New (' + newOnlyCount + ')' : 'Copy New';
+          }
+          const copyNewEditedBtn = document.getElementById('copyNewAndEditedTsvBtn');
+          if (copyNewEditedBtn) {
+            copyNewEditedBtn.textContent =
+              newAndEditedCount > 0 ? 'Copy New & Edited (' + newAndEditedCount + ')' : 'Copy New & Edited';
+          }
+          const copyAllBtn = document.getElementById('copyAllMasterTsvBtn');
+          if (copyAllBtn) {
+            copyAllBtn.textContent =
+              mergedTotalCount > 0 ? 'Copy All Cards (' + mergedTotalCount + ')' : 'Copy All Cards';
+          }
 
           const resetEditsBtn = document.getElementById('resetLocalEditsBtn');
           if (resetEditsBtn) {
@@ -8084,6 +8228,45 @@
           });
 
           // Hidden Host & Sheet Settings Controls
+          document.getElementById('copyMasterSheetLinkBtn').addEventListener('click', async function () {
+            const linkStr = getSafeEditSheetUrl();
+            const ok = await copyTextSafe(linkStr);
+            showToast(ok ? 'Sheet link copied!' : 'Could not copy automatically.');
+          });
+
+          (function () {
+            const editInput = document.getElementById('editSheetUrlInput');
+            const openLink = document.getElementById('openMasterSheetLink');
+            const resetLinkBtn = document.getElementById('resetEditSheetUrlBtn');
+
+            function syncEditLinkField() {
+              const raw = editInput.value.trim();
+              state.editSheetUrl = raw || DEFAULT_EDIT_SHEET_URL;
+              saveEditSheetUrl();
+              if (openLink) openLink.href = getSafeEditSheetUrl();
+              if (resetLinkBtn) {
+                resetLinkBtn.classList.toggle('hidden', state.editSheetUrl === DEFAULT_EDIT_SHEET_URL);
+              }
+            }
+
+            editInput.addEventListener('input', syncEditLinkField);
+            editInput.addEventListener('change', function () {
+              syncEditLinkField();
+              if (!editInput.value.trim()) {
+                editInput.value = DEFAULT_EDIT_SHEET_URL;
+              }
+            });
+
+            resetLinkBtn.addEventListener('click', function () {
+              state.editSheetUrl = DEFAULT_EDIT_SHEET_URL;
+              saveEditSheetUrl();
+              editInput.value = DEFAULT_EDIT_SHEET_URL;
+              if (openLink) openLink.href = DEFAULT_EDIT_SHEET_URL;
+              resetLinkBtn.classList.add('hidden');
+              showToast('Reset to default Master Sheet link.');
+            });
+          })();
+
           document.getElementById('sheetSyncForm').addEventListener('submit', function (e) {
             e.preventDefault();
             const raw = document.getElementById('sheetUrlInput').value.trim();
@@ -8108,6 +8291,31 @@
             showToast('Switched to built-in starter cards.');
           });
 
+          document.getElementById('copyNewOnlyTsvBtn').addEventListener('click', async function () {
+            const rows = getNewOnlyExportRows();
+            const confirmBox = document.getElementById('masterExportConfirm');
+            if (rows.length === 0) {
+              if (confirmBox) confirmBox.classList.add('hidden');
+              showToast('No new cards to copy.');
+              return;
+            }
+            const tsv = formatMergedMasterAsTSV(rows);
+            const ok = await copyTextSafe(tsv);
+            if (ok) {
+              const msg =
+                'Copied ' +
+                rows.length +
+                ' new cards! Paste into the first empty row at the bottom of your Google Sheet.';
+              if (confirmBox) {
+                confirmBox.textContent = msg;
+                confirmBox.classList.remove('hidden');
+              }
+              showToast(msg, 5200);
+            } else {
+              showToast('Could not copy automatically.');
+            }
+          });
+
           document.getElementById('copyNewAndEditedTsvBtn').addEventListener('click', async function () {
             const rows = getNewAndEditedExportRows();
             const confirmBox = document.getElementById('masterExportConfirm');
@@ -8119,15 +8327,12 @@
             const tsv = formatMergedMasterAsTSV(rows);
             const ok = await copyTextSafe(tsv);
             if (ok) {
-              const msg =
-                'Copied ' +
-                rows.length +
-                ' new/edited cards! Paste at the bottom of your Google Sheet (or update edited rows).';
+              const msg = 'Copied ' + rows.length + ' new & edited cards!';
               if (confirmBox) {
                 confirmBox.textContent = msg;
                 confirmBox.classList.remove('hidden');
               }
-              showToast(msg, 5200);
+              showToast(msg, 4200);
             } else {
               showToast('Could not copy automatically.');
             }
