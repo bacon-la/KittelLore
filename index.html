@@ -2501,6 +2501,34 @@
         border-color: var(--ink);
       }
 
+      .btn-accent-outline {
+        min-height: 46px;
+        padding: 10px 16px;
+        border-radius: var(--radius-sm);
+        border: 2px solid #3b6e8c;
+        background: var(--surface);
+        color: #3b6e8c;
+        font-family: var(--font-mono);
+        font-size: 0.86rem;
+        font-weight: 700;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        box-shadow: 0 2px 0 rgba(59, 110, 140, 0.24);
+        transition: background-color 0.14s ease, color 0.14s ease, border-color 0.14s ease, transform 0.1s ease;
+      }
+
+      .btn-accent-outline:hover:not(:disabled) {
+        background: var(--accent-soft);
+        border-color: #2d566e;
+        color: #2d566e;
+      }
+
+      .btn-accent-outline:active:not(:disabled) {
+        transform: translateY(1px);
+      }
+
       .index-card-body {
         font-family: var(--font-sans);
         font-size: 1.02rem;
@@ -3011,16 +3039,28 @@
 
             <div style="border-top: 1.5px solid var(--border); padding-top: 12px; display: flex; flex-direction: column; gap: 10px">
               <div class="field-label" id="scratchpadCountTitle">LOCAL CARD CHANGES (0 WRITTEN · 0 EDITED · 0 REMOVED)</div>
-              <div style="display: flex; flex-wrap: wrap; gap: 8px">
-                <button type="button" class="btn btn-accent btn-sm" id="copyScratchpadTsvBtn" style="flex: 1">
-                  Copy New &amp; Edited Cards for Sheet
-                </button>
-                <button type="button" class="btn btn-surface btn-sm" id="clearScratchpadBtn">
-                  Clear Written
-                </button>
-              </div>
+              <button type="button" class="btn-accent-outline" id="copyNewAndEditedTsvBtn" style="width: 100%">
+                Copy New &amp; Edited Cards Only
+              </button>
+              <button type="button" class="btn btn-accent" id="copyAllMasterTsvBtn" style="width: 100%">
+                Copy All Cards for Master Sheet
+              </button>
+              <div
+                id="masterExportConfirm"
+                class="hidden"
+                style="
+                  padding: 10px 12px;
+                  border-radius: var(--radius-sm);
+                  border: 1.5px solid var(--accent);
+                  background: var(--accent-soft);
+                  color: var(--ink);
+                  font-size: 0.84rem;
+                  line-height: 1.45;
+                  font-weight: 600;
+                "
+              ></div>
               <button type="button" class="btn-danger-outline" id="resetLocalEditsBtn">
-                Reset Local Edits to Master Sheet
+                Clear Local Edits &amp; Drafts (After Sheet Paste)
               </button>
             </div>
 
@@ -4015,7 +4055,11 @@
 
         function saveScratchpad() {
           try {
-            localStorage.setItem(SCRATCHPAD_KEY, JSON.stringify(state.scratchpadCards));
+            if (state.scratchpadCards.length > 0) {
+              localStorage.setItem(SCRATCHPAD_KEY, JSON.stringify(state.scratchpadCards));
+            } else {
+              localStorage.removeItem(SCRATCHPAD_KEY);
+            }
           } catch (_err) {
             showToast('Could not save written cards to storage.');
           }
@@ -5333,6 +5377,43 @@
         /* =========================================================================
            7. MASTER DECK POOL, GOOGLE SHEET SYNC & TOKEN SUBSTITUTION
            ========================================================================= */
+        function normalizePromptKey(text) {
+          return String(text || '')
+            .replace(/\r?\n|\r|\t/g, ' ')
+            .trim()
+            .toLowerCase()
+            .replace(/\s+/g, ' ');
+        }
+
+        function sanitizeTsvCell(val) {
+          return String(val == null ? '' : val)
+            .replace(/\r?\n|\r|\t/g, ' ')
+            .trim();
+        }
+
+        function getSyncedSheetPromptKeySet() {
+          const set = new Set();
+          state.sheetCards.forEach(function (card) {
+            const key = normalizePromptKey(card.text);
+            if (key) set.add(key);
+          });
+          return set;
+        }
+
+        // Automatically skips any scratchpad card whose normalized prompt already exists in synced Sheet rows
+        function getActiveScratchpadCards() {
+          const sheetKeys = getSyncedSheetPromptKeySet();
+          const seenLocal = new Set();
+          return state.scratchpadCards.filter(function (card) {
+            const key = normalizePromptKey(card.text);
+            if (!key) return false;
+            if (sheetKeys.has(key)) return false;
+            if (seenLocal.has(key)) return false;
+            seenLocal.add(key);
+            return true;
+          });
+        }
+
         function getMasterCards() {
           const rawList = state.sheetCards.length > 0 ? state.sheetCards : state.starterCards;
           const deletedSet = new Set(state.deletedCards);
@@ -5377,7 +5458,7 @@
 
         function getUniqueSpecialtyDecks() {
           const map = new Map();
-          const allCards = getMasterCards().concat(state.scratchpadCards);
+          const allCards = getMasterCards().concat(getActiveScratchpadCards());
           allCards.forEach(function (card) {
             (card.specialtyDecks || []).forEach(function (name) {
               const key = name.toLowerCase();
@@ -5419,8 +5500,8 @@
             }
           });
 
-          // Live Phone Scratchpad cards
-          state.scratchpadCards.forEach(function (card) {
+          // Live Phone Scratchpad cards (automatically skipping prompts already in synced Sheet)
+          getActiveScratchpadCards().forEach(function (card) {
             const matchScratchpadPill = state.activePills.scratchpad;
             const matchAll = state.activePills.allFamily && card.allFamilyLore !== false;
             const matchSpec = cardMatchesSpecialtyPill(card);
@@ -5545,24 +5626,78 @@
           syncGoogleSheet(false);
         }
 
-        function getExportableSheetRows() {
+        // Complete active master list for pasting into cell A2 of the Master Google Sheet:
+        // 1) All rows from synced Google Sheet (kittellore_cached_sheet; starter fallback if unsynced)
+        // 2) Local edits from kittellore_card_overrides applied
+        // 3) Cards in kittellore_deleted_cards excluded
+        // 4) Newly written cards from kittellore_scratchpad appended (skipping normalized Sheet prompt matches)
+        function getMergedMasterExportRows() {
+          const baseRows = state.sheetCards.length > 0 ? state.sheetCards : state.starterCards;
+          const deletedSet = new Set(state.deletedCards);
+          const merged = [];
+          const seenPromptKeys = new Set();
+
+          baseRows.forEach(function (card) {
+            const rawKey = normalizePromptKey(card.text);
+            if (rawKey) seenPromptKeys.add(rawKey);
+
+            const origKey = String(card.text || '').trim();
+            if (deletedSet.has(origKey)) return;
+
+            const ov = state.cardOverrides[origKey];
+            const resolved = ov && typeof ov === 'object' && ov.text ? ov : card;
+            const resolvedKey = normalizePromptKey(resolved.text);
+            if (resolvedKey) seenPromptKeys.add(resolvedKey);
+            merged.push(resolved);
+          });
+
+          // Append scratchpad cards in chronological order (oldest -> newest), skipping any already in Sheet
+          const orderedScratchpad = state.scratchpadCards.slice().reverse();
+          orderedScratchpad.forEach(function (card) {
+            const promptKey = normalizePromptKey(card.text);
+            if (!promptKey || seenPromptKeys.has(promptKey)) return;
+            seenPromptKeys.add(promptKey);
+            merged.push(card);
+          });
+
+          return merged;
+        }
+
+        // ONLY locally edited Sheet cards (kittellore_card_overrides) + newly written scratchpad cards (kittellore_scratchpad)
+        function getNewAndEditedExportRows() {
+          const deletedSet = new Set(state.deletedCards);
           const rows = [];
-          state.scratchpadCards.forEach(function (card) {
+          const seenPromptKeys = new Set();
+
+          Object.keys(state.cardOverrides).forEach(function (origKey) {
+            if (deletedSet.has(origKey)) return;
+            const ov = state.cardOverrides[origKey];
+            if (!ov || typeof ov !== 'object' || !ov.text) return;
+            const key = normalizePromptKey(ov.text);
+            if (!key || seenPromptKeys.has(key)) return;
+            seenPromptKeys.add(key);
+            rows.push(ov);
+          });
+
+          const orderedNew = getActiveScratchpadCards().slice().reverse();
+          orderedNew.forEach(function (card) {
+            const key = normalizePromptKey(card.text);
+            if (!key || seenPromptKeys.has(key)) return;
+            seenPromptKeys.add(key);
             rows.push(card);
           });
-          Object.keys(state.cardOverrides).forEach(function (key) {
-            const ov = state.cardOverrides[key];
-            if (ov && ov.text) rows.push(ov);
-          });
+
           return rows;
         }
 
-        function formatNewAndEditedAsTSV() {
-          return getExportableSheetRows()
+        // Data rows ONLY (no header row), sanitized for clean single-row pasting into Google Sheets A2
+        function formatMergedMasterAsTSV(rows) {
+          const list = Array.isArray(rows) ? rows : getMergedMasterExportRows();
+          return list
             .map(function (card) {
-              const cleanPrompt = String(card.text || '').replace(/[\t\r\n]+/g, ' ').trim();
-              const modeCol = card.modeRaw || '';
-              const specCol = (card.specialtyDecks || []).join(', ');
+              const cleanPrompt = sanitizeTsvCell(card.text);
+              const modeCol = sanitizeTsvCell(card.modeRaw || '');
+              const specCol = sanitizeTsvCell((card.specialtyDecks || []).join(', '));
               const allFamCol = card.allFamilyLore !== false ? 'Yes' : 'No';
               const safeCol = card.kidsSafe !== false ? 'Yes' : 'No';
               return [cleanPrompt, modeCol, specCol, allFamCol, safeCol].join('\t');
@@ -5586,7 +5721,7 @@
         /* =========================================================================
            8. TOAST & CLIPBOARD HELPERS
            ========================================================================= */
-        function showToast(msg) {
+        function showToast(msg, durationMs) {
           const stack = document.getElementById('toastStack');
           const el = document.createElement('div');
           el.className = 'toast';
@@ -5598,7 +5733,7 @@
             setTimeout(function () {
               if (el.parentNode) el.parentNode.removeChild(el);
             }, 240);
-          }, 2900);
+          }, durationMs || 2900);
         }
 
         async function copyTextSafe(text) {
@@ -6544,7 +6679,7 @@
         const BOX_BAND_PALETTE = ['#5B823A', '#3B6E8C', '#8578A6', '#C78D2E', '#D46524'];
 
         function getBoxCardCount(boxKind, specKey) {
-          const allCards = getMasterCards().concat(state.scratchpadCards);
+          const allCards = getMasterCards().concat(getActiveScratchpadCards());
           const seen = new Set();
           let count = 0;
 
@@ -6653,8 +6788,8 @@
             );
           });
 
-          // 3) "Written Tonight" box when local phone cards exist
-          if (state.scratchpadCards.length > 0) {
+          // 3) "Written Cards" box when non-duplicate local phone cards exist
+          if (getActiveScratchpadCards().length > 0) {
             const spOn = Boolean(state.activePills.scratchpad);
             grid.appendChild(
               createPhysicalCardBox({
@@ -6749,7 +6884,7 @@
 
           let pool;
           if (state.browseFilter === 'SCRATCHPAD') {
-            pool = state.scratchpadCards.filter(function (c) {
+            pool = getActiveScratchpadCards().filter(function (c) {
               return !state.kidsSafe || c.kidsSafe !== false;
             });
           } else {
@@ -7415,7 +7550,8 @@
 
         function updateDeckStatsUI() {
           const master = getMasterCards();
-          const combinedAll = master.concat(state.scratchpadCards);
+          const activeScratchpad = getActiveScratchpadCards();
+          const combinedAll = master.concat(activeScratchpad);
           const adultTotal = combinedAll.filter(function (c) {
             return c.kidsSafe === false;
           }).length;
@@ -7444,7 +7580,7 @@
           document.getElementById('deckSummaryLine').textContent =
             activePool.length +
             ' in play · ' +
-            state.scratchpadCards.length +
+            activeScratchpad.length +
             ' written on this phone';
 
           // Hidden Host & Sheet Settings accordion details
@@ -7455,25 +7591,25 @@
 
           const editedCount = Object.keys(state.cardOverrides).length;
           const deletedCount = state.deletedCards.length;
-          const exportCount = state.scratchpadCards.length + editedCount;
+          const mergedTotalCount = getMergedMasterExportRows().length;
+          const hasAnyLocalState =
+            state.scratchpadCards.length > 0 || editedCount > 0 || deletedCount > 0;
 
           document.getElementById('scratchpadCountTitle').textContent =
-            'LOCAL CARD CHANGES (' +
-            state.scratchpadCards.length +
+            'MASTER EXPORT · ' +
+            mergedTotalCount +
+            ' TOTAL (' +
+            activeScratchpad.length +
             ' WRITTEN · ' +
             editedCount +
             ' EDITED · ' +
             deletedCount +
             ' REMOVED)';
-          document.getElementById('copyScratchpadTsvBtn').textContent =
-            exportCount > 0
-              ? 'Copy New & Edited Cards for Sheet (' + exportCount + ')'
-              : 'Copy New & Edited Cards for Sheet';
 
           const resetEditsBtn = document.getElementById('resetLocalEditsBtn');
           if (resetEditsBtn) {
-            resetEditsBtn.disabled = editedCount === 0 && deletedCount === 0;
-            resetEditsBtn.style.opacity = editedCount === 0 && deletedCount === 0 ? '0.45' : '1';
+            resetEditsBtn.disabled = !hasAnyLocalState;
+            resetEditsBtn.style.opacity = !hasAnyLocalState ? '0.45' : '1';
           }
 
           const headline = document.getElementById('sheetStatusHeadline');
@@ -7972,88 +8108,107 @@
             showToast('Switched to built-in starter cards.');
           });
 
-          document.getElementById('copyScratchpadTsvBtn').addEventListener('click', async function () {
-            const exportRows = getExportableSheetRows();
-            if (exportRows.length === 0) {
-              showToast('No new or edited cards yet — write or edit a card first!');
+          document.getElementById('copyNewAndEditedTsvBtn').addEventListener('click', async function () {
+            const rows = getNewAndEditedExportRows();
+            const confirmBox = document.getElementById('masterExportConfirm');
+            if (rows.length === 0) {
+              if (confirmBox) confirmBox.classList.add('hidden');
+              showToast('No new or edited cards to copy.');
               return;
             }
-            const tsv = formatNewAndEditedAsTSV();
+            const tsv = formatMergedMasterAsTSV(rows);
             const ok = await copyTextSafe(tsv);
-            showToast(
-              ok
-                ? 'Copied ' + exportRows.length + ' tab-separated rows ready to paste into Google Sheets!'
-                : 'Could not copy automatically.'
-            );
+            if (ok) {
+              const msg =
+                'Copied ' +
+                rows.length +
+                ' new/edited cards! Paste at the bottom of your Google Sheet (or update edited rows).';
+              if (confirmBox) {
+                confirmBox.textContent = msg;
+                confirmBox.classList.remove('hidden');
+              }
+              showToast(msg, 5200);
+            } else {
+              showToast('Could not copy automatically.');
+            }
+          });
+
+          document.getElementById('copyAllMasterTsvBtn').addEventListener('click', async function () {
+            const mergedRows = getMergedMasterExportRows();
+            if (mergedRows.length === 0) {
+              showToast('No active cards to copy yet.');
+              return;
+            }
+            const tsv = formatMergedMasterAsTSV(mergedRows);
+            const ok = await copyTextSafe(tsv);
+            const confirmBox = document.getElementById('masterExportConfirm');
+            if (ok) {
+              const msg =
+                'Copied all ' +
+                mergedRows.length +
+                ' cards! Clear rows from Row 2 down in Google Sheets, then click cell A2 and paste.';
+              if (confirmBox) {
+                confirmBox.textContent = msg;
+                confirmBox.classList.remove('hidden');
+              }
+              showToast(msg, 5200);
+            } else {
+              showToast('Could not copy automatically.');
+            }
           });
 
           (function () {
-            const clearBtn = document.getElementById('clearScratchpadBtn');
-            let armed = false;
-            let timer = null;
-            clearBtn.addEventListener('click', function () {
-              if (state.scratchpadCards.length === 0) return;
-              if (!armed) {
-                armed = true;
-                clearBtn.textContent = 'Tap to Clear';
-                clearBtn.classList.remove('btn-surface');
-                clearBtn.classList.add('btn-danger');
-                clearTimeout(timer);
-                timer = setTimeout(function () {
-                  armed = false;
-                  clearBtn.textContent = 'Clear Written';
-                  clearBtn.classList.remove('btn-danger');
-                  clearBtn.classList.add('btn-surface');
-                }, 3000);
-              } else {
-                clearTimeout(timer);
-                armed = false;
-                clearBtn.textContent = 'Clear Written';
-                clearBtn.classList.remove('btn-danger');
-                clearBtn.classList.add('btn-surface');
-                state.scratchpadCards = [];
-                saveScratchpad();
-                renderCardBoxes();
-                updateDeckStatsUI();
-                renderIndexCardStack();
-                showToast('Written cards cleared!');
-              }
-            });
-          })();
-
-          (function () {
             const resetBtn = document.getElementById('resetLocalEditsBtn');
+            const defaultLabel = 'Clear Local Edits & Drafts (After Sheet Paste)';
             let armed = false;
             let timer = null;
-            resetBtn.addEventListener('click', function () {
-              const hasChanges = Object.keys(state.cardOverrides).length > 0 || state.deletedCards.length > 0;
+            resetBtn.addEventListener('click', async function () {
+              const hasChanges =
+                state.scratchpadCards.length > 0 ||
+                Object.keys(state.cardOverrides).length > 0 ||
+                state.deletedCards.length > 0;
               if (!hasChanges) return;
               if (!armed) {
                 armed = true;
-                resetBtn.textContent = 'Confirm Reset to Master Sheet?';
+                resetBtn.textContent = 'Tap Again to Clear Local Edits & Drafts';
                 resetBtn.classList.add('armed');
                 clearTimeout(timer);
                 timer = setTimeout(function () {
                   armed = false;
-                  resetBtn.textContent = 'Reset Local Edits to Master Sheet';
+                  resetBtn.textContent = defaultLabel;
                   resetBtn.classList.remove('armed');
-                }, 3500);
+                }, 4000);
               } else {
                 clearTimeout(timer);
                 armed = false;
-                resetBtn.textContent = 'Reset Local Edits to Master Sheet';
+                resetBtn.textContent = defaultLabel;
                 resetBtn.classList.remove('armed');
+
+                state.scratchpadCards = [];
                 state.cardOverrides = {};
                 state.deletedCards = [];
-                saveCardOverrides();
-                saveDeletedCards();
+                try {
+                  localStorage.removeItem(SCRATCHPAD_KEY);
+                  localStorage.removeItem(CARD_OVERRIDES_KEY);
+                  localStorage.removeItem(DELETED_CARDS_KEY);
+                } catch (_e) {}
+
+                const confirmBox = document.getElementById('masterExportConfirm');
+                if (confirmBox) confirmBox.classList.add('hidden');
+
                 Object.keys(state.usedCards).forEach(function (k) {
                   state.usedCards[k].clear();
                 });
                 renderCardBoxes();
                 updateDeckStatsUI();
                 renderIndexCardStack();
-                showToast('Reverted local edits & deletions to the Master Sheet!');
+
+                if (state.sheetUrl) {
+                  showToast('Cleared local edits & drafts — syncing fresh Master Sheet...');
+                  await syncGoogleSheet(true);
+                } else {
+                  showToast('Cleared all local edits & drafts!');
+                }
               }
             });
           })();
