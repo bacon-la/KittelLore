@@ -2691,16 +2691,70 @@
         outline: none;
       }
 
+      .idea-spark-bar {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 6px;
+        margin: 2px 0 4px;
+      }
+
+      .idea-spark-label {
+        font-family: var(--font-sans);
+        font-size: 0.76rem;
+        font-weight: 700;
+        color: var(--ink-muted);
+        margin-right: 2px;
+      }
+
+      .idea-spark-pill {
+        min-height: 28px;
+        padding: 3px 10px;
+        border-radius: 999px;
+        border: 1.5px solid var(--border-strong);
+        background: #fafbfd;
+        color: var(--ink-muted);
+        font-family: var(--font-sans);
+        font-size: 0.76rem;
+        font-weight: 700;
+        line-height: 1.2;
+        cursor: pointer;
+        transition: background-color 0.14s ease, border-color 0.14s ease, color 0.14s ease;
+      }
+
+      .idea-spark-pill:hover {
+        border-color: #3b6e8c;
+        color: #3b6e8c;
+      }
+
+      .idea-spark-pill.active {
+        background: #e5eff5;
+        border-color: #3b6e8c;
+        color: #3b6e8c;
+      }
+
       .composer-prompt-hint {
         font-family: var(--font-sans);
         font-size: 0.78rem;
         font-weight: 600;
         line-height: 1.35;
-        color: var(--lavender-dark);
-        background: var(--lavender-soft);
-        border: 1.5px solid var(--lavender);
+        color: var(--ink-muted);
+        background: #f4f7fa;
+        border: 1.5px solid var(--border);
         border-radius: 6px;
         padding: 5px 9px;
+      }
+
+      .composer-prompt-hint.is-spark {
+        color: #2d566e;
+        background: #e5eff5;
+        border-color: #8bb0c6;
+      }
+
+      .composer-prompt-hint.is-vote {
+        color: var(--lavender-dark);
+        background: var(--lavender-soft);
+        border-color: var(--lavender);
       }
 
       .dog-stamp-grid {
@@ -3572,14 +3626,21 @@
               <label for="composerPromptInput" class="field-label">CARD PROMPT</label>
               <button type="button" class="composer-token-btn" id="insertSpecialTokenBtn">+ Insert {X}</button>
             </div>
+            <div class="idea-spark-bar" id="ideaSparkBar" role="group" aria-label="Idea spark writing nudges">
+              <span class="idea-spark-label">Idea spark:</span>
+              <button type="button" class="idea-spark-pill" data-spark="who" aria-pressed="false">Who</button>
+              <button type="button" class="idea-spark-pill" data-spark="what" aria-pressed="false">What</button>
+              <button type="button" class="idea-spark-pill" data-spark="where" aria-pressed="false">Where</button>
+              <button type="button" class="idea-spark-pill" data-spark="action" aria-pressed="false">Action</button>
+            </div>
             <textarea
               id="composerPromptInput"
               class="composer-textarea"
-              placeholder="Write a person, inside joke, or action (use {X} for Special Person)..."
+              placeholder="Write a funny person, object, place, or action (use {X} for Special Person)..."
               required
             ></textarea>
-            <div class="composer-prompt-hint hidden" id="composerPromptHint" aria-live="polite">
-              Phrase as a question for the whole room to vote on.
+            <div class="composer-prompt-hint" id="composerPromptHint" aria-live="polite">
+              Think Pictionary or Charades—not trivia! Tap Who, What, Where, or Action for examples.
             </div>
           </div>
 
@@ -7120,17 +7181,83 @@
         };
 
         const DEFAULT_COMPOSER_PLACEHOLDER =
-          'Write a person, inside joke, or action (use {X} for Special Person)...';
+          'Write a funny person, object, place, or action (use {X} for Special Person)...';
+        const DEFAULT_COMPOSER_HINT =
+          'Think Pictionary or Charades—not trivia! Tap Who, What, Where, or Action for examples.';
         const VOTE_COMPOSER_PLACEHOLDER =
           'Write a voting question — e.g., Who is most likely to...';
+        const VOTE_COMPOSER_HINT =
+          'Phrase as a question for the whole room to vote on.';
+
+        // Strictly UI-only inspiration examples (never saved to cards or exported to Sheets)
+        const IDEA_SPARKS = {
+          who: {
+            examples: [
+              "e.g., Uncle John's two-hour driveway goodbye",
+              'e.g., {X} after two cups of coffee',
+              'e.g., A dog begging at the dinner table'
+            ],
+            hint: 'A specific family member, pet, or character doing their classic thing.'
+          },
+          what: {
+            examples: [
+              "e.g., Ben's Christmas salsa",
+              "e.g., Grandma's lefse griddle",
+              'e.g., The overstuffed hallway coat closet'
+            ],
+            hint: 'An iconic family dish, object, or inside-joke item to draw or act out.'
+          },
+          where: {
+            examples: [
+              'e.g., Stuck in the airport security line',
+              'e.g., The cabin with zero cell service',
+              'e.g., Backseat of a packed family road-trip car'
+            ],
+            hint: 'A memorable family trip spot, room, or chaotic location.'
+          },
+          action: {
+            examples: [
+              'e.g., Asking Santa if Jesus is real',
+              'e.g., {X} trying to fold a fitted sheet',
+              'e.g., Sneaking snacks into a movie theater'
+            ],
+            hint: 'A funny verb, family disaster, or specific moment in progress.'
+          }
+        };
+
+        let composerSparkKey = null;
+        let composerSparkIdx = 0;
 
         function updateComposerPromptHint() {
           const input = document.getElementById('composerPromptInput');
           const hint = document.getElementById('composerPromptHint');
+          const sparkBar = document.getElementById('ideaSparkBar');
           if (!input || !hint) return;
           const isVote = state.composerMode === 'VOTE';
-          input.placeholder = isVote ? VOTE_COMPOSER_PLACEHOLDER : DEFAULT_COMPOSER_PLACEHOLDER;
-          hint.classList.toggle('hidden', !isVote);
+
+          if (sparkBar) {
+            sparkBar.classList.toggle('hidden', isVote);
+            sparkBar.querySelectorAll('.idea-spark-pill').forEach(function (pill) {
+              const active = !isVote && pill.dataset.spark === composerSparkKey;
+              pill.classList.toggle('active', active);
+              pill.setAttribute('aria-pressed', active ? 'true' : 'false');
+            });
+          }
+
+          hint.classList.remove('hidden', 'is-vote', 'is-spark');
+          if (isVote) {
+            input.placeholder = VOTE_COMPOSER_PLACEHOLDER;
+            hint.textContent = VOTE_COMPOSER_HINT;
+            hint.classList.add('is-vote');
+          } else if (composerSparkKey && IDEA_SPARKS[composerSparkKey]) {
+            const spec = IDEA_SPARKS[composerSparkKey];
+            input.placeholder = spec.examples[composerSparkIdx % spec.examples.length];
+            hint.textContent = spec.hint;
+            hint.classList.add('is-spark');
+          } else {
+            input.placeholder = DEFAULT_COMPOSER_PLACEHOLDER;
+            hint.textContent = DEFAULT_COMPOSER_HINT;
+          }
         }
 
         function renderComposerDogStamps() {
@@ -7306,6 +7433,8 @@
           resetRemoveCardGuard();
           state.editingCard = null;
           state.composerMode = '';
+          composerSparkKey = null;
+          composerSparkIdx = 0;
 
           document.getElementById('writeCardTitle').textContent = 'Write a Blank Card';
           document.getElementById('writeCardSubtitle').textContent = 'Slips right into the active stack for tonight\'s game';
@@ -7335,6 +7464,8 @@
             origKey: card.origKey || String(card.text || '').trim()
           };
           state.composerMode = inferComposerModeForCard(card);
+          composerSparkKey = null;
+          composerSparkIdx = 0;
 
           document.getElementById('writeCardTitle').textContent = 'Edit Card';
           document.getElementById('writeCardSubtitle').textContent =
@@ -8088,6 +8219,22 @@
             const cursor = (before + spacer + '{X}').length;
             ta.focus();
             ta.setSelectionRange(cursor, cursor);
+          });
+
+          document.getElementById('ideaSparkBar').addEventListener('click', function (e) {
+            const pill = e.target.closest('.idea-spark-pill');
+            if (!pill) return;
+            const key = pill.dataset.spark;
+            if (!IDEA_SPARKS[key]) return;
+            if (composerSparkKey === key) {
+              composerSparkIdx = (composerSparkIdx + 1) % IDEA_SPARKS[key].examples.length;
+            } else {
+              composerSparkKey = key;
+              composerSparkIdx = 0;
+            }
+            Sound.playTick(0.75);
+            updateComposerPromptHint();
+            document.getElementById('composerPromptInput').focus();
           });
 
           document.getElementById('composerNewBoxInput').addEventListener('input', function () {
