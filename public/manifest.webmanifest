@@ -2,7 +2,7 @@
   "id": "./",
   "name": "KittelLore",
   "short_name": "KittelLore",
-  "description": "Cooperative pass-and-play family party game with Majerle, Jamie, Muggsy, Fitz, Shiner, and Flint.",
+  "description": "Cooperative pass-and-play family party game with Muggsy, Majerle, Jamie, Fitz, Shiner, and Tater.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
