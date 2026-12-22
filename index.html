@@ -3,15 +3,15 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <title>KittelLore</title>
+    <title>Pack Style</title>
     <meta
       name="description"
-      content="KittelLore — a cooperative pass-and-play family party game with Muggsy, Majerle, Jamie, Fitz, Shiner, and Tater."
+      content="Pack Style — Five ways to clue. One dog to judge."
     />
-    <meta property="og:title" content="KittelLore" />
+    <meta property="og:title" content="Pack Style" />
     <meta
       property="og:description"
-      content="KittelLore — a cooperative pass-and-play family party game with Muggsy, Majerle, Jamie, Fitz, Shiner, and Tater."
+      content="Five ways to clue. One dog to judge."
     />
     <meta property="og:type" content="website" />
     <meta name="twitter:card" content="summary_large_image" />
@@ -19,7 +19,7 @@
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-    <meta name="apple-mobile-web-app-title" content="KittelLore" />
+    <meta name="apple-mobile-web-app-title" content="Pack Style" />
     <link rel="manifest" href="./manifest.webmanifest" />
     <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png" />
     <link rel="icon" type="image/svg+xml" href="./icon.svg" />
@@ -37,18 +37,24 @@
         --surface-white: #ffffff;
         --border: #cbd5df;
         --border-strong: #9eb0c2;
-        --ink: #1e262e;
+        --ink: #1f2d3a;
         --ink-muted: #526170;
         --accent: #3b6e8c;
         --accent-dark: #2d566e;
-        --accent-soft: #e4eef4;
+        --accent-soft: #e5eff5;
         --cool-grey: #6b7b8c;
+        --box-muted-band: #cbd5de;
+        --box-muted-text: #62707c;
+        --flame-start: #d95f26;
+        --flame-end: #bf441f;
+        --flame-solid: #c94b22;
+        --flame-shadow: #8f2f14;
         --pop: #bd4337;
         --pop-dark: #99342a;
         --pop-soft: #f9e7e5;
         --avocado: #5b823a;
         --avocado-dark: #47662d;
-        --avocado-soft: #eaf1e3;
+        --avocado-soft: #ebf2e4;
         --orange: #d46524;
         --orange-dark: #b35118;
         --orange-soft: #fbece2;
@@ -65,7 +71,7 @@
         --radius-md: 12px;
         --radius-lg: 16px;
         --shadow-card: 0 2px 0 #cbd5df;
-        --shadow-btn: 0 3px 0 #1e262e;
+        --shadow-btn: 0 3px 0 #1f2d3a;
 
         --font-mono: 'Space Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
         --font-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
@@ -183,8 +189,10 @@
         flex-shrink: 0;
         display: inline-flex;
         align-items: center;
+        gap: 9px;
         min-height: 44px;
         padding: 0;
+        text-align: left;
       }
 
       .brand-badge {
@@ -194,25 +202,80 @@
         gap: 5px;
         height: 36px;
         padding: 0 9px;
-        background: var(--accent);
-        color: #ffffff;
-        border: 2px solid var(--ink);
+        background: #fafbfd;
+        color: #3b6e8c;
+        border: 2px solid #3b6e8c;
         border-radius: var(--radius-sm);
-        box-shadow: 0 2px 0 var(--accent-dark);
+        box-shadow: 0 2px 0 #3b6e8c;
         font-family: var(--font-mono);
         font-size: 0.96rem;
         font-weight: 700;
         letter-spacing: -0.02em;
         line-height: 1;
+        flex-shrink: 0;
       }
 
       .brand-accent-dot {
         width: 7px;
         height: 7px;
-        background: var(--orange);
-        border: 1.5px solid #ffffff;
+        background: var(--flame-start);
+        border: 1.5px solid #1f2d3a;
         border-radius: 2px;
         flex-shrink: 0;
+      }
+
+      .brand-text-stack {
+        display: none;
+        flex-direction: column;
+        align-items: flex-start;
+        justify-content: center;
+        gap: 1px;
+        line-height: 1.1;
+      }
+
+      .brand-title {
+        font-family: var(--font-mono);
+        font-size: 0.94rem;
+        font-weight: 700;
+        color: var(--ink);
+        letter-spacing: -0.02em;
+      }
+
+      .brand-tagline {
+        font-family: var(--font-sans);
+        font-size: 0.7rem;
+        font-weight: 600;
+        color: var(--ink-muted);
+        letter-spacing: 0.01em;
+      }
+
+      .mobile-tagline-strip {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        padding: 5px 12px;
+        background: var(--surface);
+        border-bottom: 1.5px solid var(--border);
+        font-size: 0.72rem;
+        line-height: 1.2;
+        color: var(--ink-muted);
+        text-align: center;
+      }
+
+      .mobile-tagline-strip strong {
+        font-family: var(--font-mono);
+        font-weight: 700;
+        color: #3b6e8c;
+      }
+
+      @media (min-width: 640px) {
+        .brand-text-stack {
+          display: flex;
+        }
+        .mobile-tagline-strip {
+          display: none;
+        }
       }
 
       .topbar-nav {
@@ -247,8 +310,8 @@
 
       .nav-btn.active {
         color: #ffffff;
-        background: var(--avocado);
-        border-color: var(--ink);
+        background: #3b6e8c;
+        border-color: #1f2d3a;
       }
 
       .nav-btn-icon {
@@ -381,12 +444,12 @@
         font-family: var(--font-mono);
         font-weight: 700;
         font-size: 1.04rem;
-        background: linear-gradient(135deg, var(--orange) 0%, var(--pop) 100%);
+        background: linear-gradient(180deg, var(--flame-start) 0%, var(--flame-end) 100%);
         color: #ffffff;
         padding: 6px 13px;
         border-radius: var(--radius-sm);
         border: 2px solid var(--ink);
-        box-shadow: 0 2px 0 var(--pop-dark);
+        box-shadow: 0 2px 0 var(--flame-shadow);
         white-space: nowrap;
       }
 
@@ -415,7 +478,7 @@
 
       .lore-fill {
         height: 100%;
-        background: linear-gradient(90deg, var(--orange) 0%, var(--pop) 100%);
+        background: linear-gradient(90deg, var(--flame-start) 0%, var(--flame-end) 100%);
         transition: width 0.35s cubic-bezier(0.16, 1, 0.3, 1);
       }
 
@@ -431,7 +494,7 @@
       }
 
       .lore-milestones .reached {
-        background: var(--pop);
+        background: var(--flame-solid);
         color: #ffffff;
         padding: 2px 7px;
         border-radius: 6px;
@@ -1643,7 +1706,7 @@
         }
       }
 
-      /* FAMILY VERDICT (MUGGSY) */
+      /* PACK VERDICT (MUGGSY) */
       .sync-body {
         flex: 1;
         overflow-y: auto;
@@ -1835,7 +1898,7 @@
       }
 
       .filter-btn.active {
-        background: var(--avocado);
+        background: var(--accent);
         color: #ffffff;
         border-color: var(--ink);
       }
@@ -2065,24 +2128,26 @@
       .cards-play-cta {
         min-height: 48px;
         padding: 10px 18px;
-        font-size: 0.9rem;
+        font-family: var(--font-mono);
+        font-size: 0.92rem;
+        font-weight: 700;
         white-space: nowrap;
         flex-shrink: 0;
-        background: #bd4337;
+        background: linear-gradient(180deg, #d95f26 0%, #bf441f 100%);
         color: #ffffff;
-        border: 2px solid var(--ink);
+        border: 2px solid #1f2d3a;
         border-radius: var(--radius-sm);
-        box-shadow: var(--shadow-btn);
+        box-shadow: 0 4px 0 #8f2f14;
       }
 
       .cards-play-cta:hover:not(:disabled) {
-        background: #9c3329;
+        background: linear-gradient(180deg, #c9521e 0%, #a83817 100%);
       }
 
       .cards-play-cta:active:not(:disabled) {
-        background: #9c3329;
+        background: linear-gradient(180deg, #bf441f 0%, #993113 100%);
         transform: translateY(2px);
-        box-shadow: 0 1px 0 var(--ink);
+        box-shadow: 0 2px 0 #8f2f14;
       }
 
       @media (max-width: 520px) {
@@ -2091,17 +2156,160 @@
         }
       }
 
+      /* First-Time "Start a New Deck" Welcome Card (Tactile Steel Blue New Deck Box) */
+      .onboarding-deck-card {
+        background: #fafbfd;
+        border: 2px solid #1f2d3a;
+        border-radius: var(--radius-md);
+        padding: 0;
+        margin-bottom: 18px;
+        overflow: hidden;
+        box-shadow: 0 4px 0 #1f2d3a;
+        display: flex;
+        flex-direction: column;
+      }
+
+      .onboarding-deck-band {
+        position: relative;
+        height: 22px;
+        background: #3b6e8c;
+        border-bottom: 2px solid #1f2d3a;
+      }
+
+      .onboarding-deck-band::after {
+        content: '';
+        position: absolute;
+        left: 50%;
+        bottom: -2px;
+        transform: translateX(-50%);
+        width: 30px;
+        height: 11px;
+        border-radius: 15px 15px 0 0;
+        background: #fafbfd;
+        border: 2px solid #1f2d3a;
+        border-bottom: none;
+      }
+
+      .onboarding-deck-body {
+        padding: 15px 16px 16px;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      .onboarding-deck-title {
+        font-family: var(--font-mono);
+        font-size: 1.05rem;
+        font-weight: 700;
+        color: var(--ink);
+        margin: 0;
+      }
+
+      .onboarding-deck-desc {
+        font-size: 0.9rem;
+        line-height: 1.4;
+        color: var(--ink-muted);
+        margin: 0;
+      }
+
+      .onboarding-deck-form {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        align-items: stretch;
+      }
+
+      .onboarding-deck-form .text-input {
+        flex: 1 1 210px;
+        min-height: 46px;
+      }
+
+      .onboarding-deck-submit {
+        min-height: 46px;
+        padding: 10px 18px;
+        background: #3b6e8c;
+        color: #ffffff;
+        border: 2px solid #1f2d3a;
+        border-radius: var(--radius-sm);
+        font-family: var(--font-mono);
+        font-size: 0.86rem;
+        font-weight: 700;
+        box-shadow: var(--shadow-btn);
+        white-space: nowrap;
+        cursor: pointer;
+        transition: transform 0.14s ease, background-color 0.14s ease, box-shadow 0.14s ease;
+      }
+
+      .onboarding-deck-submit:hover {
+        background: #2d566e;
+      }
+
+      .onboarding-deck-submit:active {
+        transform: translateY(2px);
+        box-shadow: 0 1px 0 #1f2d3a;
+      }
+
+      .onboarding-skip-link {
+        align-self: flex-start;
+        background: transparent;
+        border: none;
+        padding: 2px 0;
+        font-family: var(--font-sans);
+        font-size: 0.84rem;
+        font-weight: 600;
+        color: var(--ink-muted);
+        text-decoration: underline;
+        text-underline-offset: 3px;
+        cursor: pointer;
+      }
+
+      .onboarding-skip-link:hover {
+        color: #3b6e8c;
+      }
+
       /* Physical Card Boxes */
       .table-section-label {
         font-family: var(--font-mono);
         font-size: 0.78rem;
         font-weight: 700;
         color: var(--ink-muted);
-        margin-bottom: 10px;
+        margin-bottom: 12px;
         display: flex;
+        flex-wrap: wrap;
         align-items: center;
         justify-content: space-between;
         gap: 8px;
+      }
+
+      .table-section-left {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .new-deck-inline-btn {
+        min-height: 36px;
+        padding: 6px 14px;
+        border-radius: 999px;
+        border: 2px solid #1f2d3a;
+        background: #3b6e8c;
+        color: #ffffff;
+        font-family: var(--font-mono);
+        font-size: 0.78rem;
+        font-weight: 700;
+        box-shadow: 0 2px 0 #1f2d3a;
+        cursor: pointer;
+        white-space: nowrap;
+        transition: background-color 0.14s ease, transform 0.12s ease, box-shadow 0.12s ease;
+      }
+
+      .new-deck-inline-btn:hover {
+        background: #2d566e;
+      }
+
+      .new-deck-inline-btn:active {
+        transform: translateY(1px);
+        box-shadow: 0 1px 0 #1f2d3a;
       }
 
       .card-boxes-grid {
@@ -2133,14 +2341,14 @@
         color: var(--ink);
         overflow: visible;
         cursor: pointer;
-        opacity: 0.78;
+        opacity: 0.84;
         transform: translateY(3px);
-        box-shadow: 0 2px 0 rgba(35, 34, 32, 0.14);
+        box-shadow: 0 2px 0 rgba(31, 45, 58, 0.14);
         transition: transform 0.16s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
       }
 
       .card-box:hover {
-        opacity: 0.96;
+        opacity: 0.98;
         transform: translateY(0);
       }
 
@@ -2152,7 +2360,7 @@
           0 3px 0 var(--surface),
           0 5px 0 var(--ink),
           0 8px 0 var(--surface),
-          0 10px 0 rgba(35, 34, 32, 0.28);
+          0 10px 0 rgba(31, 45, 58, 0.28);
       }
 
       .card-box.in-play:active {
@@ -2160,14 +2368,14 @@
         box-shadow:
           0 2px 0 var(--surface),
           0 4px 0 var(--ink),
-          0 6px 0 rgba(35, 34, 32, 0.22);
+          0 6px 0 rgba(31, 45, 58, 0.22);
       }
 
       .card-box-band {
         position: relative;
         height: 22px;
         border-radius: 8px 8px 0 0;
-        background: var(--avocado);
+        background: #5b823a;
         border-bottom: 2px solid var(--ink);
       }
 
@@ -2186,6 +2394,7 @@
       }
 
       .card-box:not(.in-play) .card-box-band {
+        background: #cbd5de;
         border-bottom-color: var(--border-strong);
       }
 
@@ -2199,7 +2408,14 @@
         display: flex;
         flex-direction: column;
         justify-content: space-between;
-        gap: 12px;
+        gap: 10px;
+      }
+
+      .card-box-title-wrap {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 5px;
       }
 
       .card-box-title {
@@ -2210,6 +2426,18 @@
         color: var(--ink);
         text-wrap: balance;
         word-break: break-word;
+      }
+
+      .card-box-shared-tag {
+        font-family: var(--font-mono);
+        font-size: 0.62rem;
+        font-weight: 700;
+        letter-spacing: 0.05em;
+        padding: 1px 6px;
+        border-radius: 4px;
+        background: #e6ecf1;
+        color: #526170;
+        border: 1px solid #cbd5de;
       }
 
       .card-box-foot {
@@ -2237,18 +2465,18 @@
         border-radius: 4px;
         letter-spacing: 0.03em;
         white-space: nowrap;
-        background: var(--bg);
-        color: var(--ink-muted);
+        background: #cbd5de;
+        color: #62707c;
         border: 1.5px solid var(--border-strong);
       }
 
       .card-box.in-play .card-box-stamp {
-        background: var(--avocado);
+        background: #5b823a;
         color: #ffffff;
         border-color: var(--ink);
       }
 
-      /* Tabletop Action Strip: Write a Card + Kids Safe + Filters */
+      /* Tabletop Action Strip: Write a Card + Back Up Deck + Kids Safe */
       .table-action-strip {
         display: flex;
         flex-wrap: wrap;
@@ -2258,14 +2486,115 @@
         margin-bottom: 12px;
       }
 
+      .table-action-right {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .backup-deck-pill {
+        min-height: 44px;
+        padding: 8px 14px;
+        border-radius: 999px;
+        border: 2px solid #3b6e8c;
+        background: #fafbfd;
+        color: #3b6e8c;
+        font-family: var(--font-mono);
+        font-size: 0.78rem;
+        font-weight: 700;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        white-space: nowrap;
+        cursor: pointer;
+        transition: background-color 0.14s ease, color 0.14s ease, transform 0.14s ease;
+      }
+
+      .backup-deck-pill:hover {
+        background: #3b6e8c;
+        color: #ffffff;
+      }
+
+      .backup-deck-pill.has-unsaved {
+        background: #e5eff5;
+      }
+
+      .backup-deck-pill.has-unsaved:hover {
+        background: #3b6e8c;
+        color: #ffffff;
+      }
+
+      .backup-steps-guide {
+        background: #fafbfd;
+        border: 1.5px solid #3b6e8c;
+        border-radius: var(--radius-sm);
+        padding: 11px 13px;
+        display: flex;
+        flex-direction: column;
+        gap: 7px;
+      }
+
+      .backup-steps-title {
+        font-family: var(--font-mono);
+        font-size: 0.74rem;
+        font-weight: 700;
+        color: #3b6e8c;
+        letter-spacing: 0.03em;
+      }
+
+      .backup-steps-list {
+        margin: 0;
+        padding-left: 18px;
+        display: flex;
+        flex-direction: column;
+        gap: 5px;
+        font-size: 0.84rem;
+        line-height: 1.44;
+        color: var(--ink);
+      }
+
+      .export-safety-note {
+        font-size: 0.78rem;
+        line-height: 1.38;
+        color: var(--ink-muted);
+        margin-top: -4px;
+      }
+
+      .deck-switch-chips {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        margin-top: 6px;
+      }
+
+      .deck-switch-chip {
+        padding: 5px 10px;
+        border-radius: 999px;
+        border: 1.5px solid var(--border-strong);
+        background: var(--surface-white);
+        color: var(--ink);
+        font-family: var(--font-mono);
+        font-size: 0.74rem;
+        font-weight: 700;
+        cursor: pointer;
+      }
+
+      .deck-switch-chip.is-active {
+        border-color: #3b6e8c;
+        background: #edf4f8;
+        color: #2d566e;
+      }
+
       .write-card-pull-btn {
         position: relative;
         min-height: 48px;
         padding: 10px 16px;
         border-radius: 8px;
-        border: 2px dashed #bd4337;
+        border: 2px dashed #3b6e8c;
         background: #fafbfd;
-        color: #bd4337;
+        color: #3b6e8c;
         font-family: var(--font-mono);
         font-size: 0.86rem;
         font-weight: 700;
@@ -2279,10 +2608,10 @@
       }
 
       .write-card-pull-btn:hover {
-        border-color: #9c3329;
+        border-color: #2d566e;
         border-style: solid;
-        background-color: #fdf2f1;
-        color: #9c3329;
+        background-color: #e5eff5;
+        color: #2d566e;
         transform: translateY(-2px);
         box-shadow: 0 5px 0 #2d566e;
       }
@@ -2988,11 +3317,15 @@
     </style>
   </head>
   <body>
-    <!-- Compact Top Bar (KL badge + 3 streamlined tabs: Cards, Play, Roster) -->
+    <!-- Compact Top Bar (PS badge + Pack Style tagline + 3 streamlined tabs: Cards, Play, Roster) -->
     <header class="topbar" id="topBar">
       <div class="topbar-inner">
-        <button type="button" class="brand" id="brandBtn" aria-label="KittelLore Cards" title="KittelLore">
-          <span class="brand-badge">KL<span class="brand-accent-dot" aria-hidden="true"></span></span>
+        <button type="button" class="brand" id="brandBtn" aria-label="Pack Style Cards" title="Pack Style">
+          <span class="brand-badge">PS<span class="brand-accent-dot" aria-hidden="true"></span></span>
+          <span class="brand-text-stack">
+            <span class="brand-title">Pack Style</span>
+            <span class="brand-tagline">Five ways to clue. One dog to judge.</span>
+          </span>
         </button>
         <nav class="topbar-nav" aria-label="Primary">
           <button type="button" class="nav-btn active" id="navCardsBtn">Cards</button>
@@ -3004,6 +3337,9 @@
         </nav>
       </div>
     </header>
+    <div class="mobile-tagline-strip" aria-label="Pack Style tagline">
+      <strong>Pack Style</strong> &middot; <span>Five ways to clue. One dog to judge.</span>
+    </div>
 
     <main class="app-shell">
       <!-- Cooperative Family Lore Meter (Always visible above main views) -->
@@ -3041,32 +3377,68 @@
             </div>
             <div class="meta-line tabular" id="cardsActiveCountLine">0 cards shuffled into play</div>
           </div>
-          <button type="button" class="btn btn-danger cards-play-cta" id="cardsToPlayBtn">
+          <button type="button" class="btn cards-play-cta" id="cardsToPlayBtn">
             Spin the Wheel &rarr;
           </button>
         </div>
 
+        <!-- First-Time "Start a New Deck" Welcome Card (brand-new devices only) -->
+        <div class="onboarding-deck-card hidden" id="deckOnboardingCard" role="region" aria-label="Start a New Deck">
+          <div class="onboarding-deck-band" aria-hidden="true"></div>
+          <div class="onboarding-deck-body">
+            <h2 class="onboarding-deck-title">Start a New Deck</h2>
+            <p class="onboarding-deck-desc">
+              <strong>Pack Style</strong> — Five ways to clue. One dog to judge. Create a deck for your game night; shared family boxes stay optional below.
+            </p>
+            <form class="onboarding-deck-form" id="onboardingDeckForm">
+              <input
+                type="text"
+                id="onboardingDeckInput"
+                class="text-input"
+                placeholder="e.g., Game Night, Our House, Holidays 2026"
+                maxlength="36"
+                autocomplete="off"
+                aria-label="New deck name"
+              />
+              <button type="submit" class="onboarding-deck-submit" id="createMyDeckBtn">
+                Create My Deck
+              </button>
+            </form>
+            <button type="button" class="onboarding-skip-link" id="skipOnboardingBtn">
+              Skip — browse shared family boxes instead
+            </button>
+          </div>
+        </div>
+
         <!-- Physical Card Boxes -->
         <div class="table-section-label">
-          <span>Card Boxes</span>
+          <span class="table-section-left">
+            <span>Card Boxes</span>
+            <button type="button" class="new-deck-inline-btn" id="openNewDeckBtn">+ New Deck</button>
+          </span>
           <span>Tap a box to shuffle in or set aside</span>
         </div>
         <div class="card-boxes-grid" id="cardBoxesGrid"></div>
 
-        <!-- Write a Card + Kids Safe Toggle + Mode Filters -->
+        <!-- Write a Card + Back Up Deck + Kids Safe Toggle + Mode Filters -->
         <div class="table-action-strip">
           <button type="button" class="write-card-pull-btn" id="openWriteCardBtn">
             <span class="write-card-plus" aria-hidden="true">+</span>
             <span>Write a Card</span>
           </button>
-          <button
-            type="button"
-            class="kids-safe-pill-btn"
-            id="cardsKidsSafeBtn"
-            aria-pressed="false"
-          >
-            <span id="cardsKidsSafeLabel">Kids Safe: OFF</span>
-          </button>
+          <div class="table-action-right">
+            <button type="button" class="backup-deck-pill" id="backUpDeckBtn">
+              Back Up Deck
+            </button>
+            <button
+              type="button"
+              class="kids-safe-pill-btn"
+              id="cardsKidsSafeBtn"
+              aria-pressed="false"
+            >
+              <span id="cardsKidsSafeLabel">Kids Safe: OFF</span>
+            </button>
+          </div>
         </div>
 
         <div class="table-filter-scroll" id="browseFilterBar" role="group" aria-label="Filter cards by dog">
@@ -3120,6 +3492,14 @@
             </form>
 
             <div style="border-top: 1.5px solid var(--border); padding-top: 12px; display: flex; flex-direction: column; gap: 10px">
+              <div class="backup-steps-guide">
+                <div class="backup-steps-title">HOW TO BACK UP YOUR DECK TO THE SHARED SHEET</div>
+                <ol class="backup-steps-list">
+                  <li><strong>Copy New</strong> — copies ONLY this phone's new cards (so nobody else's cards in the sheet are touched).</li>
+                  <li><strong>Open Master Google Sheet &#8599;</strong> — if it opens as <strong>View only</strong>, tap <strong>View only &rarr; Request edit access</strong> (Lou gets an email to approve you as an Editor).</li>
+                  <li><strong>Paste at the bottom</strong> — click the first empty row in Column A and paste. (Or skip the sheet and text your copied cards to Lou!)</li>
+                </ol>
+              </div>
               <div class="field-label">MASTER GOOGLE SHEET</div>
               <div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: stretch">
                 <a
@@ -3176,6 +3556,9 @@
               <button type="button" class="btn btn-accent" id="copyAllMasterTsvBtn" style="width: 100%">
                 Copy All Cards
               </button>
+              <div class="export-safety-note">
+                Host full-replace only — don't use if you only want to add your own deck.
+              </div>
               <div
                 id="masterExportConfirm"
                 class="hidden"
@@ -3287,7 +3670,7 @@
 
             <div class="toggle-row hidden" id="pwaInstallRow">
               <div>
-                <span class="toggle-label">Install KittelLore App</span>
+                <span class="toggle-label">Install Pack Style App</span>
                 <p class="toggle-desc" id="pwaInstallDesc">Add to your home screen for full-screen offline play</p>
               </div>
               <button type="button" class="btn btn-accent btn-sm" id="setupInstallBtn">
@@ -3326,7 +3709,7 @@
 
             <div class="wheel-stage">
               <div class="wheel-canvas-wrap">
-                <canvas id="wheelCanvas" width="860" height="860" aria-label="KittelLore 6-dog spinner wheel"></canvas>
+                <canvas id="wheelCanvas" width="860" height="860" aria-label="Pack Style 6-dog spinner wheel"></canvas>
               </div>
               <button type="button" class="btn btn-accent spin-btn-big" id="spinBtn">
                 SPIN THE WHEEL
@@ -3518,13 +3901,13 @@
       </div>
     </section>
 
-    <!-- MODE 3: MUGGSY — FAMILY VERDICT (SINGLE QUESTION, NO AUTO TIMER) -->
-    <section class="game-fullscreen hidden" id="syncScreen" aria-label="Family Verdict">
+    <!-- MODE 3: MUGGSY — PACK VERDICT (SINGLE QUESTION, NO AUTO TIMER) -->
+    <section class="game-fullscreen hidden" id="syncScreen" aria-label="Pack Verdict">
       <div class="round-hud mode-lavender" id="syncHud">
         <div class="hud-left">
           <canvas class="hud-dog-mini" id="hudSyncDog" width="84" height="84"></canvas>
           <div style="min-width: 0">
-            <div class="hud-mode-name" id="hudSyncTitle">MUGGSY · FAMILY VERDICT</div>
+            <div class="hud-mode-name" id="hudSyncTitle">MUGGSY · PACK VERDICT</div>
             <div class="hud-player-sub" id="syncPlayerLabel">Reader: Grandpa</div>
           </div>
         </div>
@@ -3685,7 +4068,7 @@
       <div class="modal-sheet" style="max-width: 560px">
         <div class="modal-header">
           <div>
-            <h2 id="incomingTitle" style="font-size: 1.15rem">Incoming KittelLore Cards</h2>
+            <h2 id="incomingTitle" style="font-size: 1.15rem">Incoming Pack Style Cards</h2>
             <div class="meta-line" id="incomingSubtitle">Someone shared cards with you</div>
           </div>
         </div>
@@ -3702,12 +4085,68 @@
       </div>
     </div>
 
+    <!-- CREATE / SWITCH CUSTOM DECK MODAL -->
+    <div class="modal-backdrop hidden" id="newDeckModal" role="dialog" aria-modal="true" aria-labelledby="newDeckModalTitle">
+      <form class="modal-sheet" id="newDeckForm" style="max-width: 480px">
+        <div class="modal-header">
+          <div>
+            <h2 id="newDeckModalTitle" style="font-size: 1.1rem">Start a New Deck</h2>
+            <div class="meta-line">New cards you write will default into this deck box</div>
+          </div>
+          <button type="button" class="icon-action" id="closeNewDeckModalBtn" aria-label="Close new deck dialog">&times;</button>
+        </div>
+        <div class="modal-body" style="gap: 12px">
+          <div class="form-field">
+            <label for="newDeckNameInput" class="field-label">NEW DECK NAME</label>
+            <input
+              type="text"
+              id="newDeckNameInput"
+              class="text-input"
+              placeholder="e.g., Game Night, Our House, Holidays 2026"
+              maxlength="36"
+              autocomplete="off"
+            />
+          </div>
+          <div id="existingDecksSwitchWrap" class="hidden">
+            <div class="field-label">OR SET DEFAULT DECK FOR NEW CARDS</div>
+            <div class="deck-switch-chips" id="existingDecksSwitchChips"></div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-surface btn-sm" id="cancelNewDeckBtn">Cancel</button>
+          <button type="submit" class="btn btn-accent btn-sm" id="confirmNewDeckBtn">Create My Deck</button>
+        </div>
+      </form>
+    </div>
+
+    <!-- EMPTY ACTIVE POOL GUARD MODAL -->
+    <div class="modal-backdrop hidden" id="emptyDeckModal" role="dialog" aria-modal="true" aria-labelledby="emptyDeckTitle">
+      <div class="modal-sheet" style="max-width: 460px">
+        <div class="modal-header">
+          <div>
+            <h2 id="emptyDeckTitle" style="font-size: 1.1rem">No Cards in Play Yet</h2>
+            <div class="meta-line">Shuffle a deck in or write your first card to start spinning</div>
+          </div>
+          <button type="button" class="icon-action" id="closeEmptyDeckBtn" aria-label="Close notice">&times;</button>
+        </div>
+        <div class="modal-body">
+          <p id="emptyDeckBodyText" style="font-weight: 600; color: var(--ink); line-height: 1.48">
+            Your active card pool is empty right now. Write a new card for your deck or tap any Card Box below to shuffle cards into play.
+          </p>
+        </div>
+        <div class="modal-footer" style="display: flex; flex-wrap: wrap; gap: 8px; justify-content: flex-end">
+          <button type="button" class="btn btn-surface btn-sm" id="emptyDeckBoxesBtn">View Card Boxes</button>
+          <button type="button" class="btn btn-accent btn-sm" id="emptyDeckWriteBtn">+ Write a Card</button>
+        </div>
+      </div>
+    </div>
+
     <!-- iOS SAFARI INSTALL GUIDE MODAL -->
     <div class="modal-backdrop hidden" id="iosInstallModal" role="dialog" aria-modal="true" aria-labelledby="iosInstallTitle">
       <div class="modal-sheet" style="max-width: 460px">
         <div class="modal-header">
           <div>
-            <h2 id="iosInstallTitle" style="font-size: 1.1rem">Install KittelLore on iOS</h2>
+            <h2 id="iosInstallTitle" style="font-size: 1.1rem">Install Pack Style on iOS</h2>
             <div class="meta-line">Add to Home Screen in Safari</div>
           </div>
           <button type="button" class="icon-action" id="closeIosInstallBtn" aria-label="Close install instructions">&times;</button>
@@ -3720,7 +4159,7 @@
             2. Scroll down and tap <strong>Add to Home Screen</strong>.
           </p>
           <p style="font-weight: 600; color: var(--ink)">
-            3. Tap <strong>Add</strong> — KittelLore will open full-screen like a native app!
+            3. Tap <strong>Add</strong> — Pack Style will open full-screen like a native app!
           </p>
         </div>
         <div class="modal-footer">
@@ -3745,6 +4184,8 @@
         const CARD_OVERRIDES_KEY = 'kittellore_card_overrides';
         const DELETED_CARDS_KEY = 'kittellore_deleted_cards';
         const EDIT_SHEET_URL_KEY = 'kittellore_edit_sheet_url';
+        const DECK_ONBOARDED_KEY = 'kittellore_deck_onboarded';
+        const ACTIVE_DECK_KEY = 'kittellore_active_deck';
         const DEFAULT_SHEET_URL = "https://" + "docs.google.com/spreadsheets/d/e/2PACX-1vT5-RBDW_RfD99CfilavO00US1B6TGRQv25kY5AHka5N58P9WY-kYBLE8-79QXFkMELmWLTdRcwq7LC/pub?gid=0&single=true&output=csv";
         const DEFAULT_EDIT_SHEET_URL = "https://" + "docs.google.com/spreadsheets/d/16QzrK2zNwjVHJZKIKGmDn0TAUR2KkrzkoCkX-IMxCIs/edit?usp=sharing";
 
@@ -3757,7 +4198,7 @@
             key: 'muggsy',
             defaultName: 'Muggsy',
             mode: 'VOTE',
-            modeTitle: 'FAMILY VERDICT',
+            modeTitle: 'PACK VERDICT',
             wedgeLabel: 'VERDICT',
             wedgeColor: '#8578A6',
             tintColor: '#EEEBF5',
@@ -4149,10 +4590,13 @@
           scratchpadCards: [],   // Phone-added cards (kittellore_scratchpad)
           cardOverrides: {},     // Local edits to Sheet/starter cards (kittellore_card_overrides)
           deletedCards: [],      // Locally removed Sheet/starter card keys (kittellore_deleted_cards)
+          deckOnboarded: false,  // Persisted in kittellore_deck_onboarded
+          activeDeck: '',        // Persisted in kittellore_active_deck
+          customDecks: [],       // Locally created deck names so empty decks stay visible as Card Boxes
           activePills: {
-            allFamily: true,
-            scratchpad: true,
-            specialties: {}      // { 'south dakota': true }
+            allFamily: false,
+            scratchpad: false,
+            specialties: {}      // { 'game night': true }
           },
           dogCustom: {},
           currentTurnIndex: 0,
@@ -4325,6 +4769,19 @@
             }
           } catch (_e) {}
 
+          // Load deck onboarding & active custom deck preferences
+          let onboardedRaw = null;
+          let activeDeckRaw = '';
+          try {
+            onboardedRaw = localStorage.getItem(DECK_ONBOARDED_KEY);
+            activeDeckRaw = String(localStorage.getItem(ACTIVE_DECK_KEY) || '').trim();
+          } catch (_e) {}
+
+          const hasLocalCardsOrEdits =
+            state.scratchpadCards.length > 0 || Object.keys(state.cardOverrides).length > 0;
+          state.activeDeck = activeDeckRaw;
+          state.deckOnboarded = onboardedRaw === 'true' || hasLocalCardsOrEdits;
+
           // Load main app state
           try {
             const raw = localStorage.getItem(STORAGE_KEY);
@@ -4339,6 +4796,11 @@
               state.loreStars = typeof parsed.loreStars === 'number' && parsed.loreStars >= 0 ? parsed.loreStars : 0;
               state.currentTurnIndex = Number.isInteger(parsed.currentTurnIndex) ? parsed.currentTurnIndex : 0;
               state.muted = Boolean(parsed.muted);
+              if (Array.isArray(parsed.customDecks)) {
+                state.customDecks = parsed.customDecks
+                  .map(function (d) { return String(d || '').trim(); })
+                  .filter(Boolean);
+              }
               state.dogCustom = parsed.dogCustom && typeof parsed.dogCustom === 'object' ? parsed.dogCustom : {};
               let migratedFlintToTater = false;
               if (state.dogCustom.flint && typeof state.dogCustom.flint === 'object') {
@@ -4368,12 +4830,21 @@
                 state.sheetUrl = DEFAULT_SHEET_URL;
               }
               if (parsed.activePills && typeof parsed.activePills === 'object') {
-                state.activePills.allFamily = parsed.activePills.allFamily !== false;
-                state.activePills.scratchpad = parsed.activePills.scratchpad !== false;
-                state.activePills.specialties =
-                  parsed.activePills.specialties && typeof parsed.activePills.specialties === 'object'
-                    ? parsed.activePills.specialties
-                    : {};
+                if (state.deckOnboarded) {
+                  state.activePills.allFamily = parsed.activePills.allFamily !== false;
+                  state.activePills.scratchpad = parsed.activePills.scratchpad !== false;
+                  state.activePills.specialties =
+                    parsed.activePills.specialties && typeof parsed.activePills.specialties === 'object'
+                      ? parsed.activePills.specialties
+                      : {};
+                } else {
+                  state.activePills.allFamily = false;
+                  state.activePills.scratchpad = false;
+                  state.activePills.specialties =
+                    parsed.activePills.specialties && typeof parsed.activePills.specialties === 'object'
+                      ? parsed.activePills.specialties
+                      : {};
+                }
               }
               if (!parsed.sheetUrl || !String(parsed.sheetUrl).trim() || migratedFlintToTater) {
                 saveState();
@@ -4391,12 +4862,25 @@
           state.sheetUrl = DEFAULT_SHEET_URL;
           state.dogCustom = {};
           state.currentTurnIndex = 0;
+          state.activePills = {
+            allFamily: false,
+            scratchpad: false,
+            specialties: {}
+          };
           saveState();
         }
 
         function saveState() {
           try {
             localStorage.setItem('majerlePaperMode', state.majerlePaperMode ? 'true' : 'false');
+            if (state.deckOnboarded) {
+              localStorage.setItem(DECK_ONBOARDED_KEY, 'true');
+            }
+            if (state.activeDeck && state.activeDeck.trim()) {
+              localStorage.setItem(ACTIVE_DECK_KEY, state.activeDeck.trim());
+            } else {
+              localStorage.removeItem(ACTIVE_DECK_KEY);
+            }
             localStorage.setItem(
               STORAGE_KEY,
               JSON.stringify({
@@ -4407,6 +4891,7 @@
                 loreStars: state.loreStars,
                 sheetUrl: state.sheetUrl,
                 activePills: state.activePills,
+                customDecks: state.customDecks,
                 dogCustom: state.dogCustom,
                 currentTurnIndex: state.currentTurnIndex,
                 muted: state.muted
@@ -4774,10 +5259,10 @@
           ctx.restore();
         }
 
-        // 2) JAMIE: Large reddish-tan and white dog with white nose stripe, white muzzle, folded floppy ears
+        // 2) JAMIE: Warm caramel-brown pit-mix with thin white forehead blaze, compact white snout tip, small high-set folded ears, dusty liver-brown nose
         function drawJamie(ctx, cx, cy, r) {
           ctx.save();
-          ctx.translate(cx, cy - r * 0.05);
+          ctx.translate(cx, cy - r * 0.04);
           const s = (r / 50) * 1.26;
           ctx.scale(s, s);
           ctx.lineJoin = 'round';
@@ -4785,90 +5270,115 @@
           ctx.strokeStyle = INK;
           ctx.lineWidth = 2.65;
 
-          // Reddish-tan head
-          ctx.beginPath();
-          ctx.moveTo(0, -34);
-          ctx.bezierCurveTo(28, -34, 35, -12, 33, 10);
-          ctx.bezierCurveTo(31, 28, 18, 39, 0, 39);
-          ctx.bezierCurveTo(-18, 39, -31, 28, -33, 10);
-          ctx.bezierCurveTo(-35, -12, -28, -34, 0, -34);
-          ctx.closePath();
-          ctx.fillStyle = '#c86a35';
-          ctx.fill();
-          ctx.stroke();
-
-          // Folded floppy ears
+          // Small, high-set, slightly folded outward warm-brown ears (compact so they sit cleanly inside circular badges)
           [-1, 1].forEach(function (dir) {
             ctx.lineWidth = 2.65;
             ctx.beginPath();
-            ctx.moveTo(dir * 25, -24);
-            ctx.quadraticCurveTo(dir * 48, -20, dir * 45, 8);
-            ctx.quadraticCurveTo(dir * 42, 23, dir * 31, 18);
-            ctx.quadraticCurveTo(dir * 24, 6, dir * 24, -10);
+            ctx.moveTo(dir * 18, -28);
+            ctx.quadraticCurveTo(dir * 34, -33, dir * 39, -17);
+            ctx.quadraticCurveTo(dir * 40, -6, dir * 32, -4);
+            ctx.quadraticCurveTo(dir * 26, -4, dir * 24, -14);
             ctx.closePath();
-            ctx.fillStyle = '#ae5222';
+            ctx.fillStyle = '#a8602c';
             ctx.fill();
             ctx.stroke();
 
+            // Subtle ear fold crease
             ctx.beginPath();
-            ctx.moveTo(dir * 27, -18);
-            ctx.quadraticCurveTo(dir * 38, -14, dir * 39, -3);
-            ctx.lineWidth = 1.95;
+            ctx.moveTo(dir * 23, -23);
+            ctx.quadraticCurveTo(dir * 31, -21, dir * 34, -12);
+            ctx.lineWidth = 1.85;
             ctx.stroke();
           });
 
-          // White nose stripe (blaze) + broad white muzzle
+          // Warm caramel-brown / golden-tan short-haired head & broad cheeks
+          ctx.lineWidth = 2.65;
           ctx.beginPath();
-          ctx.moveTo(0, -32);
-          ctx.quadraticCurveTo(5.5, -18, 7.5, 1);
-          ctx.bezierCurveTo(23, 3, 28, 17, 22, 29);
-          ctx.quadraticCurveTo(13, 38, 0, 38);
-          ctx.quadraticCurveTo(-13, 38, -22, 29);
-          ctx.bezierCurveTo(-28, 17, -23, 3, -7.5, 1);
-          ctx.quadraticCurveTo(-5.5, -18, 0, -32);
+          ctx.moveTo(0, -33);
+          ctx.bezierCurveTo(27, -33, 35, -13, 33, 10);
+          ctx.bezierCurveTo(31, 28, 18, 38, 0, 38);
+          ctx.bezierCurveTo(-18, 38, -31, 28, -33, 10);
+          ctx.bezierCurveTo(-35, -13, -27, -33, 0, -33);
+          ctx.closePath();
+          ctx.fillStyle = '#c57d43';
+          ctx.fill();
+          ctx.stroke();
+
+          // Soft warm tan shading on upper brow / cheek edges (keeps face richly brown)
+          ctx.save();
+          ctx.fillStyle = '#b46d35';
+          [-1, 1].forEach(function (dir) {
+            ctx.beginPath();
+            ctx.ellipse(dir * 22, 13, 7.5, 11, dir * -0.22, 0, Math.PI * 2);
+            ctx.fill();
+          });
+          ctx.restore();
+
+          // Very thin vertical white forehead stripe (blaze) widening only slightly at nose bridge + compact white lower snout tip
+          ctx.beginPath();
+          ctx.moveTo(0, -28);
+          ctx.quadraticCurveTo(2.4, -17, 2.7, -4);
+          ctx.quadraticCurveTo(3.2, 2, 6.2, 6.5);
+          ctx.bezierCurveTo(13.5, 9, 15.5, 18, 12.5, 27);
+          ctx.quadraticCurveTo(7.5, 34, 0, 34.5);
+          ctx.quadraticCurveTo(-7.5, 34, -12.5, 27);
+          ctx.bezierCurveTo(-15.5, 18, -13.5, 9, -6.2, 6.5);
+          ctx.quadraticCurveTo(-3.2, 2, -2.7, -4);
+          ctx.quadraticCurveTo(-2.4, -17, 0, -28);
           ctx.closePath();
           ctx.fillStyle = '#ffffff';
           ctx.fill();
 
-          ctx.lineWidth = 2.65;
-          ctx.beginPath();
-          ctx.moveTo(-26, 20);
-          ctx.bezierCurveTo(-19, 34, -10, 39, 0, 39);
-          ctx.bezierCurveTo(10, 39, 19, 34, 26, 20);
-          ctx.stroke();
-
-          // Friendly eyes
+          // Friendly eyes set squarely in the warm caramel-brown face
           [-14.5, 14.5].forEach(function (ex) {
             ctx.beginPath();
-            ctx.ellipse(ex, -6, 6.2, 6.8, 0, 0, Math.PI * 2);
+            ctx.ellipse(ex, -6, 6.0, 6.6, 0, 0, Math.PI * 2);
             ctx.fillStyle = '#ffffff';
             ctx.fill();
             ctx.lineWidth = 1.95;
             ctx.stroke();
             ctx.beginPath();
-            ctx.arc(ex, -5.5, 4.3, 0, Math.PI * 2);
-            ctx.fillStyle = '#3b2214';
+            ctx.arc(ex, -5.5, 4.2, 0, Math.PI * 2);
+            ctx.fillStyle = '#432717';
             ctx.fill();
             ctx.beginPath();
-            ctx.arc(ex + 1.5, -7.2, 1.5, 0, Math.PI * 2);
+            ctx.arc(ex + 1.4, -7.1, 1.45, 0, Math.PI * 2);
             ctx.fillStyle = '#ffffff';
             ctx.fill();
           });
 
-          // Nose & grin
-          ctx.lineWidth = 2.1;
+          // Warm dusty liver-brown / pinkish-brown nose with subtle top sheen & crisp dark nostrils
+          ctx.lineWidth = 2.05;
           ctx.beginPath();
-          ctx.ellipse(0, 13, 9.5, 6.5, 0, 0, Math.PI * 2);
-          ctx.fillStyle = '#1f1c1b';
+          ctx.ellipse(0, 12.5, 9.2, 6.3, 0, 0, Math.PI * 2);
+          ctx.fillStyle = '#9c6356';
           ctx.fill();
           ctx.stroke();
 
+          // Subtle soft pinkish-brown top highlight / freckled ridge on nose
           ctx.beginPath();
-          ctx.moveTo(0, 20);
-          ctx.lineTo(0, 25);
-          ctx.moveTo(-12, 23);
-          ctx.quadraticCurveTo(-5, 30, 0, 25);
-          ctx.quadraticCurveTo(5, 30, 12, 23);
+          ctx.ellipse(0, 10.2, 5.4, 2.2, 0, 0, Math.PI * 2);
+          ctx.fillStyle = '#b98273';
+          ctx.fill();
+
+          // Crisp dark nostrils
+          ctx.fillStyle = '#3a221a';
+          ctx.beginPath();
+          ctx.ellipse(-3.6, 13.4, 1.85, 1.35, -0.25, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.beginPath();
+          ctx.ellipse(3.6, 13.4, 1.85, 1.35, 0.25, 0, Math.PI * 2);
+          ctx.fill();
+
+          // Gentle smile inside the compact white muzzle tip
+          ctx.strokeStyle = INK;
+          ctx.lineWidth = 2.05;
+          ctx.beginPath();
+          ctx.moveTo(0, 19);
+          ctx.lineTo(0, 24);
+          ctx.moveTo(-9.5, 22.5);
+          ctx.quadraticCurveTo(-4.2, 28.5, 0, 24);
+          ctx.quadraticCurveTo(4.2, 28.5, 9.5, 22.5);
           ctx.stroke();
 
           ctx.restore();
@@ -5747,8 +6257,45 @@
           return resolved;
         }
 
+        function registerCustomDeckName(rawName) {
+          const clean = String(rawName || '').trim();
+          if (!clean) return '';
+          const lower = clean.toLowerCase();
+          if (!state.customDecks.some(function (d) { return d.toLowerCase() === lower; })) {
+            state.customDecks.push(clean);
+          }
+          return clean;
+        }
+
+        function createAndActivateCustomDeck(rawName) {
+          const clean = registerCustomDeckName(rawName);
+          if (!clean) return false;
+          const key = clean.toLowerCase();
+          state.activeDeck = clean;
+          state.deckOnboarded = true;
+          state.activePills.allFamily = false;
+          state.activePills.scratchpad = false;
+          state.activePills.specialties = {};
+          state.activePills.specialties[key] = true;
+          saveState();
+          renderCardBoxes();
+          updateDeckStatsUI();
+          renderIndexCardStack();
+          return true;
+        }
+
         function getUniqueSpecialtyDecks() {
           const map = new Map();
+          if (state.activeDeck && state.activeDeck.trim()) {
+            const activeClean = state.activeDeck.trim();
+            map.set(activeClean.toLowerCase(), activeClean);
+          }
+          (state.customDecks || []).forEach(function (name) {
+            const clean = String(name || '').trim();
+            if (!clean) return;
+            const key = clean.toLowerCase();
+            if (!map.has(key)) map.set(key, clean);
+          });
           const allCards = getMasterCards().concat(getActiveScratchpadCards());
           allCards.forEach(function (card) {
             (card.specialtyDecks || []).forEach(function (name) {
@@ -6216,6 +6763,10 @@
             switchMainView('setup');
             return;
           }
+          if (getActiveDeckPool().length === 0) {
+            openEmptyDeckModal();
+            return;
+          }
 
           Sound.unlock();
           wheelSpinning = true;
@@ -6328,13 +6879,17 @@
           }
 
           document.getElementById('splashStartBtn').textContent =
-            dog.mode === 'VOTE' ? 'Open Family Verdict Card' : 'Show Prompt';
+            dog.mode === 'VOTE' ? 'Open Pack Verdict Card' : 'Show Prompt';
 
           document.getElementById('splashOverlay').classList.remove('hidden');
         }
 
         function launchDogRound(dog) {
           document.getElementById('splashOverlay').classList.add('hidden');
+          if (getActiveDeckPool().length === 0) {
+            openEmptyDeckModal();
+            return;
+          }
           if (getEligibleCards(dog.mode).length === 0) {
             showToast('No active cards for ' + dog.modeTitle + '! Tap a card box on the Card Table to shuffle it in.');
             switchMainView('cards');
@@ -6673,7 +7228,7 @@
         }
 
         /* =========================================================================
-           14. MODE 3: MUGGSY — FAMILY VERDICT (SINGLE QUESTION, NO AUTO TIMER)
+           14. MODE 3: MUGGSY — PACK VERDICT (SINGLE QUESTION, NO AUTO TIMER)
            ========================================================================= */
         const syncRound = {
           dog: null,
@@ -6700,7 +7255,7 @@
 
           const hudTitle = document.getElementById('hudSyncTitle');
           renderDogAvatar(document.getElementById('hudSyncDog'), dog.key, dog.wedgeColor);
-          hudTitle.textContent = getDogDisplayName(dog.key).toUpperCase() + ' · FAMILY VERDICT';
+          hudTitle.textContent = getDogDisplayName(dog.key).toUpperCase() + ' · PACK VERDICT';
           applyRoundHudTheme(document.getElementById('syncHud'), hudTitle, dog);
           document.getElementById('syncPlayerLabel').textContent = 'Reader: ' + (player ? player.name : 'Family');
 
@@ -7009,14 +7564,24 @@
 
           const band = document.createElement('div');
           band.className = 'card-box-band';
-          band.style.background = opts.bandColor;
 
           const inner = document.createElement('div');
           inner.className = 'card-box-inner';
 
+          const titleWrap = document.createElement('div');
+          titleWrap.className = 'card-box-title-wrap';
+
           const title = document.createElement('div');
           title.className = 'card-box-title';
           title.textContent = opts.title;
+          titleWrap.appendChild(title);
+
+          if (opts.miniTag) {
+            const tag = document.createElement('span');
+            tag.className = 'card-box-shared-tag';
+            tag.textContent = opts.miniTag;
+            titleWrap.appendChild(tag);
+          }
 
           const foot = document.createElement('div');
           foot.className = 'card-box-foot';
@@ -7031,7 +7596,7 @@
 
           foot.appendChild(countEl);
           foot.appendChild(stampEl);
-          inner.appendChild(title);
+          inner.appendChild(titleWrap);
           inner.appendChild(foot);
           btn.appendChild(band);
           btn.appendChild(inner);
@@ -7048,9 +7613,9 @@
           grid.appendChild(
             createPhysicalCardBox({
               title: 'All Family Lore',
+              miniTag: 'SHARED',
               count: getBoxCardCount('allFamily'),
               active: Boolean(state.activePills.allFamily),
-              bandColor: '#3B6E8C',
               onToggle: function () {
                 state.activePills.allFamily = !state.activePills.allFamily;
                 saveState();
@@ -7064,14 +7629,13 @@
 
           // 2) Specialty Deck physical card boxes from Google Sheet / Written Cards
           const specialties = getUniqueSpecialtyDecks();
-          specialties.forEach(function (spec, idx) {
+          specialties.forEach(function (spec) {
             const isOn = Boolean(state.activePills.specialties[spec.key]);
             grid.appendChild(
               createPhysicalCardBox({
                 title: spec.label,
                 count: getBoxCardCount('specialty', spec.key),
                 active: isOn,
-                bandColor: BOX_BAND_PALETTE[idx % BOX_BAND_PALETTE.length],
                 onToggle: function () {
                   state.activePills.specialties[spec.key] = !isOn;
                   saveState();
@@ -7092,7 +7656,6 @@
                 title: 'Written Cards',
                 count: getBoxCardCount('scratchpad'),
                 active: spOn,
-                bandColor: '#5B823A',
                 onToggle: function () {
                   state.activePills.scratchpad = !spOn;
                   saveState();
@@ -7121,7 +7684,7 @@
                 label:
                   getDogDisplayName(dog.key).toUpperCase() +
                   ' · ' +
-                  (dog.mode === 'VOTE' ? 'FAMILY VERDICT' : dog.wedgeLabel),
+                  (dog.mode === 'VOTE' ? 'PACK VERDICT' : dog.wedgeLabel),
                 color: dog.wedgeColor,
                 tint: dog.tintColor,
                 textColor: dog.textColor,
@@ -7299,7 +7862,7 @@
         const COMPOSER_DOG_SUBLABELS = {
           SKETCH: 'Sketch',
           FOREHEAD: 'Forehead',
-          VOTE: 'Family Verdict',
+          VOTE: 'Pack Verdict',
           TABOO: 'Taboo',
           MIME: 'Mime',
           SOUND: 'Sounds'
@@ -7466,11 +8029,9 @@
             return cb.checked;
           });
           const hasNewBox = document.getElementById('composerNewBoxInput').value.trim().length > 0;
-          if (!anySpecChecked && !hasNewBox && !allCb.checked) {
-            allCb.checked = true;
-            if (warnIfBlocked) {
-              showToast('Cards stay in All Family Lore unless assigned to a specialty box.');
-            }
+          if (!anySpecChecked && !hasNewBox && !allCb.checked && warnIfBlocked) {
+            const fallbackName = (state.activeDeck && state.activeDeck.trim()) || 'My Deck';
+            showToast('Pick a deck box or type a new box name (defaults to "' + fallbackName + '").');
           }
         }
 
@@ -7484,30 +8045,15 @@
             })
           );
 
-          // All Family Lore (checked by default unless specialty box is chosen)
-          const allLabel = document.createElement('label');
-          allLabel.className = 'box-stamp-option';
-          const allCb = document.createElement('input');
-          allCb.type = 'checkbox';
-          allCb.id = 'composerAllFamilyCheck';
-          allCb.checked = selectedAllFamily !== false || specLowerSet.size === 0;
-          allCb.addEventListener('change', function () {
-            enforceComposerBoxGuard(true);
-          });
-          const allTxt = document.createElement('span');
-          allTxt.textContent = 'All Family Lore';
-          allLabel.appendChild(allCb);
-          allLabel.appendChild(allTxt);
-          wrap.appendChild(allLabel);
-
-          // Existing Specialty Boxes (plus any on the card itself)
+          // Existing Specialty / Custom Deck Boxes first (plus any on the card itself)
           const specsMap = new Map();
           getUniqueSpecialtyDecks().forEach(function (spec) {
             specsMap.set(spec.key, spec.label);
           });
           (selectedSpecs || []).forEach(function (name) {
-            const key = String(name).toLowerCase();
-            if (key && !specsMap.has(key)) specsMap.set(key, name);
+            const clean = String(name || '').trim();
+            const key = clean.toLowerCase();
+            if (key && !specsMap.has(key)) specsMap.set(key, clean);
           });
 
           specsMap.forEach(function (label, key) {
@@ -7527,6 +8073,22 @@
             lbl.appendChild(txt);
             wrap.appendChild(lbl);
           });
+
+          // All Family Lore (defaults OFF for new cards unless explicitly checked)
+          const allLabel = document.createElement('label');
+          allLabel.className = 'box-stamp-option';
+          const allCb = document.createElement('input');
+          allCb.type = 'checkbox';
+          allCb.id = 'composerAllFamilyCheck';
+          allCb.checked = Boolean(selectedAllFamily);
+          allCb.addEventListener('change', function () {
+            enforceComposerBoxGuard(true);
+          });
+          const allTxt = document.createElement('span');
+          allTxt.textContent = 'All Family Lore';
+          allLabel.appendChild(allCb);
+          allLabel.appendChild(allTxt);
+          wrap.appendChild(allLabel);
         }
 
         let removeCardArmed = false;
@@ -7561,8 +8123,11 @@
           composerSparkKey = null;
           composerSparkIdx = 0;
 
+          const defaultCustomDeck = (state.activeDeck && state.activeDeck.trim()) || 'My Deck';
+
           document.getElementById('writeCardTitle').textContent = 'Write a Blank Card';
-          document.getElementById('writeCardSubtitle').textContent = 'Slips right into the active stack for tonight\'s game';
+          document.getElementById('writeCardSubtitle').textContent =
+            'Saves into "' + defaultCustomDeck + '" by default (All Family Lore is optional)';
           document.getElementById('slipCardSubmitBtn').textContent = 'Slip Card Into Box';
           document.getElementById('removeCardBtn').classList.add('hidden');
 
@@ -7570,7 +8135,7 @@
           document.getElementById('composerNewBoxInput').value = '';
           document.getElementById('composerKidsSafeCheck').checked = true;
           renderComposerDogStamps();
-          renderComposerBoxChoices(true, []);
+          renderComposerBoxChoices(false, [defaultCustomDeck]);
           modal.classList.remove('hidden');
           setTimeout(function () {
             document.getElementById('composerPromptInput').focus();
@@ -7616,6 +8181,66 @@
           state.editingCard = null;
           document.getElementById('writeCardModal').classList.add('hidden');
           document.getElementById('writeCardForm').classList.remove('sliding-out');
+        }
+
+        function openNewDeckModal() {
+          const modal = document.getElementById('newDeckModal');
+          const input = document.getElementById('newDeckNameInput');
+          const wrap = document.getElementById('existingDecksSwitchWrap');
+          const chips = document.getElementById('existingDecksSwitchChips');
+          input.value = '';
+          chips.textContent = '';
+
+          const existing = getUniqueSpecialtyDecks();
+          if (existing.length > 0) {
+            wrap.classList.remove('hidden');
+            const activeLower = String(state.activeDeck || '').trim().toLowerCase();
+            existing.forEach(function (spec) {
+              const chip = document.createElement('button');
+              chip.type = 'button';
+              chip.className = 'deck-switch-chip' + (spec.key === activeLower ? ' is-active' : '');
+              chip.textContent = spec.label + (spec.key === activeLower ? ' (Default)' : '');
+              chip.addEventListener('click', function () {
+                state.activeDeck = spec.label;
+                state.deckOnboarded = true;
+                state.activePills.specialties[spec.key] = true;
+                saveState();
+                closeNewDeckModal();
+                renderCardBoxes();
+                updateDeckStatsUI();
+                renderIndexCardStack();
+                Sound.playTick(0.8);
+                showToast('New cards now default to "' + spec.label + '"');
+              });
+              chips.appendChild(chip);
+            });
+          } else {
+            wrap.classList.add('hidden');
+          }
+
+          modal.classList.remove('hidden');
+          setTimeout(function () {
+            input.focus();
+          }, 40);
+        }
+
+        function closeNewDeckModal() {
+          document.getElementById('newDeckModal').classList.add('hidden');
+        }
+
+        function openEmptyDeckModal() {
+          const bodyEl = document.getElementById('emptyDeckBodyText');
+          if (bodyEl) {
+            const activeName = state.activeDeck && state.activeDeck.trim();
+            bodyEl.textContent = activeName
+              ? '"' + activeName + '" doesn\'t have any cards yet. Write your first card or tap a Card Box to shuffle cards into play.'
+              : 'Your active card pool is empty right now. Write a new card for your deck or tap any Card Box to shuffle cards into play.';
+          }
+          document.getElementById('emptyDeckModal').classList.remove('hidden');
+        }
+
+        function closeEmptyDeckModal() {
+          document.getElementById('emptyDeckModal').classList.add('hidden');
         }
 
         let pendingIncomingText = null;
@@ -7671,7 +8296,7 @@
 
             document.getElementById('incomingLinkModal').classList.remove('hidden');
           } catch (_err) {
-            showToast('Could not read shared KittelLore link.');
+            showToast('Could not read shared Pack Style link.');
             clearUrlHash();
           }
         }
@@ -7991,6 +8616,19 @@
             deletedCount +
             ' REMOVED)';
 
+          // First-time "Start a New Deck" welcome card visibility
+          const onboardingCard = document.getElementById('deckOnboardingCard');
+          if (onboardingCard) {
+            onboardingCard.classList.toggle('hidden', Boolean(state.deckOnboarded));
+          }
+
+          // Lightweight "Back Up Deck" pill on Cards view
+          const backUpBtn = document.getElementById('backUpDeckBtn');
+          if (backUpBtn) {
+            backUpBtn.textContent = newOnlyCount > 0 ? 'Back Up Deck (' + newOnlyCount + ')' : 'Back Up Deck';
+            backUpBtn.classList.toggle('has-unsaved', newOnlyCount > 0);
+          }
+
           const copyNewBtn = document.getElementById('copyNewOnlyTsvBtn');
           if (copyNewBtn) {
             copyNewBtn.textContent = newOnlyCount > 0 ? 'Copy New (' + newOnlyCount + ')' : 'Copy New';
@@ -8096,16 +8734,95 @@
           // Cards screen primary CTAs
           document.getElementById('cardsToPlayBtn').addEventListener('click', function () {
             Sound.unlock();
+            if (getActiveDeckPool().length === 0) {
+              openEmptyDeckModal();
+              return;
+            }
             switchMainView('wheel');
           });
           document.getElementById('openWriteCardBtn').addEventListener('click', function () {
             Sound.unlock();
             openWriteCardModal();
           });
+          document.getElementById('backUpDeckBtn').addEventListener('click', function () {
+            const acc = document.getElementById('hostSettingsAccordion');
+            if (acc) {
+              acc.open = true;
+              acc.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+          });
           document.getElementById('cardsKidsSafeBtn').addEventListener('click', toggleKidsSafePreference);
           document.getElementById('showMoreCardsBtn').addEventListener('click', function () {
             state.cardsVisibleLimit += 36;
             renderIndexCardStack();
+          });
+
+          // First-Time "Start a New Deck" Onboarding Card
+          document.getElementById('onboardingDeckForm').addEventListener('submit', function (e) {
+            e.preventDefault();
+            const input = document.getElementById('onboardingDeckInput');
+            const name = input.value.trim();
+            if (!name) {
+              input.focus();
+              showToast('Type a name for your deck first (e.g., Game Night)!');
+              return;
+            }
+            Sound.unlock();
+            createAndActivateCustomDeck(name);
+            Sound.playTick(0.85);
+            showToast('Created "' + name + '" — tap + Write a Card to add your first card!');
+          });
+
+          document.getElementById('skipOnboardingBtn').addEventListener('click', function () {
+            state.deckOnboarded = true;
+            state.activePills.allFamily = false;
+            saveState();
+            renderCardBoxes();
+            updateDeckStatsUI();
+            renderIndexCardStack();
+            showToast('Tap any Card Box below to shuffle it into play.');
+          });
+
+          // "+ New Deck" Button & Modal
+          document.getElementById('openNewDeckBtn').addEventListener('click', function () {
+            Sound.unlock();
+            openNewDeckModal();
+          });
+          document.getElementById('closeNewDeckModalBtn').addEventListener('click', closeNewDeckModal);
+          document.getElementById('cancelNewDeckBtn').addEventListener('click', closeNewDeckModal);
+          document.getElementById('newDeckModal').addEventListener('click', function (e) {
+            if (e.target === this) closeNewDeckModal();
+          });
+          document.getElementById('newDeckForm').addEventListener('submit', function (e) {
+            e.preventDefault();
+            const input = document.getElementById('newDeckNameInput');
+            const name = input.value.trim();
+            if (!name) {
+              input.focus();
+              showToast('Give your new deck a name first!');
+              return;
+            }
+            createAndActivateCustomDeck(name);
+            closeNewDeckModal();
+            Sound.playTick(0.85);
+            showToast('Switched to "' + name + '" — new cards will save here!');
+          });
+
+          // Empty Active Deck Guard Modal
+          document.getElementById('closeEmptyDeckBtn').addEventListener('click', closeEmptyDeckModal);
+          document.getElementById('emptyDeckModal').addEventListener('click', function (e) {
+            if (e.target === this) closeEmptyDeckModal();
+          });
+          document.getElementById('emptyDeckWriteBtn').addEventListener('click', function () {
+            closeEmptyDeckModal();
+            if (state.view !== 'cards') switchMainView('cards');
+            openWriteCardModal();
+          });
+          document.getElementById('emptyDeckBoxesBtn').addEventListener('click', function () {
+            closeEmptyDeckModal();
+            if (state.view !== 'cards') switchMainView('cards');
+            const grid = document.getElementById('cardBoxesGrid');
+            if (grid) grid.scrollIntoView({ behavior: 'smooth', block: 'center' });
           });
 
           // Two-tap Reset Lore Stars
@@ -8287,7 +9004,7 @@
             Sound.playTick(0.8);
           });
 
-          // Muggsy Family Verdict controls (Strictly single question, manual start, auto turn-end!)
+          // Muggsy Pack Verdict controls (Strictly single question, manual start, auto turn-end!)
           document.getElementById('syncStartCountdownBtn').addEventListener('click', triggerSyncCountdown);
           document.getElementById('syncSwapBtn').addEventListener('click', function () {
             if (syncRound.closing) return;
@@ -8427,8 +9144,11 @@
             }
 
             const allFamCb = document.getElementById('composerAllFamilyCheck');
-            // Enforce that if no specialty box is chosen, All Family Lore stays checked so no card is orphaned
-            const allFamilyChecked = chosenSpecs.length === 0 ? true : Boolean(allFamCb && allFamCb.checked);
+            const allFamilyChecked = Boolean(allFamCb && allFamCb.checked);
+            if (chosenSpecs.length === 0 && !allFamilyChecked) {
+              const fallbackDeck = (state.activeDeck && state.activeDeck.trim()) || 'My Deck';
+              chosenSpecs.push(fallbackDeck);
+            }
             const kidsSafeChecked = document.getElementById('composerKidsSafeCheck').checked;
 
             const built = buildCardFromColumns(
@@ -8442,6 +9162,7 @@
             if (!built) return;
 
             chosenSpecs.forEach(function (specName) {
+              registerCustomDeckName(specName);
               state.activePills.specialties[specName.toLowerCase()] = true;
             });
 
@@ -8480,8 +9201,14 @@
             }
 
             // Creating a brand-new blank card
+            if (!state.activeDeck && chosenSpecs.length > 0) {
+              state.activeDeck = chosenSpecs[0];
+            }
+            state.deckOnboarded = true;
             state.scratchpadCards.unshift(built);
-            state.activePills.scratchpad = true;
+            if (chosenSpecs.length === 0 && !allFamilyChecked) {
+              state.activePills.scratchpad = true;
+            }
             state.lastAddedCardId = built.id;
             saveScratchpad();
             saveState();
@@ -8495,7 +9222,11 @@
               renderCardBoxes();
               updateDeckStatsUI();
               renderIndexCardStack();
-              showToast('Slipped card into the box!');
+              showToast(
+                chosenSpecs.length > 0
+                  ? 'Slipped card into "' + chosenSpecs[0] + '"!'
+                  : 'Slipped card into the box!'
+              );
             }, 250);
           });
 
@@ -8802,7 +9533,7 @@
           window.addEventListener('appinstalled', function () {
             deferredPrompt = null;
             hideInstallControls();
-            showToast('KittelLore installed on your device!');
+            showToast('Pack Style installed on your device!');
           });
 
           async function triggerInstallFlow() {
@@ -8834,7 +9565,7 @@
           window.addEventListener('offline', function () {
             if (state.sheetCards.length > 0) state.usingOfflineCache = true;
             updateDeckStatsUI();
-            showToast('Offline Mode — KittelLore stays playable with cached decks!');
+            showToast('Offline Mode — Pack Style stays playable with cached decks!');
           });
           window.addEventListener('online', function () {
             updateDeckStatsUI();
