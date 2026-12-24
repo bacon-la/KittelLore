@@ -2150,10 +2150,258 @@
         box-shadow: 0 2px 0 #8f2f14;
       }
 
-      @media (max-width: 520px) {
-        .cards-play-cta {
-          width: 100%;
+      .cards-play-cta:disabled {
+        background: #cbd5de;
+        color: #62707c;
+        border-color: var(--border-strong);
+        box-shadow: 0 2px 0 var(--border);
+        opacity: 0.9;
+        cursor: not-allowed;
+      }
+
+      /* 2-Step Cards Navigation & Open Deck View (Step 2) */
+      .step1-header {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px 14px;
+        margin-bottom: 16px;
+      }
+
+      .step1-footer-tools {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        margin-top: 8px;
+      }
+
+      .step1-backup-row {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+      }
+
+      .step2-top-bar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        margin-bottom: 14px;
+      }
+
+      .back-to-decks-btn {
+        min-height: 44px;
+        padding: 8px 14px;
+        border-radius: var(--radius-sm);
+        border: 2px solid #3b6e8c;
+        background: #fafbfd;
+        color: #3b6e8c;
+        font-family: var(--font-mono);
+        font-size: 0.82rem;
+        font-weight: 700;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        white-space: nowrap;
+        box-shadow: 0 2px 0 rgba(59, 110, 140, 0.22);
+        transition: background-color 0.14s ease, color 0.14s ease, transform 0.12s ease;
+      }
+
+      .back-to-decks-btn:hover {
+        background: var(--accent-soft);
+      }
+
+      .back-to-decks-btn:active {
+        transform: translateY(1px);
+      }
+
+      .step2-deck-head {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+        margin-bottom: 12px;
+      }
+
+      .step2-deck-title-row {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .include-pack-lore-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 10px 14px;
+        margin-bottom: 14px;
+        background: var(--surface);
+        border: 2px solid var(--border);
+        border-radius: var(--radius-md);
+      }
+
+      .include-pack-lore-row.is-on {
+        border-color: var(--avocado);
+        background: var(--avocado-soft);
+      }
+
+      .include-pack-lore-copy {
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+        min-width: 0;
+      }
+
+      .include-pack-lore-label {
+        font-family: var(--font-mono);
+        font-size: 0.84rem;
+        font-weight: 700;
+        color: var(--ink);
+      }
+
+      .include-pack-lore-sub {
+        font-size: 0.78rem;
+        color: var(--ink-muted);
+      }
+
+      .step2-primary-actions {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+        margin-bottom: 14px;
+      }
+
+      .step2-primary-actions .write-card-pull-btn,
+      .step2-primary-actions .cards-play-cta {
+        width: 100%;
+        min-height: 50px;
+      }
+
+      @media (max-width: 480px) {
+        .step2-primary-actions {
+          grid-template-columns: 1fr;
         }
+      }
+
+      .pack-lore-note-bar {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        padding: 8px 12px;
+        margin-bottom: 12px;
+        border-radius: var(--radius-sm);
+        background: var(--surface);
+        border: 1.5px solid var(--border);
+        font-size: 0.82rem;
+        color: var(--ink-muted);
+      }
+
+      .pack-lore-note-link {
+        font-family: var(--font-mono);
+        font-size: 0.76rem;
+        font-weight: 700;
+        color: #3b6e8c;
+        text-decoration: underline;
+        text-underline-offset: 3px;
+        padding: 4px 2px;
+        white-space: nowrap;
+      }
+
+      .pack-lore-note-link:hover {
+        color: #2d566e;
+      }
+
+      .index-card-pack-tag {
+        font-family: var(--font-mono);
+        font-size: 0.64rem;
+        font-weight: 700;
+        letter-spacing: 0.04em;
+        padding: 1px 6px;
+        border-radius: 4px;
+        background: #e6ecf1;
+        color: #526170;
+        border: 1px solid #cbd5de;
+        white-space: nowrap;
+      }
+
+      /* Play Screen Active Deck Indicator & Empty State */
+      .play-deck-bar {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px 12px;
+        padding: 10px 14px;
+        margin-bottom: 16px;
+        background: var(--surface);
+        border: 2px solid var(--border);
+        border-radius: var(--radius-md);
+        box-shadow: 0 2px 0 var(--border);
+      }
+
+      .play-deck-bar-text {
+        font-family: var(--font-mono);
+        font-size: 0.82rem;
+        font-weight: 700;
+        color: var(--ink);
+        display: flex;
+        align-items: center;
+        gap: 7px;
+        min-width: 0;
+      }
+
+      .play-deck-dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: var(--avocado);
+        flex-shrink: 0;
+      }
+
+      .play-deck-dot.is-empty {
+        background: var(--cool-grey);
+      }
+
+      .play-change-deck-btn {
+        font-family: var(--font-mono);
+        font-size: 0.78rem;
+        font-weight: 700;
+        color: #3b6e8c;
+        text-decoration: underline;
+        text-underline-offset: 3px;
+        padding: 4px 2px;
+        white-space: nowrap;
+      }
+
+      .play-change-deck-btn:hover {
+        color: #2d566e;
+      }
+
+      .play-empty-panel {
+        background: var(--surface);
+        border: 2px dashed var(--border-strong);
+        border-radius: var(--radius-lg);
+        padding: 32px 20px;
+        text-align: center;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 12px;
+      }
+
+      .play-empty-actions {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        margin-top: 4px;
       }
 
       /* First-Time "Start a New Deck" Welcome Card (Tactile Steel Blue New Deck Box) */
@@ -3336,133 +3584,76 @@
     </div>
 
     <main class="app-shell">
-      <!-- Cooperative Family Lore Meter (Always visible above main views) -->
-      <section class="lore-meter-panel" aria-label="Family Lore Meter">
-        <div class="lore-meter-top">
-          <div class="lore-star-cluster">
-            <span class="star-badge tabular" id="loreStarBadge">★ 0 STARS</span>
-            <div>
-              <div class="tier-title" id="loreTierTitle">Family Lore Meter</div>
-              <div class="tier-next" id="loreTierNext">5 stars to reach Porch Storytellers</div>
-            </div>
-          </div>
-          <button type="button" class="btn btn-surface btn-sm" id="resetStarsBtn">Reset Stars</button>
-        </div>
-        <div class="lore-track" role="progressbar" aria-valuemin="0" aria-valuemax="20" aria-valuenow="0" id="loreProgressBar">
-          <div class="lore-fill" id="loreProgressFill" style="width: 0%"></div>
-        </div>
-        <div class="lore-milestones tabular">
-          <span id="ms5">5 ★ Porch Storytellers</span>
-          <span id="ms12">12 ★ Certified Kittelsons</span>
-          <span id="ms20">20 ★ Legendary Lore Masters</span>
-        </div>
-      </section>
-
-      <!-- VIEW 0 (DEFAULT): PHYSICAL TABLETOP CARDS & DECK BOXES -->
-      <section id="cardsView" aria-label="Card Table">
-        <div class="cards-table-header">
-          <div class="cards-title-group">
-            <div class="cards-title-line">
-              <h1 class="cards-heading">Card Table</h1>
-              <span class="sync-status-tiny" id="syncStatusTiny" title="Card deck sync status">
-                <span class="sync-dot" id="syncStatusDot" aria-hidden="true"></span>
-                <span id="syncStatusLabel">Live</span>
-              </span>
-            </div>
-            <div class="meta-line tabular" id="cardsActiveCountLine">0 cards shuffled into play</div>
-          </div>
-          <button type="button" class="btn cards-play-cta" id="cardsToPlayBtn">
-            Spin the Wheel &rarr;
-          </button>
-        </div>
-
-        <!-- First-Time "Start a New Deck" Welcome Card (brand-new devices only) -->
-        <div class="onboarding-deck-card hidden" id="deckOnboardingCard" role="region" aria-label="Start a New Deck">
-          <div class="onboarding-deck-band" aria-hidden="true"></div>
-          <div class="onboarding-deck-body">
-            <h2 class="onboarding-deck-title">Start a New Deck</h2>
-            <p class="onboarding-deck-desc">
-              <strong>Pack Style</strong> — Five ways to clue. One dog to judge. Create a deck for your game night; shared family boxes stay optional below.
-            </p>
-            <form class="onboarding-deck-form" id="onboardingDeckForm">
-              <input
-                type="text"
-                id="onboardingDeckInput"
-                class="text-input"
-                placeholder="e.g., Game Night, Our House, Holidays 2026"
-                maxlength="36"
-                autocomplete="off"
-                aria-label="New deck name"
-              />
-              <button type="submit" class="onboarding-deck-submit" id="createMyDeckBtn">
-                Create My Deck
+      <!-- VIEW 0 (DEFAULT): 2-STEP CARDS TAB (STEP 1: CHOOSE A DECK · STEP 2: OPEN DECK) -->
+      <section id="cardsView" aria-label="Cards">
+        <!-- STEP 1: 1. CHOOSE A DECK -->
+        <div id="cardsStep1">
+          <!-- First-Time "Start a New Deck" Welcome Card (brand-new devices only) -->
+          <div class="onboarding-deck-card hidden" id="deckOnboardingCard" role="region" aria-label="Start a New Deck">
+            <div class="onboarding-deck-band" aria-hidden="true"></div>
+            <div class="onboarding-deck-body">
+              <h2 class="onboarding-deck-title">Start a New Deck</h2>
+              <p class="onboarding-deck-desc">
+                <strong>Pack Style</strong> — Five ways to clue. One dog to judge. Create a deck for your game night; Pack Lore stays optional below.
+              </p>
+              <form class="onboarding-deck-form" id="onboardingDeckForm">
+                <input
+                  type="text"
+                  id="onboardingDeckInput"
+                  class="text-input"
+                  placeholder="e.g., Game Night, Our House, Holidays 2026"
+                  maxlength="36"
+                  autocomplete="off"
+                  aria-label="New deck name"
+                />
+                <button type="submit" class="onboarding-deck-submit" id="createMyDeckBtn">
+                  Create My Deck
+                </button>
+              </form>
+              <button type="button" class="onboarding-skip-link" id="skipOnboardingBtn">
+                Skip — browse Pack Lore instead
               </button>
-            </form>
-            <button type="button" class="onboarding-skip-link" id="skipOnboardingBtn">
-              Skip — browse shared family boxes instead
-            </button>
-          </div>
-        </div>
-
-        <!-- Physical Card Boxes -->
-        <div class="table-section-label">
-          <span class="table-section-left">
-            <span>Card Boxes</span>
-            <button type="button" class="new-deck-inline-btn" id="openNewDeckBtn">+ New Deck</button>
-          </span>
-          <span>Tap a box to shuffle in or set aside</span>
-        </div>
-        <div class="card-boxes-grid" id="cardBoxesGrid"></div>
-
-        <!-- Write a Card + Back Up Deck + Kids Safe Toggle + Mode Filters -->
-        <div class="table-action-strip">
-          <button type="button" class="write-card-pull-btn" id="openWriteCardBtn">
-            <span class="write-card-plus" aria-hidden="true">+</span>
-            <span>Write a Card</span>
-          </button>
-          <div class="table-action-right">
-            <button type="button" class="backup-deck-pill" id="backUpDeckBtn">
-              Back Up Deck
-            </button>
-            <button
-              type="button"
-              class="kids-safe-pill-btn"
-              id="cardsKidsSafeBtn"
-              aria-pressed="false"
-            >
-              <span id="cardsKidsSafeLabel">Kids Safe: OFF</span>
-            </button>
-          </div>
-        </div>
-
-        <div class="table-filter-scroll" id="browseFilterBar" role="group" aria-label="Filter cards by dog">
-          <button type="button" class="filter-btn active" data-filter="ALL">All In Play</button>
-          <button type="button" class="filter-btn" data-filter="VOTE">Muggsy</button>
-          <button type="button" class="filter-btn" data-filter="SKETCH">Majerle</button>
-          <button type="button" class="filter-btn" data-filter="FOREHEAD">Jamie</button>
-          <button type="button" class="filter-btn" data-filter="TABOO">Fitz</button>
-          <button type="button" class="filter-btn" data-filter="MIME">Shiner</button>
-          <button type="button" class="filter-btn" data-filter="SOUND">Tater</button>
-          <button type="button" class="filter-btn" data-filter="SCRATCHPAD">Written</button>
-        </div>
-
-        <!-- Browsable Physical Index Card Stack -->
-        <div class="index-card-grid" id="indexCardStack"></div>
-        <div class="cards-more-wrap hidden" id="cardsMoreWrap">
-          <button type="button" class="btn btn-surface btn-sm" id="showMoreCardsBtn">Show More Cards</button>
-        </div>
-
-        <!-- Collapsed Host & Sheet Settings Accordion (Hidden by default) -->
-        <details class="host-accordion" id="hostSettingsAccordion">
-          <summary>
-            <span>Host &amp; Sheet Settings</span>
-            <span class="host-chevron" aria-hidden="true">&#9656;</span>
-          </summary>
-          <div class="host-accordion-body">
-            <div class="status-box">
-              <div class="mono" style="font-size: 0.84rem; font-weight: 700" id="sheetStatusHeadline">Master Card Deck</div>
-              <div class="meta-line" id="sheetStatusDetail">Syncs silently when online and caches locally for offline play.</div>
             </div>
+          </div>
+
+          <div class="step1-header">
+            <div class="cards-title-group">
+              <div class="cards-title-line">
+                <h1 class="cards-heading">1. Choose a Deck</h1>
+                <span class="sync-status-tiny" id="syncStatusTiny" title="Card deck sync status">
+                  <span class="sync-dot" id="syncStatusDot" aria-hidden="true"></span>
+                  <span id="syncStatusLabel">Live</span>
+                </span>
+              </div>
+              <div class="meta-line">Tap a deck to view cards, add cards, or play.</div>
+            </div>
+            <button type="button" class="write-card-pull-btn" id="openNewDeckBtn" style="min-height: 44px; padding: 8px 14px; font-size: 0.82rem">
+              <span class="write-card-plus" aria-hidden="true">+</span>
+              <span>New Deck</span>
+            </button>
+          </div>
+
+          <!-- Physical Deck Boxes (Single tap selects as Active & opens Step 2) -->
+          <div class="card-boxes-grid" id="cardBoxesGrid"></div>
+
+          <!-- Bottom Tools: Back Up Deck + Collapsed Host & Sheet Settings -->
+          <div class="step1-footer-tools">
+            <div class="step1-backup-row">
+              <button type="button" class="backup-deck-pill" id="backUpDeckBtn">
+                Back Up Deck
+              </button>
+            </div>
+
+            <details class="host-accordion" id="hostSettingsAccordion">
+              <summary>
+                <span>Host &amp; Sheet Settings</span>
+                <span class="host-chevron" aria-hidden="true">&#9656;</span>
+              </summary>
+              <div class="host-accordion-body">
+                <div class="status-box">
+                  <div class="mono" style="font-size: 0.84rem; font-weight: 700" id="sheetStatusHeadline">Master Card Deck</div>
+                  <div class="meta-line" id="sheetStatusDetail">Syncs silently when online and caches locally for offline play.</div>
+                </div>
 
             <form id="sheetSyncForm" class="form-stack">
               <div class="form-field">
@@ -3578,12 +3769,91 @@
                 1) <strong>Prompt</strong> ({X} inserts the Special Person) ·
                 2) <strong>Mode</strong> (blank = Any Dog, or VOTE, SKETCH, FOREHEAD, TABOO, MIME, SOUND) ·
                 3) <strong>SpecialtyDeck</strong> (comma-separated box names) ·
-                4) <strong>AllFamilyLore</strong> (Yes/No) ·
+                4) <strong>AllFamilyLore</strong> (Yes/No — maps to Pack Lore) ·
                 5) <strong>KidsSafe</strong> (Yes/No)
               </div>
             </div>
           </div>
         </details>
+          </div>
+        </div>
+
+        <!-- STEP 2: OPEN DECK VIEW (VIEW CARDS · ADD CARDS · PLAY) -->
+        <div id="cardsStep2" class="hidden">
+          <div class="step2-top-bar">
+            <button type="button" class="back-to-decks-btn" id="backToDecksBtn">
+              &larr; All Decks
+            </button>
+            <button
+              type="button"
+              class="kids-safe-pill-btn"
+              id="cardsKidsSafeBtn"
+              aria-pressed="false"
+            >
+              <span id="cardsKidsSafeLabel">Kids Safe: OFF</span>
+            </button>
+          </div>
+
+          <div class="step2-deck-head">
+            <div class="step2-deck-title-row">
+              <h1 class="cards-heading" id="step2DeckTitle">Pack Lore</h1>
+              <span class="card-box-shared-tag hidden" id="step2SharedTag">SHARED</span>
+            </div>
+            <div class="meta-line tabular" id="step2DeckCountLine">0 cards</div>
+          </div>
+
+          <!-- Option A: Optional "+ Include Pack Lore" toggle (hidden when viewing Pack Lore itself) -->
+          <div class="include-pack-lore-row hidden" id="includePackLoreRow">
+            <div class="include-pack-lore-copy">
+              <span class="include-pack-lore-label" id="includePackLoreLabel">+ Include Pack Lore (0 cards)</span>
+              <span class="include-pack-lore-sub" id="includePackLoreSub">Mix Pack Lore cards into Play alongside this deck</span>
+            </div>
+            <button
+              type="button"
+              class="switch"
+              id="includePackLoreSwitch"
+              role="switch"
+              aria-checked="false"
+              aria-label="Include Pack Lore cards in Play"
+            >
+              <span class="switch-thumb"></span>
+            </button>
+          </div>
+
+          <!-- Primary Actions Above Card List: 1) + Write a Card  2) Spin the Wheel -> -->
+          <div class="step2-primary-actions">
+            <button type="button" class="write-card-pull-btn" id="openWriteCardBtn">
+              <span class="write-card-plus" aria-hidden="true">+</span>
+              <span>Write a Card</span>
+            </button>
+            <button type="button" class="btn cards-play-cta" id="cardsToPlayBtn">
+              Spin the Wheel &rarr;
+            </button>
+          </div>
+
+          <!-- Dog-Mode Filter Pills (Canonical Order: All Dogs -> Muggsy first) -->
+          <div class="table-filter-scroll" id="browseFilterBar" role="group" aria-label="Filter cards by dog">
+            <button type="button" class="filter-btn active" data-filter="ALL">All Dogs</button>
+            <button type="button" class="filter-btn" data-filter="VOTE">Muggsy &bull; Pack Verdict</button>
+            <button type="button" class="filter-btn" data-filter="SKETCH">Majerle</button>
+            <button type="button" class="filter-btn" data-filter="FOREHEAD">Jamie</button>
+            <button type="button" class="filter-btn" data-filter="TABOO">Fitz</button>
+            <button type="button" class="filter-btn" data-filter="MIME">Shiner</button>
+            <button type="button" class="filter-btn" data-filter="SOUND">Tater</button>
+          </div>
+
+          <!-- Subtle Note/Link when Include Pack Lore is ON while viewing a custom deck -->
+          <div class="pack-lore-note-bar hidden" id="packLoreNoteBar">
+            <span id="packLoreNoteText">Playing with +0 Pack Lore cards</span>
+            <button type="button" class="pack-lore-note-link" id="toggleBrowsePackLoreBtn">Browse them</button>
+          </div>
+
+          <!-- Browsable Physical Index Card Stack -->
+          <div class="index-card-grid" id="indexCardStack"></div>
+          <div class="cards-more-wrap hidden" id="cardsMoreWrap">
+            <button type="button" class="btn btn-surface btn-sm" id="showMoreCardsBtn">Show More Cards</button>
+          </div>
+        </div>
       </section>
 
       <!-- VIEW 1: FAMILY ROSTER & SETUP -->
@@ -3687,9 +3957,57 @@
         </div>
       </section>
 
-      <!-- VIEW 2: 6-WEDGE DOG SPINNER WHEEL -->
+      <!-- VIEW 2: 6-WEDGE DOG SPINNER WHEEL (PLAY) -->
       <section id="wheelView" class="hidden">
-        <div class="wheel-grid">
+        <!-- Cooperative Family Lore Meter (Exclusively on Play where stars are earned) -->
+        <section class="lore-meter-panel" aria-label="Family Lore Meter">
+          <div class="lore-meter-top">
+            <div class="lore-star-cluster">
+              <span class="star-badge tabular" id="loreStarBadge">★ 0 STARS</span>
+              <div>
+                <div class="tier-title" id="loreTierTitle">Family Lore Meter</div>
+                <div class="tier-next" id="loreTierNext">5 stars to reach Porch Storytellers</div>
+              </div>
+            </div>
+            <button type="button" class="btn btn-surface btn-sm" id="resetStarsBtn">Reset Stars</button>
+          </div>
+          <div class="lore-track" role="progressbar" aria-valuemin="0" aria-valuemax="20" aria-valuenow="0" id="loreProgressBar">
+            <div class="lore-fill" id="loreProgressFill" style="width: 0%"></div>
+          </div>
+          <div class="lore-milestones tabular">
+            <span id="ms5">5 ★ Porch Storytellers</span>
+            <span id="ms12">12 ★ Certified Pack Members</span>
+            <span id="ms20">20 ★ Legendary Lore Masters</span>
+          </div>
+        </section>
+
+        <!-- Compact Active Deck Indicator -->
+        <div class="play-deck-bar" id="playDeckBar">
+          <div class="play-deck-bar-text tabular">
+            <span class="play-deck-dot" id="playDeckDot" aria-hidden="true"></span>
+            <span id="playDeckLabel">Deck: Pack Lore (0 cards)</span>
+          </div>
+          <button type="button" class="play-change-deck-btn" id="playChangeDeckBtn">Change Deck</button>
+        </div>
+
+        <!-- Empty State when 0 playable cards are ready -->
+        <div class="play-empty-panel hidden" id="playEmptyPanel">
+          <h2 class="section-title" style="font-size: 1.15rem">No Playable Cards Yet</h2>
+          <p class="meta-line" id="playEmptyDesc" style="justify-content: center; max-width: 44ch; text-align: center">
+            Add at least one card to your active deck or choose another deck to start spinning.
+          </p>
+          <div class="play-empty-actions">
+            <button type="button" class="write-card-pull-btn" id="playEmptyWriteBtn">
+              <span class="write-card-plus" aria-hidden="true">+</span>
+              <span>Write a Card</span>
+            </button>
+            <button type="button" class="btn btn-accent" id="playEmptyChooseDeckBtn">
+              Choose a Deck
+            </button>
+          </div>
+        </div>
+
+        <div class="wheel-grid" id="playWheelGrid">
           <div class="panel">
             <div class="turn-banner">
               <div>
@@ -4180,8 +4498,16 @@
         const EDIT_SHEET_URL_KEY = 'kittellore_edit_sheet_url';
         const DECK_ONBOARDED_KEY = 'kittellore_deck_onboarded';
         const ACTIVE_DECK_KEY = 'kittellore_active_deck';
+        const INCLUDE_PACK_LORE_KEY = 'kittellore_include_pack_lore';
+        const PACK_LORE_NAME = 'Pack Lore';
+        const WRITTEN_CARDS_NAME = 'Written Cards';
         const DEFAULT_SHEET_URL = "https://" + "docs.google.com/spreadsheets/d/e/2PACX-1vT5-RBDW_RfD99CfilavO00US1B6TGRQv25kY5AHka5N58P9WY-kYBLE8-79QXFkMELmWLTdRcwq7LC/pub?gid=0&single=true&output=csv";
         const DEFAULT_EDIT_SHEET_URL = "https://" + "docs.google.com/spreadsheets/d/16QzrK2zNwjVHJZKIKGmDn0TAUR2KkrzkoCkX-IMxCIs/edit?usp=sharing";
+
+        function isPackLoreName(name) {
+          const lower = String(name || '').trim().toLowerCase();
+          return lower === 'pack lore' || lower === 'all family lore';
+        }
 
         const DEFAULT_FAMILY = ['Grandpa', 'Lou', 'Dan', 'Liz', 'Thea', 'Arlo', 'Christian', 'Allison'];
 
@@ -4264,7 +4590,7 @@
 
         const MILESTONES = [
           { stars: 5, title: 'Porch Storytellers' },
-          { stars: 12, title: 'Certified Kittelsons' },
+          { stars: 12, title: 'Certified Pack Members' },
           { stars: 20, title: 'Legendary Lore Masters' }
         ];
 
@@ -4453,8 +4779,16 @@
           if (!text) return null;
 
           const modeInfo = resolveModesFromColumn(modeRaw);
-          const specialtyDecks = parseSpecialtyList(specialtyRaw);
-          let allFamilyLore = parseBoolDefaultTrue(allFamilyRaw);
+          const rawSpecialties = parseSpecialtyList(specialtyRaw);
+          let mappedToPackLore = false;
+          const specialtyDecks = rawSpecialties.filter(function (name) {
+            if (isPackLoreName(name)) {
+              mappedToPackLore = true;
+              return false;
+            }
+            return true;
+          });
+          let allFamilyLore = mappedToPackLore ? true : parseBoolDefaultTrue(allFamilyRaw);
           // Force AllFamilyLore to TRUE if SpecialtyDeck is blank so no card is ever orphaned
           if (specialtyDecks.length === 0) {
             allFamilyLore = true;
@@ -4586,6 +4920,9 @@
           deletedCards: [],      // Locally removed Sheet/starter card keys (kittellore_deleted_cards)
           deckOnboarded: false,  // Persisted in kittellore_deck_onboarded
           activeDeck: '',        // Persisted in kittellore_active_deck
+          includePackLore: false,// Persisted in kittellore_include_pack_lore (Option A)
+          cardsStep: 'list',     // 'list' (Step 1: Choose a Deck) | 'detail' (Step 2: Open Deck)
+          showingPackLoreInDetail: false,
           customDecks: [],       // Locally created deck names so empty decks stay visible as Card Boxes
           activePills: {
             allFamily: false,
@@ -4763,17 +5100,20 @@
             }
           } catch (_e) {}
 
-          // Load deck onboarding & active custom deck preferences
+          // Load deck onboarding, active deck & Option A Include Pack Lore preference
           let onboardedRaw = null;
           let activeDeckRaw = '';
+          let includePackLoreRaw = null;
           try {
             onboardedRaw = localStorage.getItem(DECK_ONBOARDED_KEY);
             activeDeckRaw = String(localStorage.getItem(ACTIVE_DECK_KEY) || '').trim();
+            includePackLoreRaw = localStorage.getItem(INCLUDE_PACK_LORE_KEY);
           } catch (_e) {}
 
           const hasLocalCardsOrEdits =
             state.scratchpadCards.length > 0 || Object.keys(state.cardOverrides).length > 0;
-          state.activeDeck = activeDeckRaw;
+          state.activeDeck = isPackLoreName(activeDeckRaw) ? PACK_LORE_NAME : activeDeckRaw;
+          state.includePackLore = includePackLoreRaw === 'true';
           state.deckOnboarded = onboardedRaw === 'true' || hasLocalCardsOrEdits;
 
           // Load main app state
@@ -4793,7 +5133,7 @@
               if (Array.isArray(parsed.customDecks)) {
                 state.customDecks = parsed.customDecks
                   .map(function (d) { return String(d || '').trim(); })
-                  .filter(Boolean);
+                  .filter(function (d) { return Boolean(d) && !isPackLoreName(d); });
               }
               state.dogCustom = parsed.dogCustom && typeof parsed.dogCustom === 'object' ? parsed.dogCustom : {};
               let migratedFlintToTater = false;
@@ -4840,6 +5180,20 @@
                       : {};
                 }
               }
+              // Migrate existing onboarded devices cleanly into Option A single activeDeck
+              if (!state.activeDeck && state.deckOnboarded) {
+                const activeSpecKey = Object.keys(state.activePills.specialties || {}).find(function (k) {
+                  return Boolean(state.activePills.specialties[k]) && !isPackLoreName(k);
+                });
+                if (activeSpecKey) {
+                  const matchedCustom = state.customDecks.find(function (d) {
+                    return d.toLowerCase() === activeSpecKey.toLowerCase();
+                  });
+                  state.activeDeck = matchedCustom || activeSpecKey;
+                } else if (state.activePills.allFamily !== false) {
+                  state.activeDeck = PACK_LORE_NAME;
+                }
+              }
               if (!parsed.sheetUrl || !String(parsed.sheetUrl).trim() || migratedFlintToTater) {
                 saveState();
               }
@@ -4867,6 +5221,7 @@
         function saveState() {
           try {
             localStorage.setItem('majerlePaperMode', state.majerlePaperMode ? 'true' : 'false');
+            localStorage.setItem(INCLUDE_PACK_LORE_KEY, state.includePackLore ? 'true' : 'false');
             if (state.deckOnboarded) {
               localStorage.setItem(DECK_ONBOARDED_KEY, 'true');
             }
@@ -6233,6 +6588,29 @@
           });
         }
 
+        function normalizeCardDecks(rawSpecs, rawAllFamily) {
+          let hasPackLoreTag = false;
+          const cleanSpecs = [];
+          const seen = new Set();
+          (rawSpecs || []).forEach(function (name) {
+            const clean = String(name || '').trim();
+            if (!clean) return;
+            if (isPackLoreName(clean)) {
+              hasPackLoreTag = true;
+              return;
+            }
+            const lower = clean.toLowerCase();
+            if (!seen.has(lower)) {
+              seen.add(lower);
+              cleanSpecs.push(clean);
+            }
+          });
+          return {
+            specialtyDecks: cleanSpecs,
+            allFamilyLore: hasPackLoreTag ? true : rawAllFamily !== false
+          };
+        }
+
         function getMasterCards() {
           const rawList = state.sheetCards.length > 0 ? state.sheetCards : state.starterCards;
           const deletedSet = new Set(state.deletedCards);
@@ -6244,26 +6622,28 @@
 
             const ov = state.cardOverrides[origKey];
             if (ov && typeof ov === 'object' && ov.text) {
+              const norm = normalizeCardDecks(Array.isArray(ov.specialtyDecks) ? ov.specialtyDecks : [], ov.allFamilyLore);
               resolved.push({
                 id: card.id,
                 text: ov.text,
                 modeRaw: ov.modeRaw || '',
                 modes: Array.isArray(ov.modes) && ov.modes.length > 0 ? ov.modes : [...ALL_ACTION_MODES],
-                specialtyDecks: Array.isArray(ov.specialtyDecks) ? ov.specialtyDecks : [],
-                allFamilyLore: ov.allFamilyLore !== false,
+                specialtyDecks: norm.specialtyDecks,
+                allFamilyLore: norm.allFamilyLore,
                 kidsSafe: ov.kidsSafe !== false,
                 source: card.source,
                 origKey: origKey,
                 isEdited: true
               });
             } else {
+              const norm = normalizeCardDecks(card.specialtyDecks || [], card.allFamilyLore);
               resolved.push({
                 id: card.id,
                 text: card.text,
                 modeRaw: card.modeRaw || '',
                 modes: card.modes,
-                specialtyDecks: card.specialtyDecks || [],
-                allFamilyLore: card.allFamilyLore !== false,
+                specialtyDecks: norm.specialtyDecks,
+                allFamilyLore: norm.allFamilyLore,
                 kidsSafe: card.kidsSafe !== false,
                 source: card.source,
                 origKey: origKey,
@@ -6277,7 +6657,7 @@
 
         function registerCustomDeckName(rawName) {
           const clean = String(rawName || '').trim();
-          if (!clean) return '';
+          if (!clean || isPackLoreName(clean)) return '';
           const lower = clean.toLowerCase();
           if (!state.customDecks.some(function (d) { return d.toLowerCase() === lower; })) {
             state.customDecks.push(clean);
@@ -6285,39 +6665,101 @@
           return clean;
         }
 
-        function createAndActivateCustomDeck(rawName) {
-          const clean = registerCustomDeckName(rawName);
-          if (!clean) return false;
-          const key = clean.toLowerCase();
-          state.activeDeck = clean;
+        function resetUsedCardsCache() {
+          Object.keys(state.usedCards).forEach(function (k) {
+            state.usedCards[k].clear();
+          });
+        }
+
+        function setCardsFilterUI(filterVal) {
+          state.browseFilter = filterVal || 'ALL';
+          state.cardsVisibleLimit = 24;
+          document.querySelectorAll('#browseFilterBar .filter-btn').forEach(function (b) {
+            b.classList.toggle('active', b.dataset.filter === state.browseFilter);
+          });
+        }
+
+        function selectAndOpenDeck(deckName, opts) {
+          const clean = String(deckName || '').trim();
+          const normalized = isPackLoreName(clean) ? PACK_LORE_NAME : clean;
+          if (!normalized) return false;
+          const prevDeck = String(state.activeDeck || '').trim().toLowerCase();
+          state.activeDeck = normalized;
           state.deckOnboarded = true;
-          state.activePills.allFamily = false;
-          state.activePills.scratchpad = false;
-          state.activePills.specialties = {};
-          state.activePills.specialties[key] = true;
+          if (opts && opts.resetIncludePackLore) {
+            state.includePackLore = false;
+          }
+          state.cardsStep = 'detail';
+          state.showingPackLoreInDetail = false;
+          setCardsFilterUI('ALL');
+          if (prevDeck !== normalized.toLowerCase()) {
+            resetUsedCardsCache();
+          }
           saveState();
-          renderCardBoxes();
+          renderCardsScreen();
           updateDeckStatsUI();
-          renderIndexCardStack();
           return true;
+        }
+
+        function openCardsStep1() {
+          state.cardsStep = 'list';
+          state.showingPackLoreInDetail = false;
+          renderCardsScreen();
+          updateDeckStatsUI();
+        }
+
+        function createAndActivateCustomDeck(rawName) {
+          const trimmed = String(rawName || '').trim();
+          if (!trimmed) return false;
+          if (isPackLoreName(trimmed)) {
+            return selectAndOpenDeck(PACK_LORE_NAME, { resetIncludePackLore: true });
+          }
+          const clean = registerCustomDeckName(trimmed);
+          if (!clean) return false;
+          return selectAndOpenDeck(clean, { resetIncludePackLore: true });
+        }
+
+        function getLegacyWrittenCards(respectKidsSafe) {
+          const seen = new Set();
+          const out = [];
+          getActiveScratchpadCards().forEach(function (rawCard) {
+            const norm = normalizeCardDecks(rawCard.specialtyDecks, rawCard.allFamilyLore);
+            const card = Object.assign({}, rawCard, norm);
+            if (respectKidsSafe && state.kidsSafe && card.kidsSafe === false) return;
+            const explicitlyWritten = card.specialtyDecks.some(function (d) {
+              return d.toLowerCase() === WRITTEN_CARDS_NAME.toLowerCase();
+            });
+            const unassigned = card.specialtyDecks.length === 0 && card.allFamilyLore === false;
+            if (!explicitlyWritten && !unassigned) return;
+            const sig = cardDedupSignature(card);
+            if (seen.has(sig)) return;
+            seen.add(sig);
+            out.push(card);
+          });
+          return out;
         }
 
         function getUniqueSpecialtyDecks() {
           const map = new Map();
-          if (state.activeDeck && state.activeDeck.trim()) {
+          if (state.activeDeck && state.activeDeck.trim() && !isPackLoreName(state.activeDeck)) {
             const activeClean = state.activeDeck.trim();
-            map.set(activeClean.toLowerCase(), activeClean);
+            if (activeClean.toLowerCase() !== WRITTEN_CARDS_NAME.toLowerCase()) {
+              map.set(activeClean.toLowerCase(), activeClean);
+            }
           }
           (state.customDecks || []).forEach(function (name) {
             const clean = String(name || '').trim();
-            if (!clean) return;
+            if (!clean || isPackLoreName(clean)) return;
             const key = clean.toLowerCase();
+            if (key === WRITTEN_CARDS_NAME.toLowerCase()) return;
             if (!map.has(key)) map.set(key, clean);
           });
           const allCards = getMasterCards().concat(getActiveScratchpadCards());
           allCards.forEach(function (card) {
-            (card.specialtyDecks || []).forEach(function (name) {
+            const norm = normalizeCardDecks(card.specialtyDecks, card.allFamilyLore);
+            norm.specialtyDecks.forEach(function (name) {
               const key = name.toLowerCase();
+              if (key === WRITTEN_CARDS_NAME.toLowerCase()) return;
               if (!map.has(key)) map.set(key, name);
             });
           });
@@ -6326,46 +6768,70 @@
           });
         }
 
-        // Deduplicated union of all cards matching currently toggled pills + KidsSafe filter
-        function getActiveDeckPool() {
+        function getPackLoreCards(respectKidsSafe) {
           const result = [];
-          const seenSigs = new Set();
-
-          function tryPush(card) {
-            if (state.kidsSafe && card.kidsSafe === false) return;
+          const seen = new Set();
+          // Place phone-written Pack Lore cards first, then master cards
+          const ordered = getActiveScratchpadCards().concat(getMasterCards());
+          ordered.forEach(function (rawCard) {
+            const norm = normalizeCardDecks(rawCard.specialtyDecks, rawCard.allFamilyLore);
+            const card = Object.assign({}, rawCard, norm);
+            if (respectKidsSafe && state.kidsSafe && card.kidsSafe === false) return;
+            if (card.allFamilyLore === false) return;
             const sig = cardDedupSignature(card);
-            if (seenSigs.has(sig)) return;
-            seenSigs.add(sig);
+            if (seen.has(sig)) return;
+            seen.add(sig);
             result.push(card);
-          }
-
-          function cardMatchesSpecialtyPill(card) {
-            const specs = card.specialtyDecks || [];
-            for (let i = 0; i < specs.length; i++) {
-              if (state.activePills.specialties[specs[i].toLowerCase()]) return true;
-            }
-            return false;
-          }
-
-          // Master cards (Sheet or built-in starters)
-          getMasterCards().forEach(function (card) {
-            const matchAll = state.activePills.allFamily && card.allFamilyLore !== false;
-            const matchSpec = cardMatchesSpecialtyPill(card);
-            if (matchAll || matchSpec) {
-              tryPush(card);
-            }
           });
+          return result;
+        }
 
-          // Live Phone Scratchpad cards (automatically skipping prompts already in synced Sheet)
-          getActiveScratchpadCards().forEach(function (card) {
-            const matchScratchpadPill = state.activePills.scratchpad;
-            const matchAll = state.activePills.allFamily && card.allFamilyLore !== false;
-            const matchSpec = cardMatchesSpecialtyPill(card);
-            if (matchScratchpadPill || matchAll || matchSpec) {
-              tryPush(card);
-            }
+        function getOwnDeckCards(deckName, respectKidsSafe) {
+          const clean = String(deckName || '').trim();
+          if (!clean) return [];
+          if (isPackLoreName(clean)) {
+            return getPackLoreCards(respectKidsSafe);
+          }
+          if (clean.toLowerCase() === WRITTEN_CARDS_NAME.toLowerCase()) {
+            return getLegacyWrittenCards(respectKidsSafe);
+          }
+          const targetLower = clean.toLowerCase();
+          const result = [];
+          const seen = new Set();
+          // Phone-written cards appear at top of the deck stack, followed by Sheet/starter cards
+          const ordered = getActiveScratchpadCards().concat(getMasterCards());
+          ordered.forEach(function (rawCard) {
+            const norm = normalizeCardDecks(rawCard.specialtyDecks, rawCard.allFamilyLore);
+            const card = Object.assign({}, rawCard, norm);
+            if (respectKidsSafe && state.kidsSafe && card.kidsSafe === false) return;
+            const matches = card.specialtyDecks.some(function (d) {
+              return d.toLowerCase() === targetLower;
+            });
+            if (!matches) return;
+            const sig = cardDedupSignature(card);
+            if (seen.has(sig)) return;
+            seen.add(sig);
+            result.push(card);
           });
+          return result;
+        }
 
+        // Option A active pool: strictly [Active Deck] + (Pack Lore if includePackLore === true)
+        function getActiveDeckPool() {
+          const active = String(state.activeDeck || '').trim();
+          if (!active) return [];
+          const ownCards = getOwnDeckCards(active, true);
+          if (isPackLoreName(active) || !state.includePackLore) {
+            return ownCards;
+          }
+          const result = ownCards.slice();
+          const seen = new Set(result.map(cardDedupSignature));
+          getPackLoreCards(true).forEach(function (card) {
+            const sig = cardDedupSignature(card);
+            if (seen.has(sig)) return;
+            seen.add(sig);
+            result.push(card);
+          });
           return result;
         }
 
@@ -6441,8 +6907,8 @@
               state.usedCards[k].clear();
             });
             updateDeckStatsUI();
-            renderCardBoxes();
-            renderIndexCardStack();
+            renderCardsScreen();
+            renderPlayDeckUI();
 
             if (userInitiated) {
               showToast('Synced ' + parsed.length + ' cards from Google Sheet!');
@@ -6453,8 +6919,8 @@
               state.usingOfflineCache = true;
               state.sheetLiveSynced = false;
               updateDeckStatsUI();
-              renderCardBoxes();
-              renderIndexCardStack();
+              renderCardsScreen();
+              renderPlayDeckUI();
               if (userInitiated) {
                 showToast('Offline — using ' + state.sheetCards.length + ' cached cards.');
               }
@@ -6462,6 +6928,7 @@
               state.usingOfflineCache = false;
               state.sheetLiveSynced = false;
               updateDeckStatsUI();
+              renderPlayDeckUI();
               if (userInitiated) {
                 showToast('Could not fetch CSV. Check that the Sheet is published to web as CSV.');
               }
@@ -7547,33 +8014,6 @@
            ========================================================================= */
         const BOX_BAND_PALETTE = ['#5B823A', '#3B6E8C', '#8578A6', '#C78D2E', '#D46524'];
 
-        function getBoxCardCount(boxKind, specKey) {
-          const allCards = getMasterCards().concat(getActiveScratchpadCards());
-          const seen = new Set();
-          let count = 0;
-
-          allCards.forEach(function (card) {
-            if (state.kidsSafe && card.kidsSafe === false) return;
-            let matches = false;
-            if (boxKind === 'allFamily') {
-              matches = card.allFamilyLore !== false;
-            } else if (boxKind === 'scratchpad') {
-              matches = card.source === 'scratchpad';
-            } else if (boxKind === 'specialty') {
-              matches = (card.specialtyDecks || []).some(function (d) {
-                return d.toLowerCase() === specKey;
-              });
-            }
-            if (!matches) return;
-            const sig = cardDedupSignature(card);
-            if (seen.has(sig)) return;
-            seen.add(sig);
-            count++;
-          });
-
-          return count;
-        }
-
         function createPhysicalCardBox(opts) {
           const btn = document.createElement('button');
           btn.type = 'button';
@@ -7610,7 +8050,7 @@
 
           const stampEl = document.createElement('span');
           stampEl.className = 'card-box-stamp';
-          stampEl.textContent = opts.active ? 'IN PLAY' : 'IN BOX';
+          stampEl.textContent = opts.active ? 'ACTIVE' : 'OPEN';
 
           foot.appendChild(countEl);
           foot.appendChild(stampEl);
@@ -7619,71 +8059,146 @@
           btn.appendChild(band);
           btn.appendChild(inner);
 
-          btn.addEventListener('click', opts.onToggle);
+          btn.addEventListener('click', opts.onSelect);
           return btn;
         }
 
         function renderCardBoxes() {
           const grid = document.getElementById('cardBoxesGrid');
+          if (!grid) return;
           grid.textContent = '';
 
-          // 1) Core "All Family Lore" physical card box
+          const activeLower = String(state.activeDeck || '').trim().toLowerCase();
+
+          // 1) Shared "Pack Lore" physical card box
           grid.appendChild(
             createPhysicalCardBox({
-              title: 'All Family Lore',
+              title: PACK_LORE_NAME,
               miniTag: 'SHARED',
-              count: getBoxCardCount('allFamily'),
-              active: Boolean(state.activePills.allFamily),
-              onToggle: function () {
-                state.activePills.allFamily = !state.activePills.allFamily;
-                saveState();
+              count: getPackLoreCards(true).length,
+              active: isPackLoreName(state.activeDeck),
+              onSelect: function () {
                 Sound.playTick(0.65);
-                renderCardBoxes();
-                updateDeckStatsUI();
-                renderIndexCardStack();
+                selectAndOpenDeck(PACK_LORE_NAME);
               }
             })
           );
 
-          // 2) Specialty Deck physical card boxes from Google Sheet / Written Cards
+          // 2) Specialty & custom deck boxes from Google Sheet / locally created decks
           const specialties = getUniqueSpecialtyDecks();
           specialties.forEach(function (spec) {
-            const isOn = Boolean(state.activePills.specialties[spec.key]);
             grid.appendChild(
               createPhysicalCardBox({
                 title: spec.label,
-                count: getBoxCardCount('specialty', spec.key),
-                active: isOn,
-                onToggle: function () {
-                  state.activePills.specialties[spec.key] = !isOn;
-                  saveState();
+                count: getOwnDeckCards(spec.label, true).length,
+                active: activeLower === spec.key,
+                onSelect: function () {
                   Sound.playTick(0.65);
-                  renderCardBoxes();
-                  updateDeckStatsUI();
-                  renderIndexCardStack();
+                  selectAndOpenDeck(spec.label);
                 }
               })
             );
           });
 
-          // 3) "Written Cards" box when non-duplicate local phone cards exist
-          if (getActiveScratchpadCards().length > 0) {
-            const spOn = Boolean(state.activePills.scratchpad);
+          // 3) Preserve pre-existing "Written Cards" deck box ONLY if a device has cards assigned there
+          if (getLegacyWrittenCards(false).length > 0 || activeLower === WRITTEN_CARDS_NAME.toLowerCase()) {
             grid.appendChild(
               createPhysicalCardBox({
-                title: 'Written Cards',
-                count: getBoxCardCount('scratchpad'),
-                active: spOn,
-                onToggle: function () {
-                  state.activePills.scratchpad = !spOn;
-                  saveState();
+                title: WRITTEN_CARDS_NAME,
+                count: getLegacyWrittenCards(true).length,
+                active: activeLower === WRITTEN_CARDS_NAME.toLowerCase(),
+                onSelect: function () {
                   Sound.playTick(0.65);
-                  renderCardBoxes();
-                  updateDeckStatsUI();
-                  renderIndexCardStack();
+                  selectAndOpenDeck(WRITTEN_CARDS_NAME);
                 }
               })
             );
+          }
+        }
+
+        function renderStep2Header() {
+          const deckName = String(state.activeDeck || '').trim() || PACK_LORE_NAME;
+          const isPack = isPackLoreName(deckName);
+          const ownCount = getOwnDeckCards(deckName, true).length;
+          const packLoreCount = getPackLoreCards(true).length;
+          const totalPlayable = getActiveDeckPool().length;
+
+          const titleEl = document.getElementById('step2DeckTitle');
+          const sharedTag = document.getElementById('step2SharedTag');
+          const countEl = document.getElementById('step2DeckCountLine');
+          const includeRow = document.getElementById('includePackLoreRow');
+          const includeLabel = document.getElementById('includePackLoreLabel');
+          const includeSub = document.getElementById('includePackLoreSub');
+          const includeSwitch = document.getElementById('includePackLoreSwitch');
+          const playBtn = document.getElementById('cardsToPlayBtn');
+          const noteBar = document.getElementById('packLoreNoteBar');
+          const noteText = document.getElementById('packLoreNoteText');
+          const browseBtn = document.getElementById('toggleBrowsePackLoreBtn');
+
+          if (titleEl) titleEl.textContent = deckName;
+          if (sharedTag) sharedTag.classList.toggle('hidden', !isPack);
+
+          if (countEl) {
+            const ownStr = ownCount + (ownCount === 1 ? ' card' : ' cards');
+            if (!isPack && state.includePackLore) {
+              countEl.textContent = ownStr + ' (+ ' + packLoreCount + ' Pack Lore)';
+            } else {
+              countEl.textContent = ownStr;
+            }
+          }
+
+          if (includeRow) {
+            includeRow.classList.toggle('hidden', isPack);
+            includeRow.classList.toggle('is-on', !isPack && state.includePackLore);
+          }
+          if (includeLabel) {
+            includeLabel.textContent =
+              '+ Include Pack Lore (' + packLoreCount + (packLoreCount === 1 ? ' card)' : ' cards)');
+          }
+          if (includeSub) {
+            includeSub.textContent = state.includePackLore
+              ? 'Pack Lore is mixed into Play alongside ' + deckName
+              : 'Mix Pack Lore into Play alongside ' + deckName;
+          }
+          if (includeSwitch) {
+            includeSwitch.setAttribute('aria-checked', state.includePackLore ? 'true' : 'false');
+          }
+
+          if (playBtn) {
+            if (totalPlayable === 0) {
+              playBtn.disabled = true;
+              playBtn.textContent = 'Add 1 card to play';
+            } else {
+              playBtn.disabled = false;
+              playBtn.innerHTML = 'Spin the Wheel &rarr;';
+            }
+          }
+
+          const showPackNote = !isPack && state.includePackLore && packLoreCount > 0;
+          if (noteBar) noteBar.classList.toggle('hidden', !showPackNote);
+          if (showPackNote && noteText && browseBtn) {
+            noteText.textContent = state.showingPackLoreInDetail
+              ? 'Showing +' + packLoreCount + ' Pack Lore ' + (packLoreCount === 1 ? 'card' : 'cards') + ' below'
+              : 'Playing with +' + packLoreCount + ' Pack Lore ' + (packLoreCount === 1 ? 'card' : 'cards');
+            browseBtn.textContent = state.showingPackLoreInDetail ? 'Hide Pack Lore' : 'Browse them';
+          }
+        }
+
+        function renderCardsScreen() {
+          const step1 = document.getElementById('cardsStep1');
+          const step2 = document.getElementById('cardsStep2');
+          const showDetail = state.cardsStep === 'detail' && Boolean(state.activeDeck && state.activeDeck.trim());
+          if (!showDetail) {
+            state.cardsStep = 'list';
+          }
+          if (step1) step1.classList.toggle('hidden', showDetail);
+          if (step2) step2.classList.toggle('hidden', !showDetail);
+
+          if (showDetail) {
+            renderStep2Header();
+            renderIndexCardStack();
+          } else {
+            renderCardBoxes();
           }
         }
 
@@ -7719,7 +8234,7 @@
             parts.push(card.specialtyDecks.join(', '));
           }
           if (card.allFamilyLore !== false) {
-            parts.push('All Family Lore');
+            parts.push(PACK_LORE_NAME);
           }
           if (card.source === 'scratchpad') {
             parts.push('Written on phone');
@@ -7757,27 +8272,26 @@
           const stack = document.getElementById('indexCardStack');
           const moreWrap = document.getElementById('cardsMoreWrap');
           const moreBtn = document.getElementById('showMoreCardsBtn');
+          if (!stack) return;
           stack.textContent = '';
 
-          let pool;
-          if (state.browseFilter === 'SCRATCHPAD') {
-            pool = getActiveScratchpadCards().filter(function (c) {
-              return !state.kidsSafe || c.kidsSafe !== false;
+          const deckName = String(state.activeDeck || '').trim() || PACK_LORE_NAME;
+          const isPack = isPackLoreName(deckName);
+          const ownCards = getOwnDeckCards(deckName, true);
+
+          let pool = ownCards.slice();
+          if (!isPack && state.includePackLore && state.showingPackLoreInDetail) {
+            const seen = new Set(pool.map(cardDedupSignature));
+            getPackLoreCards(true).forEach(function (card) {
+              const sig = cardDedupSignature(card);
+              if (seen.has(sig)) return;
+              seen.add(sig);
+              pool.push(Object.assign({}, card, { _fromPackLoreBonus: true }));
             });
-          } else {
-            const activePool = getActiveDeckPool();
-            // Place phone-written cards first so newly slipped cards appear at the top of the table
-            const written = [];
-            const master = [];
-            activePool.forEach(function (c) {
-              if (c.source === 'scratchpad') written.push(c);
-              else master.push(c);
-            });
-            pool = written.concat(master);
           }
 
           const filtered = pool.filter(function (c) {
-            if (state.browseFilter === 'ALL' || state.browseFilter === 'SCRATCHPAD') return true;
+            if (state.browseFilter === 'ALL') return true;
             return c.modes.includes(state.browseFilter);
           });
 
@@ -7787,22 +8301,42 @@
             empty.className = 'cards-empty-table';
             empty.style.gridColumn = '1 / -1';
 
+            const isEmptyBrandNewDeck = ownCards.length === 0 && state.browseFilter === 'ALL';
+
             const msg = document.createElement('p');
             msg.className = 'meta-line';
             msg.style.justifyContent = 'center';
-            msg.textContent =
-              state.browseFilter === 'SCRATCHPAD'
-                ? 'No cards written on this phone yet — pull a blank card to add one!'
-                : 'No cards on the table match this selection. Tap a card box above to shuffle one in!';
+            msg.style.textAlign = 'center';
+            msg.textContent = isEmptyBrandNewDeck
+              ? '"' + deckName + '" doesn\'t have any cards yet.'
+              : 'No cards in "' + deckName + '" match this dog filter yet.';
 
             const cta = document.createElement('button');
             cta.type = 'button';
-            cta.className = 'btn btn-surface btn-sm';
-            cta.textContent = '+ Write a Card';
+            cta.className = 'write-card-pull-btn';
+            const plusSpan = document.createElement('span');
+            plusSpan.className = 'write-card-plus';
+            plusSpan.setAttribute('aria-hidden', 'true');
+            plusSpan.textContent = '+';
+            const labelSpan = document.createElement('span');
+            labelSpan.textContent = isEmptyBrandNewDeck ? 'Write Your First Card' : 'Write a Card';
+            cta.appendChild(plusSpan);
+            cta.appendChild(labelSpan);
             cta.addEventListener('click', openWriteCardModal);
 
             empty.appendChild(msg);
             empty.appendChild(cta);
+
+            if (isEmptyBrandNewDeck && !isPack && !state.includePackLore) {
+              const tip = document.createElement('p');
+              tip.className = 'meta-line';
+              tip.style.justifyContent = 'center';
+              tip.style.textAlign = 'center';
+              tip.style.fontSize = '0.76rem';
+              tip.textContent = 'Or toggle "+ Include Pack Lore" above to play right away.';
+              empty.appendChild(tip);
+            }
+
             stack.appendChild(empty);
             return;
           }
@@ -7831,11 +8365,22 @@
             stamp.textContent = stampInfo.label;
             head.appendChild(stamp);
 
+            const rightHead = document.createElement('span');
+            rightHead.style.display = 'inline-flex';
+            rightHead.style.alignItems = 'center';
+            rightHead.style.gap = '6px';
+            if (card._fromPackLoreBonus) {
+              const packBadge = document.createElement('span');
+              packBadge.className = 'index-card-pack-tag';
+              packBadge.textContent = 'PACK LORE';
+              rightHead.appendChild(packBadge);
+            }
             const editBadge = document.createElement('span');
             editBadge.className = 'index-card-edit-icon';
             editBadge.title = 'Tap card to edit';
             editBadge.appendChild(PencilIcon(14));
-            head.appendChild(editBadge);
+            rightHead.appendChild(editBadge);
+            head.appendChild(rightHead);
 
             const body = document.createElement('div');
             body.className = 'index-card-body';
@@ -8092,7 +8637,7 @@
             wrap.appendChild(lbl);
           });
 
-          // All Family Lore (defaults OFF for new cards unless explicitly checked)
+          // Pack Lore (defaults OFF for custom decks unless explicitly checked)
           const allLabel = document.createElement('label');
           allLabel.className = 'box-stamp-option';
           const allCb = document.createElement('input');
@@ -8103,7 +8648,7 @@
             enforceComposerBoxGuard(true);
           });
           const allTxt = document.createElement('span');
-          allTxt.textContent = 'All Family Lore';
+          allTxt.textContent = PACK_LORE_NAME;
           allLabel.appendChild(allCb);
           allLabel.appendChild(allTxt);
           wrap.appendChild(allLabel);
@@ -8141,11 +8686,14 @@
           composerSparkKey = null;
           composerSparkIdx = 0;
 
-          const defaultCustomDeck = (state.activeDeck && state.activeDeck.trim()) || 'My Deck';
+          const openDeck = String(state.activeDeck || '').trim();
+          const targetingPackLore = isPackLoreName(openDeck);
+          const defaultCustomDeck = targetingPackLore ? '' : openDeck || 'My Deck';
 
           document.getElementById('writeCardTitle').textContent = 'Write a Blank Card';
-          document.getElementById('writeCardSubtitle').textContent =
-            'Saves into "' + defaultCustomDeck + '" by default (All Family Lore is optional)';
+          document.getElementById('writeCardSubtitle').textContent = targetingPackLore
+            ? 'Saves into "Pack Lore" by default'
+            : 'Saves into "' + defaultCustomDeck + '" by default (Pack Lore is optional)';
           document.getElementById('slipCardSubmitBtn').textContent = 'Slip Card Into Box';
           document.getElementById('removeCardBtn').classList.add('hidden');
 
@@ -8153,7 +8701,7 @@
           document.getElementById('composerNewBoxInput').value = '';
           document.getElementById('composerKidsSafeCheck').checked = true;
           renderComposerDogStamps();
-          renderComposerBoxChoices(false, [defaultCustomDeck]);
+          renderComposerBoxChoices(targetingPackLore, targetingPackLore ? [] : [defaultCustomDeck]);
           modal.classList.remove('hidden');
           setTimeout(function () {
             document.getElementById('composerPromptInput').focus();
@@ -8217,18 +8765,13 @@
               const chip = document.createElement('button');
               chip.type = 'button';
               chip.className = 'deck-switch-chip' + (spec.key === activeLower ? ' is-active' : '');
-              chip.textContent = spec.label + (spec.key === activeLower ? ' (Default)' : '');
+              chip.textContent = spec.label + (spec.key === activeLower ? ' (Active)' : '');
               chip.addEventListener('click', function () {
-                state.activeDeck = spec.label;
-                state.deckOnboarded = true;
-                state.activePills.specialties[spec.key] = true;
-                saveState();
                 closeNewDeckModal();
-                renderCardBoxes();
-                updateDeckStatsUI();
-                renderIndexCardStack();
+                selectAndOpenDeck(spec.label);
+                renderPlayDeckUI();
                 Sound.playTick(0.8);
-                showToast('New cards now default to "' + spec.label + '"');
+                showToast('Opened "' + spec.label + '"');
               });
               chips.appendChild(chip);
             });
@@ -8251,8 +8794,8 @@
           if (bodyEl) {
             const activeName = state.activeDeck && state.activeDeck.trim();
             bodyEl.textContent = activeName
-              ? '"' + activeName + '" doesn\'t have any cards yet. Write your first card or tap a Card Box to shuffle cards into play.'
-              : 'Your active card pool is empty right now. Write a new card for your deck or tap any Card Box to shuffle cards into play.';
+              ? '"' + activeName + '" doesn\'t have any cards yet. Write your first card, include Pack Lore, or choose another deck.'
+              : 'Your active deck has 0 cards right now. Choose a deck or write your first card to start spinning.';
           }
           document.getElementById('emptyDeckModal').classList.remove('hidden');
         }
@@ -8291,7 +8834,7 @@
 
             pendingIncomingText = decoded;
             document.getElementById('incomingPromptQuestion').textContent =
-              'Add ' + parsed.length + ' shared ' + (parsed.length === 1 ? 'card' : 'cards') + ' to your Live Party Scratchpad?';
+              'Add ' + parsed.length + ' shared ' + (parsed.length === 1 ? 'card' : 'cards') + ' to your deck?';
             document.getElementById('incomingSubtitle').textContent = parsed.length + ' cards ready to merge';
 
             const preview = document.getElementById('incomingCardsPreview');
@@ -8305,7 +8848,7 @@
               t.textContent = c.text;
               const m = document.createElement('div');
               m.className = 'deck-card-meta';
-              m.textContent = formatCardMeta(c);
+              m.textContent = formatIndexCardFoot(c);
               wrap.appendChild(t);
               wrap.appendChild(m);
               row.appendChild(wrap);
@@ -8557,6 +9100,42 @@
           });
         }
 
+        function renderPlayDeckUI() {
+          const active = String(state.activeDeck || '').trim();
+          const pool = getActiveDeckPool();
+          const countStr = pool.length + (pool.length === 1 ? ' card' : ' cards');
+
+          const labelEl = document.getElementById('playDeckLabel');
+          const dotEl = document.getElementById('playDeckDot');
+          const emptyPanel = document.getElementById('playEmptyPanel');
+          const emptyDesc = document.getElementById('playEmptyDesc');
+          const wheelGrid = document.getElementById('playWheelGrid');
+
+          if (labelEl) {
+            if (!active) {
+              labelEl.textContent = 'Deck: None selected (0 cards)';
+            } else if (isPackLoreName(active)) {
+              labelEl.textContent = 'Deck: ' + PACK_LORE_NAME + ' (' + countStr + ')';
+            } else if (state.includePackLore) {
+              labelEl.textContent = 'Deck: ' + active + ' + ' + PACK_LORE_NAME + ' (' + countStr + ')';
+            } else {
+              labelEl.textContent = 'Deck: ' + active + ' (' + countStr + ')';
+            }
+          }
+          if (dotEl) {
+            dotEl.classList.toggle('is-empty', pool.length === 0);
+          }
+
+          const isEmpty = pool.length === 0;
+          if (emptyPanel) emptyPanel.classList.toggle('hidden', !isEmpty);
+          if (wheelGrid) wheelGrid.classList.toggle('hidden', isEmpty);
+          if (emptyDesc && isEmpty) {
+            emptyDesc.textContent = active
+              ? '"' + active + '" has 0 playable cards right now. Write a card or choose another deck to start spinning.'
+              : 'Choose a deck or write your first card to start spinning the wheel.';
+          }
+        }
+
         function updateDeckStatsUI() {
           const master = getMasterCards();
           const activeScratchpad = getActiveScratchpadCards();
@@ -8567,30 +9146,35 @@
           const activePool = getActiveDeckPool();
           const isOffline = !navigator.onLine || state.usingOfflineCache;
 
-          // Sync Kids Safe controls on both Cards screen and Roster screen
+          // Sync Kids Safe controls on both Cards (Step 2) and Roster screens
           document.getElementById('kidsSafeToggle').setAttribute('aria-checked', state.kidsSafe ? 'true' : 'false');
           document.getElementById('safeDeckStats').textContent = state.kidsSafe
             ? 'ON · ' + adultTotal + ' non-KidsSafe ' + (adultTotal === 1 ? 'card' : 'cards') + ' hidden'
             : 'OFF · All cards included (' + adultTotal + ' marked 18+)';
 
           const cardsKidsBtn = document.getElementById('cardsKidsSafeBtn');
-          cardsKidsBtn.classList.toggle('active', state.kidsSafe);
-          cardsKidsBtn.setAttribute('aria-pressed', state.kidsSafe ? 'true' : 'false');
-          document.getElementById('cardsKidsSafeLabel').textContent = state.kidsSafe ? 'Kids Safe: ON' : 'Kids Safe: OFF';
+          if (cardsKidsBtn) {
+            cardsKidsBtn.classList.toggle('active', state.kidsSafe);
+            cardsKidsBtn.setAttribute('aria-pressed', state.kidsSafe ? 'true' : 'false');
+          }
+          const cardsKidsLabel = document.getElementById('cardsKidsSafeLabel');
+          if (cardsKidsLabel) {
+            cardsKidsLabel.textContent = state.kidsSafe ? 'Kids Safe: ON' : 'Kids Safe: OFF';
+          }
 
-          // Tabletop header active count & tiny Live / Offline corner dot
-          document.getElementById('cardsActiveCountLine').textContent =
-            activePool.length + (activePool.length === 1 ? ' card shuffled into play' : ' cards shuffled into play');
-
+          // Live / Offline status dot in Step 1 header
           document.getElementById('syncStatusDot').classList.toggle('is-offline', isOffline);
           document.getElementById('syncStatusLabel').textContent = isOffline ? 'Offline' : 'Live';
 
           // Roster screen card table summary
-          document.getElementById('deckSummaryLine').textContent =
-            activePool.length +
-            ' in play · ' +
-            activeScratchpad.length +
-            ' written on this phone';
+          const activeName = String(state.activeDeck || '').trim();
+          document.getElementById('deckSummaryLine').textContent = activeName
+            ? activeName +
+              (state.includePackLore && !isPackLoreName(activeName) ? ' + ' + PACK_LORE_NAME : '') +
+              ' · ' +
+              activePool.length +
+              (activePool.length === 1 ? ' card' : ' cards')
+            : 'Choose a deck & write blank cards';
 
           // Hidden Host & Sheet Settings accordion details
           const urlInput = document.getElementById('sheetUrlInput');
@@ -8640,7 +9224,7 @@
             onboardingCard.classList.toggle('hidden', Boolean(state.deckOnboarded));
           }
 
-          // Lightweight "Back Up Deck" pill on Cards view
+          // Lightweight "Back Up Deck" pill at bottom of Step 1
           const backUpBtn = document.getElementById('backUpDeckBtn');
           if (backUpBtn) {
             backUpBtn.textContent = newOnlyCount > 0 ? 'Back Up Deck (' + newOnlyCount + ')' : 'Back Up Deck';
@@ -8684,9 +9268,11 @@
             headline.textContent = 'Built-in Starter Cards (' + state.starterCards.length + ')';
             detail.textContent = 'Paste a published Google Sheets CSV URL below to sync your master family decks.';
           }
+
+          renderPlayDeckUI();
         }
 
-        function switchMainView(target) {
+        function switchMainView(target, opts) {
           if (target === 'wheel' && state.players.length === 0) {
             showToast('Add at least one player to spin the wheel!');
             target = 'setup';
@@ -8701,23 +9287,43 @@
           document.getElementById('navSetupBtn').classList.toggle('active', target === 'setup');
 
           if (target === 'wheel') {
+            renderPlayDeckUI();
             renderWheelTurnUI();
-            requestAnimationFrame(drawWheel);
+            if (getActiveDeckPool().length > 0) {
+              requestAnimationFrame(drawWheel);
+            }
           } else if (target === 'setup') {
             renderRoster();
           } else {
-            renderCardBoxes();
-            renderIndexCardStack();
+            if (opts && opts.step) {
+              state.cardsStep = opts.step;
+              if (opts.step === 'list') {
+                state.showingPackLoreInDetail = false;
+              }
+            }
+            renderCardsScreen();
+            updateDeckStatsUI();
           }
         }
 
         function toggleKidsSafePreference() {
           state.kidsSafe = !state.kidsSafe;
           saveState();
-          renderCardBoxes();
+          renderCardsScreen();
           updateDeckStatsUI();
-          renderIndexCardStack();
           showToast(state.kidsSafe ? 'Kids Safe ON' : 'Kids Safe OFF — all cards in play');
+        }
+
+        function toggleIncludePackLore() {
+          state.includePackLore = !state.includePackLore;
+          if (!state.includePackLore) {
+            state.showingPackLoreInDetail = false;
+          }
+          resetUsedCardsCache();
+          saveState();
+          Sound.playTick(0.75);
+          renderCardsScreen();
+          updateDeckStatsUI();
         }
 
         function updateSoundIcon() {
@@ -8728,12 +9334,12 @@
            19. EVENT WIRING & BOOTSTRAP
            ========================================================================= */
         function bindEvents() {
-          // Top nav (KL badge + Cards, Play, Roster)
+          // Top nav (PS badge + Cards, Play, Roster) — tapping Cards/PS always returns to Step 1
           document.getElementById('brandBtn').addEventListener('click', function () {
-            switchMainView('cards');
+            switchMainView('cards', { step: 'list' });
           });
           document.getElementById('navCardsBtn').addEventListener('click', function () {
-            switchMainView('cards');
+            switchMainView('cards', { step: 'list' });
           });
           document.getElementById('navPlayBtn').addEventListener('click', function () {
             Sound.unlock();
@@ -8747,6 +9353,32 @@
             saveState();
             updateSoundIcon();
             if (!state.muted) Sound.playTick(0.7);
+          });
+
+          // Cards Step 2 controls & Option A Include Pack Lore toggle
+          document.getElementById('backToDecksBtn').addEventListener('click', function () {
+            Sound.playTick(0.6);
+            openCardsStep1();
+          });
+          document.getElementById('includePackLoreSwitch').addEventListener('click', toggleIncludePackLore);
+          document.getElementById('toggleBrowsePackLoreBtn').addEventListener('click', function () {
+            state.showingPackLoreInDetail = !state.showingPackLoreInDetail;
+            state.cardsVisibleLimit = 24;
+            Sound.playTick(0.65);
+            renderStep2Header();
+            renderIndexCardStack();
+          });
+
+          // Play screen Active Deck bar & Empty State CTAs
+          document.getElementById('playChangeDeckBtn').addEventListener('click', function () {
+            switchMainView('cards', { step: 'list' });
+          });
+          document.getElementById('playEmptyChooseDeckBtn').addEventListener('click', function () {
+            switchMainView('cards', { step: 'list' });
+          });
+          document.getElementById('playEmptyWriteBtn').addEventListener('click', function () {
+            Sound.unlock();
+            openWriteCardModal();
           });
 
           // Cards screen primary CTAs
@@ -8792,13 +9424,10 @@
           });
 
           document.getElementById('skipOnboardingBtn').addEventListener('click', function () {
-            state.deckOnboarded = true;
-            state.activePills.allFamily = false;
-            saveState();
-            renderCardBoxes();
-            updateDeckStatsUI();
-            renderIndexCardStack();
-            showToast('Tap any Card Box below to shuffle it into play.');
+            Sound.unlock();
+            selectAndOpenDeck(PACK_LORE_NAME, { resetIncludePackLore: true });
+            Sound.playTick(0.65);
+            showToast('Opened Pack Lore — tap Spin the Wheel to play!');
           });
 
           // "+ New Deck" Button & Modal
@@ -8823,7 +9452,7 @@
             createAndActivateCustomDeck(name);
             closeNewDeckModal();
             Sound.playTick(0.85);
-            showToast('Switched to "' + name + '" — new cards will save here!');
+            showToast('Opened "' + name + '" — tap + Write a Card to add cards!');
           });
 
           // Empty Active Deck Guard Modal
@@ -8833,14 +9462,11 @@
           });
           document.getElementById('emptyDeckWriteBtn').addEventListener('click', function () {
             closeEmptyDeckModal();
-            if (state.view !== 'cards') switchMainView('cards');
             openWriteCardModal();
           });
           document.getElementById('emptyDeckBoxesBtn').addEventListener('click', function () {
             closeEmptyDeckModal();
-            if (state.view !== 'cards') switchMainView('cards');
-            const grid = document.getElementById('cardBoxesGrid');
-            if (grid) grid.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            switchMainView('cards', { step: 'list' });
           });
 
           // Two-tap Reset Lore Stars
@@ -8905,10 +9531,10 @@
             switchMainView('wheel');
           });
           document.getElementById('openDeckFromSetupBtn').addEventListener('click', function () {
-            switchMainView('cards');
+            switchMainView('cards', { step: 'list' });
           });
           document.getElementById('openDeckFromWheelBtn').addEventListener('click', function () {
-            switchMainView('cards');
+            switchMainView('cards', { step: 'list' });
           });
           document.getElementById('openDogsFromSetupBtn').addEventListener('click', openDogsModal);
           document.getElementById('openDogsFromWheelBtn').addEventListener('click', openDogsModal);
@@ -9132,9 +9758,8 @@
 
             Sound.playPass();
             closeWriteCardModal();
-            renderCardBoxes();
+            renderCardsScreen();
             updateDeckStatsUI();
-            renderIndexCardStack();
             showToast('Card removed from play');
           });
 
@@ -9149,23 +9774,33 @@
 
             const chosenSpecs = [];
             document.querySelectorAll('.composer-spec-box-cb').forEach(function (cb) {
-              if (cb.checked) chosenSpecs.push(cb.value);
+              if (cb.checked && !isPackLoreName(cb.value)) chosenSpecs.push(cb.value);
             });
             const newBoxRaw = document.getElementById('composerNewBoxInput').value.trim();
+            let typedPackLore = false;
             if (newBoxRaw) {
               newBoxRaw.split(',').forEach(function (part) {
                 const clean = part.trim();
-                if (clean && !chosenSpecs.some(function (s) { return s.toLowerCase() === clean.toLowerCase(); })) {
+                if (!clean) return;
+                if (isPackLoreName(clean)) {
+                  typedPackLore = true;
+                  return;
+                }
+                if (!chosenSpecs.some(function (s) { return s.toLowerCase() === clean.toLowerCase(); })) {
                   chosenSpecs.push(clean);
                 }
               });
             }
 
             const allFamCb = document.getElementById('composerAllFamilyCheck');
-            const allFamilyChecked = Boolean(allFamCb && allFamCb.checked);
+            let allFamilyChecked = Boolean((allFamCb && allFamCb.checked) || typedPackLore);
             if (chosenSpecs.length === 0 && !allFamilyChecked) {
-              const fallbackDeck = (state.activeDeck && state.activeDeck.trim()) || 'My Deck';
-              chosenSpecs.push(fallbackDeck);
+              const openDeck = String(state.activeDeck || '').trim();
+              if (isPackLoreName(openDeck)) {
+                allFamilyChecked = true;
+              } else {
+                chosenSpecs.push(openDeck || 'My Deck');
+              }
             }
             const kidsSafeChecked = document.getElementById('composerKidsSafeCheck').checked;
 
@@ -9181,7 +9816,6 @@
 
             chosenSpecs.forEach(function (specName) {
               registerCustomDeckName(specName);
-              state.activePills.specialties[specName.toLowerCase()] = true;
             });
 
             if (state.editingCard) {
@@ -9211,22 +9845,18 @@
               saveState();
               Sound.playTick(0.85);
               closeWriteCardModal();
-              renderCardBoxes();
+              renderCardsScreen();
               updateDeckStatsUI();
-              renderIndexCardStack();
               showToast('Card saved!');
               return;
             }
 
-            // Creating a brand-new blank card
-            if (!state.activeDeck && chosenSpecs.length > 0) {
-              state.activeDeck = chosenSpecs[0];
+            // Creating a brand-new blank card (targeted cleanly to open deck; no stray Written Cards bucket)
+            if (!state.activeDeck || !state.activeDeck.trim()) {
+              state.activeDeck = chosenSpecs.length > 0 ? chosenSpecs[0] : PACK_LORE_NAME;
             }
             state.deckOnboarded = true;
             state.scratchpadCards.unshift(built);
-            if (chosenSpecs.length === 0 && !allFamilyChecked) {
-              state.activePills.scratchpad = true;
-            }
             state.lastAddedCardId = built.id;
             saveScratchpad();
             saveState();
@@ -9237,13 +9867,15 @@
 
             setTimeout(function () {
               closeWriteCardModal();
-              renderCardBoxes();
+              renderCardsScreen();
               updateDeckStatsUI();
-              renderIndexCardStack();
+              if (state.view === 'wheel' && getActiveDeckPool().length > 0) {
+                requestAnimationFrame(drawWheel);
+              }
               showToast(
                 chosenSpecs.length > 0
                   ? 'Slipped card into "' + chosenSpecs[0] + '"!'
-                  : 'Slipped card into the box!'
+                  : 'Slipped card into "' + PACK_LORE_NAME + '"!'
               );
             }, 250);
           });
@@ -9306,9 +9938,8 @@
             document.getElementById('sheetUrlInput').value = '';
             saveState();
             saveCachedSheet();
-            renderCardBoxes();
+            renderCardsScreen();
             updateDeckStatsUI();
-            renderIndexCardStack();
             showToast('Switched to built-in starter cards.');
           });
 
@@ -9425,9 +10056,8 @@
                 Object.keys(state.usedCards).forEach(function (k) {
                   state.usedCards[k].clear();
                 });
-                renderCardBoxes();
+                renderCardsScreen();
                 updateDeckStatsUI();
-                renderIndexCardStack();
 
                 if (state.sheetUrl) {
                   showToast('Cleared local edits & drafts — syncing fresh Master Sheet...');
@@ -9442,15 +10072,11 @@
           document.getElementById('browseFilterBar').addEventListener('click', function (e) {
             const btn = e.target.closest('.filter-btn');
             if (!btn) return;
-            state.browseFilter = btn.dataset.filter;
-            state.cardsVisibleLimit = 24;
-            document.querySelectorAll('#browseFilterBar .filter-btn').forEach(function (b) {
-              b.classList.toggle('active', b === btn);
-            });
+            setCardsFilterUI(btn.dataset.filter);
             renderIndexCardStack();
           });
 
-          // Incoming Magic Add-Link modal -> merges into Written Cards (kittellore_scratchpad)
+          // Incoming Magic Add-Link modal -> merges into active deck (or Pack Lore)
           document.getElementById('incomingCancelBtn').addEventListener('click', function () {
             pendingIncomingText = null;
             document.getElementById('incomingLinkModal').classList.add('hidden');
@@ -9458,22 +10084,28 @@
           });
           document.getElementById('incomingMergeBtn').addEventListener('click', function () {
             if (pendingIncomingText) {
+              const targetDeck = String(state.activeDeck || '').trim();
+              const intoCustom = Boolean(targetDeck) && !isPackLoreName(targetDeck);
               let count = 0;
               pendingIncomingText.split(/\r?\n/).forEach(function (line) {
                 const c = parseDeckLine(line, false);
                 if (c) {
+                  if (intoCustom) {
+                    c.specialtyDecks = [targetDeck];
+                    c.allFamilyLore = false;
+                  }
                   state.scratchpadCards.unshift(c);
                   count++;
                 }
               });
               if (count > 0) {
-                state.activePills.scratchpad = true;
+                if (!targetDeck) state.activeDeck = PACK_LORE_NAME;
+                state.deckOnboarded = true;
                 saveScratchpad();
                 saveState();
-                renderCardBoxes();
+                renderCardsScreen();
                 updateDeckStatsUI();
-                renderIndexCardStack();
-                showToast('Added ' + count + ' shared cards to your table!');
+                showToast('Added ' + count + ' shared cards to "' + (intoCustom ? targetDeck : PACK_LORE_NAME) + '"!');
               }
             }
             pendingIncomingText = null;
@@ -9591,20 +10223,17 @@
           });
         }
 
-        // Bootstrap (Starts on the physical Cards tabletop view)
+        // Bootstrap (Starts on Step 1: 1. Choose a Deck on the Cards tab)
         loadState();
         bindEvents();
         initPWA();
         updateSoundIcon();
         applyMajerlePaperModeUI();
         renderLoreMeter();
-        renderCardBoxes();
-        updateDeckStatsUI();
-        renderIndexCardStack();
         renderRoster();
         renderDogGuideGrid();
         renderWheelTurnUI();
-        switchMainView('cards');
+        switchMainView('cards', { step: 'list' });
         preloadDogPhotos(function () {
           renderDogGuideGrid();
           drawWheel();
