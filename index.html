@@ -3139,18 +3139,27 @@
       .play-players-chip {
         display: inline-flex;
         align-items: center;
-        gap: 6px;
-        padding: 4px 10px;
+        gap: 5px;
+        padding: 4px 9px;
         border-radius: 999px;
         border: 1.5px solid #b5cedd;
         background: #f4f9fc;
         font-family: var(--font-mono);
-        font-size: 0.75rem;
+        font-size: 0.72rem;
         font-weight: 700;
         color: var(--ink);
         cursor: pointer;
         white-space: nowrap;
+        flex-shrink: 0;
         transition: background-color 0.14s ease, border-color 0.14s ease;
+      }
+
+      @media (min-width: 640px) {
+        .play-players-chip {
+          gap: 6px;
+          padding: 4px 10px;
+          font-size: 0.75rem;
+        }
       }
 
       .play-players-chip:hover {
@@ -3162,6 +3171,82 @@
         color: #3b6e8c;
         text-decoration: underline;
         text-underline-offset: 2px;
+      }
+
+      .play-legends-toggle {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 4px 8px;
+        border-radius: 999px;
+        border: 1.5px solid #cbd5de;
+        background: #ffffff;
+        color: #475569;
+        font-family: var(--font-sans);
+        font-size: 11px;
+        font-weight: 600;
+        line-height: 1.2;
+        white-space: nowrap;
+        flex-shrink: 0;
+        cursor: pointer;
+        transition: background-color 0.14s ease, border-color 0.14s ease, color 0.14s ease;
+      }
+
+      @media (min-width: 640px) {
+        .play-legends-toggle {
+          font-size: 12px;
+        }
+      }
+
+      .play-legends-toggle:hover:not(:disabled) {
+        border-color: #94a3b8;
+        background: #f8fafc;
+      }
+
+      .play-legends-toggle.is-on {
+        background: #e5eff5;
+        border-color: #3b6e8c;
+        color: #284e65;
+      }
+
+      .play-legends-toggle.is-on:hover:not(:disabled) {
+        background: #dae8f0;
+        border-color: #284e65;
+      }
+
+      .play-legends-toggle:disabled {
+        opacity: 0.55;
+        cursor: not-allowed;
+      }
+
+      .play-legends-track {
+        position: relative;
+        width: 32px;
+        height: 18px;
+        border-radius: 999px;
+        background: #cbd5e1;
+        flex-shrink: 0;
+        transition: background-color 0.16s ease;
+      }
+
+      .play-legends-toggle.is-on .play-legends-track {
+        background: #3b6e8c;
+      }
+
+      .play-legends-knob {
+        position: absolute;
+        top: 2px;
+        left: 2px;
+        width: 14px;
+        height: 14px;
+        border-radius: 999px;
+        background: #ffffff;
+        box-shadow: 0 1px 2px rgba(15, 23, 42, 0.25);
+        transition: transform 0.16s ease;
+      }
+
+      .play-legends-toggle.is-on .play-legends-knob {
+        transform: translateX(14px);
       }
 
       .play-group-banner {
@@ -4337,21 +4422,45 @@
       }
 
       .composer-token-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
         font-family: var(--font-mono);
-        font-size: 0.72rem;
+        font-size: 11px;
         font-weight: 700;
-        padding: 3px 8px;
+        line-height: 1.2;
+        padding: 4px 10px;
         min-height: 28px;
-        border-radius: 6px;
-        border: 1.5px solid var(--avocado);
+        border-radius: 999px;
+        border: 1.5px solid #5b823a;
         background: var(--avocado-soft);
         color: var(--avocado-dark);
         white-space: nowrap;
+        flex-shrink: 0;
+        cursor: pointer;
+        transition: background-color 0.14s ease, color 0.14s ease;
+      }
+
+      @media (min-width: 640px) {
+        .composer-token-btn {
+          font-size: 12px;
+        }
       }
 
       .composer-token-btn:hover {
-        background: var(--avocado);
+        background: #5b823a;
         color: #ffffff;
+      }
+
+      .composer-token-note {
+        display: flex;
+        align-items: center;
+        gap: 4px;
+        font-family: var(--font-sans);
+        font-size: 11px;
+        font-weight: 500;
+        line-height: 1.3;
+        color: #52606d;
       }
 
       .composer-textarea {
@@ -4611,6 +4720,19 @@
         color: var(--ink-muted);
         text-align: center;
         padding: 0 4px;
+      }
+
+      .composer-sanity-line.is-vote {
+        font-size: 11px;
+        letter-spacing: -0.01em;
+        white-space: nowrap;
+      }
+
+      @media (min-width: 640px) {
+        .composer-sanity-line.is-vote {
+          font-size: 12px;
+          letter-spacing: 0;
+        }
       }
 
       .dog-stamp-grid {
@@ -5353,8 +5475,8 @@
           <div class="play-deck-body">
             <div class="play-deck-main-row">
               <span class="play-deck-title" id="playDeckTitle">Pack Legends</span>
-              <span class="play-deck-bonus-pill hidden tabular" id="playDeckBonusPill">+ Pack Legends (0)</span>
               <span class="play-deck-count tabular" id="playDeckCount">0 cards</span>
+              <span class="play-deck-bonus-pill hidden tabular" id="playDeckBonusPill">+0 Legends</span>
               <span class="card-box-shared-tag hidden" id="playDeckSharedTag">SHARED</span>
             </div>
             <div class="play-deck-utility-row">
@@ -5362,6 +5484,19 @@
                 <span id="playPlayersSummary">Players: 0</span>
                 <span aria-hidden="true">&middot;</span>
                 <span class="play-players-chip-action">Change</span>
+              </button>
+              <button
+                type="button"
+                class="play-legends-toggle hidden"
+                id="playIncludePackLoreToggle"
+                role="switch"
+                aria-checked="false"
+                aria-label="Mix Pack Legends into this deck"
+              >
+                <span>+ Pack Legends</span>
+                <span class="play-legends-track" aria-hidden="true">
+                  <span class="play-legends-knob"></span>
+                </span>
               </button>
             </div>
           </div>
@@ -5759,7 +5894,19 @@
           <div class="composer-prompt-wrap">
             <div class="composer-prompt-bar">
               <label for="composerPromptInput" class="field-label">CARD PROMPT</label>
-              <button type="button" class="composer-token-btn" id="insertSpecialTokenBtn">+ Insert {X}</button>
+              <button
+                type="button"
+                class="composer-token-btn"
+                id="insertSpecialTokenBtn"
+                aria-label="Insert Special Person placeholder ({X})"
+                title="Inserts {X} for the crowned Special Person"
+              >
+                <span aria-hidden="true">+</span>
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true" style="flex-shrink: 0">
+                  <path d="M3 18h18v2H3v-2zm0-11 5 4 4-6 4 6 5-4-2 9H5L3 7z"></path>
+                </svg>
+                <span>Special Person</span>
+              </button>
             </div>
             <div class="idea-spark-bar is-clue-grid" id="ideaSparkBar" role="group" aria-label="Idea spark writing nudges"></div>
             <div class="composer-prompt-hint hidden" id="composerPromptHint" aria-live="polite"></div>
@@ -5769,6 +5916,12 @@
               placeholder='e.g., "Flat tire in the pouring rain"'
               required
             ></textarea>
+            <div class="composer-token-note hidden" id="composerSpecialTokenNote" aria-live="polite">
+              <svg viewBox="0 0 24 24" width="12" height="12" fill="currentColor" aria-hidden="true" style="flex-shrink: 0">
+                <path d="M3 18h18v2H3v-2zm0-11 5 4 4-6 4 6 5-4-2 9H5L3 7z"></path>
+              </svg>
+              <span>{X} swaps in the crowned Special Person during play.</span>
+            </div>
             <div class="composer-length-nudge hidden" id="composerLengthNudge" role="status" aria-live="polite">
               Shorter cards are easier to act or draw.
             </div>
@@ -11029,7 +11182,7 @@
         const CLUE_SANITY_TEXT =
           'Quick test: Could someone draw, act, or make a sound for this?';
         const VOTE_SANITY_TEXT =
-          'Good Pack Verdict cards spark a fun debate between 2+ people in the room.';
+          'Debatable in theory. Unanimous in practice.';
 
         // Strictly UI-only dog-pun inspiration sparks (never inserted into prompt or saved to Sheets)
         const CLUE_IDEA_SPARKS = [
@@ -11106,11 +11259,17 @@
         function updateComposerLengthNudge() {
           const input = document.getElementById('composerPromptInput');
           const nudge = document.getElementById('composerLengthNudge');
-          if (!input || !nudge) return;
-          const isVote = state.composerMode === 'VOTE';
-          const words = input.value.trim().split(/\s+/).filter(Boolean);
-          const showNudge = !isVote && words.length >= 10;
-          nudge.classList.toggle('hidden', !showNudge);
+          const tokenNote = document.getElementById('composerSpecialTokenNote');
+          if (!input) return;
+          if (nudge) {
+            const isVote = state.composerMode === 'VOTE';
+            const words = input.value.trim().split(/\s+/).filter(Boolean);
+            const showNudge = !isVote && words.length >= 10;
+            nudge.classList.toggle('hidden', !showNudge);
+          }
+          if (tokenNote) {
+            tokenNote.classList.toggle('hidden', !input.value.includes('{X}'));
+          }
         }
 
         function renderComposerSparks() {
@@ -11173,6 +11332,7 @@
 
           if (sanity) {
             sanity.textContent = isVote ? VOTE_SANITY_TEXT : CLUE_SANITY_TEXT;
+            sanity.classList.toggle('is-vote', isVote);
           }
 
           updateComposerLengthNudge();
@@ -12577,8 +12737,11 @@
           const active = String(state.activeDeck || '').trim();
           const pool = getActiveDeckPool();
           const isPack = Boolean(active) && isPackLoreName(active);
-          const isMixedWithPack = Boolean(active) && !isPack && Boolean(state.includePackLore);
-          const packLegendsCount = getPackLoreCards(true).length;
+          const isCustomDeck = Boolean(active) && !isPack;
+          const isMixedWithPack = isCustomDeck && Boolean(state.includePackLore);
+          const ownCount = isCustomDeck ? getOwnDeckCards(active, true).length : pool.length;
+          const packEligibleCount = getPackLoreCards(true).length;
+          const addedLegendsCount = isMixedWithPack ? Math.max(0, pool.length - ownCount) : 0;
           const deckColor = getDeckColor(active || PACK_LORE_NAME);
 
           const boxEl = document.getElementById('playDeckBar');
@@ -12587,6 +12750,7 @@
           const bonusPillEl = document.getElementById('playDeckBonusPill');
           const sharedTagEl = document.getElementById('playDeckSharedTag');
           const playersSumEl = document.getElementById('playPlayersSummary');
+          const legendsToggleEl = document.getElementById('playIncludePackLoreToggle');
           const groupBanner = document.getElementById('playSavedGroupBanner');
           const groupBannerText = document.getElementById('playSavedGroupText');
           const emptyPanel = document.getElementById('playEmptyPanel');
@@ -12608,18 +12772,19 @@
             }
           }
 
-          if (bonusPillEl) {
-            bonusPillEl.classList.toggle('hidden', !isMixedWithPack);
-            if (isMixedWithPack) {
-              bonusPillEl.textContent = '+ ' + PACK_LORE_NAME + ' (' + packLegendsCount + ')';
-            }
-          }
-
           if (countEl) {
             if (isMixedWithPack) {
               countEl.textContent = pool.length + ' total';
             } else {
               countEl.textContent = pool.length + (pool.length === 1 ? ' card' : ' cards');
+            }
+          }
+
+          if (bonusPillEl) {
+            bonusPillEl.classList.toggle('hidden', !isMixedWithPack);
+            if (isMixedWithPack) {
+              bonusPillEl.textContent =
+                addedLegendsCount > 0 ? '+' + addedLegendsCount + ' Legends' : '0 Legends';
             }
           }
 
@@ -12629,6 +12794,19 @@
 
           if (playersSumEl) {
             playersSumEl.textContent = 'Players: ' + state.players.length;
+          }
+
+          if (legendsToggleEl) {
+            legendsToggleEl.classList.toggle('hidden', !isCustomDeck);
+            legendsToggleEl.classList.toggle('is-on', isMixedWithPack);
+            legendsToggleEl.setAttribute('aria-checked', isMixedWithPack ? 'true' : 'false');
+            const disableEmptyLegends = isCustomDeck && !isMixedWithPack && packEligibleCount === 0;
+            legendsToggleEl.disabled = disableEmptyLegends;
+            legendsToggleEl.title = disableEmptyLegends
+              ? 'No eligible Pack Legends cards right now'
+              : isMixedWithPack
+              ? 'Pack Legends is mixed into this deck — tap to turn off'
+              : 'Mix Pack Legends cards into this deck';
           }
 
           const showGroupBanner =
@@ -12933,6 +13111,11 @@
           });
 
           document.getElementById('includePackLoreSwitch').addEventListener('click', toggleIncludePackLore);
+          document.getElementById('playIncludePackLoreToggle').addEventListener('click', function () {
+            if (this.disabled) return;
+            Sound.unlock();
+            toggleIncludePackLore();
+          });
           document.getElementById('toggleBrowsePackLoreBtn').addEventListener('click', function () {
             state.showingPackLoreInDetail = !state.showingPackLoreInDetail;
             state.cardsVisibleLimit = 24;
