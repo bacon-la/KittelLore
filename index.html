@@ -1159,26 +1159,59 @@
       }
 
       .swap-link-btn {
-        font-family: var(--font-mono);
-        font-size: 0.76rem;
+        font-family: var(--font-sans);
+        font-size: 0.78rem;
         font-weight: 700;
-        color: var(--ink-muted);
-        padding: 6px 10px;
+        color: #3b6e8c;
+        background: #ffffff;
+        border: 1.5px solid #3b6e8c;
+        padding: 6px 11px;
         min-height: 36px;
-        border-radius: var(--radius-sm);
+        border-radius: 8px;
         display: inline-flex;
         align-items: center;
         justify-content: center;
-        gap: 4px;
+        gap: 5px;
         white-space: nowrap;
-        text-decoration: underline;
-        text-underline-offset: 3px;
-        transition: color 0.14s ease, background-color 0.14s ease;
+        text-decoration: none;
+        cursor: pointer;
+        transition: color 0.14s ease, background-color 0.14s ease, border-color 0.14s ease, transform 0.1s ease;
       }
 
       .swap-link-btn:hover {
-        color: var(--accent);
-        background: var(--bg);
+        color: #2b546c;
+        background: #e5eff5;
+        border-color: #2b546c;
+      }
+
+      .swap-link-btn:active {
+        transform: translateY(1px);
+      }
+
+      .round-swap-notice {
+        font-family: var(--font-sans);
+        font-size: 0.78rem;
+        font-weight: 700;
+        color: #2d566e;
+        background: #e5eff5;
+        border-bottom: 1.5px solid #b5cedd;
+        padding: 6px 14px;
+        text-align: center;
+        flex-shrink: 0;
+      }
+
+      .round-swap-notice.is-inline {
+        border: 1.5px solid #b5cedd;
+        border-radius: 8px;
+        margin-top: 2px;
+        width: 100%;
+      }
+
+      @media (max-width: 420px) {
+        .swap-link-btn {
+          font-size: 0.72rem;
+          padding: 5px 8px;
+        }
       }
 
       /* SPEED-SKETCH (MAJERLE) */
@@ -3262,6 +3295,129 @@
         outline: none;
       }
 
+      .composer-guide-line {
+        font-family: var(--font-sans);
+        font-size: 0.8rem;
+        font-weight: 600;
+        line-height: 1.35;
+        color: var(--ink-muted);
+        margin-top: 3px;
+      }
+
+      .composer-deck-target {
+        font-family: var(--font-mono);
+        font-size: 0.7rem;
+        font-weight: 700;
+        color: #3b6e8c;
+        margin-top: 3px;
+      }
+
+      .composer-type-seg {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+      }
+
+      .composer-type-btn {
+        min-height: 62px;
+        padding: 10px 12px;
+        border-radius: 10px;
+        border: 2px solid var(--border-strong);
+        background: #ffffff;
+        color: var(--ink);
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        justify-content: center;
+        gap: 3px;
+        text-align: left;
+        cursor: pointer;
+        transition: border-color 0.14s ease, background-color 0.14s ease, box-shadow 0.14s ease, transform 0.1s ease;
+      }
+
+      .composer-type-btn:active {
+        transform: translateY(1px);
+      }
+
+      .composer-type-btn .composer-type-title {
+        font-family: var(--font-sans);
+        font-size: 0.94rem;
+        font-weight: 800;
+        line-height: 1.15;
+        color: var(--ink);
+      }
+
+      .composer-type-btn .composer-type-sub {
+        font-family: var(--font-sans);
+        font-size: 0.72rem;
+        font-weight: 600;
+        line-height: 1.25;
+        color: var(--ink-muted);
+      }
+
+      .composer-type-btn.is-clue.selected {
+        border-color: #3b6e8c;
+        background: #e5eff5;
+        box-shadow: 0 2px 0 #3b6e8c;
+      }
+
+      .composer-type-btn.is-clue.selected .composer-type-title {
+        color: #244a60;
+      }
+
+      .composer-type-btn.is-clue.selected .composer-type-sub {
+        color: #365d75;
+      }
+
+      .composer-type-btn.is-vote {
+        border-color: #c8c0dc;
+      }
+
+      .composer-type-btn.is-vote.selected {
+        border-color: #8578a6;
+        background: #f0edf6;
+        box-shadow: 0 2px 0 #6c5f8d;
+      }
+
+      .composer-type-btn.is-vote.selected .composer-type-title {
+        color: #4f436d;
+      }
+
+      .composer-type-btn.is-vote.selected .composer-type-sub {
+        color: #655885;
+      }
+
+      .composer-advanced-toggle {
+        align-self: flex-start;
+        margin-top: 2px;
+        padding: 4px 2px;
+        min-height: 30px;
+        border: none;
+        background: transparent;
+        color: var(--ink-muted);
+        font-family: var(--font-sans);
+        font-size: 0.76rem;
+        font-weight: 700;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        text-decoration: underline;
+        text-underline-offset: 3px;
+        text-decoration-color: var(--border-strong);
+        transition: color 0.14s ease;
+      }
+
+      .composer-advanced-toggle:hover {
+        color: #3b6e8c;
+      }
+
+      .composer-advanced-panel {
+        margin-top: 6px;
+        padding-top: 8px;
+        border-top: 1px dashed var(--border);
+      }
+
       .idea-spark-bar {
         display: flex;
         flex-wrap: wrap;
@@ -3270,23 +3426,15 @@
         margin: 2px 0 4px;
       }
 
-      .idea-spark-label {
-        font-family: var(--font-sans);
-        font-size: 0.76rem;
-        font-weight: 700;
-        color: var(--ink-muted);
-        margin-right: 2px;
-      }
-
       .idea-spark-pill {
-        min-height: 28px;
-        padding: 3px 10px;
+        min-height: 32px;
+        padding: 4px 11px;
         border-radius: 999px;
         border: 1.5px solid var(--border-strong);
         background: #fafbfd;
-        color: var(--ink-muted);
+        color: var(--ink);
         font-family: var(--font-sans);
-        font-size: 0.76rem;
+        font-size: 0.77rem;
         font-weight: 700;
         line-height: 1.2;
         cursor: pointer;
@@ -3301,7 +3449,20 @@
       .idea-spark-pill.active {
         background: #e5eff5;
         border-color: #3b6e8c;
-        color: #3b6e8c;
+        color: #2b556e;
+      }
+
+      .idea-spark-pill.is-vote-chip {
+        border-color: #c8c0dc;
+        color: #5b4e7a;
+        background: #faf8fd;
+      }
+
+      .idea-spark-pill.is-vote-chip:hover,
+      .idea-spark-pill.is-vote-chip.active {
+        background: #f0edf6;
+        border-color: #8578a6;
+        color: #4b3f68;
       }
 
       .composer-prompt-hint {
@@ -3313,11 +3474,11 @@
         background: #f4f7fa;
         border: 1.5px solid var(--border);
         border-radius: 6px;
-        padding: 5px 9px;
+        padding: 6px 10px;
       }
 
       .composer-prompt-hint.is-spark {
-        color: #2d566e;
+        color: #264c62;
         background: #e5eff5;
         border-color: #8bb0c6;
       }
@@ -3326,6 +3487,34 @@
         color: var(--lavender-dark);
         background: var(--lavender-soft);
         border-color: var(--lavender);
+      }
+
+      .composer-length-nudge {
+        font-family: var(--font-sans);
+        font-size: 0.76rem;
+        font-weight: 600;
+        line-height: 1.35;
+        color: #7c4716;
+        background: #fff7ed;
+        border: 1.5px solid #f0c99e;
+        border-radius: 6px;
+        padding: 6px 10px;
+      }
+
+      .composer-sanity-line {
+        font-family: var(--font-sans);
+        font-size: 0.76rem;
+        font-weight: 600;
+        line-height: 1.35;
+        color: var(--ink-muted);
+        text-align: center;
+        padding: 0 4px;
+      }
+
+      @media (max-width: 440px) {
+        .composer-type-seg {
+          grid-template-columns: 1fr;
+        }
       }
 
       .dog-stamp-grid {
@@ -3593,8 +3782,11 @@
             <div class="onboarding-deck-band" aria-hidden="true"></div>
             <div class="onboarding-deck-body">
               <h2 class="onboarding-deck-title">Start a New Deck</h2>
+              <p class="onboarding-deck-desc" style="margin-bottom: 4px">
+                <strong>Pack Style</strong> — Five ways to clue. One dog to judge.
+              </p>
               <p class="onboarding-deck-desc">
-                <strong>Pack Style</strong> — Five ways to clue. One dog to judge. Create a deck for your game night; Pack Lore stays optional below.
+                Turn buried bones, tall tails, and old tricks into drawing, acting, guessing, and voting rounds.
               </p>
               <form class="onboarding-deck-form" id="onboardingDeckForm">
                 <input
@@ -3625,7 +3817,7 @@
                   <span id="syncStatusLabel">Live</span>
                 </span>
               </div>
-              <div class="meta-line">Tap a deck to view cards, add cards, or play.</div>
+              <div class="meta-line">Tap a deck to view cards, add buried bones &amp; tall tails, or play.</div>
             </div>
             <button type="button" class="write-card-pull-btn" id="openNewDeckBtn" style="min-height: 44px; padding: 8px 14px; font-size: 0.82rem">
               <span class="write-card-plus" aria-hidden="true">+</span>
@@ -4084,9 +4276,10 @@
           </div>
         </div>
         <div class="hud-right">
-          <button type="button" class="swap-link-btn" id="sketchSwapBtn">↻ Swap Card</button>
+          <button type="button" class="swap-link-btn" id="sketchSwapBtn">Don't get it · New Card</button>
         </div>
       </div>
+      <div class="round-swap-notice hidden" id="sketchSwapNotice" role="status" aria-live="polite"></div>
 
       <div class="sketch-mode-bar" id="sketchModeBar">
         <span class="sketch-mode-label">SKETCH MODE</span>
@@ -4185,9 +4378,10 @@
           </div>
         </div>
         <div class="hud-right">
-          <button type="button" class="swap-link-btn" id="cardSwapBtn">↻ Swap Card</button>
+          <button type="button" class="swap-link-btn" id="cardSwapBtn">Don't get it · New Card</button>
         </div>
       </div>
+      <div class="round-swap-notice hidden" id="cardSwapNotice" role="status" aria-live="polite"></div>
 
       <div class="cardplay-body">
         <div class="cardplay-stage" id="cardPlayStage">
@@ -4240,7 +4434,8 @@
             <button type="button" class="btn btn-accent btn-block" id="syncStartCountdownBtn" style="min-height: 58px; font-size: 1rem">
               Start 3-2-1 POINT / VOTE
             </button>
-            <button type="button" class="swap-link-btn" id="syncSwapBtn">↻ Swap Card</button>
+            <button type="button" class="swap-link-btn" id="syncSwapBtn">Don't get it · New Card</button>
+            <div class="round-swap-notice is-inline hidden" id="syncSwapNotice" role="status" aria-live="polite"></div>
           </div>
 
           <!-- Step 2: Active 3-2-1-POINT countdown -->
@@ -4310,38 +4505,55 @@
         <div class="composer-head">
           <div>
             <h2 id="writeCardTitle" style="font-size: 1.08rem">Write a Blank Card</h2>
-            <div class="meta-line" id="writeCardSubtitle">Slips right into the active stack for tonight's game</div>
+            <div class="composer-guide-line">
+              Dig up buried bones, tall tails, and old tricks you act, draw, or vote on — not trivia facts.
+            </div>
+            <div class="composer-deck-target" id="writeCardSubtitle">Slips right into the active stack for tonight's game</div>
           </div>
           <button type="button" class="icon-action" id="closeWriteCardBtn" aria-label="Close card editor">&times;</button>
         </div>
 
         <div class="composer-body">
+          <!-- Step A: Clear 2-Card-Type Segmented Choice (Tall Tails vs. Vote Question) -->
+          <div class="form-field">
+            <span class="field-label">CARD TYPE</span>
+            <div class="composer-type-seg" role="radiogroup" aria-label="Choose card type">
+              <button type="button" class="composer-type-btn is-clue selected" id="composerTypeClueBtn" role="radio" aria-checked="true">
+                <span class="composer-type-title">Tall Tails</span>
+                <span class="composer-type-sub">5 clue dogs — draw, act, mime, describe, or sound</span>
+              </button>
+              <button type="button" class="composer-type-btn is-vote" id="composerTypeVoteBtn" role="radio" aria-checked="false">
+                <span class="composer-type-title">Vote Question</span>
+                <span class="composer-type-sub">Muggsy • Pack Verdict — 3-2-1 point</span>
+              </button>
+            </div>
+            <button type="button" class="composer-advanced-toggle" id="composerAdvancedDogToggle" aria-expanded="false" aria-controls="composerAdvancedDogPanel">
+              <span id="composerAdvancedDogLabel">Advanced: pin to 1 specific dog</span>
+            </button>
+            <div class="composer-advanced-panel hidden" id="composerAdvancedDogPanel">
+              <div class="dog-stamp-grid" id="composerDogStamps" role="radiogroup" aria-label="Pin to one specific dog"></div>
+            </div>
+          </div>
+
+          <!-- Step B: Visible Dog-Pun Idea Sparks (or Vote Starters) + Prompt Input -->
           <div class="composer-prompt-wrap">
             <div class="composer-prompt-bar">
               <label for="composerPromptInput" class="field-label">CARD PROMPT</label>
               <button type="button" class="composer-token-btn" id="insertSpecialTokenBtn">+ Insert {X}</button>
             </div>
-            <div class="idea-spark-bar" id="ideaSparkBar" role="group" aria-label="Idea spark writing nudges">
-              <span class="idea-spark-label">Idea spark:</span>
-              <button type="button" class="idea-spark-pill" data-spark="who" aria-pressed="false">Who</button>
-              <button type="button" class="idea-spark-pill" data-spark="what" aria-pressed="false">What</button>
-              <button type="button" class="idea-spark-pill" data-spark="where" aria-pressed="false">Where</button>
-              <button type="button" class="idea-spark-pill" data-spark="action" aria-pressed="false">Action</button>
+            <div class="idea-spark-bar" id="ideaSparkBar" role="group" aria-label="Idea spark writing nudges"></div>
+            <div class="composer-prompt-hint" id="composerPromptHint" aria-live="polite">
+              Tap a spark above for ideas — aim for 3–7 visual words.
             </div>
             <textarea
               id="composerPromptInput"
               class="composer-textarea"
-              placeholder="Write a funny person, object, place, or action (use {X} for Special Person)..."
+              placeholder='e.g., "Flat tire in the pouring rain" (3–7 visual words)'
               required
             ></textarea>
-            <div class="composer-prompt-hint" id="composerPromptHint" aria-live="polite">
-              Think Pictionary or Charades—not trivia! Tap Who, What, Where, or Action for examples.
+            <div class="composer-length-nudge hidden" id="composerLengthNudge" role="status" aria-live="polite">
+              Tip: Long stories are tough to draw or mime — try trimming to the funniest 3–7 word image.
             </div>
-          </div>
-
-          <div class="form-field">
-            <span class="field-label">WHICH DOG?</span>
-            <div class="dog-stamp-grid" id="composerDogStamps" role="radiogroup" aria-label="Choose dog mode"></div>
           </div>
 
           <div class="form-field">
@@ -4362,6 +4574,10 @@
             <input type="checkbox" id="composerKidsSafeCheck" checked />
             <span>Kids Safe</span>
           </label>
+
+          <div class="composer-sanity-line" id="composerSanityLine">
+            Quick test: Could someone draw, act, or make a sound for this?
+          </div>
 
           <div class="composer-actions">
             <button type="submit" class="btn btn-accent btn-block" id="slipCardSubmitBtn" style="min-height: 52px; font-size: 0.94rem">
@@ -4499,6 +4715,8 @@
         const DECK_ONBOARDED_KEY = 'kittellore_deck_onboarded';
         const ACTIVE_DECK_KEY = 'kittellore_active_deck';
         const INCLUDE_PACK_LORE_KEY = 'kittellore_include_pack_lore';
+        const CUSTOM_DECKS_KEY = 'kittellore_custom_decks';
+        const SHEET_PARSER_VERSION = 2;
         const PACK_LORE_NAME = 'Pack Lore';
         const WRITTEN_CARDS_NAME = 'Written Cards';
         const DEFAULT_SHEET_URL = "https://" + "docs.google.com/spreadsheets/d/e/2PACX-1vT5-RBDW_RfD99CfilavO00US1B6TGRQv25kY5AHka5N58P9WY-kYBLE8-79QXFkMELmWLTdRcwq7LC/pub?gid=0&single=true&output=csv";
@@ -4705,11 +4923,11 @@
           return rows;
         }
 
-        function parseBoolDefaultTrue(raw) {
-          const val = String(raw == null ? '' : raw).trim().toLowerCase();
-          if (!val) return true;
-          if (val === 'no' || val === 'false' || val === 'n' || val === '0') return false;
-          return true;
+        function parseSheetBool(value) {
+          if (typeof value === 'boolean') return value;
+          if (value === null || value === undefined) return false;
+          const val = String(value).trim().toLowerCase();
+          return val === 'true' || val === 'yes' || val === 'y' || val === '1';
         }
 
         function resolveModesFromColumn(modeRaw) {
@@ -4788,12 +5006,9 @@
             }
             return true;
           });
-          let allFamilyLore = mappedToPackLore ? true : parseBoolDefaultTrue(allFamilyRaw);
-          // Force AllFamilyLore to TRUE if SpecialtyDeck is blank so no card is ever orphaned
-          if (specialtyDecks.length === 0) {
-            allFamilyLore = true;
-          }
-          const kidsSafe = parseBoolDefaultTrue(kidsSafeRaw);
+          // Strictly parse AllFamilyLore and KidsSafe via parseSheetBool (never default blank to true)
+          const allFamilyLore = mappedToPackLore ? true : parseSheetBool(allFamilyRaw);
+          const kidsSafe = parseSheetBool(kidsSafeRaw);
 
           return {
             id: makeId(),
@@ -4807,20 +5022,46 @@
           };
         }
 
+        function findCsvHeaderIndex(normHeader, aliases) {
+          for (let i = 0; i < aliases.length; i++) {
+            const idx = normHeader.indexOf(aliases[i]);
+            if (idx !== -1) return idx;
+          }
+          return -1;
+        }
+
         function parseSheetCsvToCards(csvText) {
           const rows = parseCSV(csvText);
           if (rows.length === 0) return [];
 
-          // Detect case-insensitive 5-column header row
+          // Detect case-insensitive 5-column header row (supports both "SpecialtyDeck" and "Deck")
           const normHeader = rows[0].map(function (h) {
             return String(h || '').trim().toLowerCase().replace(/[\s_-]+/g, '');
           });
 
-          let idxPrompt = normHeader.indexOf('prompt');
-          let idxMode = normHeader.indexOf('mode');
-          let idxSpecialty = normHeader.indexOf('specialtydeck');
-          let idxAllFamily = normHeader.indexOf('allfamilylore');
-          let idxKidsSafe = normHeader.indexOf('kidssafe');
+          let idxPrompt = findCsvHeaderIndex(normHeader, ['prompt', 'card', 'text', 'clue']);
+          let idxMode = findCsvHeaderIndex(normHeader, ['mode', 'dog', 'dogmode']);
+          let idxSpecialty = findCsvHeaderIndex(normHeader, [
+            'specialtydeck',
+            'specialtydecks',
+            'deck',
+            'decks',
+            'specialty',
+            'box',
+            'category'
+          ]);
+          let idxAllFamily = findCsvHeaderIndex(normHeader, [
+            'allfamilylore',
+            'allfamily',
+            'packlore',
+            'familylore'
+          ]);
+          let idxKidsSafe = findCsvHeaderIndex(normHeader, [
+            'kidssafe',
+            'kidsafe',
+            'kidfriendly',
+            'familyfriendly'
+          ]);
 
           const hasHeader =
             idxPrompt !== -1 ||
@@ -4836,7 +5077,18 @@
             idxAllFamily = 3;
             idxKidsSafe = 4;
           } else {
-            if (idxPrompt === -1) idxPrompt = 0;
+            // Fall back any unmatched standard column to its canonical 5-column position (0..4)
+            // so a renamed or blank header cell never drops SpecialtyDeck or shifts columns
+            const claimed = new Set(
+              [idxPrompt, idxMode, idxSpecialty, idxAllFamily, idxKidsSafe].filter(function (n) {
+                return n >= 0;
+              })
+            );
+            if (idxPrompt === -1 && !claimed.has(0)) { idxPrompt = 0; claimed.add(0); }
+            if (idxMode === -1 && !claimed.has(1)) { idxMode = 1; claimed.add(1); }
+            if (idxSpecialty === -1 && !claimed.has(2)) { idxSpecialty = 2; claimed.add(2); }
+            if (idxAllFamily === -1 && !claimed.has(3)) { idxAllFamily = 3; claimed.add(3); }
+            if (idxKidsSafe === -1 && !claimed.has(4)) { idxKidsSafe = 4; claimed.add(4); }
           }
 
           const startRow = hasHeader ? 1 : 0;
@@ -4845,7 +5097,7 @@
             const cols = rows[r];
             if (!cols || cols.length === 0) continue;
             const card = buildCardFromColumns(
-              cols[idxPrompt],
+              idxPrompt >= 0 ? cols[idxPrompt] : '',
               idxMode >= 0 ? cols[idxMode] : '',
               idxSpecialty >= 0 ? cols[idxSpecialty] : '',
               idxAllFamily >= 0 ? cols[idxAllFamily] : '',
@@ -4941,6 +5193,14 @@
             MIME: new Set(),
             SOUND: new Set()
           },
+          skippedCards: {
+            SKETCH: new Set(),
+            FOREHEAD: new Set(),
+            VOTE: new Set(),
+            TABOO: new Set(),
+            MIME: new Set(),
+            SOUND: new Set()
+          },
           browseFilter: 'ALL',
           cardsVisibleLimit: 24,
           lastAddedCardId: null,
@@ -5013,7 +5273,8 @@
                 JSON.stringify({
                   url: state.sheetUrl,
                   cards: state.sheetCards,
-                  syncedAt: state.sheetSyncedAt
+                  syncedAt: state.sheetSyncedAt,
+                  parserVersion: SHEET_PARSER_VERSION
                 })
               );
             } else {
@@ -5022,6 +5283,24 @@
           } catch (_err) {
             showToast('Could not cache Sheet cards locally.');
           }
+        }
+
+        function saveCustomDecks() {
+          try {
+            const seen = new Set();
+            const cleanList = [];
+            (state.customDecks || []).forEach(function (name) {
+              const clean = String(name || '').trim();
+              if (!clean || isPackLoreName(clean)) return;
+              const lower = clean.toLowerCase();
+              if (!seen.has(lower)) {
+                seen.add(lower);
+                cleanList.push(clean);
+              }
+            });
+            state.customDecks = cleanList;
+            localStorage.setItem(CUSTOM_DECKS_KEY, JSON.stringify(cleanList));
+          } catch (_err) {}
         }
 
         function getSafeEditSheetUrl() {
@@ -5050,16 +5329,36 @@
             state.editSheetUrl = DEFAULT_EDIT_SHEET_URL;
           }
 
-          // Load cached Google Sheet cards
+          // Load cached Google Sheet cards (invalidate stale pre-v2 caches when online so Deck column re-parses cleanly)
           try {
             const cachedRaw = localStorage.getItem(SHEET_CACHE_KEY);
             if (cachedRaw) {
               const cached = JSON.parse(cachedRaw);
               if (cached && Array.isArray(cached.cards) && cached.cards.length > 0) {
-                state.sheetCards = cached.cards;
-                state.sheetSyncedAt = cached.syncedAt || null;
-                if (cached.url && !state.sheetUrl) state.sheetUrl = cached.url;
-                state.usingOfflineCache = !navigator.onLine;
+                const isCurrentVersion = cached.parserVersion === SHEET_PARSER_VERSION;
+                if (isCurrentVersion || !navigator.onLine) {
+                  state.sheetCards = cached.cards;
+                  state.sheetSyncedAt = cached.syncedAt || null;
+                  if (cached.url && !state.sheetUrl) state.sheetUrl = cached.url;
+                  state.usingOfflineCache = !navigator.onLine;
+                }
+              }
+            }
+          } catch (_e) {}
+
+          // Load dedicated custom decks list (kittellore_custom_decks)
+          const mergedCustomMap = new Map();
+          try {
+            const cdRaw = localStorage.getItem(CUSTOM_DECKS_KEY);
+            if (cdRaw) {
+              const cdParsed = JSON.parse(cdRaw);
+              if (Array.isArray(cdParsed)) {
+                cdParsed.forEach(function (d) {
+                  const clean = String(d || '').trim();
+                  if (!clean || isPackLoreName(clean)) return;
+                  const key = clean.toLowerCase();
+                  if (!mergedCustomMap.has(key)) mergedCustomMap.set(key, clean);
+                });
               }
             }
           } catch (_e) {}
@@ -5131,10 +5430,18 @@
               state.currentTurnIndex = Number.isInteger(parsed.currentTurnIndex) ? parsed.currentTurnIndex : 0;
               state.muted = Boolean(parsed.muted);
               if (Array.isArray(parsed.customDecks)) {
-                state.customDecks = parsed.customDecks
-                  .map(function (d) { return String(d || '').trim(); })
-                  .filter(function (d) { return Boolean(d) && !isPackLoreName(d); });
+                parsed.customDecks.forEach(function (d) {
+                  const clean = String(d || '').trim();
+                  if (!clean || isPackLoreName(clean)) return;
+                  const key = clean.toLowerCase();
+                  if (!mergedCustomMap.has(key)) mergedCustomMap.set(key, clean);
+                });
               }
+              if (state.activeDeck && !isPackLoreName(state.activeDeck) && state.activeDeck.toLowerCase() !== WRITTEN_CARDS_NAME.toLowerCase()) {
+                const aKey = state.activeDeck.toLowerCase();
+                if (!mergedCustomMap.has(aKey)) mergedCustomMap.set(aKey, state.activeDeck);
+              }
+              state.customDecks = Array.from(mergedCustomMap.values());
               state.dogCustom = parsed.dogCustom && typeof parsed.dogCustom === 'object' ? parsed.dogCustom : {};
               let migratedFlintToTater = false;
               if (state.dogCustom.flint && typeof state.dogCustom.flint === 'object') {
@@ -5201,6 +5508,12 @@
             }
           } catch (_err) {}
 
+          if (state.activeDeck && !isPackLoreName(state.activeDeck) && state.activeDeck.toLowerCase() !== WRITTEN_CARDS_NAME.toLowerCase()) {
+            const aKey = state.activeDeck.toLowerCase();
+            if (!mergedCustomMap.has(aKey)) mergedCustomMap.set(aKey, state.activeDeck);
+          }
+          state.customDecks = Array.from(mergedCustomMap.values());
+
           state.players = DEFAULT_FAMILY.map(function (name) {
             return { id: makeId(), name: name };
           });
@@ -5220,6 +5533,7 @@
 
         function saveState() {
           try {
+            saveCustomDecks();
             localStorage.setItem('majerlePaperMode', state.majerlePaperMode ? 'true' : 'false');
             localStorage.setItem(INCLUDE_PACK_LORE_KEY, state.includePackLore ? 'true' : 'false');
             if (state.deckOnboarded) {
@@ -6574,14 +6888,36 @@
           return set;
         }
 
-        // Automatically skips any scratchpad card whose normalized prompt already exists in synced Sheet rows
+        // Automatically skips a scratchpad card ONLY when a synced Sheet row matches its normalized prompt
+        // AND already includes the scratchpad card's specialty decks (so local custom-deck cards aren't wiped by sync)
         function getActiveScratchpadCards() {
-          const sheetKeys = getSyncedSheetPromptKeySet();
+          const sheetByPrompt = new Map();
+          state.sheetCards.forEach(function (sheetCard) {
+            const key = normalizePromptKey(sheetCard.text);
+            if (!key) return;
+            const norm = normalizeCardDecks(sheetCard.specialtyDecks, sheetCard.allFamilyLore);
+            let specSet = sheetByPrompt.get(key);
+            if (!specSet) {
+              specSet = new Set();
+              sheetByPrompt.set(key, specSet);
+            }
+            norm.specialtyDecks.forEach(function (d) {
+              specSet.add(d.toLowerCase());
+            });
+          });
+
           const seenLocal = new Set();
           return state.scratchpadCards.filter(function (card) {
             const key = normalizePromptKey(card.text);
             if (!key) return false;
-            if (sheetKeys.has(key)) return false;
+            if (sheetByPrompt.has(key)) {
+              const sheetSpecs = sheetByPrompt.get(key);
+              const localNorm = normalizeCardDecks(card.specialtyDecks, card.allFamilyLore);
+              const allLocalSpecsInSheet = localNorm.specialtyDecks.every(function (d) {
+                return sheetSpecs.has(d.toLowerCase());
+              });
+              if (allLocalSpecsInSheet) return false;
+            }
             if (seenLocal.has(key)) return false;
             seenLocal.add(key);
             return true;
@@ -6592,7 +6928,8 @@
           let hasPackLoreTag = false;
           const cleanSpecs = [];
           const seen = new Set();
-          (rawSpecs || []).forEach(function (name) {
+          const specList = Array.isArray(rawSpecs) ? rawSpecs : parseSpecialtyList(rawSpecs);
+          specList.forEach(function (name) {
             const clean = String(name || '').trim();
             if (!clean) return;
             if (isPackLoreName(clean)) {
@@ -6607,20 +6944,36 @@
           });
           return {
             specialtyDecks: cleanSpecs,
-            allFamilyLore: hasPackLoreTag ? true : rawAllFamily !== false
+            allFamilyLore: hasPackLoreTag ? true : parseSheetBool(rawAllFamily)
           };
+        }
+
+        function findCardOverride(origKey) {
+          if (state.cardOverrides[origKey] && typeof state.cardOverrides[origKey] === 'object') {
+            return state.cardOverrides[origKey];
+          }
+          const targetNorm = normalizePromptKey(origKey);
+          if (!targetNorm) return null;
+          const keys = Object.keys(state.cardOverrides);
+          for (let i = 0; i < keys.length; i++) {
+            if (normalizePromptKey(keys[i]) === targetNorm) {
+              return state.cardOverrides[keys[i]];
+            }
+          }
+          return null;
         }
 
         function getMasterCards() {
           const rawList = state.sheetCards.length > 0 ? state.sheetCards : state.starterCards;
           const deletedSet = new Set(state.deletedCards);
+          const deletedNormSet = new Set(state.deletedCards.map(normalizePromptKey).filter(Boolean));
           const resolved = [];
 
           rawList.forEach(function (card) {
             const origKey = String(card.text || '').trim();
-            if (deletedSet.has(origKey)) return;
+            if (deletedSet.has(origKey) || deletedNormSet.has(normalizePromptKey(origKey))) return;
 
-            const ov = state.cardOverrides[origKey];
+            const ov = findCardOverride(origKey);
             if (ov && typeof ov === 'object' && ov.text) {
               const norm = normalizeCardDecks(Array.isArray(ov.specialtyDecks) ? ov.specialtyDecks : [], ov.allFamilyLore);
               resolved.push({
@@ -6630,7 +6983,7 @@
                 modes: Array.isArray(ov.modes) && ov.modes.length > 0 ? ov.modes : [...ALL_ACTION_MODES],
                 specialtyDecks: norm.specialtyDecks,
                 allFamilyLore: norm.allFamilyLore,
-                kidsSafe: ov.kidsSafe !== false,
+                kidsSafe: parseSheetBool(ov.kidsSafe),
                 source: card.source,
                 origKey: origKey,
                 isEdited: true
@@ -6644,7 +6997,7 @@
                 modes: card.modes,
                 specialtyDecks: norm.specialtyDecks,
                 allFamilyLore: norm.allFamilyLore,
-                kidsSafe: card.kidsSafe !== false,
+                kidsSafe: parseSheetBool(card.kidsSafe),
                 source: card.source,
                 origKey: origKey,
                 isEdited: false
@@ -6659,15 +7012,24 @@
           const clean = String(rawName || '').trim();
           if (!clean || isPackLoreName(clean)) return '';
           const lower = clean.toLowerCase();
-          if (!state.customDecks.some(function (d) { return d.toLowerCase() === lower; })) {
+          if (lower === WRITTEN_CARDS_NAME.toLowerCase()) return clean;
+          const existing = state.customDecks.find(function (d) {
+            return d.toLowerCase() === lower;
+          });
+          if (!existing) {
             state.customDecks.push(clean);
+            saveCustomDecks();
+            return clean;
           }
-          return clean;
+          return existing;
         }
 
         function resetUsedCardsCache() {
           Object.keys(state.usedCards).forEach(function (k) {
             state.usedCards[k].clear();
+          });
+          Object.keys(state.skippedCards).forEach(function (k) {
+            state.skippedCards[k].clear();
           });
         }
 
@@ -6770,17 +7132,22 @@
 
         function getPackLoreCards(respectKidsSafe) {
           const result = [];
-          const seen = new Set();
+          const seenIds = new Set();
+          const seenSigs = new Set();
           // Place phone-written Pack Lore cards first, then master cards
           const ordered = getActiveScratchpadCards().concat(getMasterCards());
           ordered.forEach(function (rawCard) {
             const norm = normalizeCardDecks(rawCard.specialtyDecks, rawCard.allFamilyLore);
-            const card = Object.assign({}, rawCard, norm);
-            if (respectKidsSafe && state.kidsSafe && card.kidsSafe === false) return;
-            if (card.allFamilyLore === false) return;
+            const card = Object.assign({}, rawCard, norm, { kidsSafe: parseSheetBool(rawCard.kidsSafe) });
+            if (respectKidsSafe && state.kidsSafe && !card.kidsSafe) return;
+            // Include in Pack Lore if AllFamilyLore === true, OR as a last-resort fallback ONLY when
+            // SpecialtyDeck is empty (never pull custom-deck cards whose AllFamilyLore === false into Pack Lore)
+            const isFallbackOrphan = card.specialtyDecks.length === 0 && !card.allFamilyLore && card.source !== 'scratchpad';
+            if (!card.allFamilyLore && !isFallbackOrphan) return;
             const sig = cardDedupSignature(card);
-            if (seen.has(sig)) return;
-            seen.add(sig);
+            if ((card.id && seenIds.has(card.id)) || seenSigs.has(sig)) return;
+            if (card.id) seenIds.add(card.id);
+            seenSigs.add(sig);
             result.push(card);
           });
           return result;
@@ -6797,26 +7164,28 @@
           }
           const targetLower = clean.toLowerCase();
           const result = [];
-          const seen = new Set();
+          const seenIds = new Set();
+          const seenSigs = new Set();
           // Phone-written cards appear at top of the deck stack, followed by Sheet/starter cards
           const ordered = getActiveScratchpadCards().concat(getMasterCards());
           ordered.forEach(function (rawCard) {
             const norm = normalizeCardDecks(rawCard.specialtyDecks, rawCard.allFamilyLore);
-            const card = Object.assign({}, rawCard, norm);
-            if (respectKidsSafe && state.kidsSafe && card.kidsSafe === false) return;
+            const card = Object.assign({}, rawCard, norm, { kidsSafe: parseSheetBool(rawCard.kidsSafe) });
+            if (respectKidsSafe && state.kidsSafe && !card.kidsSafe) return;
             const matches = card.specialtyDecks.some(function (d) {
-              return d.toLowerCase() === targetLower;
+              return d.trim().toLowerCase() === targetLower;
             });
             if (!matches) return;
             const sig = cardDedupSignature(card);
-            if (seen.has(sig)) return;
-            seen.add(sig);
+            if ((card.id && seenIds.has(card.id)) || seenSigs.has(sig)) return;
+            if (card.id) seenIds.add(card.id);
+            seenSigs.add(sig);
             result.push(card);
           });
           return result;
         }
 
-        // Option A active pool: strictly [Active Deck] + (Pack Lore if includePackLore === true)
+        // Option A active pool: strictly [Active Deck] + (Pack Lore if includePackLore === true), deduped by ID & text
         function getActiveDeckPool() {
           const active = String(state.activeDeck || '').trim();
           if (!active) return [];
@@ -6825,11 +7194,13 @@
             return ownCards;
           }
           const result = ownCards.slice();
-          const seen = new Set(result.map(cardDedupSignature));
+          const seenIds = new Set(result.map(function (c) { return c.id; }).filter(Boolean));
+          const seenSigs = new Set(result.map(cardDedupSignature));
           getPackLoreCards(true).forEach(function (card) {
             const sig = cardDedupSignature(card);
-            if (seen.has(sig)) return;
-            seen.add(sig);
+            if ((card.id && seenIds.has(card.id)) || seenSigs.has(sig)) return;
+            if (card.id) seenIds.add(card.id);
+            seenSigs.add(sig);
             result.push(card);
           });
           return result;
@@ -6845,16 +7216,85 @@
           const pool = getEligibleCards(modeId);
           if (pool.length === 0) return null;
           const used = state.usedCards[modeId];
+          const skipped = state.skippedCards[modeId];
           let available = pool.filter(function (c) {
-            return !used.has(c.id);
+            return !used.has(c.id) && !skipped.has(c.id);
           });
           if (available.length === 0) {
             used.clear();
+            skipped.clear();
             available = pool;
           }
           const card = available[Math.floor(Math.random() * available.length)];
           used.add(card.id);
           return card;
+        }
+
+        function swapActiveRoundCard(modeId, currentCard) {
+          const pool = getEligibleCards(modeId);
+          if (pool.length === 0) {
+            return { card: null, notice: 'No cards available in this mode.', unchanged: true };
+          }
+          const currentId = currentCard ? currentCard.id : null;
+          const used = state.usedCards[modeId];
+          const skipped = state.skippedCards[modeId];
+
+          if (pool.length === 1) {
+            return {
+              card: pool[0],
+              notice: 'Only 1 card available in this mode',
+              unchanged: true
+            };
+          }
+
+          if (currentId) {
+            skipped.add(currentId);
+            used.add(currentId);
+          }
+
+          let available = pool.filter(function (c) {
+            return c.id !== currentId && !used.has(c.id) && !skipped.has(c.id);
+          });
+
+          if (available.length > 0) {
+            const nextCard = available[Math.floor(Math.random() * available.length)];
+            used.add(nextCard.id);
+            return { card: nextCard, notice: '', unchanged: false };
+          }
+
+          // No unseen cards left — reshuffle skipped/used cards cleanly without immediately repeating currentCard
+          used.clear();
+          skipped.clear();
+          if (currentId) {
+            skipped.add(currentId);
+          }
+          available = pool.filter(function (c) {
+            return c.id !== currentId;
+          });
+          const nextCard = available[Math.floor(Math.random() * available.length)];
+          used.add(nextCard.id);
+          return {
+            card: nextCard,
+            notice: 'No other cards left for this mode — reshuffling skipped cards',
+            unchanged: false
+          };
+        }
+
+        const roundSwapNoticeTimers = {};
+        function showRoundSwapNotice(elId, message) {
+          const el = document.getElementById(elId);
+          if (!el) return;
+          clearTimeout(roundSwapNoticeTimers[elId]);
+          if (!message) {
+            el.textContent = '';
+            el.classList.add('hidden');
+            return;
+          }
+          el.textContent = message;
+          el.classList.remove('hidden');
+          roundSwapNoticeTimers[elId] = setTimeout(function () {
+            el.classList.add('hidden');
+          }, 3600);
         }
 
         function resolvePromptTokens(template) {
@@ -6903,9 +7343,7 @@
             state.sheetLiveSynced = true;
             saveState();
             saveCachedSheet();
-            Object.keys(state.usedCards).forEach(function (k) {
-              state.usedCards[k].clear();
-            });
+            resetUsedCardsCache();
             updateDeckStatsUI();
             renderCardsScreen();
             renderPlayDeckUI();
@@ -7023,11 +7461,12 @@
           const list = Array.isArray(rows) ? rows : getMergedMasterExportRows();
           return list
             .map(function (card) {
+              const norm = normalizeCardDecks(card.specialtyDecks, card.allFamilyLore);
               const cleanPrompt = sanitizeTsvCell(card.text);
               const modeCol = sanitizeTsvCell(card.modeRaw || '');
-              const specCol = sanitizeTsvCell((card.specialtyDecks || []).join(', '));
-              const allFamCol = card.allFamilyLore !== false ? 'Yes' : 'No';
-              const safeCol = card.kidsSafe !== false ? 'Yes' : 'No';
+              const specCol = sanitizeTsvCell(norm.specialtyDecks.join(', '));
+              const allFamCol = norm.allFamilyLore ? 'Yes' : 'No';
+              const safeCol = parseSheetBool(card.kidsSafe) ? 'Yes' : 'No';
               return [cleanPrompt, modeCol, specCol, allFamCol, safeCol].join('\t');
             })
             .join('\n');
@@ -7391,6 +7830,7 @@
            ========================================================================= */
         const sketch = {
           dog: null,
+          currentCard: null,
           currentText: '',
           color: '#1E262E',
           strokes: [],
@@ -7586,24 +8026,35 @@
         function startSketchRound(dog) {
           const player = getActivePlayer();
           sketch.dog = dog;
+          sketch.currentCard = null;
           sketch.strokes = [];
           sketch.onScreenState = 'cover';
           sketch.promptHidden = false;
           sketch.closing = false;
+          showRoundSwapNotice('sketchSwapNotice', '');
 
           const hudTitle = document.getElementById('hudSketchTitle');
           renderDogAvatar(document.getElementById('hudSketchDog'), dog.key, dog.wedgeColor);
           hudTitle.textContent = getDogDisplayName(dog.key).toUpperCase() + ' · SPEED-SKETCH';
           applyRoundHudTheme(document.getElementById('sketchHud'), hudTitle, dog);
           document.getElementById('sketchPlayerLabel').textContent = player ? player.name : 'Family';
-          loadNextSketchCard();
+          loadNextSketchCard(false);
 
           document.getElementById('sketchScreen').classList.remove('hidden');
           applyMajerlePaperModeUI();
         }
 
-        function loadNextSketchCard() {
-          const card = pickRandomCard('SKETCH');
+        function loadNextSketchCard(isSwap) {
+          let card = null;
+          if (isSwap) {
+            const swapRes = swapActiveRoundCard('SKETCH', sketch.currentCard);
+            card = swapRes.card;
+            showRoundSwapNotice('sketchSwapNotice', swapRes.notice);
+          } else {
+            card = pickRandomCard('SKETCH');
+            showRoundSwapNotice('sketchSwapNotice', '');
+          }
+          sketch.currentCard = card;
           sketch.currentText = card ? resolvePromptTokens(card.text) : 'Out of Sketch cards!';
           sketch.onScreenState = 'cover';
           sketch.promptHidden = false;
@@ -7623,6 +8074,7 @@
            ========================================================================= */
         const cardRound = {
           dog: null,
+          currentCard: null,
           currentText: '',
           closing: false
         };
@@ -7637,7 +8089,9 @@
         function startCardPlayRound(dog) {
           const player = getActivePlayer();
           cardRound.dog = dog;
+          cardRound.currentCard = null;
           cardRound.closing = false;
+          showRoundSwapNotice('cardSwapNotice', '');
 
           const screen = document.getElementById('cardPlayScreen');
           screen.classList.toggle('forehead-landscape', dog.mode === 'FOREHEAD');
@@ -7661,13 +8115,22 @@
             ? 'Said a red word · End turn'
             : 'Advance to next player';
 
-          loadNextCardPlayPrompt();
+          loadNextCardPlayPrompt(false);
           screen.classList.remove('hidden');
         }
 
-        function loadNextCardPlayPrompt() {
+        function loadNextCardPlayPrompt(isSwap) {
           const modeId = cardRound.dog.mode;
-          const card = pickRandomCard(modeId);
+          let card = null;
+          if (isSwap) {
+            const swapRes = swapActiveRoundCard(modeId, cardRound.currentCard);
+            card = swapRes.card;
+            showRoundSwapNotice('cardSwapNotice', swapRes.notice);
+          } else {
+            card = pickRandomCard(modeId);
+            showRoundSwapNotice('cardSwapNotice', '');
+          }
+          cardRound.currentCard = card;
           cardRound.currentText = card ? resolvePromptTokens(card.text) : 'Out of cards for this mode!';
 
           const displayEl = document.getElementById('cardPromptDisplay');
@@ -7717,14 +8180,24 @@
            ========================================================================= */
         const syncRound = {
           dog: null,
+          currentCard: null,
           currentText: '',
           countdownId: null,
           confirmTimeoutId: null,
           closing: false
         };
 
-        function loadSyncPromptCard() {
-          const card = pickRandomCard('VOTE');
+        function loadSyncPromptCard(isSwap) {
+          let card = null;
+          if (isSwap) {
+            const swapRes = swapActiveRoundCard('VOTE', syncRound.currentCard);
+            card = swapRes.card;
+            showRoundSwapNotice('syncSwapNotice', swapRes.notice);
+          } else {
+            card = pickRandomCard('VOTE');
+            showRoundSwapNotice('syncSwapNotice', '');
+          }
+          syncRound.currentCard = card;
           syncRound.currentText = card
             ? resolvePromptTokens(card.text)
             : 'Who in the family is most likely to tell the best story tonight?';
@@ -7736,7 +8209,9 @@
           clearInterval(syncRound.countdownId);
           clearTimeout(syncRound.confirmTimeoutId);
           syncRound.dog = dog;
+          syncRound.currentCard = null;
           syncRound.closing = false;
+          showRoundSwapNotice('syncSwapNotice', '');
 
           const hudTitle = document.getElementById('hudSyncTitle');
           renderDogAvatar(document.getElementById('hudSyncDog'), dog.key, dog.wedgeColor);
@@ -7744,7 +8219,7 @@
           applyRoundHudTheme(document.getElementById('syncHud'), hudTitle, dog);
           document.getElementById('syncPlayerLabel').textContent = 'Reader: ' + (player ? player.name : 'Family');
 
-          loadSyncPromptCard();
+          loadSyncPromptCard(false);
 
           // IMPORTANT: Do NOT auto-start countdown — let reader read aloud first!
           document.getElementById('syncPreCountdown').classList.remove('hidden');
@@ -8233,7 +8708,7 @@
           if (card.specialtyDecks && card.specialtyDecks.length > 0) {
             parts.push(card.specialtyDecks.join(', '));
           }
-          if (card.allFamilyLore !== false) {
+          if (parseSheetBool(card.allFamilyLore)) {
             parts.push(PACK_LORE_NAME);
           }
           if (card.source === 'scratchpad') {
@@ -8241,7 +8716,7 @@
           } else if (card.isEdited) {
             parts.push('Edited');
           }
-          if (card.kidsSafe === false) {
+          if (!parseSheetBool(card.kidsSafe)) {
             parts.push('18+');
           }
           return parts.join(' · ');
@@ -8281,11 +8756,13 @@
 
           let pool = ownCards.slice();
           if (!isPack && state.includePackLore && state.showingPackLoreInDetail) {
-            const seen = new Set(pool.map(cardDedupSignature));
+            const seenIds = new Set(pool.map(function (c) { return c.id; }).filter(Boolean));
+            const seenSigs = new Set(pool.map(cardDedupSignature));
             getPackLoreCards(true).forEach(function (card) {
               const sig = cardDedupSignature(card);
-              if (seen.has(sig)) return;
-              seen.add(sig);
+              if ((card.id && seenIds.has(card.id)) || seenSigs.has(sig)) return;
+              if (card.id) seenIds.add(card.id);
+              seenSigs.add(sig);
               pool.push(Object.assign({}, card, { _fromPackLoreBonus: true }));
             });
           }
@@ -8432,83 +8909,189 @@
         };
 
         const DEFAULT_COMPOSER_PLACEHOLDER =
-          'Write a funny person, object, place, or action (use {X} for Special Person)...';
+          'e.g., "Flat tire in the pouring rain" (3–7 visual words)';
         const DEFAULT_COMPOSER_HINT =
-          'Think Pictionary or Charades—not trivia! Tap Who, What, Where, or Action for examples.';
+          'Tap a spark above for ideas — aim for 3–7 visual words.';
         const VOTE_COMPOSER_PLACEHOLDER =
-          'Write a voting question — e.g., Who is most likely to...';
+          'e.g., "Most likely to adopt a stray animal?"';
         const VOTE_COMPOSER_HINT =
-          'Phrase as a question for the whole room to vote on.';
+          'Tap a starter above to begin your question, or write your own.';
+        const CLUE_SANITY_TEXT =
+          'Quick test: Could someone draw, act, or make a sound for this?';
+        const VOTE_SANITY_TEXT =
+          'Good vote questions spark a fun debate between 2+ people in the room.';
 
-        // Strictly UI-only inspiration examples (never saved to cards or exported to Sheets)
-        const IDEA_SPARKS = {
-          who: {
-            examples: [
-              "e.g., Uncle John's two-hour driveway goodbye",
-              'e.g., {X} after two cups of coffee',
-              'e.g., A dog begging at the dinner table'
-            ],
-            hint: 'A specific family member, pet, or character doing their classic thing.'
+        // Strictly UI-only dog-pun inspiration sparks (never inserted into prompt or saved to Sheets)
+        const CLUE_IDEA_SPARKS = [
+          {
+            key: 'buried_bones',
+            label: 'Buried Bones',
+            cue: 'Forgotten story or mild family dirt',
+            placeholder: 'e.g., "Got lost leaving the mini-golf lot"'
           },
-          what: {
-            examples: [
-              "e.g., Ben's Christmas salsa",
-              "e.g., Grandma's lefse griddle",
-              'e.g., The overstuffed hallway coat closet'
-            ],
-            hint: 'An iconic family dish, object, or inside-joke item to draw or act out.'
+          {
+            key: 'tall_tails',
+            label: 'Tall Tails',
+            cue: 'Exaggerated legend or big claim',
+            placeholder: 'e.g., "Swears the fish was 6 feet long"'
           },
-          where: {
-            examples: [
-              'e.g., Stuck in the airport security line',
-              'e.g., The cabin with zero cell service',
-              'e.g., Backseat of a packed family road-trip car'
-            ],
-            hint: 'A memorable family trip spot, room, or chaotic location.'
+          {
+            key: 'old_tricks',
+            label: 'Old Tricks',
+            cue: 'Classic habit or catchphrase',
+            placeholder: 'e.g., "Shows up 3 hours early for flights"'
           },
-          action: {
-            examples: [
-              'e.g., Asking Santa if Jesus is real',
-              'e.g., {X} trying to fold a fitted sheet',
-              'e.g., Sneaking snacks into a movie theater'
-            ],
-            hint: 'A funny verb, family disaster, or specific moment in progress.'
+          {
+            key: 'kibble_of_truth',
+            label: 'Kibble of Truth',
+            cue: 'Oddly specific pack quirk',
+            placeholder: 'e.g., "Turns casual Uno into the Olympics"'
+          },
+          {
+            key: 'ruff_moments',
+            label: 'Ruff Moments',
+            cue: 'Funniest disaster or fail',
+            placeholder: 'e.g., "Flat tire in the pouring rain"'
+          },
+          {
+            key: 'zoomies',
+            label: 'Zoomies',
+            cue: 'Pet or kid chaos',
+            placeholder: 'e.g., "Dog steals the whole stick of butter"'
           }
-        };
+        ];
+
+        const VOTE_STARTER_CHIPS = [
+          {
+            key: 'most_likely',
+            label: 'Most likely to…',
+            starter: 'Most likely to ',
+            placeholder: 'e.g., "Most likely to adopt a stray animal?"'
+          },
+          {
+            key: 'who_would_actually',
+            label: 'Who would actually…',
+            starter: 'Who would actually ',
+            placeholder: 'e.g., "Who would actually survive a week without Wi-Fi?"'
+          },
+          {
+            key: 'who_is_the',
+            label: 'Who is the…',
+            starter: 'Who is the ',
+            placeholder: 'e.g., "Who is the last one out the door?"'
+          }
+        ];
 
         let composerSparkKey = null;
-        let composerSparkIdx = 0;
+        let composerAdvancedOpen = false;
+
+        function setComposerAdvancedOpen(isOpen) {
+          composerAdvancedOpen = Boolean(isOpen);
+          const panel = document.getElementById('composerAdvancedDogPanel');
+          const toggle = document.getElementById('composerAdvancedDogToggle');
+          if (panel) panel.classList.toggle('hidden', !composerAdvancedOpen);
+          if (toggle) toggle.setAttribute('aria-expanded', composerAdvancedOpen ? 'true' : 'false');
+        }
+
+        function updateComposerLengthNudge() {
+          const input = document.getElementById('composerPromptInput');
+          const nudge = document.getElementById('composerLengthNudge');
+          if (!input || !nudge) return;
+          const isVote = state.composerMode === 'VOTE';
+          const words = input.value.trim().split(/\s+/).filter(Boolean);
+          const showNudge = !isVote && words.length >= 10;
+          nudge.classList.toggle('hidden', !showNudge);
+        }
+
+        function renderComposerSparks() {
+          const sparkBar = document.getElementById('ideaSparkBar');
+          if (!sparkBar) return;
+          sparkBar.textContent = '';
+          const isVote = state.composerMode === 'VOTE';
+          const items = isVote ? VOTE_STARTER_CHIPS : CLUE_IDEA_SPARKS;
+          sparkBar.setAttribute('aria-label', isVote ? 'Vote question starters' : 'Dog-pun idea sparks');
+
+          items.forEach(function (item) {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            const active = composerSparkKey === item.key;
+            btn.className =
+              'idea-spark-pill' +
+              (isVote ? ' is-vote-chip' : '') +
+              (active ? ' active' : '');
+            btn.dataset.spark = item.key;
+            btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+            btn.textContent = item.label;
+            sparkBar.appendChild(btn);
+          });
+        }
 
         function updateComposerPromptHint() {
           const input = document.getElementById('composerPromptInput');
           const hint = document.getElementById('composerPromptHint');
-          const sparkBar = document.getElementById('ideaSparkBar');
+          const sanity = document.getElementById('composerSanityLine');
           if (!input || !hint) return;
           const isVote = state.composerMode === 'VOTE';
 
-          if (sparkBar) {
-            sparkBar.classList.toggle('hidden', isVote);
-            sparkBar.querySelectorAll('.idea-spark-pill').forEach(function (pill) {
-              const active = !isVote && pill.dataset.spark === composerSparkKey;
-              pill.classList.toggle('active', active);
-              pill.setAttribute('aria-pressed', active ? 'true' : 'false');
-            });
-          }
+          renderComposerSparks();
 
           hint.classList.remove('hidden', 'is-vote', 'is-spark');
           if (isVote) {
-            input.placeholder = VOTE_COMPOSER_PLACEHOLDER;
+            const voteSpec = VOTE_STARTER_CHIPS.find(function (v) {
+              return v.key === composerSparkKey;
+            });
+            input.placeholder = voteSpec ? voteSpec.placeholder : VOTE_COMPOSER_PLACEHOLDER;
             hint.textContent = VOTE_COMPOSER_HINT;
             hint.classList.add('is-vote');
-          } else if (composerSparkKey && IDEA_SPARKS[composerSparkKey]) {
-            const spec = IDEA_SPARKS[composerSparkKey];
-            input.placeholder = spec.examples[composerSparkIdx % spec.examples.length];
-            hint.textContent = spec.hint;
-            hint.classList.add('is-spark');
           } else {
-            input.placeholder = DEFAULT_COMPOSER_PLACEHOLDER;
-            hint.textContent = DEFAULT_COMPOSER_HINT;
+            const clueSpec = CLUE_IDEA_SPARKS.find(function (c) {
+              return c.key === composerSparkKey;
+            });
+            if (clueSpec) {
+              input.placeholder = clueSpec.placeholder;
+              hint.textContent = clueSpec.label + ': ' + clueSpec.cue;
+              hint.classList.add('is-spark');
+            } else {
+              input.placeholder = DEFAULT_COMPOSER_PLACEHOLDER;
+              hint.textContent = DEFAULT_COMPOSER_HINT;
+            }
           }
+
+          if (sanity) {
+            sanity.textContent = isVote ? VOTE_SANITY_TEXT : CLUE_SANITY_TEXT;
+          }
+
+          updateComposerLengthNudge();
+        }
+
+        function renderComposerTypeUI() {
+          const isVote = state.composerMode === 'VOTE';
+          const clueBtn = document.getElementById('composerTypeClueBtn');
+          const voteBtn = document.getElementById('composerTypeVoteBtn');
+          const advLabel = document.getElementById('composerAdvancedDogLabel');
+
+          if (clueBtn) {
+            clueBtn.classList.toggle('selected', !isVote);
+            clueBtn.setAttribute('aria-checked', !isVote ? 'true' : 'false');
+          }
+          if (voteBtn) {
+            voteBtn.classList.toggle('selected', isVote);
+            voteBtn.setAttribute('aria-checked', isVote ? 'true' : 'false');
+          }
+
+          if (advLabel) {
+            const pinnedDog =
+              state.composerMode && state.composerMode !== 'VOTE'
+                ? DOG_DEFS.find(function (d) {
+                    return d.mode === state.composerMode;
+                  })
+                : null;
+            advLabel.textContent = pinnedDog
+              ? 'Advanced: pinned to ' + getDogDisplayName(pinnedDog.key) + ' (change)'
+              : 'Advanced: pin to 1 specific dog';
+          }
+
+          renderComposerDogStamps();
         }
 
         function renderComposerDogStamps() {
@@ -8530,10 +9113,10 @@
           anyLabels.className = 'dog-stamp-labels';
           const anyName = document.createElement('span');
           anyName.className = 'dog-stamp-name';
-          anyName.textContent = 'Any Dog';
+          anyName.textContent = 'Any Clue Dog';
           const anySub = document.createElement('span');
           anySub.className = 'dog-stamp-mode';
-          anySub.textContent = '5 non-vote modes';
+          anySub.textContent = 'All 5 clue dogs';
           anyLabels.appendChild(anyName);
           anyLabels.appendChild(anySub);
 
@@ -8541,7 +9124,8 @@
           anyBtn.appendChild(anyLabels);
           anyBtn.addEventListener('click', function () {
             state.composerMode = '';
-            renderComposerDogStamps();
+            composerSparkKey = null;
+            renderComposerTypeUI();
           });
           grid.appendChild(anyBtn);
 
@@ -8576,8 +9160,12 @@
             btn.appendChild(cv);
             btn.appendChild(labels);
             btn.addEventListener('click', function () {
+              const prevWasVote = state.composerMode === 'VOTE';
               state.composerMode = dog.mode;
-              renderComposerDogStamps();
+              if (prevWasVote !== (dog.mode === 'VOTE')) {
+                composerSparkKey = null;
+              }
+              renderComposerTypeUI();
             });
             grid.appendChild(btn);
           });
@@ -8643,12 +9231,17 @@
           const allCb = document.createElement('input');
           allCb.type = 'checkbox';
           allCb.id = 'composerAllFamilyCheck';
-          allCb.checked = Boolean(selectedAllFamily);
+          allCb.checked = parseSheetBool(selectedAllFamily);
           allCb.addEventListener('change', function () {
             enforceComposerBoxGuard(true);
           });
           const allTxt = document.createElement('span');
-          allTxt.textContent = PACK_LORE_NAME;
+          const hasCustomTarget = (selectedSpecs || []).some(function (s) {
+            return String(s || '').trim() && !isPackLoreName(s);
+          });
+          allTxt.textContent = hasCustomTarget && !parseSheetBool(selectedAllFamily)
+            ? 'Also share to ' + PACK_LORE_NAME
+            : PACK_LORE_NAME;
           allLabel.appendChild(allCb);
           allLabel.appendChild(allTxt);
           wrap.appendChild(allLabel);
@@ -8684,7 +9277,7 @@
           state.editingCard = null;
           state.composerMode = '';
           composerSparkKey = null;
-          composerSparkIdx = 0;
+          setComposerAdvancedOpen(false);
 
           const openDeck = String(state.activeDeck || '').trim();
           const targetingPackLore = isPackLoreName(openDeck);
@@ -8692,15 +9285,15 @@
 
           document.getElementById('writeCardTitle').textContent = 'Write a Blank Card';
           document.getElementById('writeCardSubtitle').textContent = targetingPackLore
-            ? 'Saves into "Pack Lore" by default'
-            : 'Saves into "' + defaultCustomDeck + '" by default (Pack Lore is optional)';
+            ? 'Saving to "Pack Lore"'
+            : 'Saving to "' + defaultCustomDeck + '" (Pack Lore optional)';
           document.getElementById('slipCardSubmitBtn').textContent = 'Slip Card Into Box';
           document.getElementById('removeCardBtn').classList.add('hidden');
 
           document.getElementById('composerPromptInput').value = '';
           document.getElementById('composerNewBoxInput').value = '';
           document.getElementById('composerKidsSafeCheck').checked = true;
-          renderComposerDogStamps();
+          renderComposerTypeUI();
           renderComposerBoxChoices(targetingPackLore, targetingPackLore ? [] : [defaultCustomDeck]);
           modal.classList.remove('hidden');
           setTimeout(function () {
@@ -8721,7 +9314,8 @@
           };
           state.composerMode = inferComposerModeForCard(card);
           composerSparkKey = null;
-          composerSparkIdx = 0;
+          // Auto-expand individual dog picker when editing a card already pinned to 1 specific clue dog
+          setComposerAdvancedOpen(Boolean(state.composerMode && state.composerMode !== 'VOTE'));
 
           document.getElementById('writeCardTitle').textContent = 'Edit Card';
           document.getElementById('writeCardSubtitle').textContent =
@@ -8731,11 +9325,12 @@
           document.getElementById('slipCardSubmitBtn').textContent = 'Save Card';
           document.getElementById('removeCardBtn').classList.remove('hidden');
 
+          const normDecks = normalizeCardDecks(card.specialtyDecks, card.allFamilyLore);
           document.getElementById('composerPromptInput').value = card.text || '';
           document.getElementById('composerNewBoxInput').value = '';
-          document.getElementById('composerKidsSafeCheck').checked = card.kidsSafe !== false;
-          renderComposerDogStamps();
-          renderComposerBoxChoices(card.allFamilyLore !== false, card.specialtyDecks || []);
+          document.getElementById('composerKidsSafeCheck').checked = parseSheetBool(card.kidsSafe);
+          renderComposerTypeUI();
+          renderComposerBoxChoices(normDecks.allFamilyLore, normDecks.specialtyDecks);
           modal.classList.remove('hidden');
           setTimeout(function () {
             document.getElementById('composerPromptInput').focus();
@@ -9631,7 +10226,7 @@
           });
           document.getElementById('sketchSwapBtn').addEventListener('click', function () {
             if (sketch.closing) return;
-            loadNextSketchCard();
+            loadNextSketchCard(true);
             Sound.playTick(0.8);
           });
 
@@ -9644,7 +10239,7 @@
           });
           document.getElementById('cardSwapBtn').addEventListener('click', function () {
             if (cardRound.closing) return;
-            loadNextCardPlayPrompt();
+            loadNextCardPlayPrompt(true);
             Sound.playTick(0.8);
           });
 
@@ -9652,7 +10247,7 @@
           document.getElementById('syncStartCountdownBtn').addEventListener('click', triggerSyncCountdown);
           document.getElementById('syncSwapBtn').addEventListener('click', function () {
             if (syncRound.closing) return;
-            loadSyncPromptCard();
+            loadSyncPromptCard(true);
             Sound.playTick(0.8);
           });
           document.getElementById('syncAgreedBtn').addEventListener('click', function () {
@@ -9694,6 +10289,31 @@
           document.getElementById('writeCardModal').addEventListener('click', function (e) {
             if (e.target === this) closeWriteCardModal();
           });
+
+          document.getElementById('composerTypeClueBtn').addEventListener('click', function () {
+            state.composerMode = '';
+            composerSparkKey = null;
+            Sound.playTick(0.75);
+            renderComposerTypeUI();
+            document.getElementById('composerPromptInput').focus();
+          });
+
+          document.getElementById('composerTypeVoteBtn').addEventListener('click', function () {
+            state.composerMode = 'VOTE';
+            composerSparkKey = null;
+            Sound.playTick(0.75);
+            renderComposerTypeUI();
+            document.getElementById('composerPromptInput').focus();
+          });
+
+          document.getElementById('composerAdvancedDogToggle').addEventListener('click', function () {
+            setComposerAdvancedOpen(!composerAdvancedOpen);
+          });
+
+          document.getElementById('composerPromptInput').addEventListener('input', function () {
+            updateComposerLengthNudge();
+          });
+
           document.getElementById('insertSpecialTokenBtn').addEventListener('click', function () {
             const ta = document.getElementById('composerPromptInput');
             const start = ta.selectionStart != null ? ta.selectionStart : ta.value.length;
@@ -9705,22 +10325,40 @@
             const cursor = (before + spacer + '{X}').length;
             ta.focus();
             ta.setSelectionRange(cursor, cursor);
+            updateComposerLengthNudge();
           });
 
           document.getElementById('ideaSparkBar').addEventListener('click', function (e) {
             const pill = e.target.closest('.idea-spark-pill');
             if (!pill) return;
             const key = pill.dataset.spark;
-            if (!IDEA_SPARKS[key]) return;
-            if (composerSparkKey === key) {
-              composerSparkIdx = (composerSparkIdx + 1) % IDEA_SPARKS[key].examples.length;
-            } else {
+            const ta = document.getElementById('composerPromptInput');
+
+            if (state.composerMode === 'VOTE') {
+              const voteSpec = VOTE_STARTER_CHIPS.find(function (v) {
+                return v.key === key;
+              });
+              if (!voteSpec) return;
               composerSparkKey = key;
-              composerSparkIdx = 0;
+              if (ta && ta.value.trim().length === 0) {
+                ta.value = voteSpec.starter;
+                const endPos = ta.value.length;
+                ta.setSelectionRange(endPos, endPos);
+              }
+              Sound.playTick(0.75);
+              updateComposerPromptHint();
+              if (ta) ta.focus();
+              return;
             }
+
+            const clueSpec = CLUE_IDEA_SPARKS.find(function (c) {
+              return c.key === key;
+            });
+            if (!clueSpec) return;
+            composerSparkKey = key;
             Sound.playTick(0.75);
             updateComposerPromptHint();
-            document.getElementById('composerPromptInput').focus();
+            if (ta) ta.focus();
           });
 
           document.getElementById('composerNewBoxInput').addEventListener('input', function () {
@@ -9773,8 +10411,16 @@
             }
 
             const chosenSpecs = [];
+            const seenSpecLower = new Set();
             document.querySelectorAll('.composer-spec-box-cb').forEach(function (cb) {
-              if (cb.checked && !isPackLoreName(cb.value)) chosenSpecs.push(cb.value);
+              if (!cb.checked) return;
+              const clean = String(cb.value || '').trim();
+              if (!clean || isPackLoreName(clean)) return;
+              const lower = clean.toLowerCase();
+              if (!seenSpecLower.has(lower)) {
+                seenSpecLower.add(lower);
+                chosenSpecs.push(clean);
+              }
             });
             const newBoxRaw = document.getElementById('composerNewBoxInput').value.trim();
             let typedPackLore = false;
@@ -9786,7 +10432,9 @@
                   typedPackLore = true;
                   return;
                 }
-                if (!chosenSpecs.some(function (s) { return s.toLowerCase() === clean.toLowerCase(); })) {
+                const lower = clean.toLowerCase();
+                if (!seenSpecLower.has(lower)) {
+                  seenSpecLower.add(lower);
                   chosenSpecs.push(clean);
                 }
               });
@@ -9796,27 +10444,32 @@
             let allFamilyChecked = Boolean((allFamCb && allFamCb.checked) || typedPackLore);
             if (chosenSpecs.length === 0 && !allFamilyChecked) {
               const openDeck = String(state.activeDeck || '').trim();
-              if (isPackLoreName(openDeck)) {
+              if (!openDeck || isPackLoreName(openDeck)) {
                 allFamilyChecked = true;
               } else {
-                chosenSpecs.push(openDeck || 'My Deck');
+                chosenSpecs.push(openDeck);
+                allFamilyChecked = false;
               }
             }
-            const kidsSafeChecked = document.getElementById('composerKidsSafeCheck').checked;
+            const kidsSafeChecked = Boolean(document.getElementById('composerKidsSafeCheck').checked);
+
+            const normalizedSpecs = chosenSpecs.map(function (specName) {
+              return registerCustomDeckName(specName) || specName;
+            });
 
             const built = buildCardFromColumns(
               promptText,
               state.composerMode,
-              chosenSpecs.join(', '),
+              normalizedSpecs.join(', '),
               allFamilyChecked ? 'Yes' : 'No',
               kidsSafeChecked ? 'Yes' : 'No',
               state.editingCard ? state.editingCard.source : 'scratchpad'
             );
             if (!built) return;
-
-            chosenSpecs.forEach(function (specName) {
-              registerCustomDeckName(specName);
-            });
+            // Explicitly preserve exact SpecialtyDeck array and AllFamilyLore boolean
+            built.specialtyDecks = normalizedSpecs.slice();
+            built.allFamilyLore = Boolean(allFamilyChecked);
+            built.kidsSafe = Boolean(kidsSafeChecked);
 
             if (state.editingCard) {
               const target = state.editingCard;
@@ -10053,9 +10706,7 @@
                 const confirmBox = document.getElementById('masterExportConfirm');
                 if (confirmBox) confirmBox.classList.add('hidden');
 
-                Object.keys(state.usedCards).forEach(function (k) {
-                  state.usedCards[k].clear();
-                });
+                resetUsedCardsCache();
                 renderCardsScreen();
                 updateDeckStatsUI();
 
