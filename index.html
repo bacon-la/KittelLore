@@ -2466,7 +2466,22 @@
         display: flex;
         flex-wrap: wrap;
         align-items: center;
+        justify-content: space-between;
         gap: 8px;
+      }
+
+      .step2-deck-title-left {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        min-width: 0;
+      }
+
+      .step2-deck-title-actions {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        flex-shrink: 0;
       }
 
       .step2-deck-swatch {
@@ -2483,20 +2498,21 @@
         display: flex;
         align-items: center;
         justify-content: space-between;
-        gap: 10px;
-        margin-top: 2px;
+        gap: 8px;
+        margin-top: 6px;
       }
 
       .share-deck-pill-btn {
-        min-height: 32px;
-        padding: 4px 11px;
+        min-height: 28px;
+        padding: 4px 10px;
         border-radius: 999px;
         border: 1.5px solid #3b6e8c;
         background: #ffffff;
         color: #3b6e8c;
         font-family: var(--font-mono);
-        font-size: 0.74rem;
+        font-size: 12px;
         font-weight: 700;
+        line-height: 1.2;
         display: inline-flex;
         align-items: center;
         gap: 5px;
@@ -2781,19 +2797,21 @@
       }
 
       .deck-rename-btn {
-        min-height: 32px;
+        min-height: 28px;
         padding: 4px 10px;
-        border-radius: 7px;
+        border-radius: 999px;
         border: 1.5px solid #b5cedd;
         background: #f6fafc;
         color: #3b6e8c;
         font-family: var(--font-sans);
-        font-size: 0.78rem;
+        font-size: 12px;
         font-weight: 700;
+        line-height: 1.2;
         display: inline-flex;
         align-items: center;
-        gap: 5px;
+        gap: 4px;
         white-space: nowrap;
+        flex-shrink: 0;
         cursor: pointer;
         transition: background-color 0.14s ease, border-color 0.14s ease, color 0.14s ease, transform 0.1s ease;
       }
@@ -2898,63 +2916,6 @@
 
       .deck-rename-notice-close:hover {
         background: #dcebf3;
-      }
-
-      .include-pack-lore-row {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 12px;
-        padding: 10px 14px;
-        margin-bottom: 14px;
-        background: var(--surface);
-        border: 2px solid var(--border);
-        border-radius: var(--radius-md);
-        transition: border-color 0.2s ease, background-color 0.2s ease;
-      }
-
-      .include-pack-lore-row.is-on {
-        border-color: #3b6e8c;
-        background: #e5eff5;
-      }
-
-      .include-pack-lore-row .switch[aria-checked='true'] {
-        background: #3b6e8c;
-      }
-
-      .include-pack-lore-copy {
-        display: flex;
-        flex-direction: column;
-        gap: 2px;
-        min-width: 0;
-      }
-
-      .include-pack-lore-label {
-        display: inline-flex;
-        align-items: center;
-        gap: 7px;
-        font-family: var(--font-mono);
-        font-size: 0.84rem;
-        font-weight: 700;
-        color: var(--ink);
-      }
-
-      .include-pack-lore-dot {
-        width: 9px;
-        height: 9px;
-        border-radius: 50%;
-        background: var(--border-strong);
-        flex-shrink: 0;
-        transition: background-color 0.2s ease;
-      }
-
-      .include-pack-lore-row.is-on .include-pack-lore-dot {
-        background: #3b6e8c;
-      }
-
-      .include-pack-lore-sub {
-        font-size: 0.78rem;
-        color: var(--ink-muted);
       }
 
       .step2-primary-actions {
@@ -5238,21 +5199,33 @@
 
           <div class="step2-deck-head" id="step2DeckHead">
             <div class="step2-deck-title-row" id="step2TitleDisplayRow">
-              <span class="step2-deck-swatch" id="step2DeckSwatch" aria-hidden="true"></span>
-              <h1 class="cards-heading" id="step2DeckTitle">Pack Legends</h1>
-              <span class="card-box-shared-tag hidden" id="step2SharedTag">SHARED</span>
-              <button
-                type="button"
-                class="deck-rename-btn hidden"
-                id="openRenameDeckBtn"
-                aria-label="Rename deck"
-              >
-                <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M12 20h9"></path>
-                  <path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"></path>
-                </svg>
-                <span>Rename</span>
-              </button>
+              <div class="step2-deck-title-left">
+                <span class="step2-deck-swatch" id="step2DeckSwatch" aria-hidden="true"></span>
+                <h1 class="cards-heading" id="step2DeckTitle">Pack Legends</h1>
+                <span class="card-box-shared-tag hidden" id="step2SharedTag">SHARED</span>
+              </div>
+              <div class="step2-deck-title-actions">
+                <button
+                  type="button"
+                  class="deck-rename-btn hidden"
+                  id="openRenameDeckBtn"
+                  aria-label="Rename deck"
+                >
+                  <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M12 20h9"></path>
+                    <path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"></path>
+                  </svg>
+                  <span>Rename</span>
+                </button>
+                <button type="button" class="share-deck-pill-btn" id="openShareDeckBtn" aria-label="Share this deck">
+                  <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"></path>
+                    <polyline points="16 6 12 2 8 6"></polyline>
+                    <line x1="12" y1="2" x2="12" y2="15"></line>
+                  </svg>
+                  <span>Share</span>
+                </button>
+              </div>
             </div>
             <form class="deck-rename-form hidden" id="renameDeckForm" novalidate>
               <div class="deck-rename-controls">
@@ -5273,13 +5246,18 @@
             </form>
             <div class="step2-count-share-row">
               <div class="meta-line tabular" id="step2DeckCountLine">0 cards</div>
-              <button type="button" class="share-deck-pill-btn" id="openShareDeckBtn" aria-label="Share this deck">
-                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"></path>
-                  <polyline points="16 6 12 2 8 6"></polyline>
-                  <line x1="12" y1="2" x2="12" y2="15"></line>
-                </svg>
-                <span>Share</span>
+              <button
+                type="button"
+                class="play-legends-toggle hidden"
+                id="includePackLoreSwitch"
+                role="switch"
+                aria-checked="false"
+                aria-label="Include Pack Legends cards in Play"
+              >
+                <span class="tabular" id="includePackLoreLabel">+ Pack Legends (0)</span>
+                <span class="play-legends-track" aria-hidden="true">
+                  <span class="play-legends-knob"></span>
+                </span>
               </button>
             </div>
           </div>
@@ -5287,27 +5265,6 @@
           <div class="deck-rename-notice hidden" id="renameDeckSheetNotice" role="status" aria-live="polite">
             <span id="renameDeckSheetNoticeText"></span>
             <button type="button" class="deck-rename-notice-close" id="dismissRenameNoticeBtn" aria-label="Dismiss reminder">&times;</button>
-          </div>
-
-          <!-- Option A: Optional "+ Include Pack Legends" toggle (hidden when viewing Pack Legends itself) -->
-          <div class="include-pack-lore-row hidden" id="includePackLoreRow">
-            <div class="include-pack-lore-copy">
-              <span class="include-pack-lore-label">
-                <span class="include-pack-lore-dot" aria-hidden="true"></span>
-                <span id="includePackLoreLabel">+ Include Pack Legends (0 cards)</span>
-              </span>
-              <span class="include-pack-lore-sub" id="includePackLoreSub">Mix Pack Legends cards into Play alongside this deck</span>
-            </div>
-            <button
-              type="button"
-              class="switch"
-              id="includePackLoreSwitch"
-              role="switch"
-              aria-checked="false"
-              aria-label="Include Pack Legends cards in Play"
-            >
-              <span class="switch-thumb"></span>
-            </button>
           </div>
 
           <!-- Primary Actions Above Card List: 1) + Write a Card  2) Spin the Wheel -> -->
@@ -10857,14 +10814,13 @@
           const packLoreCount = getPackLoreCards(true).length;
           const totalPlayable = getActiveDeckPool().length;
 
+          const isMixed = !isPack && Boolean(state.includePackLore);
           const headEl = document.getElementById('step2DeckHead');
           const titleEl = document.getElementById('step2DeckTitle');
           const sharedTag = document.getElementById('step2SharedTag');
           const renameBtn = document.getElementById('openRenameDeckBtn');
           const countEl = document.getElementById('step2DeckCountLine');
-          const includeRow = document.getElementById('includePackLoreRow');
           const includeLabel = document.getElementById('includePackLoreLabel');
-          const includeSub = document.getElementById('includePackLoreSub');
           const includeSwitch = document.getElementById('includePackLoreSwitch');
           const playBtn = document.getElementById('cardsToPlayBtn');
           const noteBar = document.getElementById('packLoreNoteBar');
@@ -10881,29 +10837,27 @@
           if (isPack) closeRenameDeckEditor();
 
           if (countEl) {
-            const ownStr = ownCount + (ownCount === 1 ? ' card' : ' cards');
-            if (!isPack && state.includePackLore) {
-              countEl.textContent = ownStr + ' (+ ' + packLoreCount + ' ' + PACK_LORE_NAME + ')';
+            if (isMixed) {
+              countEl.textContent = totalPlayable + ' total';
             } else {
-              countEl.textContent = ownStr;
+              countEl.textContent = ownCount + (ownCount === 1 ? ' card' : ' cards');
             }
           }
 
-          if (includeRow) {
-            includeRow.classList.toggle('hidden', isPack);
-            includeRow.classList.toggle('is-on', !isPack && state.includePackLore);
-          }
           if (includeLabel) {
-            includeLabel.textContent =
-              '+ Include ' + PACK_LORE_NAME + ' (' + packLoreCount + (packLoreCount === 1 ? ' card)' : ' cards)');
-          }
-          if (includeSub) {
-            includeSub.textContent = state.includePackLore
-              ? PACK_LORE_NAME + ' is mixed into Play alongside ' + deckName
-              : 'Mix ' + PACK_LORE_NAME + ' into Play alongside ' + deckName;
+            includeLabel.textContent = '+ ' + PACK_LORE_NAME + ' (' + packLoreCount + ')';
           }
           if (includeSwitch) {
-            includeSwitch.setAttribute('aria-checked', state.includePackLore ? 'true' : 'false');
+            includeSwitch.classList.toggle('hidden', isPack);
+            includeSwitch.classList.toggle('is-on', isMixed);
+            includeSwitch.setAttribute('aria-checked', isMixed ? 'true' : 'false');
+            const disableEmptyLegends = !isPack && !isMixed && packLoreCount === 0;
+            includeSwitch.disabled = disableEmptyLegends;
+            includeSwitch.title = disableEmptyLegends
+              ? 'No eligible Pack Legends cards right now'
+              : isMixed
+              ? 'Pack Legends is mixed into this deck — tap to turn off'
+              : 'Mix Pack Legends cards into Play alongside ' + deckName;
           }
 
           if (playBtn) {
@@ -13110,7 +13064,11 @@
             hideRenameDeckSheetNotice();
           });
 
-          document.getElementById('includePackLoreSwitch').addEventListener('click', toggleIncludePackLore);
+          document.getElementById('includePackLoreSwitch').addEventListener('click', function () {
+            if (this.disabled) return;
+            Sound.unlock();
+            toggleIncludePackLore();
+          });
           document.getElementById('playIncludePackLoreToggle').addEventListener('click', function () {
             if (this.disabled) return;
             Sound.unlock();
