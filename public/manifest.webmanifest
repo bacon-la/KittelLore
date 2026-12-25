@@ -1,8 +1,8 @@
 {
   "id": "./",
-  "name": "Pack Style",
-  "short_name": "Pack Style",
-  "description": "Five ways to clue. One dog to judge.",
+  "name": "Pack Tails",
+  "short_name": "Pack Tails",
+  "description": "Spin your style — five ways to clue, one dog to judge.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

@@ -3,15 +3,15 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <title>Pack Style</title>
+    <title>Pack Tails</title>
     <meta
       name="description"
-      content="Pack Style — Five ways to clue. One dog to judge."
+      content="Pack Tails: Spin your style — five ways to clue, one dog to judge."
     />
-    <meta property="og:title" content="Pack Style" />
+    <meta property="og:title" content="Pack Tails" />
     <meta
       property="og:description"
-      content="Five ways to clue. One dog to judge."
+      content="Spin your style — five ways to clue, one dog to judge."
     />
     <meta property="og:type" content="website" />
     <meta name="twitter:card" content="summary_large_image" />
@@ -19,7 +19,7 @@
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-    <meta name="apple-mobile-web-app-title" content="Pack Style" />
+    <meta name="apple-mobile-web-app-title" content="Pack Tails" />
     <link rel="manifest" href="./manifest.webmanifest" />
     <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png" />
     <link rel="icon" type="image/svg+xml" href="./icon.svg" />
@@ -195,97 +195,65 @@
         flex-shrink: 0;
         display: inline-flex;
         align-items: center;
-        gap: 9px;
         min-height: 44px;
         padding: 0;
         text-align: left;
       }
 
-      .brand-badge {
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        gap: 5px;
-        height: 36px;
-        padding: 0 9px;
-        background: #fafbfd;
-        color: #3b6e8c;
-        border: 2px solid #3b6e8c;
-        border-radius: var(--radius-sm);
-        box-shadow: 0 2px 0 #3b6e8c;
+      .brand-wordmark {
         font-family: var(--font-mono);
         font-size: 0.96rem;
         font-weight: 700;
-        letter-spacing: -0.02em;
+        letter-spacing: -0.03em;
         line-height: 1;
+        white-space: nowrap;
         flex-shrink: 0;
+        display: inline-flex;
+        align-items: baseline;
       }
 
-      .brand-accent-dot {
-        width: 7px;
-        height: 7px;
-        background: var(--flame-start);
-        border: 1.5px solid #1f2d3a;
-        border-radius: 2px;
-        flex-shrink: 0;
+      .brand-word-pack {
+        color: #1f2d3a;
       }
 
-      .brand-text-stack {
-        display: none;
-        flex-direction: column;
-        align-items: flex-start;
-        justify-content: center;
-        gap: 1px;
-        line-height: 1.1;
+      .brand-word-tails {
+        color: #3b6e8c;
       }
 
-      .brand-title {
-        font-family: var(--font-mono);
-        font-size: 0.94rem;
-        font-weight: 700;
-        color: var(--ink);
-        letter-spacing: -0.02em;
-      }
-
-      .brand-tagline {
+      .tagline-strip {
+        width: 100%;
+        padding: 8px 12px;
+        background: #edf3f7;
+        border-bottom: 1.5px solid #cbd5de;
         font-family: var(--font-sans);
-        font-size: 0.7rem;
-        font-weight: 600;
-        color: var(--ink-muted);
-        letter-spacing: 0.01em;
-      }
-
-      .mobile-tagline-strip {
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        gap: 6px;
-        padding: 5px 12px;
-        background: var(--surface);
-        border-bottom: 1.5px solid var(--border);
-        font-size: 0.72rem;
-        line-height: 1.2;
-        color: var(--ink-muted);
+        font-size: 0.845rem;
+        line-height: 1.38;
         text-align: center;
       }
 
-      .mobile-tagline-strip strong {
-        font-family: var(--font-mono);
+      .tagline-lead {
         font-weight: 700;
         color: #3b6e8c;
       }
 
+      .tagline-rest {
+        font-weight: 500;
+        color: #1f2d3a;
+      }
+
       @media (min-width: 640px) {
-        .brand-text-stack {
-          display: flex;
+        .brand-wordmark {
+          font-size: 1.06rem;
         }
-        .mobile-tagline-strip {
-          display: none;
+        .tagline-strip {
+          font-size: 0.88rem;
+          padding: 8px 16px;
         }
       }
 
       .topbar-nav {
         display: flex;
+        flex-wrap: nowrap;
         align-items: center;
         justify-content: flex-end;
         gap: 5px;
@@ -295,14 +263,14 @@
 
       .nav-btn {
         font-family: var(--font-mono);
-        min-height: 40px;
+        min-height: 38px;
         padding: 6px 10px;
         border-radius: var(--radius-sm);
-        font-size: 0.8rem;
+        font-size: 0.78rem;
         font-weight: 700;
         letter-spacing: -0.01em;
         white-space: nowrap;
-        flex: 0 1 auto;
+        flex: 0 0 auto;
         text-align: center;
         border: 2px solid transparent;
         color: var(--ink-muted);
@@ -320,16 +288,9 @@
         border-color: #1f2d3a;
       }
 
-      .nav-btn-icon {
-        flex: 0 0 38px;
-        min-width: 38px;
-        padding: 6px 0;
-        font-size: 0.92rem;
-      }
-
       @media (max-width: 420px) {
         .topbar {
-          padding: 0 8px;
+          padding: 0 10px;
         }
         .topbar-inner {
           gap: 6px;
@@ -338,14 +299,8 @@
           gap: 4px;
         }
         .nav-btn {
-          flex: 1 1 0;
-          padding: 6px 6px;
-          font-size: 0.78rem;
-        }
-        .nav-btn-icon {
-          flex: 0 0 36px;
-          min-width: 36px;
-          padding: 6px 0;
+          padding: 6px 8px;
+          font-size: 0.75rem;
         }
       }
 
@@ -357,9 +312,77 @@
           gap: 8px;
         }
         .nav-btn {
-          padding: 6px 12px;
-          font-size: 0.84rem;
+          min-height: 40px;
+          padding: 6px 14px;
+          font-size: 0.85rem;
         }
+      }
+
+      /* Compact Circular Outlined Sound Icon Toggle (Top Header) */
+      .sound-toggle-pill {
+        width: 32px;
+        height: 32px;
+        min-width: 32px;
+        padding: 0;
+        border-radius: 999px;
+        border: 2px solid var(--border-strong);
+        background: var(--surface-white);
+        color: var(--ink);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        cursor: pointer;
+        transition: background-color 0.14s ease, border-color 0.14s ease, color 0.14s ease, transform 0.12s ease;
+      }
+
+      .topbar-sound-btn {
+        margin-left: 6px;
+      }
+
+      @media (min-width: 640px) {
+        .sound-toggle-pill {
+          width: 36px;
+          height: 36px;
+          min-width: 36px;
+        }
+      }
+
+      .sound-toggle-pill:hover {
+        background: var(--accent-soft);
+        border-color: #3b6e8c;
+        color: #3b6e8c;
+      }
+
+      .sound-toggle-pill:active {
+        transform: translateY(1px);
+      }
+
+      .sound-toggle-pill .sound-waves {
+        transition: opacity 0.14s ease;
+      }
+
+      .sound-toggle-pill .sound-slash {
+        display: none;
+      }
+
+      .sound-toggle-pill.is-muted {
+        background: #fdf5f4;
+        border-color: #d8a9a4;
+        color: var(--ink-muted);
+      }
+
+      .sound-toggle-pill.is-muted:hover {
+        background: #f8eae8;
+        border-color: #bd4337;
+      }
+
+      .sound-toggle-pill.is-muted .sound-waves {
+        display: none;
+      }
+
+      .sound-toggle-pill.is-muted .sound-slash {
+        display: inline;
       }
 
       .subtle-footer-action {
@@ -488,23 +511,69 @@
         transition: width 0.35s cubic-bezier(0.16, 1, 0.3, 1);
       }
 
+      .lore-track-tick {
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        width: 1.5px;
+        background: rgba(31, 45, 58, 0.22);
+        pointer-events: none;
+      }
+
       .lore-milestones {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px 12px;
+      }
+
+      .lore-ms-item {
         display: flex;
-        flex-wrap: wrap;
         align-items: center;
-        justify-content: space-between;
-        gap: 6px 8px;
+        gap: 5px;
+        min-width: 0;
+        padding: 4px 7px;
+        border-radius: 6px;
+        border: 1.5px solid transparent;
+        background: rgba(237, 241, 244, 0.72);
         font-family: var(--font-mono);
-        font-size: 0.72rem;
+        font-size: 0.69rem;
+        line-height: 1.25;
+        color: var(--ink-muted);
+        transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+      }
+
+      @media (min-width: 640px) {
+        .lore-ms-item {
+          font-size: 0.75rem;
+          padding: 5px 8px;
+        }
+      }
+
+      .lore-ms-star {
+        font-weight: 700;
+        white-space: nowrap;
+        flex-shrink: 0;
         color: var(--ink-muted);
       }
 
-      .lore-milestones .reached {
-        background: var(--flame-solid);
-        color: #ffffff;
-        padding: 2px 7px;
-        border-radius: 6px;
+      .lore-ms-name {
+        font-weight: 600;
+        overflow-wrap: anywhere;
+      }
+
+      .lore-ms-item.reached {
+        background: #fdf2ec;
+        border-color: var(--flame-start);
+        color: var(--ink);
+      }
+
+      .lore-ms-item.reached .lore-ms-star {
+        color: #bf441f;
+      }
+
+      .lore-ms-item.reached .lore-ms-name {
         font-weight: 700;
+        color: #1f2d3a;
       }
 
       /* Buttons */
@@ -2343,26 +2412,35 @@
 
       .step2-top-bar {
         display: flex;
+        flex-wrap: nowrap;
         align-items: center;
         justify-content: space-between;
-        gap: 10px;
+        gap: 8px;
         margin-bottom: 14px;
       }
 
+      .step2-top-right {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        flex-shrink: 0;
+      }
+
       .back-to-decks-btn {
-        min-height: 44px;
-        padding: 8px 14px;
+        min-height: 38px;
+        padding: 7px 11px;
         border-radius: var(--radius-sm);
         border: 2px solid #3b6e8c;
         background: #fafbfd;
         color: #3b6e8c;
         font-family: var(--font-mono);
-        font-size: 0.82rem;
+        font-size: 0.8rem;
         font-weight: 700;
         display: inline-flex;
         align-items: center;
-        gap: 6px;
+        gap: 5px;
         white-space: nowrap;
+        flex-shrink: 0;
         box-shadow: 0 2px 0 rgba(59, 110, 140, 0.22);
         transition: background-color 0.14s ease, color 0.14s ease, transform 0.12s ease;
       }
@@ -2641,65 +2719,121 @@
         white-space: nowrap;
       }
 
-      /* Play Screen Active Deck Indicator & Empty State */
-      .play-deck-bar {
+      /* Play Screen Mini Card-Box Active Deck Banner */
+      .play-deck-box {
+        background: #ffffff;
+        border: 2px solid #1f2d3a;
+        border-radius: var(--radius-md);
+        overflow: hidden;
+        box-shadow: 0 3px 0 rgba(31, 45, 58, 0.14);
+        margin-bottom: 12px;
+      }
+
+      .play-deck-lid {
+        background: var(--play-deck-main, #3b6e8c);
+        color: var(--play-deck-on-solid, #ffffff);
+        border-bottom: 1.5px solid #1f2d3a;
+        padding: 6px 12px;
         display: flex;
-        flex-wrap: wrap;
         align-items: center;
         justify-content: space-between;
-        gap: 8px 14px;
-        padding: 10px 14px;
-        margin-bottom: 12px;
-        background: var(--surface);
-        border: 2px solid var(--border);
-        border-radius: var(--radius-md);
-        box-shadow: 0 2px 0 var(--border);
+        gap: 10px;
+        transition: background-color 0.2s ease, color 0.2s ease;
       }
 
-      .play-deck-bar-group {
-        display: flex;
-        flex-wrap: wrap;
-        align-items: center;
-        gap: 6px 10px;
-        min-width: 0;
-      }
-
-      .play-deck-bar-text {
+      .play-deck-kicker {
         font-family: var(--font-mono);
-        font-size: 0.82rem;
+        font-size: 0.68rem;
         font-weight: 700;
-        color: var(--ink);
-        display: flex;
-        align-items: center;
-        gap: 7px;
-        min-width: 0;
-      }
-
-      .play-deck-dot {
-        width: 8px;
-        height: 8px;
-        border-radius: 50%;
-        background: var(--cool-grey);
-        flex-shrink: 0;
-      }
-
-      .play-deck-dot.is-empty {
-        background: var(--border-strong);
-      }
-
-      .play-change-deck-btn {
-        font-family: var(--font-mono);
-        font-size: 0.78rem;
-        font-weight: 700;
-        color: #3b6e8c;
-        text-decoration: underline;
-        text-underline-offset: 3px;
-        padding: 4px 2px;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        line-height: 1;
         white-space: nowrap;
       }
 
-      .play-change-deck-btn:hover {
-        color: #2d566e;
+      .play-change-deck-pill {
+        font-family: var(--font-mono);
+        font-size: 0.7rem;
+        font-weight: 700;
+        color: #1f2d3a;
+        background: rgba(255, 255, 255, 0.94);
+        border: 1.5px solid #1f2d3a;
+        border-radius: 999px;
+        padding: 3px 10px;
+        line-height: 1.25;
+        white-space: nowrap;
+        cursor: pointer;
+        box-shadow: 0 1px 0 rgba(31, 45, 58, 0.22);
+        transition: background-color 0.14s ease, transform 0.12s ease;
+      }
+
+      .play-change-deck-pill:hover {
+        background: #ffffff;
+      }
+
+      .play-change-deck-pill:active {
+        transform: translateY(1px);
+      }
+
+      .play-deck-body {
+        padding: 10px 14px;
+      }
+
+      .play-deck-main-row {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 6px 9px;
+        min-width: 0;
+      }
+
+      .play-deck-title {
+        font-family: var(--font-sans);
+        font-size: 1.15rem;
+        font-weight: 800;
+        line-height: 1.2;
+        letter-spacing: -0.02em;
+        color: #1f2d3a;
+        overflow-wrap: anywhere;
+      }
+
+      @media (min-width: 640px) {
+        .play-deck-title {
+          font-size: 1.25rem;
+        }
+      }
+
+      .play-deck-count {
+        font-family: var(--font-mono);
+        font-size: 0.8rem;
+        font-weight: 700;
+        color: #526170;
+        white-space: nowrap;
+      }
+
+      .play-deck-bonus-pill {
+        display: inline-flex;
+        align-items: center;
+        padding: 2px 9px;
+        border-radius: 999px;
+        border: 1.5px solid #3b6e8c;
+        background: #e5eff5;
+        color: #284e65;
+        font-family: var(--font-mono);
+        font-size: 0.72rem;
+        font-weight: 700;
+        line-height: 1.3;
+        white-space: nowrap;
+      }
+
+      .play-deck-utility-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        padding-top: 8px;
+        margin-top: 8px;
+        border-top: 1px solid #e2e8f0;
       }
 
       .play-players-chip {
@@ -3489,19 +3623,20 @@
       }
 
       .kids-safe-pill-btn {
-        min-height: 44px;
-        padding: 8px 13px;
+        min-height: 36px;
+        padding: 6px 11px;
         border-radius: 999px;
         border: 2px solid var(--border-strong);
         background: var(--surface-white);
         color: var(--ink-muted);
         font-family: var(--font-mono);
-        font-size: 0.78rem;
+        font-size: 0.76rem;
         font-weight: 700;
         display: inline-flex;
         align-items: center;
-        gap: 7px;
+        gap: 6px;
         white-space: nowrap;
+        flex-shrink: 0;
         transition: background-color 0.14s ease, border-color 0.14s ease, color 0.14s ease;
       }
 
@@ -4336,28 +4471,37 @@
     </style>
   </head>
   <body>
-    <!-- Compact Top Bar (PS badge + Pack Style tagline + 3 streamlined tabs: Cards, Play, Roster) -->
+    <!-- Compact Top Bar (PackTails wordmark + 3 tabs: Cards, Play, Roster + circular Sound toggle) -->
     <header class="topbar" id="topBar">
       <div class="topbar-inner">
-        <button type="button" class="brand" id="brandBtn" aria-label="Pack Style Cards" title="Pack Style">
-          <span class="brand-badge">PS<span class="brand-accent-dot" aria-hidden="true"></span></span>
-          <span class="brand-text-stack">
-            <span class="brand-title">Pack Style</span>
-            <span class="brand-tagline">Five ways to clue. One dog to judge.</span>
-          </span>
+        <button type="button" class="brand" id="brandBtn" aria-label="Pack Tails Cards" title="Pack Tails">
+          <span class="brand-wordmark"><span class="brand-word-pack">Pack</span><span class="brand-word-tails">Tails</span></span>
         </button>
         <nav class="topbar-nav" aria-label="Primary">
           <button type="button" class="nav-btn active" id="navCardsBtn">Cards</button>
           <button type="button" class="nav-btn" id="navPlayBtn">Play</button>
           <button type="button" class="nav-btn" id="navSetupBtn">Roster</button>
-          <button type="button" class="nav-btn nav-btn-icon" id="soundToggleBtn" aria-label="Toggle sound effects" title="Toggle sound">
-            <span id="soundIcon" aria-hidden="true">🔊</span>
+          <button
+            type="button"
+            class="sound-toggle-pill topbar-sound-btn"
+            id="headerSoundToggleBtn"
+            data-sound-toggle="true"
+            aria-label="Mute sound"
+            aria-pressed="false"
+            title="Mute sound"
+          >
+            <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+              <path class="sound-waves" d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+              <path class="sound-waves" d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+              <line class="sound-slash" x1="3" y1="3" x2="21" y2="21" stroke="#BD4337" stroke-width="2.4"></line>
+            </svg>
           </button>
         </nav>
       </div>
     </header>
-    <div class="mobile-tagline-strip" aria-label="Pack Style tagline">
-      <strong>Pack Style</strong> &middot; <span>Five ways to clue. One dog to judge.</span>
+    <div class="tagline-strip" aria-label="Pack Tails tagline">
+      <span class="tagline-lead">Spin your style</span><span class="tagline-rest"> &mdash; five ways to clue, one dog to judge.</span>
     </div>
 
     <main class="app-shell">
@@ -4371,10 +4515,10 @@
             <div class="onboarding-deck-body">
               <h2 class="onboarding-deck-title">Start a New Deck</h2>
               <p class="onboarding-deck-desc" style="margin-bottom: 4px">
-                <strong>Pack Style</strong> — Five ways to clue. One dog to judge.
+                <strong>Pack Tails</strong> &middot; Spin your style — five ways to clue, one dog to judge.
               </p>
               <p class="onboarding-deck-desc">
-                Turn buried bones, tall tails, and old tricks into drawing, acting, guessing, and voting rounds.
+                Turn buried bones, old tricks, and howlers into drawing, acting, guessing, and voting rounds.
               </p>
               <form class="onboarding-deck-form" id="onboardingDeckForm">
                 <input
@@ -4391,7 +4535,7 @@
                 </button>
               </form>
               <button type="button" class="onboarding-skip-link" id="skipOnboardingBtn">
-                Skip — browse Pack Lore instead
+                Skip — browse Pack Legends instead
               </button>
             </div>
           </div>
@@ -4405,7 +4549,7 @@
                   <span id="syncStatusLabel">Live</span>
                 </span>
               </div>
-              <div class="meta-line">Tap a deck to view cards, add buried bones &amp; tall tails, or play.</div>
+              <div class="meta-line">Tap a deck to view cards, add buried bones &amp; howlers, or play.</div>
             </div>
             <button type="button" class="write-card-pull-btn" id="openNewDeckBtn" style="min-height: 44px; padding: 8px 14px; font-size: 0.82rem">
               <span class="write-card-plus" aria-hidden="true">+</span>
@@ -4549,7 +4693,7 @@
                 1) <strong>Prompt</strong> ({X} inserts the Special Person) ·
                 2) <strong>Mode</strong> (blank = Any Dog, or VOTE, SKETCH, FOREHEAD, TABOO, MIME, SOUND) ·
                 3) <strong>SpecialtyDeck</strong> (comma-separated box names) ·
-                4) <strong>AllFamilyLore</strong> (Yes/No — maps to Pack Lore) ·
+                4) <strong>AllFamilyLore</strong> (Yes/No — maps to Pack Legends) ·
                 5) <strong>KidsSafe</strong> (Yes/No)
               </div>
             </div>
@@ -4577,7 +4721,7 @@
           <div class="step2-deck-head" id="step2DeckHead">
             <div class="step2-deck-title-row" id="step2TitleDisplayRow">
               <span class="step2-deck-swatch" id="step2DeckSwatch" aria-hidden="true"></span>
-              <h1 class="cards-heading" id="step2DeckTitle">Pack Lore</h1>
+              <h1 class="cards-heading" id="step2DeckTitle">Pack Legends</h1>
               <span class="card-box-shared-tag hidden" id="step2SharedTag">SHARED</span>
               <button
                 type="button"
@@ -4617,14 +4761,14 @@
             <button type="button" class="deck-rename-notice-close" id="dismissRenameNoticeBtn" aria-label="Dismiss reminder">&times;</button>
           </div>
 
-          <!-- Option A: Optional "+ Include Pack Lore" toggle (hidden when viewing Pack Lore itself) -->
+          <!-- Option A: Optional "+ Include Pack Legends" toggle (hidden when viewing Pack Legends itself) -->
           <div class="include-pack-lore-row hidden" id="includePackLoreRow">
             <div class="include-pack-lore-copy">
               <span class="include-pack-lore-label">
                 <span class="include-pack-lore-dot" aria-hidden="true"></span>
-                <span id="includePackLoreLabel">+ Include Pack Lore (0 cards)</span>
+                <span id="includePackLoreLabel">+ Include Pack Legends (0 cards)</span>
               </span>
-              <span class="include-pack-lore-sub" id="includePackLoreSub">Mix Pack Lore cards into Play alongside this deck</span>
+              <span class="include-pack-lore-sub" id="includePackLoreSub">Mix Pack Legends cards into Play alongside this deck</span>
             </div>
             <button
               type="button"
@@ -4632,7 +4776,7 @@
               id="includePackLoreSwitch"
               role="switch"
               aria-checked="false"
-              aria-label="Include Pack Lore cards in Play"
+              aria-label="Include Pack Legends cards in Play"
             >
               <span class="switch-thumb"></span>
             </button>
@@ -4660,9 +4804,9 @@
             <button type="button" class="filter-btn" data-filter="SOUND">Tater</button>
           </div>
 
-          <!-- Subtle Note/Link when Include Pack Lore is ON while viewing a custom deck -->
+          <!-- Subtle Note/Link when Include Pack Legends is ON while viewing a custom deck -->
           <div class="pack-lore-note-bar hidden" id="packLoreNoteBar">
-            <span id="packLoreNoteText">Playing with +0 Pack Lore cards</span>
+            <span id="packLoreNoteText">Playing with +0 Pack Legends cards</span>
             <button type="button" class="pack-lore-note-link" id="toggleBrowsePackLoreBtn">Browse them</button>
           </div>
 
@@ -4685,7 +4829,7 @@
             </div>
 
             <div class="roster-head-meta">
-              <span class="roster-deck-context" id="rosterDeckContext">Roster for: Pack Lore</span>
+              <span class="roster-deck-context" id="rosterDeckContext">Roster for: Pack Legends</span>
               <button type="button" class="roster-clear-btn hidden" id="rosterClearAllBtn">Clear All</button>
             </div>
 
@@ -4707,7 +4851,7 @@
                 type="text"
                 id="playerNameInput"
                 class="text-input"
-                placeholder='Add name (or "Alex, Sam, Pat")'
+                placeholder="Add name"
                 maxlength="140"
                 autocomplete="off"
               />
@@ -4769,7 +4913,7 @@
 
             <div class="toggle-row hidden" id="pwaInstallRow">
               <div>
-                <span class="toggle-label">Install Pack Style App</span>
+                <span class="toggle-label">Install Pack Tails App</span>
                 <p class="toggle-desc" id="pwaInstallDesc">Add to your home screen for full-screen offline play</p>
               </div>
               <button type="button" class="btn btn-accent btn-sm" id="setupInstallBtn">
@@ -4794,6 +4938,29 @@
 
       <!-- VIEW 2: 6-WEDGE DOG SPINNER WHEEL (PLAY) -->
       <section id="wheelView" class="hidden">
+        <!-- Bold Mini Card-Box Playing Deck Banner (Top of Play, styled with active deck's kittellore_deck_colors lid) -->
+        <div class="play-deck-box" id="playDeckBar" role="region" aria-label="Playing deck">
+          <div class="play-deck-lid">
+            <span class="play-deck-kicker">PLAYING DECK</span>
+            <button type="button" class="play-change-deck-pill" id="playChangeDeckBtn">Change Deck</button>
+          </div>
+          <div class="play-deck-body">
+            <div class="play-deck-main-row">
+              <span class="play-deck-title" id="playDeckTitle">Pack Legends</span>
+              <span class="play-deck-bonus-pill hidden tabular" id="playDeckBonusPill">+ Pack Legends (0)</span>
+              <span class="play-deck-count tabular" id="playDeckCount">0 cards</span>
+              <span class="card-box-shared-tag hidden" id="playDeckSharedTag">SHARED</span>
+            </div>
+            <div class="play-deck-utility-row">
+              <button type="button" class="play-players-chip tabular" id="playChangePlayersBtn" aria-label="Change players for this deck">
+                <span id="playPlayersSummary">Players: 0</span>
+                <span aria-hidden="true">&middot;</span>
+                <span class="play-players-chip-action">Change</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
         <!-- Cooperative Good Dog Meter (Exclusively on Play where stars are earned) -->
         <section class="lore-meter-panel" aria-label="Good Dog Meter">
           <div class="lore-meter-top">
@@ -4801,36 +4968,24 @@
               <span class="star-badge tabular" id="loreStarBadge">★ 0 STARS</span>
               <div>
                 <div class="tier-title" id="loreTierTitle">Good Dog Meter</div>
-                <div class="tier-next" id="loreTierNext">5 more ★ to reach Porch Pups</div>
+                <div class="tier-next" id="loreTierNext">5 more ★ to reach Housebroken</div>
               </div>
             </div>
             <button type="button" class="btn btn-surface btn-sm" id="resetStarsBtn">Reset Stars</button>
           </div>
           <div class="lore-track" role="progressbar" aria-valuemin="0" aria-valuemax="20" aria-valuenow="0" id="loreProgressBar">
             <div class="lore-fill" id="loreProgressFill" style="width: 0%"></div>
+            <span class="lore-track-tick" style="left: 25%" aria-hidden="true"></span>
+            <span class="lore-track-tick" style="left: 50%" aria-hidden="true"></span>
+            <span class="lore-track-tick" style="left: 75%" aria-hidden="true"></span>
           </div>
           <div class="lore-milestones tabular">
-            <span id="ms5">5 ★ Porch Pups</span>
-            <span id="ms12">12 ★ Certified Pack Members</span>
-            <span id="ms20">20 ★ Best in Show</span>
+            <span class="lore-ms-item" id="ms5"><span class="lore-ms-star">5 ★</span><span class="lore-ms-name">Housebroken</span></span>
+            <span class="lore-ms-item" id="ms10"><span class="lore-ms-star">10 ★</span><span class="lore-ms-name">Certified Dog Pack</span></span>
+            <span class="lore-ms-item" id="ms15"><span class="lore-ms-star">15 ★</span><span class="lore-ms-name">First in Class</span></span>
+            <span class="lore-ms-item" id="ms20"><span class="lore-ms-star">20 ★</span><span class="lore-ms-name">Best in Show</span></span>
           </div>
         </section>
-
-        <!-- Compact Active Deck & Players Indicator -->
-        <div class="play-deck-bar" id="playDeckBar">
-          <div class="play-deck-bar-group">
-            <div class="play-deck-bar-text tabular">
-              <span class="play-deck-dot" id="playDeckDot" aria-hidden="true"></span>
-              <span id="playDeckLabel">Deck: Pack Lore (0 cards)</span>
-            </div>
-            <button type="button" class="play-change-deck-btn" id="playChangeDeckBtn">Change Deck</button>
-          </div>
-          <button type="button" class="play-players-chip tabular" id="playChangePlayersBtn" aria-label="Change players for this deck">
-            <span id="playPlayersSummary">Players: 0</span>
-            <span aria-hidden="true">&middot;</span>
-            <span class="play-players-chip-action">Change</span>
-          </button>
-        </div>
 
         <!-- Lightweight Dismissible Saved-Group Reminder Banner -->
         <div class="play-group-banner hidden" id="playSavedGroupBanner" role="status" aria-live="polite">
@@ -4873,7 +5028,7 @@
 
             <div class="wheel-stage">
               <div class="wheel-canvas-wrap">
-                <canvas id="wheelCanvas" width="860" height="860" aria-label="Pack Style 6-dog spinner wheel"></canvas>
+                <canvas id="wheelCanvas" width="860" height="860" aria-label="Pack Tails 6-dog spinner wheel"></canvas>
               </div>
               <button type="button" class="btn btn-accent spin-btn-big" id="spinBtn">
                 SPIN THE WHEEL
@@ -5166,24 +5321,24 @@
           <div>
             <h2 id="writeCardTitle" style="font-size: 1.04rem">Write a Blank Card</h2>
             <div class="composer-guide-line">
-              Dig up buried bones, tall tails, and old tricks you act, draw, or vote on.
+              Dig up buried bones, old tricks, and howlers you act, draw, or vote on.
             </div>
           </div>
           <button type="button" class="icon-action" id="closeWriteCardBtn" aria-label="Close card editor">&times;</button>
         </div>
 
         <div class="composer-body">
-          <!-- Step A: Clear 2-Card-Type Segmented Choice (Tall Tails vs. Vote Question) -->
+          <!-- Step A: Clear 2-Card-Type Segmented Choice (Fetch & Tell vs. Pack Verdict) -->
           <div class="form-field">
             <span class="field-label">CARD TYPE</span>
             <div class="composer-type-seg" role="radiogroup" aria-label="Choose card type">
               <button type="button" class="composer-type-btn is-clue selected" id="composerTypeClueBtn" role="radio" aria-checked="true">
-                <span class="composer-type-title">Tall Tails</span>
+                <span class="composer-type-title">Fetch &amp; Tell</span>
                 <span class="composer-type-sub">5 clue dogs — draw, act, mime, describe, or sound</span>
               </button>
               <button type="button" class="composer-type-btn is-vote" id="composerTypeVoteBtn" role="radio" aria-checked="false">
-                <span class="composer-type-title">Vote Question</span>
-                <span class="composer-type-sub">Muggsy • Pack Verdict — 3-2-1 point</span>
+                <span class="composer-type-title">Pack Verdict</span>
+                <span class="composer-type-sub">Muggsy — 3-2-1 group vote</span>
               </button>
             </div>
             <button type="button" class="composer-advanced-toggle" id="composerAdvancedDogToggle" aria-expanded="false" aria-controls="composerAdvancedDogPanel">
@@ -5253,7 +5408,7 @@
       <div class="modal-sheet" style="max-width: 560px">
         <div class="modal-header">
           <div>
-            <h2 id="incomingTitle" style="font-size: 1.15rem">Incoming Pack Style Cards</h2>
+            <h2 id="incomingTitle" style="font-size: 1.15rem">Incoming Pack Tails Cards</h2>
             <div class="meta-line" id="incomingSubtitle">Someone shared cards with you</div>
           </div>
         </div>
@@ -5287,7 +5442,7 @@
               type="text"
               id="whosPlayingInput"
               class="text-input"
-              placeholder='Add name (or "Alex, Sam, Pat")'
+              placeholder="Add name"
               maxlength="140"
               autocomplete="off"
             />
@@ -5371,7 +5526,7 @@
       <div class="modal-sheet" style="max-width: 460px">
         <div class="modal-header">
           <div>
-            <h2 id="iosInstallTitle" style="font-size: 1.1rem">Install Pack Style on iOS</h2>
+            <h2 id="iosInstallTitle" style="font-size: 1.1rem">Install Pack Tails on iOS</h2>
             <div class="meta-line">Add to Home Screen in Safari</div>
           </div>
           <button type="button" class="icon-action" id="closeIosInstallBtn" aria-label="Close install instructions">&times;</button>
@@ -5384,7 +5539,7 @@
             2. Scroll down and tap <strong>Add to Home Screen</strong>.
           </p>
           <p style="font-weight: 600; color: var(--ink)">
-            3. Tap <strong>Add</strong> — Pack Style will open full-screen like a native app!
+            3. Tap <strong>Add</strong> — Pack Tails will open full-screen like a native app!
           </p>
         </div>
         <div class="modal-footer">
@@ -5428,17 +5583,17 @@
           { name: 'Steel Blue', main: '#3B6E8C', soft: '#E5EFF5', text: '#284E65', onSolid: '#FFFFFF' },
           { name: 'Dusty Lavender', main: '#8578A6', soft: '#F1EEF6', text: '#574B78', onSolid: '#FFFFFF' }
         ];
-        // Deck assignment priority order (avoids Pack Lore's Steel Blue until custom decks 1-5 are assigned)
+        // Deck assignment priority order (avoids Pack Legends' Steel Blue until custom decks 1-5 are assigned)
         const PACK_LORE_COLOR_HEX = '#3B6E8C';
         const DECK_COLOR_ASSIGNMENT_ORDER = ['#5B823A', '#D46524', '#8578A6', '#C78D2E', '#BD4337', '#3B6E8C'];
-        const PACK_LORE_NAME = 'Pack Lore';
+        const PACK_LORE_NAME = 'Pack Legends';
         const WRITTEN_CARDS_NAME = 'Written Cards';
         const DEFAULT_SHEET_URL = "https://" + "docs.google.com/spreadsheets/d/e/2PACX-1vT5-RBDW_RfD99CfilavO00US1B6TGRQv25kY5AHka5N58P9WY-kYBLE8-79QXFkMELmWLTdRcwq7LC/pub?gid=0&single=true&output=csv";
         const DEFAULT_EDIT_SHEET_URL = "https://" + "docs.google.com/spreadsheets/d/16QzrK2zNwjVHJZKIKGmDn0TAUR2KkrzkoCkX-IMxCIs/edit?usp=sharing";
 
         function isPackLoreName(name) {
           const lower = String(name || '').trim().toLowerCase();
-          return lower === 'pack lore' || lower === 'all family lore';
+          return lower === 'pack legends' || lower === 'pack lore' || lower === 'all family lore';
         }
 
         const ALL_ACTION_MODES = ['SKETCH', 'FOREHEAD', 'TABOO', 'MIME', 'SOUND'];
@@ -5519,8 +5674,9 @@
         ];
 
         const MILESTONES = [
-          { stars: 5, title: 'Porch Pups' },
-          { stars: 12, title: 'Certified Pack Members' },
+          { stars: 5, title: 'Housebroken' },
+          { stars: 10, title: 'Certified Dog Pack' },
+          { stars: 15, title: 'First in Class' },
           { stars: 20, title: 'Best in Show' }
         ];
 
@@ -6129,7 +6285,14 @@
 
           const hasLocalCardsOrEdits =
             state.scratchpadCards.length > 0 || Object.keys(state.cardOverrides).length > 0;
-          state.activeDeck = isPackLoreName(activeDeckRaw) ? PACK_LORE_NAME : activeDeckRaw;
+          if (activeDeckRaw && isPackLoreName(activeDeckRaw) && activeDeckRaw !== PACK_LORE_NAME) {
+            state.activeDeck = PACK_LORE_NAME;
+            try {
+              localStorage.setItem(ACTIVE_DECK_KEY, PACK_LORE_NAME);
+            } catch (_e) {}
+          } else {
+            state.activeDeck = isPackLoreName(activeDeckRaw) ? PACK_LORE_NAME : activeDeckRaw;
+          }
           state.includePackLore = includePackLoreRaw === 'true';
           state.deckOnboarded = onboardedRaw === 'true' || hasLocalCardsOrEdits;
 
@@ -6145,21 +6308,44 @@
           } catch (_e) {}
 
           // Load persisted per-deck rainbow color assignments (kittellore_deck_colors)
+          const packLegendsKey = PACK_LORE_NAME.toLowerCase();
           state.deckColors = {};
+          state.deckColors[packLegendsKey] = PACK_LORE_COLOR_HEX;
           try {
             const rawDeckColors = localStorage.getItem(DECK_COLORS_KEY);
+            let deckColorsMigrated = false;
             if (rawDeckColors) {
               const parsedColors = JSON.parse(rawDeckColors);
               if (parsedColors && typeof parsedColors === 'object' && !Array.isArray(parsedColors)) {
                 Object.keys(parsedColors).forEach(function (k) {
                   const normKey = String(k || '').trim().toLowerCase();
-                  if (!normKey || isPackLoreName(normKey)) return;
+                  if (!normKey) return;
+                  if (isPackLoreName(normKey)) {
+                    if (
+                      normKey !== packLegendsKey ||
+                      String(parsedColors[k] || '').trim().toUpperCase() !== PACK_LORE_COLOR_HEX
+                    ) {
+                      deckColorsMigrated = true;
+                    }
+                    return;
+                  }
                   const entry = findRainbowColorByHex(parsedColors[k]);
                   if (entry) {
                     state.deckColors[normKey] = entry.main;
                   }
                 });
+                if (
+                  !Object.prototype.hasOwnProperty.call(parsedColors, packLegendsKey) ||
+                  String(parsedColors[packLegendsKey] || '').trim().toUpperCase() !== PACK_LORE_COLOR_HEX
+                ) {
+                  deckColorsMigrated = true;
+                }
               }
+            } else {
+              deckColorsMigrated = true;
+            }
+            if (deckColorsMigrated) {
+              saveDeckColors();
             }
           } catch (_e) {}
 
@@ -6172,11 +6358,28 @@
               const parsedRosters = JSON.parse(rawRosters);
               if (parsedRosters && typeof parsedRosters === 'object' && !Array.isArray(parsedRosters)) {
                 hadSavedDeckRosters = true;
+                let legacyPackRoster = null;
                 Object.keys(parsedRosters).forEach(function (k) {
-                  const normKey = normalizeDeckRosterKey(k);
-                  if (!normKey || !Array.isArray(parsedRosters[k])) return;
-                  state.deckRosters[normKey] = sanitizePlayerNameList(parsedRosters[k]);
+                  const rawLower = String(k || '').trim().toLowerCase();
+                  if (!rawLower || !Array.isArray(parsedRosters[k])) return;
+                  const cleanList = sanitizePlayerNameList(parsedRosters[k]);
+                  if (rawLower === packLegendsKey) {
+                    state.deckRosters[packLegendsKey] = cleanList;
+                  } else if (isPackLoreName(rawLower)) {
+                    if (!legacyPackRoster || (legacyPackRoster.length === 0 && cleanList.length > 0)) {
+                      legacyPackRoster = cleanList;
+                    }
+                  } else {
+                    state.deckRosters[rawLower] = cleanList;
+                  }
                 });
+                if (
+                  legacyPackRoster &&
+                  !Object.prototype.hasOwnProperty.call(state.deckRosters, packLegendsKey)
+                ) {
+                  state.deckRosters[packLegendsKey] = legacyPackRoster.slice();
+                  saveDeckRosters();
+                }
               }
             }
           } catch (_e) {}
@@ -9971,7 +10174,7 @@
           if (countEl) {
             const ownStr = ownCount + (ownCount === 1 ? ' card' : ' cards');
             if (!isPack && state.includePackLore) {
-              countEl.textContent = ownStr + ' (+ ' + packLoreCount + ' Pack Lore)';
+              countEl.textContent = ownStr + ' (+ ' + packLoreCount + ' ' + PACK_LORE_NAME + ')';
             } else {
               countEl.textContent = ownStr;
             }
@@ -9983,12 +10186,12 @@
           }
           if (includeLabel) {
             includeLabel.textContent =
-              '+ Include Pack Lore (' + packLoreCount + (packLoreCount === 1 ? ' card)' : ' cards)');
+              '+ Include ' + PACK_LORE_NAME + ' (' + packLoreCount + (packLoreCount === 1 ? ' card)' : ' cards)');
           }
           if (includeSub) {
             includeSub.textContent = state.includePackLore
-              ? 'Pack Lore is mixed into Play alongside ' + deckName
-              : 'Mix Pack Lore into Play alongside ' + deckName;
+              ? PACK_LORE_NAME + ' is mixed into Play alongside ' + deckName
+              : 'Mix ' + PACK_LORE_NAME + ' into Play alongside ' + deckName;
           }
           if (includeSwitch) {
             includeSwitch.setAttribute('aria-checked', state.includePackLore ? 'true' : 'false');
@@ -10008,9 +10211,9 @@
           if (noteBar) noteBar.classList.toggle('hidden', !showPackNote);
           if (showPackNote && noteText && browseBtn) {
             noteText.textContent = state.showingPackLoreInDetail
-              ? 'Showing +' + packLoreCount + ' Pack Lore ' + (packLoreCount === 1 ? 'card' : 'cards') + ' below'
-              : 'Playing with +' + packLoreCount + ' Pack Lore ' + (packLoreCount === 1 ? 'card' : 'cards');
-            browseBtn.textContent = state.showingPackLoreInDetail ? 'Hide Pack Lore' : 'Browse them';
+              ? 'Showing +' + packLoreCount + ' ' + PACK_LORE_NAME + ' ' + (packLoreCount === 1 ? 'card' : 'cards') + ' below'
+              : 'Playing with +' + packLoreCount + ' ' + PACK_LORE_NAME + ' ' + (packLoreCount === 1 ? 'card' : 'cards');
+            browseBtn.textContent = state.showingPackLoreInDetail ? 'Hide ' + PACK_LORE_NAME : 'Browse them';
           }
         }
 
@@ -10165,7 +10368,7 @@
               tip.style.justifyContent = 'center';
               tip.style.textAlign = 'center';
               tip.style.fontSize = '0.76rem';
-              tip.textContent = 'Or toggle "+ Include Pack Lore" above to play right away.';
+              tip.textContent = 'Or toggle "+ Include ' + PACK_LORE_NAME + '" above to play right away.';
               empty.appendChild(tip);
             }
 
@@ -10204,7 +10407,7 @@
             if (card._fromPackLoreBonus) {
               const packBadge = document.createElement('span');
               packBadge.className = 'index-card-pack-tag';
-              packBadge.textContent = 'PACK LORE';
+              packBadge.textContent = 'PACK LEGENDS';
               rightHead.appendChild(packBadge);
             }
             const editBadge = document.createElement('span');
@@ -10270,7 +10473,7 @@
         const CLUE_SANITY_TEXT =
           'Quick test: Could someone draw, act, or make a sound for this?';
         const VOTE_SANITY_TEXT =
-          'Good vote questions spark a fun debate between 2+ people in the room.';
+          'Good Pack Verdict cards spark a fun debate between 2+ people in the room.';
 
         // Strictly UI-only dog-pun inspiration sparks (never inserted into prompt or saved to Sheets)
         const CLUE_IDEA_SPARKS = [
@@ -10279,12 +10482,6 @@
             label: 'Buried Bones',
             cue: 'Forgotten story or mild family dirt',
             placeholder: 'e.g., "Got lost leaving the mini-golf lot"'
-          },
-          {
-            key: 'tall_tails',
-            label: 'Tall Tails',
-            cue: 'Exaggerated legend or big claim',
-            placeholder: 'e.g., "Swears the fish was 6 feet long"'
           },
           {
             key: 'old_tricks',
@@ -10297,6 +10494,12 @@
             label: 'Kibble of Truth',
             cue: 'Oddly specific pack quirk',
             placeholder: 'e.g., "Turns casual Uno into the Olympics"'
+          },
+          {
+            key: 'howlers',
+            label: 'Howlers',
+            cue: 'Laugh-out-loud blunder or mishap',
+            placeholder: 'e.g., "Waved back at a total stranger"'
           },
           {
             key: 'ruff_moments',
@@ -10362,7 +10565,7 @@
           const items = isVote ? VOTE_STARTER_CHIPS : CLUE_IDEA_SPARKS;
           sparkBar.classList.toggle('is-clue-grid', !isVote);
           sparkBar.classList.toggle('is-vote-grid', isVote);
-          sparkBar.setAttribute('aria-label', isVote ? 'Vote question starters' : 'Dog-pun idea sparks');
+          sparkBar.setAttribute('aria-label', isVote ? 'Pack Verdict starters' : 'Dog-pun idea sparks');
 
           items.forEach(function (item) {
             const btn = document.createElement('button');
@@ -10609,9 +10812,6 @@
           document.getElementById('composerKidsSafeCheck').checked = true;
           renderComposerTypeUI();
           modal.classList.remove('hidden');
-          setTimeout(function () {
-            document.getElementById('composerPromptInput').focus();
-          }, 40);
         }
 
         function openEditCardModal(card) {
@@ -10645,9 +10845,6 @@
           renderComposerTypeUI();
           renderComposerBoxChoices(normDecks.specialtyDecks);
           modal.classList.remove('hidden');
-          setTimeout(function () {
-            document.getElementById('composerPromptInput').focus();
-          }, 40);
         }
 
         function closeWriteCardModal() {
@@ -10702,7 +10899,7 @@
           if (bodyEl) {
             const activeName = state.activeDeck && state.activeDeck.trim();
             bodyEl.textContent = activeName
-              ? '"' + activeName + '" doesn\'t have any cards yet. Write your first card, include Pack Lore, or choose another deck.'
+              ? '"' + activeName + '" doesn\'t have any cards yet. Write your first card, include ' + PACK_LORE_NAME + ', or choose another deck.'
               : 'Your active deck has 0 cards right now. Choose a deck or write your first card to start spinning.';
           }
           document.getElementById('emptyDeckModal').classList.remove('hidden');
@@ -10765,7 +10962,7 @@
 
             document.getElementById('incomingLinkModal').classList.remove('hidden');
           } catch (_err) {
-            showToast('Could not read shared Pack Style link.');
+            showToast('Could not read shared Pack Tails link.');
             clearUrlHash();
           }
         }
@@ -10786,14 +10983,15 @@
 
           document.getElementById('loreTierNext').textContent = tier.next
             ? tier.next.stars - stars + ' more ★ to reach ' + tier.next.title
-            : 'Best in Show unlocked — top dog status!';
+            : 'Best in Show unlocked!';
 
           const pct = Math.min(100, (stars / 20) * 100);
           document.getElementById('loreProgressFill').style.width = pct + '%';
           document.getElementById('loreProgressBar').setAttribute('aria-valuenow', String(Math.min(20, stars)));
 
           document.getElementById('ms5').classList.toggle('reached', stars >= 5);
-          document.getElementById('ms12').classList.toggle('reached', stars >= 12);
+          document.getElementById('ms10').classList.toggle('reached', stars >= 10);
+          document.getElementById('ms15').classList.toggle('reached', stars >= 15);
           document.getElementById('ms20').classList.toggle('reached', stars >= 20);
         }
 
@@ -11221,10 +11419,16 @@
         function renderPlayDeckUI() {
           const active = String(state.activeDeck || '').trim();
           const pool = getActiveDeckPool();
-          const countStr = pool.length + (pool.length === 1 ? ' card' : ' cards');
+          const isPack = Boolean(active) && isPackLoreName(active);
+          const isMixedWithPack = Boolean(active) && !isPack && Boolean(state.includePackLore);
+          const packLegendsCount = getPackLoreCards(true).length;
+          const deckColor = getDeckColor(active || PACK_LORE_NAME);
 
-          const labelEl = document.getElementById('playDeckLabel');
-          const dotEl = document.getElementById('playDeckDot');
+          const boxEl = document.getElementById('playDeckBar');
+          const titleEl = document.getElementById('playDeckTitle');
+          const countEl = document.getElementById('playDeckCount');
+          const bonusPillEl = document.getElementById('playDeckBonusPill');
+          const sharedTagEl = document.getElementById('playDeckSharedTag');
           const playersSumEl = document.getElementById('playPlayersSummary');
           const groupBanner = document.getElementById('playSavedGroupBanner');
           const groupBannerText = document.getElementById('playSavedGroupText');
@@ -11232,20 +11436,40 @@
           const emptyDesc = document.getElementById('playEmptyDesc');
           const wheelGrid = document.getElementById('playWheelGrid');
 
-          if (labelEl) {
+          if (boxEl) {
+            boxEl.style.setProperty('--play-deck-main', deckColor.main);
+            boxEl.style.setProperty('--play-deck-on-solid', deckColor.onSolid);
+          }
+
+          if (titleEl) {
             if (!active) {
-              labelEl.textContent = 'Deck: None selected (0 cards)';
-            } else if (isPackLoreName(active)) {
-              labelEl.textContent = 'Deck: ' + PACK_LORE_NAME + ' (' + countStr + ')';
-            } else if (state.includePackLore) {
-              labelEl.textContent = 'Deck: ' + active + ' + ' + PACK_LORE_NAME + ' (' + countStr + ')';
+              titleEl.textContent = 'No Deck Selected';
+            } else if (isPack) {
+              titleEl.textContent = PACK_LORE_NAME;
             } else {
-              labelEl.textContent = 'Deck: ' + active + ' (' + countStr + ')';
+              titleEl.textContent = active;
             }
           }
-          if (dotEl) {
-            dotEl.classList.toggle('is-empty', pool.length === 0);
+
+          if (bonusPillEl) {
+            bonusPillEl.classList.toggle('hidden', !isMixedWithPack);
+            if (isMixedWithPack) {
+              bonusPillEl.textContent = '+ ' + PACK_LORE_NAME + ' (' + packLegendsCount + ')';
+            }
           }
+
+          if (countEl) {
+            if (isMixedWithPack) {
+              countEl.textContent = pool.length + ' total';
+            } else {
+              countEl.textContent = pool.length + (pool.length === 1 ? ' card' : ' cards');
+            }
+          }
+
+          if (sharedTagEl) {
+            sharedTagEl.classList.toggle('hidden', !isPack);
+          }
+
           if (playersSumEl) {
             playersSumEl.textContent = 'Players: ' + state.players.length;
           }
@@ -11460,14 +11684,21 @@
         }
 
         function updateSoundIcon() {
-          document.getElementById('soundIcon').textContent = state.muted ? '🔇' : '🔊';
+          const btns = document.querySelectorAll('[data-sound-toggle="true"]');
+          btns.forEach(function (btn) {
+            btn.classList.toggle('is-muted', Boolean(state.muted));
+            const label = state.muted ? 'Unmute sound' : 'Mute sound';
+            btn.setAttribute('aria-label', label);
+            btn.setAttribute('title', label);
+            btn.setAttribute('aria-pressed', state.muted ? 'true' : 'false');
+          });
         }
 
         /* =========================================================================
            19. EVENT WIRING & BOOTSTRAP
            ========================================================================= */
         function bindEvents() {
-          // Top nav (PS badge + Cards, Play, Roster) — tapping Cards/PS always returns to Step 1
+          // Top nav (PackTails wordmark + Cards, Play, Roster) — tapping Cards/PackTails always returns to Step 1
           document.getElementById('brandBtn').addEventListener('click', function () {
             switchMainView('cards', { step: 'list' });
           });
@@ -11481,11 +11712,13 @@
           document.getElementById('navSetupBtn').addEventListener('click', function () {
             switchMainView('setup');
           });
-          document.getElementById('soundToggleBtn').addEventListener('click', function () {
-            state.muted = !state.muted;
-            saveState();
-            updateSoundIcon();
-            if (!state.muted) Sound.playTick(0.7);
+          document.querySelectorAll('[data-sound-toggle="true"]').forEach(function (btn) {
+            btn.addEventListener('click', function () {
+              state.muted = !state.muted;
+              saveState();
+              updateSoundIcon();
+              if (!state.muted) Sound.playTick(0.7);
+            });
           });
 
           // Cards Step 2 controls & Option A Include Pack Lore toggle
@@ -11680,7 +11913,7 @@
             Sound.unlock();
             selectAndOpenDeck(PACK_LORE_NAME, { resetIncludePackLore: true });
             Sound.playTick(0.65);
-            showToast('Opened Pack Lore — tap Spin the Wheel to play!');
+            showToast('Opened ' + PACK_LORE_NAME + ' — tap Spin the Wheel to play!');
           });
 
           // "+ New Deck" Button & Modal
@@ -11992,7 +12225,6 @@
             composerSparkKey = null;
             Sound.playTick(0.75);
             renderComposerTypeUI();
-            document.getElementById('composerPromptInput').focus();
           });
 
           document.getElementById('composerTypeVoteBtn').addEventListener('click', function () {
@@ -12000,7 +12232,6 @@
             composerSparkKey = null;
             Sound.playTick(0.75);
             renderComposerTypeUI();
-            document.getElementById('composerPromptInput').focus();
           });
 
           document.getElementById('composerAdvancedDogToggle').addEventListener('click', function () {
@@ -12011,17 +12242,25 @@
             updateComposerLengthNudge();
           });
 
-          document.getElementById('insertSpecialTokenBtn').addEventListener('click', function () {
+          const insertSpecialBtn = document.getElementById('insertSpecialTokenBtn');
+          insertSpecialBtn.addEventListener('mousedown', function (e) {
+            if (document.activeElement === document.getElementById('composerPromptInput')) {
+              e.preventDefault();
+            }
+          });
+          insertSpecialBtn.addEventListener('click', function () {
             const ta = document.getElementById('composerPromptInput');
-            const start = ta.selectionStart != null ? ta.selectionStart : ta.value.length;
-            const end = ta.selectionEnd != null ? ta.selectionEnd : ta.value.length;
+            const isAlreadyFocused = document.activeElement === ta;
+            const start = isAlreadyFocused && ta.selectionStart != null ? ta.selectionStart : ta.value.length;
+            const end = isAlreadyFocused && ta.selectionEnd != null ? ta.selectionEnd : ta.value.length;
             const before = ta.value.slice(0, start);
             const after = ta.value.slice(end);
             const spacer = before.length > 0 && !/\s$/.test(before) ? ' ' : '';
             ta.value = before + spacer + '{X}' + after;
             const cursor = (before + spacer + '{X}').length;
-            ta.focus();
-            ta.setSelectionRange(cursor, cursor);
+            if (isAlreadyFocused) {
+              ta.setSelectionRange(cursor, cursor);
+            }
             updateComposerLengthNudge();
           });
 
@@ -12039,12 +12278,9 @@
               composerSparkKey = key;
               if (ta && ta.value.trim().length === 0) {
                 ta.value = voteSpec.starter;
-                const endPos = ta.value.length;
-                ta.setSelectionRange(endPos, endPos);
               }
               Sound.playTick(0.75);
               updateComposerPromptHint();
-              if (ta) ta.focus();
               return;
             }
 
@@ -12055,7 +12291,6 @@
             composerSparkKey = composerSparkKey === key ? null : key;
             Sound.playTick(0.75);
             updateComposerPromptHint();
-            if (ta) ta.focus();
           });
 
           document.getElementById('removeCardBtn').addEventListener('click', function () {
@@ -12540,7 +12775,7 @@
           window.addEventListener('appinstalled', function () {
             deferredPrompt = null;
             hideInstallControls();
-            showToast('Pack Style installed on your device!');
+            showToast('Pack Tails installed on your device!');
           });
 
           async function triggerInstallFlow() {
@@ -12572,7 +12807,7 @@
           window.addEventListener('offline', function () {
             if (state.sheetCards.length > 0) state.usingOfflineCache = true;
             updateDeckStatsUI();
-            showToast('Offline Mode — Pack Style stays playable with cached decks!');
+            showToast('Offline Mode — Pack Tails stays playable with cached decks!');
           });
           window.addEventListener('online', function () {
             updateDeckStatsUI();
