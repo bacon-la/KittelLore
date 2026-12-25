@@ -2392,21 +2392,20 @@
         align-items: center;
         justify-content: space-between;
         gap: 10px 14px;
-        margin-bottom: 16px;
+        margin-bottom: 14px;
       }
 
       .step1-footer-tools {
         display: flex;
         flex-direction: column;
         gap: 12px;
-        margin-top: 8px;
+        margin-top: 4px;
       }
 
       .step1-backup-row {
         display: flex;
         flex-wrap: wrap;
         align-items: center;
-        justify-content: space-between;
         gap: 10px;
       }
 
@@ -2478,6 +2477,307 @@
         border: 1.5px solid var(--ink);
         flex-shrink: 0;
         transition: background-color 0.2s ease;
+      }
+
+      .step2-count-share-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        margin-top: 2px;
+      }
+
+      .share-deck-pill-btn {
+        min-height: 32px;
+        padding: 4px 11px;
+        border-radius: 999px;
+        border: 1.5px solid #3b6e8c;
+        background: #ffffff;
+        color: #3b6e8c;
+        font-family: var(--font-mono);
+        font-size: 0.74rem;
+        font-weight: 700;
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        white-space: nowrap;
+        flex-shrink: 0;
+        cursor: pointer;
+        transition: background-color 0.14s ease, color 0.14s ease, transform 0.12s ease;
+      }
+
+      .share-deck-pill-btn:hover {
+        background: #e5eff5;
+        color: #284e65;
+      }
+
+      .share-deck-pill-btn:active {
+        transform: translateY(1px);
+      }
+
+      /* Share Deck, Import Deck & Import Preview Modals */
+      .share-qr-card {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 8px;
+        padding: 14px;
+        border-radius: var(--radius-md);
+        border: 2px solid var(--border);
+        background: #ffffff;
+        text-align: center;
+      }
+
+      .share-qr-canvas {
+        display: block;
+        width: 224px;
+        height: 224px;
+        max-width: 100%;
+        height: auto;
+        border-radius: 6px;
+        background: #ffffff;
+      }
+
+      .share-qr-caption {
+        font-size: 0.78rem;
+        line-height: 1.4;
+        color: var(--ink-muted);
+        max-width: 32ch;
+      }
+
+      .share-info-note {
+        padding: 11px 13px;
+        border-radius: var(--radius-sm);
+        border: 1.5px solid #b5cedd;
+        background: #f4f9fc;
+        color: #284e65;
+        font-size: 0.82rem;
+        line-height: 1.45;
+        font-weight: 600;
+      }
+
+      .share-warn-note {
+        font-size: 0.76rem;
+        line-height: 1.4;
+        color: #875c12;
+        background: #faf2e1;
+        border: 1.5px solid #e2c891;
+        border-radius: var(--radius-sm);
+        padding: 8px 10px;
+        font-weight: 600;
+      }
+
+      .share-modal-actions {
+        display: flex;
+        flex-direction: column;
+        gap: 9px;
+      }
+
+      .import-section {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        padding: 12px;
+        border-radius: var(--radius-md);
+        border: 1.5px solid var(--border);
+        background: #ffffff;
+      }
+
+      .import-section-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+      }
+
+      .import-section-title {
+        font-family: var(--font-mono);
+        font-size: 0.76rem;
+        font-weight: 700;
+        color: var(--ink);
+        letter-spacing: 0.02em;
+        text-transform: uppercase;
+      }
+
+      .import-section-sub {
+        font-size: 0.8rem;
+        color: var(--ink-muted);
+        line-height: 1.38;
+      }
+
+      .import-qr-stage {
+        position: relative;
+        width: 100%;
+        border-radius: var(--radius-sm);
+        overflow: hidden;
+        background: #111827;
+        border: 2px solid #1f2d3a;
+        aspect-ratio: 4 / 3;
+      }
+
+      .import-qr-video {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+      }
+
+      .import-qr-frame {
+        position: absolute;
+        inset: 16%;
+        border: 2.5px solid rgba(255, 255, 255, 0.92);
+        border-radius: 12px;
+        box-shadow: 0 0 0 9999px rgba(17, 24, 39, 0.36);
+        pointer-events: none;
+      }
+
+      .import-inline-error {
+        font-size: 0.8rem;
+        font-weight: 700;
+        color: #8c2f26;
+        background: #f8eae8;
+        border: 1.5px solid #d8a9a4;
+        border-radius: var(--radius-sm);
+        padding: 8px 10px;
+        line-height: 1.35;
+      }
+
+      .import-paste-textarea {
+        width: 100%;
+        min-height: 70px;
+        padding: 9px 11px;
+        border-radius: var(--radius-sm);
+        border: 2px solid var(--border);
+        background: var(--surface);
+        color: var(--ink);
+        font-family: var(--font-mono);
+        font-size: 0.78rem;
+        line-height: 1.4;
+        resize: vertical;
+      }
+
+      .import-paste-textarea:focus {
+        outline: none;
+        border-color: #3b6e8c;
+        background: #ffffff;
+      }
+
+      .import-preview-counts {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .import-count-badge {
+        display: inline-flex;
+        align-items: center;
+        padding: 3px 10px;
+        border-radius: 999px;
+        font-family: var(--font-mono);
+        font-size: 0.74rem;
+        font-weight: 700;
+      }
+
+      .import-count-badge.is-new {
+        background: #e5eff5;
+        color: #284e65;
+        border: 1.5px solid #3b6e8c;
+      }
+
+      .import-count-badge.is-skip {
+        background: #eef2f5;
+        color: #526170;
+        border: 1.5px solid #cbd5de;
+      }
+
+      .import-preview-list {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        max-height: 230px;
+        overflow-y: auto;
+        padding-right: 2px;
+      }
+
+      .import-preview-row {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 10px;
+        padding: 8px 10px;
+        border-radius: var(--radius-sm);
+        border: 1.5px solid var(--border);
+        background: #ffffff;
+      }
+
+      .import-preview-row.is-skip {
+        background: #f5f7f9;
+        opacity: 0.72;
+      }
+
+      .import-preview-row-text {
+        font-size: 0.84rem;
+        font-weight: 600;
+        color: var(--ink);
+        line-height: 1.35;
+        min-width: 0;
+        overflow-wrap: anywhere;
+      }
+
+      .import-preview-row-meta {
+        font-family: var(--font-mono);
+        font-size: 0.68rem;
+        color: var(--ink-muted);
+        margin-top: 2px;
+      }
+
+      .import-row-tag {
+        font-family: var(--font-mono);
+        font-size: 0.64rem;
+        font-weight: 700;
+        padding: 2px 6px;
+        border-radius: 4px;
+        white-space: nowrap;
+        flex-shrink: 0;
+      }
+
+      .import-row-tag.is-new {
+        background: #edf3e7;
+        color: #3f5d27;
+        border: 1px solid #b5cfa0;
+      }
+
+      .import-row-tag.is-skip {
+        background: #e6ecf1;
+        color: #526170;
+        border: 1px solid #cbd5de;
+      }
+
+      .import-backup-deck-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        padding: 9px 11px;
+        border-radius: var(--radius-sm);
+        border: 1.5px solid var(--border);
+        background: #ffffff;
+      }
+
+      .import-backup-deck-left {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        min-width: 0;
+      }
+
+      .import-backup-swatch {
+        width: 11px;
+        height: 11px;
+        border-radius: 3px;
+        border: 1.5px solid #1f2d3a;
+        flex-shrink: 0;
       }
 
       .deck-rename-btn {
@@ -3298,8 +3598,8 @@
         display: grid;
         grid-template-columns: repeat(auto-fill, minmax(154px, 1fr));
         gap: 18px 14px;
-        margin-bottom: 26px;
-        padding-bottom: 8px;
+        margin-bottom: 18px;
+        padding-bottom: 6px;
       }
 
       @media (min-width: 720px) {
@@ -3466,6 +3766,74 @@
         border: 1.5px solid var(--ink);
       }
 
+      .new-deck-tile {
+        position: relative;
+        width: 100%;
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        justify-content: center;
+        gap: 12px;
+        min-height: 76px;
+        padding: 14px 18px;
+        margin-bottom: 14px;
+        border-radius: 10px;
+        border: 2px dashed #bd4337;
+        background: #fdf9f8;
+        color: #bd4337;
+        text-align: left;
+        cursor: pointer;
+        transition: background-color 0.16s ease, border-color 0.16s ease, transform 0.14s ease;
+      }
+
+      .new-deck-tile:hover {
+        background: #f8eae8;
+        border-color: #9e3328;
+        transform: translateY(-1px);
+      }
+
+      .new-deck-tile:active {
+        transform: translateY(1px);
+      }
+
+      .new-deck-tile-badge {
+        width: 30px;
+        height: 30px;
+        border-radius: 8px;
+        background: #bd4337;
+        color: #ffffff;
+        font-family: var(--font-mono);
+        font-size: 1.24rem;
+        font-weight: 700;
+        line-height: 1;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        box-shadow: 0 2px 0 rgba(140, 47, 38, 0.24);
+      }
+
+      .new-deck-tile-copy {
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+      }
+
+      .new-deck-tile-label {
+        font-family: var(--font-mono);
+        font-size: 0.9rem;
+        font-weight: 700;
+        line-height: 1.2;
+        color: #bd4337;
+      }
+
+      .new-deck-tile-sub {
+        font-family: var(--font-sans);
+        font-size: 0.78rem;
+        line-height: 1.3;
+        color: var(--ink-muted);
+      }
+
       /* Tabletop Action Strip: Write a Card + Back Up Deck + Kids Safe */
       .table-action-strip {
         display: flex;
@@ -3484,14 +3852,14 @@
       }
 
       .backup-deck-pill {
-        min-height: 44px;
-        padding: 8px 14px;
+        min-height: 38px;
+        padding: 7px 14px;
         border-radius: 999px;
-        border: 2px solid #3b6e8c;
-        background: #fafbfd;
+        border: 1.5px solid #3b6e8c;
+        background: #ffffff;
         color: #3b6e8c;
         font-family: var(--font-mono);
-        font-size: 0.78rem;
+        font-size: 0.76rem;
         font-weight: 700;
         display: inline-flex;
         align-items: center;
@@ -3499,21 +3867,26 @@
         gap: 6px;
         white-space: nowrap;
         cursor: pointer;
-        transition: background-color 0.14s ease, color 0.14s ease, transform 0.14s ease;
+        transition: background-color 0.14s ease, color 0.14s ease, transform 0.12s ease;
       }
 
       .backup-deck-pill:hover {
-        background: #3b6e8c;
-        color: #ffffff;
+        background: #e5eff5;
+        color: #284e65;
+      }
+
+      .backup-deck-pill:active {
+        transform: translateY(1px);
       }
 
       .backup-deck-pill.has-unsaved {
         background: #e5eff5;
+        color: #284e65;
       }
 
       .backup-deck-pill.has-unsaved:hover {
-        background: #3b6e8c;
-        color: #ffffff;
+        background: #d8e7f0;
+        color: #284e65;
       }
 
       .backup-steps-guide {
@@ -4371,7 +4744,7 @@
 
       /* Hidden Host & Sheet Settings Accordion */
       .host-accordion {
-        margin-top: 28px;
+        margin-top: 16px;
         border-top: 1.5px solid var(--border);
         padding-top: 14px;
       }
@@ -4551,20 +4924,33 @@
               </div>
               <div class="meta-line">Tap a deck to view cards, add buried bones &amp; howlers, or play.</div>
             </div>
-            <button type="button" class="write-card-pull-btn" id="openNewDeckBtn" style="min-height: 44px; padding: 8px 14px; font-size: 0.82rem">
-              <span class="write-card-plus" aria-hidden="true">+</span>
-              <span>New Deck</span>
-            </button>
           </div>
+
+          <!-- Standalone Full-Width "+ New Deck" Action Tile -->
+          <button type="button" class="new-deck-tile" id="openNewDeckBtn" aria-label="Create a new custom deck">
+            <span class="new-deck-tile-badge" aria-hidden="true">+</span>
+            <span class="new-deck-tile-copy">
+              <span class="new-deck-tile-label">New Deck</span>
+              <span class="new-deck-tile-sub">Start a custom card box</span>
+            </span>
+          </button>
 
           <!-- Physical Deck Boxes (Single tap selects as Active & opens Step 2) -->
           <div class="card-boxes-grid" id="cardBoxesGrid"></div>
 
-          <!-- Bottom Tools: Back Up Deck + Collapsed Host & Sheet Settings -->
+          <!-- Bottom Tools: Back Up Deck + Import Deck + Collapsed Host & Sheet Settings -->
           <div class="step1-footer-tools">
             <div class="step1-backup-row">
               <button type="button" class="backup-deck-pill" id="backUpDeckBtn">
                 Back Up Deck
+              </button>
+              <button type="button" class="backup-deck-pill" id="openImportDeckBtn">
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                  <polyline points="7 10 12 15 17 10"></polyline>
+                  <line x1="12" y1="15" x2="12" y2="3"></line>
+                </svg>
+                <span>Import Deck</span>
               </button>
             </div>
 
@@ -4599,6 +4985,16 @@
                 </button>
               </div>
             </form>
+
+            <div style="border-top: 1.5px solid var(--border); padding-top: 12px; display: flex; flex-direction: column; gap: 10px">
+              <div class="field-label">OFFLINE FILE BACKUP</div>
+              <button type="button" class="btn-accent-outline" id="exportAllDecksJsonBtn" style="width: 100%">
+                Export All Decks (.json)
+              </button>
+              <div class="meta-line" style="font-size: 0.78rem">
+                Saves Pack Legends and every custom deck into one offline backup file (no rosters or star counts).
+              </div>
+            </div>
 
             <div style="border-top: 1.5px solid var(--border); padding-top: 12px; display: flex; flex-direction: column; gap: 10px">
               <div class="backup-steps-guide">
@@ -4753,7 +5149,17 @@
               </div>
               <div class="deck-rename-error hidden" id="renameDeckError" role="alert"></div>
             </form>
-            <div class="meta-line tabular" id="step2DeckCountLine">0 cards</div>
+            <div class="step2-count-share-row">
+              <div class="meta-line tabular" id="step2DeckCountLine">0 cards</div>
+              <button type="button" class="share-deck-pill-btn" id="openShareDeckBtn" aria-label="Share this deck">
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"></path>
+                  <polyline points="16 6 12 2 8 6"></polyline>
+                  <line x1="12" y1="2" x2="12" y2="15"></line>
+                </svg>
+                <span>Share</span>
+              </button>
+            </div>
           </div>
 
           <div class="deck-rename-notice hidden" id="renameDeckSheetNotice" role="status" aria-live="polite">
@@ -5421,6 +5827,154 @@
         <div class="modal-footer">
           <button type="button" class="btn btn-surface" id="incomingCancelBtn">Cancel</button>
           <button type="button" class="btn btn-accent" id="incomingMergeBtn">Add to Existing Deck</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- SHARE DECK MODAL (QR CODE + .JSON FILE + COMPRESSED #import= LINK) -->
+    <div class="modal-backdrop hidden" id="shareDeckModal" role="dialog" aria-modal="true" aria-labelledby="shareDeckTitle">
+      <div class="modal-sheet" style="max-width: 460px">
+        <div class="modal-header">
+          <div>
+            <h2 id="shareDeckTitle" style="font-size: 1.08rem">Share Deck</h2>
+            <div class="meta-line tabular" id="shareDeckCountSub">0 cards</div>
+          </div>
+          <button type="button" class="icon-action" id="closeShareDeckBtn" aria-label="Close share dialog">&times;</button>
+        </div>
+        <div class="modal-body" style="gap: 12px">
+          <div class="share-qr-card hidden" id="shareQrWrap">
+            <canvas class="share-qr-canvas" id="shareQrCanvas" width="248" height="248" aria-label="Deck share QR code"></canvas>
+            <div class="share-qr-caption">
+              Scan with Pack Tails' Import &rarr; Scan QR (or your camera app).
+            </div>
+          </div>
+
+          <div class="share-info-note hidden" id="shareQrTooBigNotice">
+            Too big for a crisp QR code — send the .json file or Copy Share Link below.
+          </div>
+
+          <div class="share-modal-actions">
+            <button type="button" class="btn btn-accent btn-block" id="shareSaveJsonBtn">
+              Send / Save File (.json)
+            </button>
+            <button type="button" class="btn-accent-outline" id="shareCopyLinkBtn" style="width: 100%">
+              Copy Share Link
+            </button>
+          </div>
+
+          <div class="share-warn-note hidden" id="shareLongLinkNote">
+            This share link is very long and some text apps may clip it — send the .json file above for the most reliable transfer.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- IMPORT DECK MODAL (.JSON FILE + INLINE QR SCANNER + PASTE LINK/CODE) -->
+    <div class="modal-backdrop hidden" id="importDeckModal" role="dialog" aria-modal="true" aria-labelledby="importDeckTitle">
+      <div class="modal-sheet" style="max-width: 500px">
+        <div class="modal-header">
+          <div>
+            <h2 id="importDeckTitle" style="font-size: 1.08rem">Import Deck</h2>
+            <div class="meta-line">Add cards from another phone or an offline .json backup</div>
+          </div>
+          <button type="button" class="icon-action" id="closeImportDeckBtn" aria-label="Close import dialog">&times;</button>
+        </div>
+        <div class="modal-body" style="gap: 12px">
+          <!-- Option 1: Choose .json File -->
+          <div class="import-section">
+            <div class="import-section-head">
+              <span class="import-section-title">1. Choose .json File</span>
+            </div>
+            <div class="import-section-sub">Supports single-deck files and full Pack Tails backups.</div>
+            <input type="file" id="importJsonFileInput" accept=".json,application/json" class="sr-only" />
+            <button type="button" class="btn btn-accent btn-sm" id="importChooseFileBtn" style="width: 100%">
+              Choose .json File
+            </button>
+            <div class="import-inline-error hidden" id="importFileError" role="alert"></div>
+          </div>
+
+          <!-- Option 2: Scan QR Code -->
+          <div class="import-section">
+            <div class="import-section-head">
+              <span class="import-section-title">2. Scan QR Code</span>
+              <button type="button" class="btn btn-surface btn-sm hidden" id="importStopQrBtn" style="min-height: 32px; padding: 4px 10px; font-size: 0.74rem">
+                Stop Camera
+              </button>
+            </div>
+            <div class="import-section-sub">Scan another player's Share Deck screen right inside Pack Tails.</div>
+            <button type="button" class="btn-accent-outline" id="importStartQrBtn" style="width: 100%; min-height: 42px">
+              Scan QR Code
+            </button>
+            <div class="import-qr-stage hidden" id="importQrStage">
+              <video class="import-qr-video" id="importQrVideo" playsinline muted></video>
+              <div class="import-qr-frame" aria-hidden="true"></div>
+            </div>
+            <div class="import-inline-error hidden" id="importQrError" role="alert"></div>
+          </div>
+
+          <!-- Option 3: Paste Share Link or Code -->
+          <div class="import-section">
+            <div class="import-section-head">
+              <span class="import-section-title">3. Paste Share Link or Code</span>
+            </div>
+            <textarea
+              id="importPasteInput"
+              class="import-paste-textarea"
+              placeholder="Paste a Pack Tails #import=... link or v1. code"
+              autocomplete="off"
+              spellcheck="false"
+              aria-label="Paste share link or code"
+            ></textarea>
+            <button type="button" class="btn-accent-outline" id="importPastePreviewBtn" style="width: 100%; min-height: 42px">
+              Preview Import
+            </button>
+            <div class="import-inline-error hidden" id="importPasteError" role="alert"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- IMPORT PREVIEW & SAFE MERGE CONFIRMATION MODAL -->
+    <div class="modal-backdrop hidden" id="importPreviewModal" role="dialog" aria-modal="true" aria-labelledby="importPreviewTitle">
+      <div class="modal-sheet" style="max-width: 520px">
+        <div class="modal-header">
+          <div>
+            <h2 id="importPreviewTitle" style="font-size: 1.08rem">Import Preview</h2>
+            <div class="meta-line" id="importPreviewSubtitle">Review cards before adding them to this device</div>
+          </div>
+          <button type="button" class="icon-action" id="closeImportPreviewBtn" aria-label="Close import preview">&times;</button>
+        </div>
+        <div class="modal-body" style="gap: 12px">
+          <!-- Single-deck target name block -->
+          <div id="importPreviewSingleHead" class="form-field hidden">
+            <label for="importPreviewDeckNameInput" class="field-label">DECK NAME</label>
+            <input
+              type="text"
+              id="importPreviewDeckNameInput"
+              class="text-input"
+              maxlength="36"
+              autocomplete="off"
+              aria-label="Imported deck name"
+            />
+            <div class="import-inline-error hidden" id="importPreviewNameError" role="alert"></div>
+          </div>
+
+          <!-- Locked Pack Legends target banner -->
+          <div id="importPreviewPackHead" class="hidden" style="display: flex; align-items: center; gap: 8px">
+            <span class="step2-deck-swatch" style="background: #3b6e8c" aria-hidden="true"></span>
+            <strong style="font-size: 1.06rem; color: var(--ink)">Pack Legends</strong>
+            <span class="card-box-shared-tag">SHARED</span>
+          </div>
+
+          <!-- Diff counts -->
+          <div class="import-preview-counts" id="importPreviewCounts"></div>
+
+          <!-- Scrollable preview list (single-deck cards OR multi-deck backup rows) -->
+          <div class="import-preview-list" id="importPreviewList"></div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-surface" id="importPreviewCancelBtn">Cancel</button>
+          <button type="button" class="btn btn-accent" id="importPreviewConfirmBtn">Import Cards</button>
         </div>
       </div>
     </div>
@@ -8072,13 +8626,14 @@
             const key = normalizePromptKey(sheetCard.text);
             if (!key) return;
             const norm = normalizeCardDecks(sheetCard.specialtyDecks, sheetCard.allFamilyLore);
-            let specSet = sheetByPrompt.get(key);
-            if (!specSet) {
-              specSet = new Set();
-              sheetByPrompt.set(key, specSet);
+            let entry = sheetByPrompt.get(key);
+            if (!entry) {
+              entry = { specs: new Set(), allFamily: false };
+              sheetByPrompt.set(key, entry);
             }
+            if (norm.allFamilyLore) entry.allFamily = true;
             norm.specialtyDecks.forEach(function (d) {
-              specSet.add(d.toLowerCase());
+              entry.specs.add(d.toLowerCase());
             });
           });
 
@@ -8087,12 +8642,13 @@
             const key = normalizePromptKey(card.text);
             if (!key) return false;
             if (sheetByPrompt.has(key)) {
-              const sheetSpecs = sheetByPrompt.get(key);
+              const sheetEntry = sheetByPrompt.get(key);
               const localNorm = normalizeCardDecks(card.specialtyDecks, card.allFamilyLore);
               const allLocalSpecsInSheet = localNorm.specialtyDecks.every(function (d) {
-                return sheetSpecs.has(d.toLowerCase());
+                return sheetEntry.specs.has(d.toLowerCase());
               });
-              if (allLocalSpecsInSheet) return false;
+              const packLoreCovered = !localNorm.allFamilyLore || sheetEntry.allFamily;
+              if (allLocalSpecsInSheet && packLoreCovered) return false;
             }
             if (seenLocal.has(key)) return false;
             seenLocal.add(key);
@@ -10091,7 +10647,7 @@
 
           const activeLower = String(state.activeDeck || '').trim().toLowerCase();
 
-          // 1) Shared "Pack Lore" physical card box (always pinned to Steel Blue #3B6E8C)
+          // 1) Shared "Pack Legends" physical card box (always pinned to Steel Blue #3B6E8C)
           grid.appendChild(
             createPhysicalCardBox({
               title: PACK_LORE_NAME,
@@ -10910,6 +11466,12 @@
         }
 
         let pendingIncomingText = null;
+        let currentSharePayload = null;
+        let currentShareUrl = '';
+        let shareCopyResetTimer = null;
+        let activeQrScanner = null;
+        let pendingDeckImport = null; // { kind: 'single', deck } | { kind: 'backup', decks }
+        let pendingImportFromHash = false;
 
         function clearUrlHash() {
           try {
@@ -10919,8 +11481,603 @@
           }
         }
 
-        function checkIncomingHashLink() {
+        function serializeDeckForShare(deckName) {
+          const sharing = window.PackTailsSharing;
+          const clean = String(deckName || '').trim() || PACK_LORE_NAME;
+          const isPack = isPackLoreName(clean);
+          const rawCards = isPack ? getPackLoreCards(false) : getOwnDeckCards(clean, false);
+          const cards = rawCards.map(function (c) {
+            return {
+              prompt: String(c.text || '').trim(),
+              mode: inferComposerModeForCard(c),
+              kidsSafe: parseSheetBool(c.kidsSafe)
+            };
+          });
+          const colorKey = isPack ? PACK_LORE_COLOR_HEX : getDeckColor(clean).main;
+          if (sharing && typeof sharing.buildSingleDeckPayload === 'function') {
+            return sharing.buildSingleDeckPayload({
+              deckName: isPack ? PACK_LORE_NAME : clean,
+              isPackLegends: isPack,
+              colorKey: colorKey,
+              cards: cards
+            });
+          }
+          return {
+            format: 'packtails-deck',
+            version: 1,
+            exportedAt: new Date().toISOString(),
+            deckName: isPack ? PACK_LORE_NAME : clean,
+            isPackLegends: isPack,
+            colorKey: colorKey,
+            cards: cards
+          };
+        }
+
+        function buildAllDecksBackupPayload() {
+          const sharing = window.PackTailsSharing;
+          const decks = [serializeDeckForShare(PACK_LORE_NAME)];
+          getUniqueSpecialtyDecks().forEach(function (spec) {
+            decks.push(serializeDeckForShare(spec.label));
+          });
+          if (sharing && typeof sharing.buildFullBackupPayload === 'function') {
+            return sharing.buildFullBackupPayload(decks);
+          }
+          return {
+            format: 'packtails-backup',
+            version: 1,
+            exportedAt: new Date().toISOString(),
+            decks: decks
+          };
+        }
+
+        async function openShareDeckModal() {
+          const sharing = window.PackTailsSharing;
+          if (!sharing) {
+            showToast('Share tools are still loading — try again in a moment.');
+            return;
+          }
+          const activeName = String(state.activeDeck || '').trim() || PACK_LORE_NAME;
+          const payload = serializeDeckForShare(activeName);
+          currentSharePayload = payload;
+
+          document.getElementById('shareDeckTitle').textContent = 'Share "' + payload.deckName + '"';
+          document.getElementById('shareDeckCountSub').textContent =
+            payload.cards.length + (payload.cards.length === 1 ? ' card' : ' cards');
+
+          const copyBtn = document.getElementById('shareCopyLinkBtn');
+          if (copyBtn) copyBtn.textContent = 'Copy Share Link';
+          clearTimeout(shareCopyResetTimer);
+
+          const qrWrap = document.getElementById('shareQrWrap');
+          const qrTooBig = document.getElementById('shareQrTooBigNotice');
+          const longLinkNote = document.getElementById('shareLongLinkNote');
+          const qrCanvas = document.getElementById('shareQrCanvas');
+
+          if (qrWrap) qrWrap.classList.add('hidden');
+          if (qrTooBig) qrTooBig.classList.add('hidden');
+          if (longLinkNote) longLinkNote.classList.add('hidden');
+
+          document.getElementById('shareDeckModal').classList.remove('hidden');
+
+          try {
+            const code = await sharing.encodeDeckToShareCode(payload);
+            const url = sharing.buildShareUrl(code);
+            currentShareUrl = url;
+
+            if (url.length <= sharing.QR_MAX_URL_LENGTH && qrCanvas) {
+              await sharing.renderQrToCanvas(qrCanvas, url);
+              if (qrWrap) qrWrap.classList.remove('hidden');
+            } else if (qrTooBig) {
+              qrTooBig.classList.remove('hidden');
+            }
+
+            if (url.length > sharing.LINK_WARN_URL_LENGTH && longLinkNote) {
+              longLinkNote.classList.remove('hidden');
+            }
+          } catch (_err) {
+            currentShareUrl = '';
+            if (qrTooBig) qrTooBig.classList.remove('hidden');
+          }
+        }
+
+        function closeShareDeckModal() {
+          clearTimeout(shareCopyResetTimer);
+          document.getElementById('shareDeckModal').classList.add('hidden');
+        }
+
+        let qrScanSessionId = 0;
+
+        function stopImportQrCamera() {
+          qrScanSessionId += 1;
+          if (activeQrScanner) {
+            try {
+              activeQrScanner.stop();
+            } catch (_e) {}
+            activeQrScanner = null;
+          }
+          const stage = document.getElementById('importQrStage');
+          const stopBtn = document.getElementById('importStopQrBtn');
+          const startBtn = document.getElementById('importStartQrBtn');
+          if (stage) stage.classList.add('hidden');
+          if (stopBtn) stopBtn.classList.add('hidden');
+          if (startBtn) startBtn.classList.remove('hidden');
+        }
+
+        function clearImportModalErrors() {
+          ['importFileError', 'importQrError', 'importPasteError'].forEach(function (id) {
+            const el = document.getElementById(id);
+            if (el) {
+              el.textContent = '';
+              el.classList.add('hidden');
+            }
+          });
+        }
+
+        function setImportError(elId, msg) {
+          const el = document.getElementById(elId);
+          if (!el) return;
+          el.textContent = msg;
+          el.classList.remove('hidden');
+        }
+
+        function openImportDeckModal() {
+          stopImportQrCamera();
+          clearImportModalErrors();
+          const pasteEl = document.getElementById('importPasteInput');
+          if (pasteEl) pasteEl.value = '';
+          const fileEl = document.getElementById('importJsonFileInput');
+          if (fileEl) fileEl.value = '';
+          document.getElementById('importDeckModal').classList.remove('hidden');
+        }
+
+        function closeImportDeckModal() {
+          stopImportQrCamera();
+          document.getElementById('importDeckModal').classList.add('hidden');
+        }
+
+        function getExistingPromptSetForDeck(deckName, isPack) {
+          const existingCards = isPack ? getPackLoreCards(false) : getOwnDeckCards(deckName, false);
+          const set = new Set();
+          existingCards.forEach(function (c) {
+            const key = normalizePromptKey(c.text);
+            if (key) set.add(key);
+          });
+          return set;
+        }
+
+        function computeSingleDeckDiff(deck, overrideName) {
+          const isPack = Boolean(deck.isPackLegends) || isPackLoreName(deck.deckName);
+          const targetName = isPack ? PACK_LORE_NAME : String(overrideName != null ? overrideName : deck.deckName || '').trim();
+          const existingSet = targetName ? getExistingPromptSetForDeck(targetName, isPack) : new Set();
+          const seenIncoming = new Set();
+          const newCards = [];
+          const skippedCards = [];
+          (deck.cards || []).forEach(function (card) {
+            const key = normalizePromptKey(card.prompt);
+            if (!key || seenIncoming.has(key)) return;
+            seenIncoming.add(key);
+            if (existingSet.has(key)) {
+              skippedCards.push(card);
+            } else {
+              newCards.push(card);
+            }
+          });
+          return {
+            targetName: targetName,
+            isPack: isPack,
+            newCards: newCards,
+            skippedCards: skippedCards,
+            total: newCards.length + skippedCards.length
+          };
+        }
+
+        function renderImportPreviewBody() {
+          if (!pendingDeckImport) return;
+          const singleHead = document.getElementById('importPreviewSingleHead');
+          const packHead = document.getElementById('importPreviewPackHead');
+          const nameInput = document.getElementById('importPreviewDeckNameInput');
+          const nameError = document.getElementById('importPreviewNameError');
+          const countsEl = document.getElementById('importPreviewCounts');
+          const listEl = document.getElementById('importPreviewList');
+          const confirmBtn = document.getElementById('importPreviewConfirmBtn');
+          const titleEl = document.getElementById('importPreviewTitle');
+          const subEl = document.getElementById('importPreviewSubtitle');
+
+          if (countsEl) countsEl.textContent = '';
+          if (listEl) listEl.textContent = '';
+          if (nameError) {
+            nameError.textContent = '';
+            nameError.classList.add('hidden');
+          }
+
+          if (pendingDeckImport.kind === 'single') {
+            const deck = pendingDeckImport.deck;
+            const isPack = Boolean(deck.isPackLegends) || isPackLoreName(deck.deckName);
+            if (titleEl) titleEl.textContent = 'Import Preview';
+            if (subEl) subEl.textContent = 'Duplicates already in this deck will be skipped automatically.';
+
+            if (singleHead) singleHead.classList.toggle('hidden', isPack);
+            if (packHead) packHead.classList.toggle('hidden', !isPack);
+
+            const typedName = isPack ? PACK_LORE_NAME : String(nameInput ? nameInput.value : deck.deckName).trim();
+            let nameValidationError = '';
+            if (!isPack) {
+              if (!typedName) {
+                nameValidationError = 'Enter a deck name.';
+              } else if (isPackLoreName(typedName)) {
+                nameValidationError = 'That name is reserved for the shared Pack Legends box.';
+              }
+            }
+            if (nameValidationError && nameError) {
+              nameError.textContent = nameValidationError;
+              nameError.classList.remove('hidden');
+            }
+
+            const diff = computeSingleDeckDiff(deck, isPack ? PACK_LORE_NAME : typedName);
+
+            const newBadge = document.createElement('span');
+            newBadge.className = 'import-count-badge is-new tabular';
+            newBadge.textContent = diff.newCards.length + (diff.newCards.length === 1 ? ' new card' : ' new cards');
+            countsEl.appendChild(newBadge);
+
+            const skipBadge = document.createElement('span');
+            skipBadge.className = 'import-count-badge is-skip tabular';
+            skipBadge.textContent = diff.skippedCards.length + ' already in deck (will skip)';
+            countsEl.appendChild(skipBadge);
+
+            const allPreviewRows = diff.newCards
+              .map(function (c) { return { card: c, isNew: true }; })
+              .concat(diff.skippedCards.map(function (c) { return { card: c, isNew: false }; }));
+
+            if (allPreviewRows.length === 0) {
+              const emptyMsg = document.createElement('div');
+              emptyMsg.className = 'meta-line';
+              emptyMsg.textContent = 'This shared deck has 0 cards.';
+              listEl.appendChild(emptyMsg);
+            } else {
+              allPreviewRows.forEach(function (entry) {
+                const row = document.createElement('div');
+                row.className = 'import-preview-row' + (entry.isNew ? '' : ' is-skip');
+
+                const left = document.createElement('div');
+                left.style.minWidth = '0';
+                const txt = document.createElement('div');
+                txt.className = 'import-preview-row-text';
+                txt.textContent = entry.card.prompt;
+                const meta = document.createElement('div');
+                meta.className = 'import-preview-row-meta';
+                const modeLabel = entry.card.mode === 'VOTE'
+                  ? 'Pack Verdict'
+                  : entry.card.mode
+                    ? entry.card.mode
+                    : 'Any Clue Dog';
+                meta.textContent = modeLabel + (entry.card.kidsSafe === false ? ' · 18+' : '');
+                left.appendChild(txt);
+                left.appendChild(meta);
+
+                const tag = document.createElement('span');
+                tag.className = 'import-row-tag ' + (entry.isNew ? 'is-new' : 'is-skip');
+                tag.textContent = entry.isNew ? 'NEW' : 'SKIP';
+
+                row.appendChild(left);
+                row.appendChild(tag);
+                listEl.appendChild(row);
+              });
+            }
+
+            if (confirmBtn) {
+              if (nameValidationError) {
+                confirmBtn.disabled = true;
+                confirmBtn.textContent = 'Import ' + diff.newCards.length + (diff.newCards.length === 1 ? ' New Card' : ' New Cards');
+              } else if (diff.newCards.length === 0) {
+                confirmBtn.disabled = false;
+                confirmBtn.textContent = 'Close';
+              } else {
+                confirmBtn.disabled = false;
+                confirmBtn.textContent = 'Import ' + diff.newCards.length + (diff.newCards.length === 1 ? ' New Card' : ' New Cards');
+              }
+            }
+            return;
+          }
+
+          // Multi-deck full backup preview
+          if (titleEl) titleEl.textContent = 'Import Full Backup';
+          if (subEl) subEl.textContent = 'All non-duplicate cards across every deck below will be merged cleanly.';
+          if (singleHead) singleHead.classList.add('hidden');
+          if (packHead) packHead.classList.add('hidden');
+
+          let totalNew = 0;
+          let totalSkip = 0;
+
+          pendingDeckImport.decks.forEach(function (deck) {
+            const diff = computeSingleDeckDiff(deck, deck.isPackLegends ? PACK_LORE_NAME : deck.deckName);
+            totalNew += diff.newCards.length;
+            totalSkip += diff.skippedCards.length;
+
+            const row = document.createElement('div');
+            row.className = 'import-backup-deck-row';
+
+            const left = document.createElement('div');
+            left.className = 'import-backup-deck-left';
+
+            const swatch = document.createElement('span');
+            swatch.className = 'import-backup-swatch';
+            const colorHex = diff.isPack
+              ? PACK_LORE_COLOR_HEX
+              : (findRainbowColorByHex(deck.colorKey) ? findRainbowColorByHex(deck.colorKey).main : getDeckColor(diff.targetName).main);
+            swatch.style.backgroundColor = colorHex;
+
+            const textWrap = document.createElement('div');
+            textWrap.style.minWidth = '0';
+            const title = document.createElement('div');
+            title.className = 'import-preview-row-text';
+            title.textContent = diff.targetName;
+            const sub = document.createElement('div');
+            sub.className = 'import-preview-row-meta tabular';
+            sub.textContent = diff.total + (diff.total === 1 ? ' card in file' : ' cards in file');
+            textWrap.appendChild(title);
+            textWrap.appendChild(sub);
+
+            left.appendChild(swatch);
+            left.appendChild(textWrap);
+
+            const right = document.createElement('div');
+            right.style.display = 'flex';
+            right.style.alignItems = 'center';
+            right.style.gap = '6px';
+            right.style.flexShrink = '0';
+
+            const newTag = document.createElement('span');
+            newTag.className = 'import-row-tag ' + (diff.newCards.length > 0 ? 'is-new' : 'is-skip');
+            newTag.textContent = diff.newCards.length + ' new';
+            right.appendChild(newTag);
+
+            if (diff.skippedCards.length > 0) {
+              const skipTag = document.createElement('span');
+              skipTag.className = 'import-row-tag is-skip';
+              skipTag.textContent = diff.skippedCards.length + ' skip';
+              right.appendChild(skipTag);
+            }
+
+            row.appendChild(left);
+            row.appendChild(right);
+            listEl.appendChild(row);
+          });
+
+          const totalNewBadge = document.createElement('span');
+          totalNewBadge.className = 'import-count-badge is-new tabular';
+          totalNewBadge.textContent = totalNew + (totalNew === 1 ? ' new card' : ' new cards');
+          countsEl.appendChild(totalNewBadge);
+
+          const totalSkipBadge = document.createElement('span');
+          totalSkipBadge.className = 'import-count-badge is-skip tabular';
+          totalSkipBadge.textContent = totalSkip + ' already in deck (will skip)';
+          countsEl.appendChild(totalSkipBadge);
+
+          if (confirmBtn) {
+            confirmBtn.disabled = false;
+            confirmBtn.textContent = totalNew === 0
+              ? 'Close'
+              : 'Import ' + totalNew + (totalNew === 1 ? ' New Card' : ' New Cards');
+          }
+        }
+
+        function openImportPreviewModal(decodedResult, opts) {
+          closeImportDeckModal();
+          pendingDeckImport = decodedResult;
+          pendingImportFromHash = Boolean(opts && opts.fromHash);
+
+          const nameInput = document.getElementById('importPreviewDeckNameInput');
+          if (decodedResult.kind === 'single' && nameInput) {
+            nameInput.value = decodedResult.deck.isPackLegends ? PACK_LORE_NAME : decodedResult.deck.deckName;
+          }
+          renderImportPreviewBody();
+          document.getElementById('importPreviewModal').classList.remove('hidden');
+        }
+
+        function closeImportPreviewModal(clearHashFlag) {
+          pendingDeckImport = null;
+          const shouldClear = Boolean(clearHashFlag || pendingImportFromHash);
+          pendingImportFromHash = false;
+          document.getElementById('importPreviewModal').classList.add('hidden');
+          if (shouldClear && (window.location.hash || '').startsWith('#import=')) {
+            clearUrlHash();
+          }
+        }
+
+        function assignImportedDeckColorIfNew(deckName, preferredColorKey) {
+          const clean = String(deckName || '').trim();
+          if (!clean || isPackLoreName(clean)) return;
+          const key = clean.toLowerCase();
+          if (state.deckColors && Object.prototype.hasOwnProperty.call(state.deckColors, key)) {
+            return;
+          }
+          if (!state.deckColors || typeof state.deckColors !== 'object') {
+            state.deckColors = {};
+          }
+          const preferred = findRainbowColorByHex(preferredColorKey);
+          if (preferred) {
+            const usedHexes = new Set();
+            Object.keys(state.deckColors).forEach(function (k) {
+              if (isPackLoreName(k)) return;
+              const hex = String(state.deckColors[k] || '').trim().toUpperCase();
+              if (hex) usedHexes.add(hex);
+            });
+            if (!usedHexes.has(preferred.main.toUpperCase())) {
+              state.deckColors[key] = preferred.main;
+              saveDeckColors();
+              return;
+            }
+          }
+          // Fall back to standard least-used rainbow color assignment
+          getDeckColor(clean);
+        }
+
+        function mergeImportedDeckCards(deck, overrideName) {
+          const diff = computeSingleDeckDiff(deck, overrideName);
+          const isPack = diff.isPack;
+          const targetName = diff.targetName;
+          if (!targetName) return { added: 0, targetName: '' };
+
+          if (!isPack) {
+            registerCustomDeckName(targetName);
+            assignImportedDeckColorIfNew(targetName, deck.colorKey);
+          }
+
+          if (diff.newCards.length === 0) {
+            return { added: 0, targetName: targetName };
+          }
+
+          let deletedChanged = false;
+          const localByNorm = new Map();
+          state.scratchpadCards.forEach(function (c) {
+            const k = normalizePromptKey(c.text);
+            if (k && !localByNorm.has(k)) localByNorm.set(k, c);
+          });
+
+          let addedCount = 0;
+          // Insert in reverse order when unshifting so original deck order is preserved
+          for (let i = diff.newCards.length - 1; i >= 0; i--) {
+            const incoming = diff.newCards[i];
+            const normKey = normalizePromptKey(incoming.prompt);
+            if (!normKey) continue;
+
+            // If previously deleted locally, un-delete so imported card appears cleanly
+            const beforeDelLen = state.deletedCards.length;
+            if (beforeDelLen > 0) {
+              state.deletedCards = state.deletedCards.filter(function (d) {
+                return normalizePromptKey(d) !== normKey;
+              });
+              if (state.deletedCards.length !== beforeDelLen) {
+                deletedChanged = true;
+              }
+            }
+
+            const existingLocal = localByNorm.get(normKey);
+            if (existingLocal) {
+              const normDecks = normalizeCardDecks(existingLocal.specialtyDecks, existingLocal.allFamilyLore);
+              if (isPack) {
+                existingLocal.allFamilyLore = true;
+              } else {
+                const alreadyTagged = normDecks.specialtyDecks.some(function (d) {
+                  return d.toLowerCase() === targetName.toLowerCase();
+                });
+                if (!alreadyTagged) {
+                  existingLocal.specialtyDecks = normDecks.specialtyDecks.concat([targetName]);
+                }
+              }
+              addedCount++;
+            } else {
+              const modeStr = String(incoming.mode || '').trim().toUpperCase();
+              const newCard = {
+                id: makeId(),
+                text: incoming.prompt,
+                modeRaw: modeStr,
+                modes: parseModeColumn(modeStr),
+                specialtyDecks: isPack ? [] : [targetName],
+                allFamilyLore: isPack,
+                kidsSafe: incoming.kidsSafe === undefined ? true : Boolean(incoming.kidsSafe),
+                source: 'scratchpad'
+              };
+              state.scratchpadCards.unshift(newCard);
+              localByNorm.set(normKey, newCard);
+              addedCount++;
+            }
+          }
+
+          if (deletedChanged) {
+            saveDeletedCards();
+          }
+
+          return { added: addedCount, targetName: targetName };
+        }
+
+        function commitPendingImport() {
+          if (!pendingDeckImport) {
+            closeImportPreviewModal(true);
+            return;
+          }
+
+          if (pendingDeckImport.kind === 'single') {
+            const deck = pendingDeckImport.deck;
+            const isPack = Boolean(deck.isPackLegends) || isPackLoreName(deck.deckName);
+            const nameInput = document.getElementById('importPreviewDeckNameInput');
+            const targetName = isPack ? PACK_LORE_NAME : String(nameInput ? nameInput.value : deck.deckName).trim();
+            if (!isPack && (!targetName || isPackLoreName(targetName))) {
+              renderImportPreviewBody();
+              return;
+            }
+            const diff = computeSingleDeckDiff(deck, targetName);
+            if (diff.newCards.length === 0) {
+              closeImportPreviewModal(true);
+              return;
+            }
+            const res = mergeImportedDeckCards(deck, targetName);
+            state.deckOnboarded = true;
+            saveScratchpad();
+            saveCustomDecks();
+            saveState();
+            resetUsedCardsCache();
+            closeImportPreviewModal(true);
+            renderCardsScreen();
+            updateDeckStatsUI();
+            renderPlayDeckUI();
+            Sound.playTick(0.85);
+            showToast('Added ' + res.added + (res.added === 1 ? ' card to ' : ' cards to ') + res.targetName);
+            return;
+          }
+
+          // Backup multi-deck import
+          let totalAdded = 0;
+          let decksTouched = 0;
+          pendingDeckImport.decks.forEach(function (deck) {
+            const res = mergeImportedDeckCards(deck, deck.isPackLegends ? PACK_LORE_NAME : deck.deckName);
+            if (res.added > 0) {
+              totalAdded += res.added;
+              decksTouched++;
+            }
+          });
+
+          if (totalAdded === 0) {
+            closeImportPreviewModal(true);
+            return;
+          }
+
+          state.deckOnboarded = true;
+          saveScratchpad();
+          saveCustomDecks();
+          saveState();
+          resetUsedCardsCache();
+          closeImportPreviewModal(true);
+          renderCardsScreen();
+          updateDeckStatsUI();
+          renderPlayDeckUI();
+          Sound.playTick(0.85);
+          showToast(
+            'Added ' +
+              totalAdded +
+              (totalAdded === 1 ? ' card' : ' cards') +
+              ' across ' +
+              decksTouched +
+              (decksTouched === 1 ? ' deck' : ' decks')
+          );
+        }
+
+        async function checkIncomingHashLink() {
           const hash = window.location.hash || '';
+          if (hash.startsWith('#import=')) {
+            const sharing = window.PackTailsSharing;
+            if (!sharing) return; // Will be re-invoked automatically by __packTailsOnSharingReady
+            try {
+              const decoded = await sharing.decodeShareInput(hash);
+              openImportPreviewModal(decoded, { fromHash: true });
+            } catch (_err) {
+              showToast(sharing.READ_ERROR_MESSAGE);
+              clearUrlHash();
+            }
+            return;
+          }
+
           if (!hash.startsWith('#add=')) return;
           const payload = hash.slice(5);
           if (!payload) return;
@@ -12705,6 +13862,180 @@
             clearUrlHash();
           });
 
+          // Share Deck Modal, Export All Decks (.json), Import Deck Modal & Import Preview wiring
+          document.getElementById('openShareDeckBtn').addEventListener('click', function () {
+            Sound.unlock();
+            Sound.playTick(0.75);
+            openShareDeckModal();
+          });
+          document.getElementById('closeShareDeckBtn').addEventListener('click', closeShareDeckModal);
+          document.getElementById('shareDeckModal').addEventListener('click', function (e) {
+            if (e.target === this) closeShareDeckModal();
+          });
+          document.getElementById('shareSaveJsonBtn').addEventListener('click', async function () {
+            const sharing = window.PackTailsSharing;
+            if (!sharing || !currentSharePayload) return;
+            const filename = sharing.slugifyDeckFilename(currentSharePayload.deckName);
+            const outcome = await sharing.shareOrDownloadJsonFile(
+              currentSharePayload,
+              filename,
+              'Pack Tails — ' + currentSharePayload.deckName
+            );
+            if (outcome.status === 'downloaded') {
+              showToast('Saved ' + outcome.filename);
+            } else if (outcome.status === 'shared') {
+              showToast('Shared ' + currentSharePayload.deckName + '!');
+            }
+          });
+          document.getElementById('shareCopyLinkBtn').addEventListener('click', async function () {
+            if (!currentShareUrl) {
+              showToast('Could not build share link.');
+              return;
+            }
+            const btn = document.getElementById('shareCopyLinkBtn');
+            const copied = await copyTextToClipboard(currentShareUrl);
+            if (copied) {
+              Sound.playTick(0.8);
+              if (btn) btn.textContent = 'Copied!';
+              clearTimeout(shareCopyResetTimer);
+              shareCopyResetTimer = setTimeout(function () {
+                if (btn) btn.textContent = 'Copy Share Link';
+              }, 2000);
+            } else {
+              showToast('Could not copy link — try Send / Save File (.json).');
+            }
+          });
+
+          document.getElementById('exportAllDecksJsonBtn').addEventListener('click', async function () {
+            const sharing = window.PackTailsSharing;
+            if (!sharing) {
+              showToast('Export tools are still loading — try again in a moment.');
+              return;
+            }
+            const backup = buildAllDecksBackupPayload();
+            const outcome = await sharing.shareOrDownloadJsonFile(
+              backup,
+              'packtails-all-decks.json',
+              'Pack Tails — All Decks Backup'
+            );
+            if (outcome.status === 'downloaded') {
+              showToast('Saved packtails-all-decks.json (' + backup.decks.length + ' decks)');
+            } else if (outcome.status === 'shared') {
+              showToast('Shared all-decks backup!');
+            }
+          });
+
+          document.getElementById('openImportDeckBtn').addEventListener('click', function () {
+            Sound.unlock();
+            Sound.playTick(0.75);
+            openImportDeckModal();
+          });
+          document.getElementById('closeImportDeckBtn').addEventListener('click', closeImportDeckModal);
+          document.getElementById('importDeckModal').addEventListener('click', function (e) {
+            if (e.target === this) closeImportDeckModal();
+          });
+          document.getElementById('importChooseFileBtn').addEventListener('click', function () {
+            clearImportModalErrors();
+            const fileEl = document.getElementById('importJsonFileInput');
+            if (fileEl) {
+              fileEl.value = '';
+              fileEl.click();
+            }
+          });
+          document.getElementById('importJsonFileInput').addEventListener('change', function () {
+            const file = this.files && this.files[0];
+            if (!file) return;
+            const sharing = window.PackTailsSharing;
+            if (!sharing) return;
+            clearImportModalErrors();
+            const reader = new FileReader();
+            reader.onload = function (ev) {
+              try {
+                const decoded = sharing.parseDeckJsonText(String(ev.target && ev.target.result ? ev.target.result : ''));
+                openImportPreviewModal(decoded, { fromHash: false });
+              } catch (_err) {
+                setImportError('importFileError', sharing.READ_ERROR_MESSAGE);
+              }
+            };
+            reader.onerror = function () {
+              setImportError('importFileError', sharing.READ_ERROR_MESSAGE);
+            };
+            reader.readAsText(file);
+          });
+
+          document.getElementById('importStartQrBtn').addEventListener('click', async function () {
+            const sharing = window.PackTailsSharing;
+            if (!sharing) return;
+            clearImportModalErrors();
+            stopImportQrCamera();
+            const stage = document.getElementById('importQrStage');
+            const videoEl = document.getElementById('importQrVideo');
+            const stopBtn = document.getElementById('importStopQrBtn');
+            const startBtn = document.getElementById('importStartQrBtn');
+            if (stage) stage.classList.remove('hidden');
+            if (stopBtn) stopBtn.classList.remove('hidden');
+            if (startBtn) startBtn.classList.add('hidden');
+
+            const thisScanSession = qrScanSessionId;
+            const scanner = await sharing.startQrScanner(
+              videoEl,
+              async function (decodedText) {
+                stopImportQrCamera();
+                try {
+                  const decoded = await sharing.decodeShareInput(decodedText);
+                  Sound.playTick(0.85);
+                  openImportPreviewModal(decoded, { fromHash: false });
+                } catch (_err) {
+                  setImportError('importQrError', sharing.READ_ERROR_MESSAGE);
+                }
+              },
+              function (errMsg) {
+                stopImportQrCamera();
+                setImportError('importQrError', errMsg);
+              }
+            );
+            if (thisScanSession !== qrScanSessionId || document.getElementById('importDeckModal').classList.contains('hidden')) {
+              try {
+                scanner.stop();
+              } catch (_e) {}
+              return;
+            }
+            activeQrScanner = scanner;
+          });
+          document.getElementById('importStopQrBtn').addEventListener('click', stopImportQrCamera);
+
+          document.getElementById('importPastePreviewBtn').addEventListener('click', async function () {
+            const sharing = window.PackTailsSharing;
+            if (!sharing) return;
+            clearImportModalErrors();
+            const raw = String(document.getElementById('importPasteInput').value || '').trim();
+            if (!raw) {
+              setImportError('importPasteError', 'Paste a Pack Tails share link or code first.');
+              return;
+            }
+            try {
+              const decoded = await sharing.decodeShareInput(raw);
+              Sound.playTick(0.8);
+              openImportPreviewModal(decoded, { fromHash: false });
+            } catch (_err) {
+              setImportError('importPasteError', sharing.READ_ERROR_MESSAGE);
+            }
+          });
+
+          document.getElementById('importPreviewDeckNameInput').addEventListener('input', function () {
+            renderImportPreviewBody();
+          });
+          document.getElementById('closeImportPreviewBtn').addEventListener('click', function () {
+            closeImportPreviewModal(true);
+          });
+          document.getElementById('importPreviewCancelBtn').addEventListener('click', function () {
+            closeImportPreviewModal(true);
+          });
+          document.getElementById('importPreviewModal').addEventListener('click', function (e) {
+            if (e.target === this) closeImportPreviewModal(true);
+          });
+          document.getElementById('importPreviewConfirmBtn').addEventListener('click', commitPendingImport);
+
           window.addEventListener('resize', function () {
             if (state.view === 'wheel') drawWheel();
             if (!document.getElementById('sketchScreen').classList.contains('hidden') && !state.majerlePaperMode) {
@@ -12831,11 +14162,15 @@
           renderDogGuideGrid();
           drawWheel();
         });
+        window.__packTailsOnSharingReady = function () {
+          checkIncomingHashLink();
+        };
         checkIncomingHashLink();
         if (state.sheetUrl) {
           syncGoogleSheet(false);
         }
       })();
     </script>
+    <script type="module" src="/src/deckSharing.ts"></script>
   </body>
 </html>
