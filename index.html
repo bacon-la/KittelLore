@@ -561,19 +561,30 @@
         overflow-wrap: anywhere;
       }
 
-      .lore-ms-item.reached {
+      .lore-ms-item.current {
         background: #fdf2ec;
         border-color: var(--flame-start);
         color: var(--ink);
       }
 
-      .lore-ms-item.reached .lore-ms-star {
+      .lore-ms-item.current .lore-ms-star {
         color: #bf441f;
       }
 
-      .lore-ms-item.reached .lore-ms-name {
+      .lore-ms-item.current .lore-ms-name {
         font-weight: 700;
         color: #1f2d3a;
+      }
+
+      .lore-ms-item.passed {
+        background: rgba(237, 241, 244, 0.72);
+        border-color: transparent;
+        color: var(--ink-muted);
+      }
+
+      .lore-ms-item.passed .lore-ms-star,
+      .lore-ms-item.passed .lore-ms-name {
+        color: var(--ink-muted);
       }
 
       /* Buttons */
@@ -2564,6 +2575,7 @@
 
       .step2-deck-title-actions {
         display: flex;
+        flex-wrap: wrap;
         align-items: center;
         gap: 6px;
         flex-shrink: 0;
@@ -2614,6 +2626,49 @@
 
       .share-deck-pill-btn:active {
         transform: translateY(1px);
+      }
+
+      .step2-roster-pill-btn {
+        min-height: 28px;
+        padding: 4px 10px;
+        border-radius: 999px;
+        border: 1.5px solid #3b6e8c;
+        background: #ffffff;
+        color: #3b6e8c;
+        font-family: var(--font-mono);
+        font-size: 12px;
+        font-weight: 700;
+        line-height: 1.2;
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        white-space: nowrap;
+        flex-shrink: 0;
+        cursor: pointer;
+        transition: background-color 0.14s ease, border-color 0.14s ease, color 0.14s ease, transform 0.12s ease;
+      }
+
+      .step2-roster-pill-btn:hover {
+        background: #e5eff5;
+        color: #284e65;
+      }
+
+      .step2-roster-pill-btn:active {
+        transform: translateY(1px);
+      }
+
+      .step2-roster-pill-btn.is-empty {
+        background: #3b6e8c;
+        border-color: #3b6e8c;
+        color: #ffffff;
+        font-family: var(--font-sans);
+        font-weight: 600;
+      }
+
+      .step2-roster-pill-btn.is-empty:hover {
+        background: #2e5973;
+        border-color: #2e5973;
+        color: #ffffff;
       }
 
       /* Share Deck, Import Deck & Import Preview Modals */
@@ -5381,6 +5436,15 @@
                     <line x1="12" y1="2" x2="12" y2="15"></line>
                   </svg>
                   <span>Share</span>
+                </button>
+                <button type="button" class="step2-roster-pill-btn is-empty" id="step2RosterBtn" aria-label="Add players for this deck">
+                  <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path>
+                    <circle cx="9" cy="7" r="4"></circle>
+                    <path d="M22 21v-2a4 4 0 0 0-3-3.87"></path>
+                    <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                  </svg>
+                  <span class="tabular" id="step2RosterBtnLabel">+ Add Players</span>
                 </button>
               </div>
             </div>
@@ -11030,6 +11094,8 @@
           const titleEl = document.getElementById('step2DeckTitle');
           const sharedTag = document.getElementById('step2SharedTag');
           const renameBtn = document.getElementById('openRenameDeckBtn');
+          const rosterBtn = document.getElementById('step2RosterBtn');
+          const rosterBtnLabel = document.getElementById('step2RosterBtnLabel');
           const countEl = document.getElementById('step2DeckCountLine');
           const includeLabel = document.getElementById('includePackLoreLabel');
           const includeSwitch = document.getElementById('includePackLoreSwitch');
@@ -11046,6 +11112,21 @@
           if (sharedTag) sharedTag.classList.toggle('hidden', !isPack);
           if (renameBtn) renameBtn.classList.toggle('hidden', isPack);
           if (isPack) closeRenameDeckEditor();
+
+          const playerCount = state.players.length;
+          if (rosterBtn) {
+            rosterBtn.classList.toggle('is-empty', playerCount === 0);
+            rosterBtn.setAttribute(
+              'aria-label',
+              playerCount === 0
+                ? 'Add players for ' + deckName
+                : 'Edit ' + playerCount + ' saved players for ' + deckName
+            );
+          }
+          if (rosterBtnLabel) {
+            rosterBtnLabel.textContent =
+              playerCount === 0 ? '+ Add Players' : 'Players (' + playerCount + ')';
+          }
 
           if (countEl) {
             if (isMixed) {
@@ -11242,7 +11323,7 @@
               tip.style.justifyContent = 'center';
               tip.style.textAlign = 'center';
               tip.style.fontSize = '0.76rem';
-              tip.textContent = 'Or toggle "+ Include ' + PACK_LORE_NAME + '" above to play right away.';
+              tip.textContent = 'Or toggle "+ ' + PACK_LORE_NAME + '" above to play right away.';
               empty.appendChild(tip);
             }
 
@@ -12471,10 +12552,23 @@
           document.getElementById('loreProgressFill').style.width = pct + '%';
           document.getElementById('loreProgressBar').setAttribute('aria-valuenow', String(Math.min(20, stars)));
 
-          document.getElementById('ms5').classList.toggle('reached', stars >= 5);
-          document.getElementById('ms10').classList.toggle('reached', stars >= 10);
-          document.getElementById('ms15').classList.toggle('reached', stars >= 15);
-          document.getElementById('ms20').classList.toggle('reached', stars >= 20);
+          const currentTierStars = MILESTONES.reduce(
+            (acc, m) => (stars >= m.stars ? m.stars : acc),
+            null
+          );
+
+          MILESTONES.forEach((m) => {
+            const tile = document.getElementById('ms' + m.stars);
+            if (!tile) return;
+            const isCurrent = m.stars === currentTierStars;
+            const isPassed = stars >= m.stars && !isCurrent;
+            tile.classList.toggle('current', isCurrent);
+            tile.classList.toggle('passed', isPassed);
+            const starEl = tile.querySelector('.lore-ms-star');
+            if (starEl) {
+              starEl.textContent = m.stars + (isPassed ? ' ✓' : ' ★');
+            }
+          });
         }
 
         /* =========================================================================
@@ -12573,6 +12667,12 @@
               ? opts.focusInput
               : state.players.length === 0;
           const showSkip = Boolean(opts && opts.showSkip);
+          const confirmText =
+            opts && typeof opts.confirmLabel === 'string' && opts.confirmLabel.trim()
+              ? opts.confirmLabel.trim()
+              : whosPlayingRouteToPlay
+              ? 'Start Playing'
+              : 'Save Players';
           whosPlayingDraft = sanitizePlayerNameList(
             (state.players || []).map(function (p) { return p && p.name; })
           );
@@ -12580,6 +12680,10 @@
           const titleEl = document.getElementById('whosPlayingTitle');
           if (titleEl) {
             titleEl.textContent = "Who's playing " + deckName + '?';
+          }
+          const confirmBtn = document.getElementById('whosPlayingConfirmBtn');
+          if (confirmBtn) {
+            confirmBtn.textContent = confirmText;
           }
           const skipBtn = document.getElementById('whosPlayingSkipBtn');
           if (skipBtn) {
@@ -13416,6 +13520,14 @@
           });
 
           // Cards screen primary CTAs
+          document.getElementById('step2RosterBtn').addEventListener('click', function () {
+            Sound.unlock();
+            openWhosPlayingModal({
+              routeToPlay: false,
+              confirmLabel: 'Save Players',
+              focusInput: state.players.length === 0
+            });
+          });
           document.getElementById('cardsToPlayBtn').addEventListener('click', function () {
             Sound.unlock();
             if (getActiveDeckPool().length === 0) {
@@ -13423,7 +13535,7 @@
               return;
             }
             if (state.players.length === 0) {
-              openWhosPlayingModal({ routeToPlay: true });
+              openWhosPlayingModal({ routeToPlay: true, confirmLabel: 'Start Playing' });
               return;
             }
             switchMainView('wheel');
@@ -13495,7 +13607,12 @@
             closeNewDeckModal();
             Sound.playTick(0.85);
             if (isBrandNewCustom) {
-              openWhosPlayingModal({ routeToPlay: false, showSkip: true, focusInput: false });
+              openWhosPlayingModal({
+                routeToPlay: false,
+                showSkip: true,
+                confirmLabel: 'Save Players',
+                focusInput: false
+              });
             } else {
               showToast('Opened "' + name + '" — tap + Write a Card to add cards!');
             }
