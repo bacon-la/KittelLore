@@ -1090,6 +1090,33 @@
         color: var(--ink);
       }
 
+      .turn-add-players-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        margin-top: 2px;
+        padding: 6px 14px;
+        border-radius: 999px;
+        border: 1.5px solid #3b6e8c;
+        background: #3b6e8c;
+        color: #ffffff;
+        font-family: var(--font-mono);
+        font-size: 0.92rem;
+        font-weight: 700;
+        line-height: 1.2;
+        cursor: pointer;
+        box-shadow: 0 2px 0 rgba(31, 45, 58, 0.22);
+        transition: background-color 0.14s ease, transform 0.12s ease;
+      }
+
+      .turn-add-players-btn:hover {
+        background: #2e5973;
+      }
+
+      .turn-add-players-btn:active {
+        transform: translateY(1px);
+      }
+
       .wheel-stage {
         display: flex;
         flex-direction: column;
@@ -3186,6 +3213,20 @@
         border-color: #3b6e8c;
       }
 
+      .play-players-chip.is-empty {
+        background: #3b6e8c;
+        border-color: #3b6e8c;
+        color: #ffffff;
+        font-family: var(--font-sans);
+        font-weight: 600;
+        padding: 4px 11px;
+      }
+
+      .play-players-chip.is-empty:hover {
+        background: #2e5973;
+        border-color: #2e5973;
+      }
+
       .play-players-chip-action {
         color: #3b6e8c;
         text-decoration: underline;
@@ -3270,9 +3311,7 @@
 
       .play-group-banner {
         display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 10px;
+        flex-direction: column;
         padding: 8px 12px;
         margin-bottom: 14px;
         border-radius: var(--radius-sm);
@@ -3285,36 +3324,79 @@
         line-height: 1.35;
       }
 
-      .play-group-banner-copy {
+      .play-group-banner-top {
         display: flex;
-        flex-wrap: wrap;
         align-items: center;
-        gap: 4px 8px;
+        justify-content: space-between;
+        gap: 8px;
         min-width: 0;
       }
 
-      .play-group-banner-link {
-        font-family: var(--font-mono);
-        font-size: 0.75rem;
-        font-weight: 700;
-        color: #3b6e8c;
-        text-decoration: underline;
-        text-underline-offset: 2px;
-        background: transparent;
-        border: none;
-        padding: 2px 0;
-        cursor: pointer;
+      .play-group-banner-text {
+        min-width: 0;
+        overflow: hidden;
+        text-overflow: ellipsis;
         white-space: nowrap;
       }
 
-      .play-group-banner-link:hover {
-        color: #264c62;
+      .play-group-banner-actions {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-top: 6px;
+      }
+
+      .play-banner-add-pill {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 4px 10px;
+        border-radius: 999px;
+        border: 1.5px solid #3b6e8c;
+        background: #3b6e8c;
+        color: #ffffff;
+        font-family: var(--font-sans);
+        font-size: 12px;
+        font-weight: 600;
+        line-height: 1.25;
+        white-space: nowrap;
+        cursor: pointer;
+        transition: background-color 0.14s ease, border-color 0.14s ease;
+      }
+
+      .play-banner-add-pill:hover {
+        background: #2e5973;
+        border-color: #2e5973;
+      }
+
+      .play-banner-change-pill {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 4px 10px;
+        border-radius: 999px;
+        border: 1.5px solid #3b6e8c;
+        background: #ffffff;
+        color: #3b6e8c;
+        font-family: var(--font-sans);
+        font-size: 12px;
+        font-weight: 600;
+        line-height: 1.25;
+        white-space: nowrap;
+        cursor: pointer;
+        transition: background-color 0.14s ease, color 0.14s ease;
+      }
+
+      .play-banner-change-pill:hover {
+        background: #e5eff5;
+        color: #284e65;
       }
 
       .play-group-banner-close {
         flex-shrink: 0;
-        width: 26px;
-        height: 26px;
+        width: 24px;
+        height: 24px;
         border-radius: 6px;
         border: none;
         background: transparent;
@@ -3330,6 +3412,23 @@
 
       .play-group-banner-close:hover {
         background: #dcebf3;
+      }
+
+      .whos-playing-skip-link {
+        background: transparent;
+        border: none;
+        padding: 4px 10px;
+        font-family: var(--font-sans);
+        font-size: 0.82rem;
+        font-weight: 600;
+        color: var(--ink-muted);
+        text-decoration: underline;
+        text-underline-offset: 2px;
+        cursor: pointer;
+      }
+
+      .whos-playing-skip-link:hover {
+        color: var(--ink);
       }
 
       /* Roster Deck Context, Empty State & Inline Clear All */
@@ -5496,9 +5595,12 @@
             </div>
             <div class="play-deck-utility-row">
               <button type="button" class="play-players-chip tabular" id="playChangePlayersBtn" aria-label="Change players for this deck">
-                <span id="playPlayersSummary">Players: 0</span>
-                <span aria-hidden="true">&middot;</span>
-                <span class="play-players-chip-action">Change</span>
+                <span id="playPlayersFilledWrap" style="display: inline-flex; align-items: center; gap: 5px">
+                  <span id="playPlayersSummary">Players: 0</span>
+                  <span aria-hidden="true">&middot;</span>
+                  <span class="play-players-chip-action">Change</span>
+                </span>
+                <span id="playPlayersEmptyLabel" class="hidden">+ Add Players</span>
               </button>
               <button
                 type="button"
@@ -5545,12 +5647,14 @@
 
         <!-- Lightweight Dismissible Saved-Group Reminder Banner -->
         <div class="play-group-banner hidden" id="playSavedGroupBanner" role="status" aria-live="polite">
-          <div class="play-group-banner-copy">
-            <span id="playSavedGroupText">Playing as …</span>
-            <span aria-hidden="true">&middot;</span>
-            <button type="button" class="play-group-banner-link" id="playBannerChangeBtn">Change Players</button>
+          <div class="play-group-banner-top">
+            <span class="play-group-banner-text" id="playSavedGroupText">Playing as …</span>
+            <button type="button" class="play-group-banner-close" id="dismissPlayGroupBannerBtn" aria-label="Dismiss player reminder">&times;</button>
           </div>
-          <button type="button" class="play-group-banner-close" id="dismissPlayGroupBannerBtn" aria-label="Dismiss player reminder">&times;</button>
+          <div class="play-group-banner-actions">
+            <button type="button" class="play-banner-add-pill" id="playBannerAddBtn">+ Add Player</button>
+            <button type="button" class="play-banner-change-pill" id="playBannerChangeBtn">Change Players</button>
+          </div>
         </div>
 
         <!-- Empty State when 0 playable cards are ready -->
@@ -6175,9 +6279,12 @@
             Tip: 2+ players works best for clues &amp; votes
           </div>
         </div>
-        <div class="modal-footer">
+        <div class="modal-footer" style="flex-direction: column; align-items: center; gap: 6px">
           <button type="button" class="btn btn-accent btn-block" id="whosPlayingConfirmBtn" disabled>
             Start Playing
+          </button>
+          <button type="button" class="whos-playing-skip-link hidden" id="whosPlayingSkipBtn">
+            Skip for now
           </button>
         </div>
       </div>
@@ -12461,6 +12568,11 @@
 
         function openWhosPlayingModal(opts) {
           whosPlayingRouteToPlay = Boolean(opts && opts.routeToPlay);
+          const shouldFocus =
+            opts && typeof opts.focusInput === 'boolean'
+              ? opts.focusInput
+              : state.players.length === 0;
+          const showSkip = Boolean(opts && opts.showSkip);
           whosPlayingDraft = sanitizePlayerNameList(
             (state.players || []).map(function (p) { return p && p.name; })
           );
@@ -12469,13 +12581,19 @@
           if (titleEl) {
             titleEl.textContent = "Who's playing " + deckName + '?';
           }
+          const skipBtn = document.getElementById('whosPlayingSkipBtn');
+          if (skipBtn) {
+            skipBtn.classList.toggle('hidden', !showSkip);
+          }
           const inputEl = document.getElementById('whosPlayingInput');
           if (inputEl) inputEl.value = '';
           renderWhosPlayingModalBody();
           document.getElementById('whosPlayingModal').classList.remove('hidden');
-          setTimeout(function () {
-            if (inputEl) inputEl.focus();
-          }, 40);
+          if (shouldFocus) {
+            setTimeout(function () {
+              if (inputEl) inputEl.focus();
+            }, 40);
+          }
         }
 
         function closeWhosPlayingModal() {
@@ -12738,7 +12856,15 @@
               bannerEl.appendChild(badge);
             }
           } else {
-            bannerEl.textContent = 'Add Players';
+            const addBtn = document.createElement('button');
+            addBtn.type = 'button';
+            addBtn.className = 'turn-add-players-btn';
+            addBtn.textContent = '+ Add Players';
+            addBtn.addEventListener('click', function () {
+              Sound.unlock();
+              openWhosPlayingModal({ routeToPlay: false, focusInput: true });
+            });
+            bannerEl.appendChild(addBtn);
           }
 
           const skipBtn = document.getElementById('skipTurnBtn');
@@ -12751,7 +12877,7 @@
             const emptyLi = document.createElement('li');
             emptyLi.className = 'meta-line';
             emptyLi.style.padding = '8px 2px';
-            emptyLi.textContent = 'No players set for ' + getActiveDeckDisplayName() + ' yet — tap Change above or Spin to add players.';
+            emptyLi.textContent = 'No players set for ' + getActiveDeckDisplayName() + ' yet — tap + Add Players above or Spin to add players.';
             list.appendChild(emptyLi);
             return;
           }
@@ -12850,8 +12976,25 @@
             sharedTagEl.classList.toggle('hidden', !isPack);
           }
 
+          const playersBtn = document.getElementById('playChangePlayersBtn');
+          const playersFilledWrap = document.getElementById('playPlayersFilledWrap');
+          const playersEmptyLabel = document.getElementById('playPlayersEmptyLabel');
+          const hasPlayers = state.players.length > 0;
           if (playersSumEl) {
             playersSumEl.textContent = 'Players: ' + state.players.length;
+          }
+          if (playersBtn) {
+            playersBtn.classList.toggle('is-empty', !hasPlayers);
+            playersBtn.setAttribute(
+              'aria-label',
+              hasPlayers ? 'Change players for this deck' : 'Add players for this deck'
+            );
+          }
+          if (playersFilledWrap) {
+            playersFilledWrap.classList.toggle('hidden', !hasPlayers);
+          }
+          if (playersEmptyLabel) {
+            playersEmptyLabel.classList.toggle('hidden', hasPlayers);
           }
 
           if (legendsToggleEl) {
@@ -13194,11 +13337,15 @@
           });
           document.getElementById('playChangePlayersBtn').addEventListener('click', function () {
             Sound.unlock();
-            openWhosPlayingModal({ routeToPlay: false });
+            openWhosPlayingModal({ routeToPlay: false, focusInput: state.players.length === 0 });
+          });
+          document.getElementById('playBannerAddBtn').addEventListener('click', function () {
+            Sound.unlock();
+            openWhosPlayingModal({ routeToPlay: false, focusInput: true });
           });
           document.getElementById('playBannerChangeBtn').addEventListener('click', function () {
             Sound.unlock();
-            openWhosPlayingModal({ routeToPlay: false });
+            openWhosPlayingModal({ routeToPlay: false, focusInput: false });
           });
           document.getElementById('dismissPlayGroupBannerBtn').addEventListener('click', function () {
             state.playGroupBannerDismissed = true;
@@ -13214,6 +13361,7 @@
 
           // Who's Playing Modal controls
           document.getElementById('closeWhosPlayingBtn').addEventListener('click', closeWhosPlayingModal);
+          document.getElementById('whosPlayingSkipBtn').addEventListener('click', closeWhosPlayingModal);
           document.getElementById('whosPlayingModal').addEventListener('click', function (e) {
             if (e.target === this) closeWhosPlayingModal();
           });
@@ -13339,10 +13487,18 @@
               showToast('Give your new deck a name first!');
               return;
             }
+            const existingLower = new Set(
+              getUniqueSpecialtyDecks().map(function (s) { return s.key; })
+            );
+            const isBrandNewCustom = !isPackLoreName(name) && !existingLower.has(name.toLowerCase());
             createAndActivateCustomDeck(name);
             closeNewDeckModal();
             Sound.playTick(0.85);
-            showToast('Opened "' + name + '" — tap + Write a Card to add cards!');
+            if (isBrandNewCustom) {
+              openWhosPlayingModal({ routeToPlay: false, showSkip: true, focusInput: false });
+            } else {
+              showToast('Opened "' + name + '" — tap + Write a Card to add cards!');
+            }
           });
 
           // Empty Active Deck Guard Modal
