@@ -556,9 +556,9 @@
       /* Shared Family Lore Meter Banner */
       .lore-meter-panel {
         background: var(--surface);
-        border: 2px solid var(--border);
-        border-radius: var(--radius-lg);
-        box-shadow: var(--shadow-card);
+        border: 2px solid #1f2d3a;
+        border-radius: var(--radius-md);
+        box-shadow: 0 3px 0 rgba(31, 45, 58, 0.14);
         padding: 12px 13px;
         margin-bottom: 12px;
         display: flex;
@@ -626,6 +626,29 @@
         font-family: var(--font-mono);
         font-size: 0.875rem;
         color: var(--ink-muted);
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+      }
+
+      .tier-next-hint {
+        font-size: 11px;
+        font-weight: 400;
+        line-height: 1.25;
+        color: #5b6b7c;
+      }
+
+      @media (min-width: 640px) {
+        .tier-next-hint {
+          font-size: 12px;
+        }
+      }
+
+      .tier-next-target {
+        font-size: 0.875rem;
+        font-weight: 400;
+        line-height: 1.375;
+        color: #1f2d3a;
       }
 
       .lore-reset-confirm {
@@ -688,6 +711,28 @@
         pointer-events: none;
       }
 
+      .lore-meter-bar-wrap {
+        display: flex;
+        flex-direction: column;
+      }
+
+      .lore-meter-bar-label {
+        font-family: var(--font-mono);
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 0.02em;
+        color: #334155;
+        text-align: center;
+        line-height: 1.25;
+        margin-top: 6px;
+      }
+
+      @media (min-width: 640px) {
+        .lore-meter-bar-label {
+          font-size: 13px;
+        }
+      }
+
       .lore-milestones {
         display: grid;
         grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -701,7 +746,7 @@
         min-width: 0;
         padding: 6px 8px;
         border-radius: 6px;
-        border: 1.5px solid transparent;
+        border: 1px solid transparent;
         background: rgba(237, 241, 244, 0.82);
         font-family: var(--font-mono);
         font-size: 0.8125rem;
@@ -732,6 +777,7 @@
       .lore-ms-item.current {
         background: #fdf2ec;
         border-color: var(--flame-start);
+        box-shadow: inset 0 0 0 0.5px var(--flame-start);
         color: var(--ink);
       }
 
@@ -3517,17 +3563,17 @@
       /* Play Screen Mini Card-Box Active Deck Banner */
       .play-deck-box {
         background: #ffffff;
-        border: 2px solid #1f2d3a;
-        border-radius: var(--radius-md);
+        border: 2px solid var(--border);
+        border-radius: var(--radius-lg);
         overflow: hidden;
-        box-shadow: 0 3px 0 rgba(31, 45, 58, 0.14);
+        box-shadow: var(--shadow-card);
         margin-bottom: 10px;
       }
 
       .play-deck-lid {
         background: var(--play-deck-main, #3b6e8c);
         color: var(--play-deck-on-solid, #ffffff);
-        border-bottom: 1.5px solid #1f2d3a;
+        border-bottom: 1px solid rgba(31, 45, 58, 0.12);
         padding: 6px 12px;
         display: flex;
         align-items: center;
@@ -6718,9 +6764,9 @@
           <div class="lore-meter-top">
             <div class="lore-star-cluster">
               <span class="star-badge tabular" id="loreStarBadge">★ 0 STARS</span>
-              <div>
-                <div class="tier-title" id="loreTierTitle">Good Dog Meter</div>
-                <div class="tier-next" id="loreTierNext">5 more ★ to reach Housebroken</div>
+              <div class="tier-next" id="loreTierNext">
+                <span class="tier-next-hint">5 more ★ to reach</span>
+                <span class="tier-next-target">Housebroken</span>
               </div>
             </div>
             <div class="lore-meter-action-row">
@@ -6735,11 +6781,14 @@
               <button type="button" class="btn btn-danger btn-sm" id="resetStarsConfirmBtn">Reset Stars</button>
             </div>
           </div>
-          <div class="lore-track" role="progressbar" aria-valuemin="0" aria-valuemax="20" aria-valuenow="0" id="loreProgressBar">
-            <div class="lore-fill" id="loreProgressFill" style="width: 0%"></div>
-            <span class="lore-track-tick" style="left: 25%" aria-hidden="true"></span>
-            <span class="lore-track-tick" style="left: 50%" aria-hidden="true"></span>
-            <span class="lore-track-tick" style="left: 75%" aria-hidden="true"></span>
+          <div class="lore-meter-bar-wrap">
+            <div class="lore-track" role="progressbar" aria-valuemin="0" aria-valuemax="20" aria-valuenow="0" id="loreProgressBar">
+              <div class="lore-fill" id="loreProgressFill" style="width: 0%"></div>
+              <span class="lore-track-tick" style="left: 25%" aria-hidden="true"></span>
+              <span class="lore-track-tick" style="left: 50%" aria-hidden="true"></span>
+              <span class="lore-track-tick" style="left: 75%" aria-hidden="true"></span>
+            </div>
+            <div class="lore-meter-bar-label">Good Dog Meter</div>
           </div>
           <div class="lore-milestones tabular">
             <span class="lore-ms-item" id="ms5"><span class="lore-ms-star">5 ★</span><span class="lore-ms-name">Housebroken</span></span>
@@ -15890,14 +15939,26 @@
           document.getElementById('loreStarBadge').textContent =
             '★ ' + formatStars(stars) + (stars === 1 || stars === 0.5 ? ' STAR' : ' STARS');
 
-          document.getElementById('loreTierTitle').textContent = tier.current
-            ? tier.current.title
-            : 'Good Dog Meter';
-
           const remaining = tier.next ? roundHalf(tier.next.stars - stars) : 0;
-          document.getElementById('loreTierNext').textContent = tier.next
-            ? formatStars(remaining) + ' more ★ to reach ' + tier.next.title
-            : 'Best in Show unlocked!';
+          const tierNextEl = document.getElementById('loreTierNext');
+          if (tierNextEl) {
+            tierNextEl.textContent = '';
+            if (tier.next) {
+              const hintSpan = document.createElement('span');
+              hintSpan.className = 'tier-next-hint';
+              hintSpan.textContent = formatStars(remaining) + ' more ★ to reach';
+              const targetSpan = document.createElement('span');
+              targetSpan.className = 'tier-next-target';
+              targetSpan.textContent = tier.next.title;
+              tierNextEl.appendChild(hintSpan);
+              tierNextEl.appendChild(targetSpan);
+            } else {
+              const maxedSpan = document.createElement('span');
+              maxedSpan.className = 'tier-next-target';
+              maxedSpan.textContent = 'Best in Show unlocked!';
+              tierNextEl.appendChild(maxedSpan);
+            }
+          }
 
           const pct = Math.min(100, (Math.min(stars, 20) / 20) * 100);
           document.getElementById('loreProgressFill').style.width = pct + '%';
@@ -15915,6 +15976,7 @@
             const isPassed = stars >= m.stars && !isCurrent;
             tile.classList.toggle('current', isCurrent);
             tile.classList.toggle('passed', isPassed);
+            tile.classList.remove('upcoming');
             const starEl = tile.querySelector('.lore-ms-star');
             if (starEl) {
               starEl.textContent = m.stars + (isPassed ? ' ✓' : ' ★');
