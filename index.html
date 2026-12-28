@@ -6316,17 +6316,17 @@
             </button>
           </div>
 
-          <!-- Card-Type & Dog-Mode Filter Pills -->
-          <div class="table-filter-scroll" id="browseFilterBar" role="group" aria-label="Filter cards by type or dog">
+          <!-- Card-Type & Mode Filter Pills -->
+          <div class="table-filter-scroll" id="browseFilterBar" role="group" aria-label="Filter cards by type or clue mode">
             <button type="button" class="filter-btn active" data-filter="ALL">All Dogs</button>
             <button type="button" class="filter-btn" data-filter="TYPE:thing">Thing</button>
             <button type="button" class="filter-btn" data-filter="TYPE:story">Story</button>
-            <button type="button" class="filter-btn" data-filter="VOTE">Muggsy &bull; Verdict</button>
-            <button type="button" class="filter-btn" data-filter="SKETCH">Majerle &bull; Draw</button>
-            <button type="button" class="filter-btn" data-filter="TABOO">Fitz &bull; No-No Words</button>
-            <button type="button" class="filter-btn" data-filter="MIME">Shiner &bull; Solo Act</button>
-            <button type="button" class="filter-btn" data-filter="FOREHEAD">Jamie &bull; Pack Act</button>
-            <button type="button" class="filter-btn" data-filter="SOUND">Tater &bull; Sniff Test</button>
+            <button type="button" class="filter-btn" data-filter="VOTE">Pack Verdict</button>
+            <button type="button" class="filter-btn" data-filter="SKETCH">Draw</button>
+            <button type="button" class="filter-btn" data-filter="TABOO">No-No Words</button>
+            <button type="button" class="filter-btn" data-filter="MIME">Solo Act</button>
+            <button type="button" class="filter-btn" data-filter="FOREHEAD">Pack Act</button>
+            <button type="button" class="filter-btn" data-filter="SOUND">Sniff Test</button>
           </div>
 
           <!-- Browsable Physical Index Card Stack -->
@@ -13362,7 +13362,7 @@
           if (ct === 'vote' || (Array.isArray(card.modes) && card.modes.length === 1 && card.modes[0] === 'VOTE')) {
             const muggsy = getDogByMode('VOTE');
             return {
-              label: (muggsy ? getDogDisplayName(muggsy.key).toUpperCase() : 'MUGGSY') + ' · VOTE',
+              label: 'PACK VERDICT',
               color: muggsy ? muggsy.wedgeColor : '#8578A6',
               tint: muggsy ? muggsy.tintColor : '#F1EEF8',
               textColor: muggsy ? muggsy.textColor : '#534672',
@@ -13895,7 +13895,7 @@
             ]
           },
           vote: {
-            desc: 'Muggsy · 3-2-1 group vote',
+            desc: 'Pack Verdict · 3-2-1 group vote',
             placeholder: 'e.g., "Most likely to adopt a stray animal?"',
             sanity: 'Debatable in theory. Unanimous in practice.',
             sparks: [
