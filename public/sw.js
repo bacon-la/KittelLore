@@ -1,14 +1,14 @@
-const CACHE_NAME = 'kittellore-pwa-v37';
+const CACHE_NAME = 'kittellore-pwa-v46';
 const CORE_ASSETS = [
   './',
   './index.html',
-  './manifest.webmanifest?v=4',
-  './icon-192.png?v=4',
-  './icon-512.png?v=4',
-  './icon-maskable-512.png?v=4',
-  './apple-touch-icon.png?v=4',
-  './icon.svg?v=4',
-  './paw-mark.svg?v=4'
+  './manifest.webmanifest?v=6',
+  './icon-192.png?v=6',
+  './icon-512.png?v=6',
+  './icon-maskable-512.png?v=6',
+  './apple-touch-icon.png?v=6',
+  './icon.svg?v=6',
+  './paw-mark.svg?v=6'
 ];
 
 self.addEventListener('install', (event) => {

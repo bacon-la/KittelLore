@@ -27,14 +27,14 @@
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="default" />
     <meta name="apple-mobile-web-app-title" content="Pack Tails" />
-    <link rel="manifest" href="./manifest.webmanifest?v=4" />
-    <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=4" />
-    <link rel="icon" type="image/svg+xml" href="./icon.svg?v=4" />
-    <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png?v=4" />
+    <link rel="manifest" href="./manifest.webmanifest?v=6" />
+    <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=6" />
+    <link rel="icon" type="image/svg+xml" href="./icon.svg?v=6" />
+    <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png?v=6" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400;1,700&display=swap"
       rel="stylesheet"
     />
     <style>
@@ -214,24 +214,16 @@
         text-align: left;
       }
 
-      .brand-paw-icon {
-        width: 24px;
-        height: 24px;
-        object-fit: contain;
-        flex-shrink: 0;
-        display: block;
-      }
-
       .brand-wordmark {
         font-family: var(--font-mono);
-        font-size: 0.98rem;
+        font-size: 21px;
         font-weight: 700;
         letter-spacing: -0.03em;
         line-height: 1;
         white-space: nowrap;
         flex-shrink: 0;
         display: inline-flex;
-        align-items: baseline;
+        align-items: center;
       }
 
       .brand-word-pack {
@@ -244,13 +236,64 @@
 
       .tagline-strip {
         width: 100%;
-        padding: 6px 10px;
-        background: #edf3f7;
-        border-bottom: 1.5px solid #cbd5de;
-        font-family: var(--font-sans);
-        font-size: 0.875rem;
+        background: #526c7d;
+        border-bottom: 1px solid #445a69;
+        padding-top: max(8px, env(safe-area-inset-top));
+        padding-bottom: 8px;
+        padding-left: 10px;
+        padding-right: 10px;
+      }
+
+      .tagline-strip-inner {
+        width: 100%;
+        max-width: 1140px;
+        margin: 0 auto;
+        display: flex;
+        align-items: center;
+        justify-content: flex-start;
+        gap: 10px;
+      }
+
+      .tagline-paw-badge {
+        flex-shrink: 0;
+        width: 36px;
+        height: 36px;
+        border-radius: 9999px;
+        background: #ffffff;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 2px;
+        box-shadow: 0 1px 2px rgba(15, 23, 42, 0.16), 0 0 0 1px rgba(255, 255, 255, 0.4);
+      }
+
+      .tagline-paw-icon {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+        display: block;
+      }
+
+      .tagline-motto {
+        font-family: var(--font-mono);
+        font-style: normal;
+        font-size: 11px;
+        font-weight: 700;
+        color: #ffffff;
         line-height: 1.35;
-        text-align: center;
+        letter-spacing: -0.02em;
+        text-align: left;
+        min-width: 0;
+      }
+
+      @media (min-width: 390px) {
+        .brand-wordmark {
+          font-size: 23px;
+        }
+        .tagline-motto {
+          font-size: 11.5px;
+          letter-spacing: -0.015em;
+        }
       }
 
       .tagline-lead {
@@ -263,17 +306,34 @@
         color: #1f2d3a;
       }
 
+      .wheel-tagline {
+        font-family: var(--font-sans);
+        font-size: 0.8125rem;
+        font-weight: 500;
+        line-height: 1.35;
+        color: #334155;
+        text-align: center;
+        text-wrap: balance;
+        padding: 2px 6px 0;
+      }
+
       @media (min-width: 640px) {
-        .brand-paw-icon {
-          width: 28px;
-          height: 28px;
-        }
         .brand-wordmark {
-          font-size: 1.08rem;
+          font-size: 25px;
         }
-        .tagline-strip {
-          font-size: 0.92rem;
-          padding: 7px 14px;
+        .tagline-strip-inner {
+          gap: 12px;
+        }
+        .tagline-paw-badge {
+          width: 40px;
+          height: 40px;
+        }
+        .tagline-motto {
+          font-size: 13px;
+          letter-spacing: 0;
+        }
+        .wheel-tagline {
+          font-size: 0.875rem;
         }
       }
 
@@ -315,6 +375,10 @@
       }
 
       @media (max-width: 420px) {
+        .tagline-strip {
+          padding-left: 8px;
+          padding-right: 8px;
+        }
         .topbar {
           padding: 0 8px;
         }
@@ -323,10 +387,6 @@
         }
         .brand {
           gap: 5px;
-        }
-        .brand-wordmark {
-          font-size: 0.92rem;
-          letter-spacing: -0.04em;
         }
         .topbar-nav {
           gap: 2px;
@@ -342,6 +402,10 @@
       }
 
       @media (min-width: 540px) {
+        .tagline-strip {
+          padding-left: 14px;
+          padding-right: 14px;
+        }
         .topbar {
           padding: 0 14px;
         }
@@ -507,7 +571,29 @@
         flex-wrap: wrap;
         align-items: center;
         justify-content: space-between;
-        gap: 8px;
+        gap: 8px 12px;
+      }
+
+      .lore-meter-action-row {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        flex: 1 1 280px;
+        min-width: 0;
+      }
+
+      .lore-meter-action-row #resetStarsBtn {
+        flex-shrink: 0;
+      }
+
+      .lore-team-note {
+        font-family: var(--font-sans);
+        font-size: 13px;
+        font-weight: 500;
+        line-height: 1.3;
+        color: #475569;
+        text-wrap: balance;
+        min-width: 0;
       }
 
       .lore-star-cluster {
@@ -2238,9 +2324,60 @@
         gap: 10px;
       }
 
-      @media (min-width: 560px) {
+      .sync-outcome-btn {
+        width: 100%;
+        min-height: 48px;
+        padding: 10px 14px;
+        font-size: 0.96rem;
+        white-space: nowrap;
+      }
+
+      .sync-outcome-primary {
+        font-size: 1rem;
+      }
+
+      .sync-outcome-majority {
+        background: #ffffff;
+        color: #4f436e;
+        border: 2px solid var(--lavender);
+        box-shadow: 0 2px 0 rgba(133, 120, 166, 0.25);
+      }
+
+      .sync-outcome-majority:hover:not(:disabled) {
+        background: #f3f0f9;
+        color: #3e3359;
+      }
+
+      .sync-outcome-majority:active:not(:disabled) {
+        background: #eae4f4;
+        transform: translateY(1px);
+        box-shadow: 0 1px 0 rgba(133, 120, 166, 0.25);
+      }
+
+      .sync-outcome-split {
+        background: #fafbfd;
+        color: #334155;
+        border: 2px solid var(--border-strong);
+        box-shadow: 0 2px 0 rgba(148, 163, 184, 0.24);
+      }
+
+      .sync-outcome-split:hover:not(:disabled) {
+        background: #edf1f4;
+        color: #1f2d3a;
+      }
+
+      .sync-outcome-split:active:not(:disabled) {
+        background: #e2e8f0;
+        transform: translateY(1px);
+        box-shadow: 0 1px 0 rgba(148, 163, 184, 0.24);
+      }
+
+      @media (min-width: 520px) {
         .sync-actions-grid {
           grid-template-columns: 1fr 1fr;
+        }
+        .sync-outcome-primary {
+          grid-column: 1 / -1;
         }
       }
 
@@ -5959,11 +6096,22 @@
     </style>
   </head>
   <body>
-    <!-- Compact Top Bar (PackTails wordmark + 3 tabs: Cards, Play, Roster + circular Sound toggle) -->
+    <!-- Top Motto Banner (scrolls away above sticky navigation bar) -->
+    <div class="tagline-strip" aria-label="Pack Tails tagline">
+      <div class="tagline-strip-inner">
+        <span class="tagline-paw-badge" aria-hidden="true">
+          <img src="./paw-mark.svg?v=6" alt="" aria-hidden="true" class="tagline-paw-icon" width="32" height="32" />
+        </span>
+        <div class="tagline-motto">
+          Bond with your pack over buried bones,<br />running jokes &amp; kibbles of truth.
+        </div>
+      </div>
+    </div>
+
+    <!-- Compact Sticky Top Bar (PackTails wordmark + 3 tabs: Cards, Play, Roster + circular Sound toggle) -->
     <header class="topbar" id="topBar">
       <div class="topbar-inner">
         <button type="button" class="brand" id="brandBtn" aria-label="Pack Tails Cards" title="Pack Tails">
-          <img src="./paw-mark.svg?v=4" alt="" aria-hidden="true" class="brand-paw-icon" width="26" height="26" />
           <span class="brand-wordmark"><span class="brand-word-pack">Pack</span><span class="brand-word-tails">Tails</span></span>
         </button>
         <nav class="topbar-nav" aria-label="Primary">
@@ -5989,9 +6137,6 @@
         </nav>
       </div>
     </header>
-    <div class="tagline-strip" aria-label="Pack Tails tagline">
-      <span class="tagline-lead">Spin your style</span><span class="tagline-rest"> &mdash; five ways to clue, one dog to judge.</span>
-    </div>
 
     <main class="app-shell">
       <!-- VIEW 0 (DEFAULT): 2-STEP CARDS TAB (STEP 1: CHOOSE A DECK · STEP 2: OPEN DECK) -->
@@ -6038,7 +6183,7 @@
                   <span id="syncStatusLabel">Live</span>
                 </span>
               </div>
-              <div class="meta-line">Bond with your pack over buried bones, running jokes &amp; kibbles of truth.</div>
+              <div class="meta-line">Tap a deck to view cards, edit, or play.</div>
             </div>
           </div>
 
@@ -6498,7 +6643,10 @@
                 <div class="tier-next" id="loreTierNext">5 more ★ to reach Housebroken</div>
               </div>
             </div>
-            <button type="button" class="btn btn-surface btn-sm" id="resetStarsBtn">Reset Stars</button>
+            <div class="lore-meter-action-row">
+              <button type="button" class="btn btn-surface btn-sm" id="resetStarsBtn">Reset Stars</button>
+              <span class="lore-team-note">One team. Treats are earned.</span>
+            </div>
           </div>
           <div class="lore-reset-confirm hidden" id="resetStarsConfirmBar" role="alert">
             <span class="lore-reset-confirm-text">Reset stars to 0 and put all cards back in play?</span>
@@ -6570,8 +6718,8 @@
               <button type="button" class="btn btn-accent spin-btn-big" id="spinBtn">
                 SPIN THE WHEEL
               </button>
-              <div class="meta-line" style="justify-content: center">
-                <span>Everyone plays together — every guess adds a Good Dog Star!</span>
+              <div class="wheel-tagline">
+                <span class="tagline-lead">Spin your style</span><span class="tagline-rest"> &mdash; five ways to clue, one dog to judge.</span>
               </div>
             </div>
           </div>
@@ -6804,19 +6952,20 @@
             <div class="round-swap-notice is-inline hidden" id="syncSwapNotice" role="status" aria-live="polite"></div>
           </div>
 
-          <!-- Step 2: Immediate POINT! state + scoring decision buttons -->
+          <!-- Step 2: Immediate POINT! state + 3-outcome Pack Verdict buttons -->
           <div id="syncPostVote" class="hidden" style="width: 100%; display: flex; flex-direction: column; gap: 12px">
             <div class="sync-countdown-box" id="syncPointBadge" style="min-height: 44px; font-size: 1.9rem">POINT!</div>
             <div class="sync-actions-grid">
-              <button type="button" class="btn btn-ok" id="syncAgreedBtn">We Agreed! (+1 Star)</button>
-              <button type="button" class="btn btn-surface" id="syncSplitBtn">Split Vote / End Turn</button>
+              <button type="button" class="btn btn-lavender sync-outcome-btn sync-outcome-primary" id="syncUnanimousBtn">Unanimous · +1 ★</button>
+              <button type="button" class="btn sync-outcome-btn sync-outcome-majority" id="syncMajorityBtn">Majority · +½ ★</button>
+              <button type="button" class="btn sync-outcome-btn sync-outcome-split" id="syncSplitBtn">Split · 0 ★</button>
             </div>
           </div>
 
-          <!-- Step 3: Brief +1 Star! confirmation before returning to wheel -->
+          <!-- Step 3: Extended Good Dog confirmation before returning to wheel -->
           <div id="syncStarConfirm" class="hidden" style="width: 100%; padding: 8px 0">
-            <div class="sync-countdown-box" style="font-size: 2.1rem; color: var(--orange)">★ +1 STAR! ★</div>
-            <p class="meta-line" style="justify-content: center; margin-top: 6px">Added to the Good Dog Meter</p>
+            <div class="sync-countdown-box" id="syncStarConfirmText" style="font-size: 2.1rem; color: var(--orange)">★ +1 ★</div>
+            <p class="meta-line" id="syncStarConfirmSub" style="justify-content: center; margin-top: 6px">Good Dog! Added to the Good Dog Meter</p>
           </div>
         </div>
       </div>
@@ -8412,7 +8561,7 @@
               if (typeof parsed.majerlePaperMode === 'boolean' && localStorage.getItem('majerlePaperMode') === null) {
                 state.majerlePaperMode = parsed.majerlePaperMode;
               }
-              state.loreStars = typeof parsed.loreStars === 'number' && parsed.loreStars >= 0 ? parsed.loreStars : 0;
+              state.loreStars = roundHalf(parseFloat(parsed.loreStars));
               state.currentTurnIndex = Number.isInteger(parsed.currentTurnIndex) ? parsed.currentTurnIndex : 0;
               state.muted = Boolean(parsed.muted);
               if (Array.isArray(parsed.customDecks)) {
@@ -8764,11 +8913,26 @@
           );
         }
 
+        function roundHalf(n) {
+          const num = typeof n === 'number' ? n : parseFloat(String(n));
+          if (!Number.isFinite(num) || num <= 0) return 0;
+          return Math.max(0, Math.round(num * 2) / 2);
+        }
+
+        function formatStars(n) {
+          const val = roundHalf(n);
+          const whole = Math.floor(val);
+          const hasHalf = Math.abs(val - whole - 0.5) < 0.001;
+          if (!hasHalf) return String(whole);
+          return whole === 0 ? '½' : whole + '½';
+        }
+
         function getTierForStars(stars) {
+          const val = roundHalf(stars);
           let current = null;
           let next = MILESTONES[0];
           for (let i = 0; i < MILESTONES.length; i++) {
-            if (stars >= MILESTONES[i].stars) {
+            if (val >= MILESTONES[i].stars) {
               current = MILESTONES[i];
               next = MILESTONES[i + 1] || null;
             }
@@ -8777,9 +8941,10 @@
         }
 
         function awardFamilyStars(amount) {
-          if (amount <= 0) return;
-          const prev = state.loreStars;
-          state.loreStars += amount;
+          const delta = roundHalf(amount);
+          if (delta <= 0) return;
+          const prev = roundHalf(state.loreStars);
+          state.loreStars = roundHalf(prev + delta);
           saveState();
           renderLoreMeter();
 
@@ -12906,9 +13071,10 @@
           }
         }
 
-        function completeSyncTurn(agreed) {
+        function completeSyncTurn(starsAwarded) {
+          const delta = typeof starsAwarded === 'boolean' ? (starsAwarded ? 1 : 0) : roundHalf(starsAwarded);
           if (syncRound.closing) {
-            if (!agreed && syncRound.awaitingFlashDismiss) {
+            if (delta <= 0 && syncRound.awaitingFlashDismiss) {
               finishSyncStarConfirm();
             }
             return;
@@ -12916,16 +13082,25 @@
           syncRound.closing = true;
           clearSyncConfirmTimers();
 
-          if (agreed) {
+          if (delta > 0) {
             Sound.playChime();
-            awardFamilyStars(1);
+            awardFamilyStars(delta);
             document.getElementById('syncPreVote').classList.add('hidden');
             document.getElementById('syncPostVote').classList.add('hidden');
+            const confirmTextEl = document.getElementById('syncStarConfirmText');
+            if (confirmTextEl) {
+              confirmTextEl.textContent = '★ +' + formatStars(delta) + ' ★';
+            }
+            const confirmSubEl = document.getElementById('syncStarConfirmSub');
+            if (confirmSubEl) {
+              confirmSubEl.textContent =
+                delta >= 1 ? 'Good Dog! Added to the Good Dog Meter' : 'Good Dog! Half star added to the Good Dog Meter';
+            }
             const confirmEl = document.getElementById('syncStarConfirm');
             confirmEl.classList.remove('hidden', 'sync-star-flash');
             void confirmEl.offsetWidth;
             confirmEl.classList.add('sync-star-flash');
-            showToast('+1 Star!');
+            showToast('+' + formatStars(delta) + ' ★');
 
             syncRound.awaitingFlashDismiss = true;
             syncRound.confirmTimeoutId = setTimeout(finishSyncStarConfirm, GOOD_DOG_FLASH_DURATION_MS);
@@ -12941,15 +13116,17 @@
         function openRoundSummary(dog, starsEarned, history) {
           renderDogAvatar(document.getElementById('summaryDogCanvas'), dog.key, dog.wedgeColor);
 
+          const earnedVal = roundHalf(starsEarned);
           document.getElementById('summaryTitle').textContent =
-            starsEarned > 0
-              ? '+' + starsEarned + (starsEarned === 1 ? ' Good Dog Star!' : ' Good Dog Stars!')
+            earnedVal > 0
+              ? '+' + formatStars(earnedVal) + (earnedVal === 1 || earnedVal === 0.5 ? ' Good Dog Star!' : ' Good Dog Stars!')
               : 'Round Complete!';
 
-          const tierInfo = getTierForStars(state.loreStars);
+          const totalStars = roundHalf(state.loreStars);
+          const tierInfo = getTierForStars(totalStars);
           const tierNote = tierInfo.current ? ' · ' + tierInfo.current.title : '';
           document.getElementById('summarySubtitle').textContent =
-            'Good Dog Meter: ' + state.loreStars + ' Stars' + tierNote;
+            'Good Dog Meter: ' + formatStars(totalStars) + (totalStars === 1 || totalStars === 0.5 ? ' Star' : ' Stars') + tierNote;
 
           const list = document.getElementById('summaryCardList');
           list.textContent = '';
@@ -15622,21 +15799,22 @@
            18. UI RENDERERS (LORE METER, ROSTER, TURN QUEUE, DOG GUIDE)
            ========================================================================= */
         function renderLoreMeter() {
-          const stars = state.loreStars;
+          const stars = roundHalf(state.loreStars);
           const tier = getTierForStars(stars);
 
           document.getElementById('loreStarBadge').textContent =
-            '★ ' + stars + (stars === 1 ? ' STAR' : ' STARS');
+            '★ ' + formatStars(stars) + (stars === 1 || stars === 0.5 ? ' STAR' : ' STARS');
 
           document.getElementById('loreTierTitle').textContent = tier.current
             ? tier.current.title
             : 'Good Dog Meter';
 
+          const remaining = tier.next ? roundHalf(tier.next.stars - stars) : 0;
           document.getElementById('loreTierNext').textContent = tier.next
-            ? tier.next.stars - stars + ' more ★ to reach ' + tier.next.title
+            ? formatStars(remaining) + ' more ★ to reach ' + tier.next.title
             : 'Best in Show unlocked!';
 
-          const pct = Math.min(100, (stars / 20) * 100);
+          const pct = Math.min(100, (Math.min(stars, 20) / 20) * 100);
           document.getElementById('loreProgressFill').style.width = pct + '%';
           document.getElementById('loreProgressBar').setAttribute('aria-valuenow', String(Math.min(20, stars)));
 
@@ -17001,9 +17179,13 @@
             loadSyncPromptCard(true);
             Sound.playTick(0.8);
           });
-          document.getElementById('syncAgreedBtn').addEventListener('click', function (e) {
+          document.getElementById('syncUnanimousBtn').addEventListener('click', function (e) {
             e.stopPropagation();
-            completeSyncTurn(true);
+            completeSyncTurn(1);
+          });
+          document.getElementById('syncMajorityBtn').addEventListener('click', function (e) {
+            e.stopPropagation();
+            completeSyncTurn(0.5);
           });
           document.getElementById('syncScreen').addEventListener('click', function () {
             if (syncRound.awaitingFlashDismiss) {
@@ -17011,10 +17193,10 @@
             }
           });
           document.getElementById('syncSplitBtn').addEventListener('click', function () {
-            completeSyncTurn(false);
+            completeSyncTurn(0);
           });
           document.getElementById('syncDoneBtn').addEventListener('click', function () {
-            completeSyncTurn(false);
+            completeSyncTurn(0);
           });
 
           // Summary controls
