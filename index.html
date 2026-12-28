@@ -2544,6 +2544,30 @@
         border-color: var(--ink);
       }
 
+      .filter-btn[data-filter='TYPE:thing'] {
+        border-color: var(--avocado);
+        color: #3d5a26;
+        background: var(--avocado-soft);
+      }
+
+      .filter-btn[data-filter='TYPE:thing'].active {
+        background: var(--avocado-dark);
+        color: #ffffff;
+        border-color: var(--ink);
+      }
+
+      .filter-btn[data-filter='TYPE:story'] {
+        border-color: var(--accent);
+        color: #284e65;
+        background: var(--accent-soft);
+      }
+
+      .filter-btn[data-filter='TYPE:story'].active {
+        background: var(--accent);
+        color: #ffffff;
+        border-color: var(--ink);
+      }
+
       .filter-btn[data-filter='VOTE'] {
         border-color: var(--lavender);
         color: var(--lavender-dark);
@@ -2871,36 +2895,83 @@
       }
 
       .step2-deck-head {
+        background: #ffffff;
+        border: 2px solid #1f2d3a;
+        border-radius: var(--radius-md);
+        overflow: hidden;
+        box-shadow: 0 3px 0 rgba(31, 45, 58, 0.14);
+        margin-bottom: 8px;
+      }
+
+      .step2-deck-lid {
+        background: var(--step2-deck-main, #3b6e8c);
+        color: var(--step2-deck-on-solid, #ffffff);
+        border-bottom: 1.5px solid #1f2d3a;
+        padding: 6px 14px;
         display: flex;
-        flex-direction: column;
-        gap: 4px;
-        margin-bottom: 10px;
-        padding-left: 11px;
-        border-left: 4px solid var(--step2-deck-main, #3b6e8c);
-        transition: border-color 0.2s ease;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        transition: background-color 0.2s ease, color 0.2s ease;
+      }
+
+      .step2-deck-kicker {
+        font-family: var(--font-mono);
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        line-height: 1.1;
+        white-space: nowrap;
+      }
+
+      .step2-deck-date {
+        font-family: var(--font-mono);
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 0.02em;
+        line-height: 1.1;
+        white-space: nowrap;
+        opacity: 0.92;
+      }
+
+      .step2-deck-body {
+        padding: 10px 14px;
+        background: #ffffff;
       }
 
       .step2-deck-title-row {
         display: flex;
-        flex-wrap: wrap;
-        align-items: center;
-        justify-content: space-between;
-        gap: 8px;
+        flex-direction: column;
+        align-items: flex-start;
+        min-width: 0;
       }
 
-      .step2-deck-title-left {
-        display: flex;
-        align-items: center;
-        gap: 8px;
-        min-width: 0;
+      .step2-deck-title {
+        font-family: var(--font-sans);
+        font-size: 22px;
+        font-weight: 700;
+        line-height: 1.18;
+        letter-spacing: -0.02em;
+        color: #1f2d3a;
+        margin: 0;
+        overflow-wrap: break-word;
+        word-break: break-word;
+        max-width: 100%;
+      }
+
+      @media (min-width: 640px) {
+        .step2-deck-title {
+          font-size: 24px;
+        }
       }
 
       .step2-deck-title-actions {
         display: flex;
         flex-wrap: wrap;
         align-items: center;
-        gap: 6px;
-        flex-shrink: 0;
+        gap: 8px;
+        margin-top: 10px;
       }
 
       .step2-deck-swatch {
@@ -2918,7 +2989,8 @@
         align-items: center;
         justify-content: space-between;
         gap: 8px;
-        margin-top: 6px;
+        margin-bottom: 10px;
+        padding: 0 2px;
       }
 
       .share-deck-pill-btn {
@@ -3928,6 +4000,7 @@
       }
 
       .pull-legends-tag.is-vote {
+        border-radius: 5px;
         background: #eeebf5;
         border-color: #8578a6;
         color: #574b78;
@@ -5133,7 +5206,7 @@
         background-position: 0 0, 0 38px;
         border: 2px solid var(--border);
         border-radius: 8px;
-        padding: 10px 12px 10px;
+        padding: 0 12px 10px;
         min-height: 124px;
         display: flex;
         flex-direction: column;
@@ -5175,13 +5248,15 @@
         align-items: center;
         justify-content: space-between;
         gap: 8px;
-        min-height: 22px;
+        height: 36px;
+        flex-shrink: 0;
       }
 
       .index-card-stamp {
         font-family: var(--font-mono);
         font-size: 0.75rem;
         font-weight: 700;
+        line-height: 1;
         letter-spacing: 0.03em;
         color: var(--ink-muted);
         text-transform: uppercase;
@@ -5191,10 +5266,12 @@
       }
 
       .index-card-stamp.is-dog-stamp {
-        display: inline-block;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
         border: 1px solid var(--border-strong);
         border-radius: 4px;
-        padding: 1px 6px;
+        padding: 4px 7px;
       }
 
       .index-card-edit-icon {
@@ -5205,6 +5282,7 @@
         display: inline-flex;
         align-items: center;
         justify-content: center;
+        line-height: 1;
         flex-shrink: 0;
         transition: color 0.12s ease, background-color 0.12s ease;
       }
@@ -5321,7 +5399,7 @@
         font-weight: 700;
         line-height: 1.4;
         color: var(--ink);
-        padding-top: 4px;
+        padding-top: 6px;
         word-break: break-word;
       }
 
@@ -5586,17 +5664,20 @@
         align-items: center;
         flex-wrap: wrap;
         gap: 5px;
+        line-height: 1;
         min-width: 0;
       }
 
       .index-card-type-tag {
         display: inline-flex;
         align-items: center;
-        padding: 2px 7px;
+        justify-content: center;
+        padding: 4px 8px;
         border-radius: 999px;
         font-family: var(--font-mono);
         font-size: 0.75rem;
         font-weight: 700;
+        line-height: 1;
         letter-spacing: 0.03em;
         border: 1px solid var(--border-strong);
         white-space: nowrap;
@@ -5615,6 +5696,7 @@
       }
 
       .index-card-type-tag.is-vote {
+        border-radius: 5px;
         background: #eeebf5;
         border-color: #8578a6;
         color: #574b78;
@@ -6377,72 +6459,75 @@
           </div>
 
           <div class="step2-deck-head" id="step2DeckHead">
-            <div class="step2-deck-title-row" id="step2TitleDisplayRow">
-              <div class="step2-deck-title-left">
-                <span class="step2-deck-swatch" id="step2DeckSwatch" aria-hidden="true"></span>
-                <h1 class="cards-heading" id="step2DeckTitle">Pack Legends</h1>
-                <span class="card-box-shared-tag hidden" id="step2SharedTag">VAULT</span>
-              </div>
-              <div class="step2-deck-title-actions">
-                <button
-                  type="button"
-                  class="deck-rename-btn hidden"
-                  id="openRenameDeckBtn"
-                  aria-label="Rename deck"
-                >
-                  <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <path d="M12 20h9"></path>
-                    <path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"></path>
-                  </svg>
-                  <span>Rename</span>
-                </button>
-                <button type="button" class="share-deck-pill-btn" id="openShareDeckBtn" aria-label="Share this deck">
-                  <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"></path>
-                    <polyline points="16 6 12 2 8 6"></polyline>
-                    <line x1="12" y1="2" x2="12" y2="15"></line>
-                  </svg>
-                  <span>Share</span>
-                </button>
-                <button type="button" class="step2-roster-pill-btn is-empty" id="step2RosterBtn" aria-label="Add players for this deck">
-                  <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path>
-                    <circle cx="9" cy="7" r="4"></circle>
-                    <path d="M22 21v-2a4 4 0 0 0-3-3.87"></path>
-                    <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
-                  </svg>
-                  <span class="tabular" id="step2RosterBtnLabel">+ Add Players</span>
-                </button>
-              </div>
+            <div class="step2-deck-lid">
+              <span class="step2-deck-kicker" id="step2DeckKicker">VAULT DECK</span>
+              <span class="step2-deck-date tabular hidden" id="step2DeckDate"></span>
             </div>
-            <form class="deck-rename-form hidden" id="renameDeckForm" novalidate>
-              <div class="deck-rename-controls">
-                <input
-                  type="text"
-                  id="renameDeckInput"
-                  class="text-input deck-rename-input"
-                  maxlength="36"
-                  autocomplete="off"
-                  aria-label="New deck name"
-                />
-                <div class="deck-rename-actions">
-                  <button type="submit" class="btn deck-rename-save-btn" id="saveRenameDeckBtn">Save</button>
-                  <button type="button" class="btn btn-surface deck-rename-cancel-btn" id="cancelRenameDeckBtn">Cancel</button>
+            <div class="step2-deck-body">
+              <div class="step2-deck-title-row" id="step2TitleDisplayRow">
+                <h1 class="step2-deck-title" id="step2DeckTitle">Pack Legends</h1>
+                <div class="step2-deck-title-actions">
+                  <button
+                    type="button"
+                    class="deck-rename-btn hidden"
+                    id="openRenameDeckBtn"
+                    aria-label="Rename deck"
+                  >
+                    <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M12 20h9"></path>
+                      <path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"></path>
+                    </svg>
+                    <span>Rename</span>
+                  </button>
+                  <button type="button" class="share-deck-pill-btn" id="openShareDeckBtn" aria-label="Share this deck">
+                    <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"></path>
+                      <polyline points="16 6 12 2 8 6"></polyline>
+                      <line x1="12" y1="2" x2="12" y2="15"></line>
+                    </svg>
+                    <span>Share</span>
+                  </button>
+                  <button type="button" class="step2-roster-pill-btn is-empty" id="step2RosterBtn" aria-label="Add players for this deck">
+                    <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path>
+                      <circle cx="9" cy="7" r="4"></circle>
+                      <path d="M22 21v-2a4 4 0 0 0-3-3.87"></path>
+                      <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                    </svg>
+                    <span class="tabular" id="step2RosterBtnLabel">+ Add Players</span>
+                  </button>
                 </div>
               </div>
-              <div class="deck-rename-error hidden" id="renameDeckError" role="alert"></div>
-            </form>
-            <div class="step2-count-share-row">
-              <div class="meta-line tabular" id="step2DeckCountLine">0 cards</div>
-              <button
-                type="button"
-                class="pull-legends-pill-btn"
-                id="openPullLegendsBtn"
-                aria-label="Pull cards from other decks into this deck"
-              >
-                + Pull from Decks
-              </button>
+              <form class="deck-rename-form hidden" id="renameDeckForm" novalidate>
+                <div class="deck-rename-controls">
+                  <input
+                    type="text"
+                    id="renameDeckInput"
+                    class="text-input deck-rename-input"
+                    maxlength="36"
+                    autocomplete="off"
+                    aria-label="New deck name"
+                  />
+                  <div class="deck-rename-actions">
+                    <button type="submit" class="btn deck-rename-save-btn" id="saveRenameDeckBtn">Save</button>
+                    <button type="button" class="btn btn-surface deck-rename-cancel-btn" id="cancelRenameDeckBtn">Cancel</button>
+                  </div>
+                </div>
+                <div class="deck-rename-error hidden" id="renameDeckError" role="alert"></div>
+              </form>
             </div>
+          </div>
+
+          <div class="step2-count-share-row">
+            <div class="meta-line tabular" id="step2DeckCountLine">0 cards</div>
+            <button
+              type="button"
+              class="pull-legends-pill-btn"
+              id="openPullLegendsBtn"
+              aria-label="Pull cards from other decks into this deck"
+            >
+              + Pull from Decks
+            </button>
           </div>
 
           <div class="deck-rename-notice hidden" id="renameDeckSheetNotice" role="status" aria-live="polite">
@@ -13457,8 +13542,9 @@
           const totalPlayable = getActiveDeckPool().length;
 
           const headEl = document.getElementById('step2DeckHead');
+          const kickerEl = document.getElementById('step2DeckKicker');
+          const dateEl = document.getElementById('step2DeckDate');
           const titleEl = document.getElementById('step2DeckTitle');
-          const sharedTag = document.getElementById('step2SharedTag');
           const renameBtn = document.getElementById('openRenameDeckBtn');
           const rosterBtn = document.getElementById('step2RosterBtn');
           const rosterBtnLabel = document.getElementById('step2RosterBtnLabel');
@@ -13469,9 +13555,17 @@
           if (headEl) {
             headEl.style.setProperty('--step2-deck-main', deckColor.main);
             headEl.style.setProperty('--step2-deck-soft', deckColor.soft);
+            headEl.style.setProperty('--step2-deck-on-solid', deckColor.onSolid || '#FFFFFF');
+          }
+          if (kickerEl) {
+            kickerEl.textContent = isPack ? 'VAULT DECK' : 'OPEN DECK';
+          }
+          if (dateEl) {
+            const createdLabel = formatDeckMonthYear(getDeckCreatedAt(deckName));
+            dateEl.textContent = createdLabel;
+            dateEl.classList.toggle('hidden', !createdLabel);
           }
           if (titleEl) titleEl.textContent = deckName;
-          if (sharedTag) sharedTag.classList.toggle('hidden', !isPack);
           if (renameBtn) renameBtn.classList.toggle('hidden', isPack);
           if (isPack) closeRenameDeckEditor();
 
@@ -13537,14 +13631,10 @@
         function getCardDogStamp(card) {
           const ct = getEffectiveCardType(card);
           if (ct === 'vote' || (Array.isArray(card.modes) && card.modes.length === 1 && card.modes[0] === 'VOTE')) {
-            const muggsy = getDogByMode('VOTE');
             return {
               label: 'PACK VERDICT',
-              color: muggsy ? muggsy.wedgeColor : '#8578A6',
-              tint: muggsy ? muggsy.tintColor : '#F1EEF8',
-              textColor: muggsy ? muggsy.textColor : '#534672',
-              isDogStamp: true,
-              isTypeOnly: false,
+              isDogStamp: false,
+              isTypeOnly: true,
               cardType: 'vote'
             };
           }
