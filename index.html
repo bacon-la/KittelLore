@@ -518,6 +518,41 @@
         color: var(--ink-muted);
       }
 
+      .lore-reset-confirm {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        padding: 9px 11px;
+        border-radius: var(--radius-sm);
+        border: 1.5px solid #d97757;
+        background: #fff5f2;
+      }
+
+      .lore-reset-confirm-text {
+        font-family: var(--font-sans);
+        font-size: 0.875rem;
+        font-weight: 700;
+        color: #7c2d12;
+        line-height: 1.35;
+      }
+
+      .lore-reset-confirm-actions {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        flex-shrink: 0;
+      }
+
+      .lore-meter-note {
+        font-family: var(--font-sans);
+        font-size: 13px;
+        font-weight: 600;
+        color: #475569;
+        line-height: 1.3;
+      }
+
       .lore-track {
         width: 100%;
         height: 12px;
@@ -3329,9 +3364,20 @@
 
       .play-deck-count {
         font-family: var(--font-mono);
-        font-size: 0.875rem;
+        font-size: 0.84rem;
         font-weight: 700;
         color: #334155;
+        white-space: nowrap;
+        display: inline-flex;
+        align-items: baseline;
+        gap: 5px;
+      }
+
+      .play-deck-remaining {
+        font-family: var(--font-sans);
+        font-size: 13px;
+        font-weight: 600;
+        color: #475569;
         white-space: nowrap;
       }
 
@@ -3354,6 +3400,7 @@
         display: flex;
         align-items: center;
         justify-content: space-between;
+        flex-wrap: wrap;
         gap: 8px;
         padding-top: 8px;
         margin-top: 8px;
@@ -3364,7 +3411,8 @@
         display: inline-flex;
         align-items: center;
         gap: 5px;
-        padding: 5px 11px;
+        min-height: 40px;
+        padding: 5px 10px;
         border-radius: 999px;
         border: 1.5px solid #b5cedd;
         background: #f4f9fc;
@@ -3409,6 +3457,36 @@
         color: #3b6e8c;
         text-decoration: underline;
         text-underline-offset: 2px;
+      }
+
+      .play-add-card-pill {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 4px;
+        min-height: 40px;
+        padding: 6px 12px;
+        border-radius: 999px;
+        border: 1.5px solid #3b6e8c;
+        background: #3b6e8c;
+        color: #ffffff;
+        font-family: var(--font-sans);
+        font-size: 13px;
+        font-weight: 600;
+        line-height: 1.2;
+        white-space: nowrap;
+        flex-shrink: 0;
+        cursor: pointer;
+        transition: background-color 0.14s ease, border-color 0.14s ease;
+      }
+
+      .play-add-card-pill:hover {
+        background: #2e5973;
+        border-color: #2e5973;
+      }
+
+      .play-add-card-pill:active {
+        transform: scale(0.98);
       }
 
       .pull-legends-pill-btn {
@@ -5509,22 +5587,13 @@
       }
 
       .idea-spark-bar {
-        display: flex;
-        flex-wrap: wrap;
-        align-items: center;
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: 6px;
         margin: 1px 0 2px;
       }
 
-      .idea-spark-bar.is-clue-grid {
-        display: grid;
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-        gap: 6px;
-      }
-
-      #writeCardModal.is-keyboard-open .idea-spark-bar,
-      #writeCardModal.is-keyboard-open .idea-spark-bar.is-clue-grid,
-      #writeCardModal.is-keyboard-open .idea-spark-bar.is-vote-grid {
+      #writeCardModal.is-keyboard-open .idea-spark-bar {
         display: flex;
         flex-wrap: nowrap;
         overflow-x: auto;
@@ -5540,8 +5609,8 @@
       }
 
       .idea-spark-pill {
-        min-height: 36px;
-        padding: 6px 4px;
+        min-height: 40px;
+        padding: 8px 8px;
         border-radius: 8px;
         border: 1.5px solid var(--border-strong);
         background: #fafbfd;
@@ -5555,10 +5624,7 @@
         display: inline-flex;
         align-items: center;
         justify-content: center;
-        gap: 4px;
         white-space: nowrap;
-        overflow: hidden;
-        text-overflow: ellipsis;
         cursor: pointer;
         transition: background-color 0.14s ease, border-color 0.14s ease, color 0.14s ease, box-shadow 0.14s ease;
       }
@@ -5566,17 +5632,15 @@
       @media (min-width: 480px) {
         .idea-spark-pill {
           font-size: 13px;
-          padding: 6px 8px;
+          padding: 8px 10px;
           letter-spacing: 0;
         }
       }
 
       #writeCardModal.is-keyboard-open .idea-spark-pill {
         flex: 0 0 auto;
-        min-height: 32px;
-        padding: 5px 10px;
-        overflow: visible;
-        text-overflow: clip;
+        min-height: 36px;
+        padding: 6px 10px;
       }
 
       .idea-spark-pill.is-thing-chip:hover {
@@ -5605,48 +5669,17 @@
         box-shadow: 0 1px 0 #284e65;
       }
 
-      .idea-spark-pill.is-vote-chip {
-        padding: 6px 10px;
-        font-size: 13px;
-        border-color: #c8c0dc;
-        color: #334155;
-        background: #ffffff;
-      }
-
-      .idea-spark-pill.is-vote-chip:hover,
-      .idea-spark-pill.is-vote-chip.active {
-        background: #f0edf6;
+      .idea-spark-pill.is-vote-chip:hover {
         border-color: #8578a6;
         color: #4b3f68;
+        background: #f4f1fa;
       }
 
-      .idea-spark-pill.is-vote-featured-spark {
-        padding: 6px 10px;
-        font-size: 13px;
-        border: 1.5px dashed #8578a6;
-        background: #f3eff9;
-        color: #4f436d;
-      }
-
-      .idea-spark-pill.is-vote-featured-spark:hover {
+      .idea-spark-pill.is-vote-chip.active {
         background: #ebe4f6;
-        border-color: #6c5f8d;
-        color: #3e3358;
-      }
-
-      .idea-spark-pill.is-vote-featured-spark.active {
-        border-style: solid;
-        border-color: #6c5f8d;
-        background: #e7dff4;
-        color: #3e3358;
+        border-color: #8578a6;
+        color: #4b3f68;
         box-shadow: 0 1px 0 #6c5f8d;
-      }
-
-      .idea-spark-icon {
-        font-size: 12px;
-        line-height: 1;
-        color: #8578a6;
-        flex-shrink: 0;
       }
 
       .composer-prompt-hint {
@@ -6369,6 +6402,12 @@
                 </span>
                 <span id="playPlayersEmptyLabel" class="hidden">+ Add Players</span>
               </button>
+              <button type="button" class="play-add-card-pill" id="playAddCardBtn" aria-label="Add a new card to this deck">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M12 5v14M5 12h14"></path>
+                </svg>
+                <span>Add Card</span>
+              </button>
             </div>
           </div>
         </div>
@@ -6385,6 +6424,13 @@
             </div>
             <button type="button" class="btn btn-surface btn-sm" id="resetStarsBtn">Reset Stars</button>
           </div>
+          <div class="lore-reset-confirm hidden" id="resetStarsConfirmBar" role="alert">
+            <span class="lore-reset-confirm-text">Reset stars to 0 and put all cards back in play?</span>
+            <div class="lore-reset-confirm-actions">
+              <button type="button" class="btn btn-surface btn-sm" id="resetStarsCancelBtn">Cancel</button>
+              <button type="button" class="btn btn-danger btn-sm" id="resetStarsConfirmBtn">Reset Stars</button>
+            </div>
+          </div>
           <div class="lore-track" role="progressbar" aria-valuemin="0" aria-valuemax="20" aria-valuenow="0" id="loreProgressBar">
             <div class="lore-fill" id="loreProgressFill" style="width: 0%"></div>
             <span class="lore-track-tick" style="left: 25%" aria-hidden="true"></span>
@@ -6397,6 +6443,7 @@
             <span class="lore-ms-item" id="ms15"><span class="lore-ms-star">15 ★</span><span class="lore-ms-name">First in Class</span></span>
             <span class="lore-ms-item" id="ms20"><span class="lore-ms-star">20 ★</span><span class="lore-ms-name">Best in Show</span></span>
           </div>
+          <div class="lore-meter-note">Clearing stars also reshuffles the deck.</div>
         </section>
 
         <!-- Lightweight Dismissible Saved-Group Reminder Banner -->
@@ -6744,7 +6791,7 @@
           <div>
             <h2 id="writeCardTitle" style="font-size: 1.04rem">Write a Blank Card</h2>
             <div class="composer-guide-line">
-              Dig up buried bones, old tricks, and howlers you act, draw, or vote on.
+              Dig up buried bones, howlers, and kibbles of truth to draw, act, or vote on.
             </div>
           </div>
           <button type="button" class="icon-action" id="closeWriteCardBtn" aria-label="Close card editor">&times;</button>
@@ -6769,11 +6816,11 @@
               </button>
             </div>
             <div class="composer-type-desc is-thing" id="composerTypeDesc">
-              Objects, foods, or nouns &middot; Draw, Taboo, Pack Act, Sniff Test
+              Draw &middot; Taboo &middot; Pack Act &middot; Sniff Test
             </div>
           </div>
 
-          <!-- Step B: Dog-Themed Idea Sparks (or Vote Starters + Kibble of Truth) + Prompt Input -->
+          <!-- Step B: Dog-Metaphor Idea Sparks (2x3 Grid per Card Type) + Prompt Input -->
           <div class="composer-prompt-wrap">
             <div class="composer-prompt-bar">
               <label for="composerPromptInput" class="field-label">CARD PROMPT</label>
@@ -6791,13 +6838,13 @@
                 <span>Special Person</span>
               </button>
             </div>
-            <div class="idea-spark-bar is-clue-grid" id="ideaSparkBar" role="group" aria-label="Idea spark writing nudges"></div>
+            <div class="idea-spark-bar" id="ideaSparkBar" role="group" aria-label="Dog-themed idea sparks"></div>
             <div class="composer-prompt-hint hidden" id="composerPromptHint" aria-live="polite"></div>
             <textarea
               id="composerPromptInput"
               class="composer-textarea"
               rows="3"
-              placeholder='e.g., "Grandma&#39;s cast-iron skillet"'
+              placeholder='e.g., "Grandpa&#39;s albino porcupine snowflake"'
               required
             ></textarea>
             <div class="composer-token-note hidden" id="composerSpecialTokenNote" aria-live="polite">
@@ -7203,6 +7250,7 @@
         const DECK_ROSTERS_KEY = 'kittellore_deck_rosters';
         const LAST_ROSTER_KEY = 'kittellore_last_roster';
         const TURN_COLOR_INDEX_KEY = 'kittellore_turn_color_index';
+        const PLAYED_CARDS_KEY = 'kittellore_played_cards';
         const SHEET_PARSER_VERSION = 2;
 
         // Shared 6-color wheel-rainbow palette (ROYGBIV order using exact wheel dog hex values)
@@ -7760,23 +7808,8 @@
           turnColorIndex: 0,     // Persisted in kittellore_turn_color_index (cycles TURN_RAINBOW_COLORS)
           muted: false,
           view: 'cards',
-          usedCards: {
-            SKETCH: new Set(),
-            FOREHEAD: new Set(),
-            VOTE: new Set(),
-            TABOO: new Set(),
-            MIME: new Set(),
-            SOUND: new Set()
-          },
-          skippedCards: {
-            SKETCH: new Set(),
-            FOREHEAD: new Set(),
-            VOTE: new Set(),
-            TABOO: new Set(),
-            MIME: new Set(),
-            SOUND: new Set()
-          },
-          sessionPlayedCardKeys: new Set(),
+          playedCardsByDeck: {}, // Persisted in kittellore_played_cards ({ [deckKey]: string[] of normalizePromptKey })
+          lastPlayedKeyByDeck: {}, // Lightweight per-deck lastPlayedKey to prevent back-to-back repeats across reshuffles
           lastTurnDogMode: null,
           browseFilter: 'ALL',
           cardsVisibleLimit: 24,
@@ -7854,6 +7887,115 @@
           } catch (_err) {
             showToast('Could not save removed cards to storage.');
           }
+        }
+
+        function getPlayedDeckKey(deckName) {
+          const raw = String(deckName !== undefined ? deckName : state.activeDeck || '').trim();
+          if (!raw || isPackLoreName(raw)) return PACK_LORE_NAME;
+          const lower = raw.toLowerCase();
+          const known = (state.customDecks || []).find(function (d) {
+            return String(d || '').trim().toLowerCase() === lower;
+          });
+          return known ? String(known).trim() : raw;
+        }
+
+        function findPlayedDeckStorageKey(deckName) {
+          const canonical = getPlayedDeckKey(deckName);
+          if (Object.prototype.hasOwnProperty.call(state.playedCardsByDeck, canonical)) {
+            return canonical;
+          }
+          const lower = canonical.toLowerCase();
+          const keys = Object.keys(state.playedCardsByDeck || {});
+          for (let i = 0; i < keys.length; i++) {
+            if (keys[i].toLowerCase() === lower) return keys[i];
+          }
+          return canonical;
+        }
+
+        function savePlayedCards() {
+          try {
+            const cleanObj = {};
+            Object.keys(state.playedCardsByDeck || {}).forEach(function (k) {
+              const arr = state.playedCardsByDeck[k];
+              if (!Array.isArray(arr) || arr.length === 0) return;
+              const seen = new Set();
+              const deduped = [];
+              arr.forEach(function (pk) {
+                const clean = normalizePromptKey(pk);
+                if (clean && !seen.has(clean)) {
+                  seen.add(clean);
+                  deduped.push(clean);
+                }
+              });
+              if (deduped.length > 0) {
+                cleanObj[k] = deduped;
+              }
+            });
+            state.playedCardsByDeck = cleanObj;
+            if (Object.keys(cleanObj).length > 0) {
+              localStorage.setItem(PLAYED_CARDS_KEY, JSON.stringify(cleanObj));
+            } else {
+              localStorage.removeItem(PLAYED_CARDS_KEY);
+            }
+          } catch (_err) {}
+        }
+
+        function getPlayedKeysList(deckName) {
+          const storageKey = findPlayedDeckStorageKey(deckName);
+          const list = state.playedCardsByDeck && state.playedCardsByDeck[storageKey];
+          return Array.isArray(list) ? list : [];
+        }
+
+        function getPlayedKeysSet(deckName) {
+          return new Set(getPlayedKeysList(deckName));
+        }
+
+        function getLastPlayedKeyForDeck(deckName) {
+          const canonical = getPlayedDeckKey(deckName);
+          const lower = canonical.toLowerCase();
+          if (state.lastPlayedKeyByDeck && state.lastPlayedKeyByDeck[lower]) {
+            return state.lastPlayedKeyByDeck[lower];
+          }
+          const list = getPlayedKeysList(canonical);
+          return list.length > 0 ? list[list.length - 1] : '';
+        }
+
+        function markCardPlayedForActiveDeck(card) {
+          const pk = card ? normalizePromptKey(card.text) : '';
+          if (!pk) return;
+          const canonical = getPlayedDeckKey();
+          const existingKey = findPlayedDeckStorageKey(canonical);
+          const prev = Array.isArray(state.playedCardsByDeck[existingKey])
+            ? state.playedCardsByDeck[existingKey].slice()
+            : [];
+          if (existingKey !== canonical) {
+            delete state.playedCardsByDeck[existingKey];
+          }
+          const next = prev.filter(function (k) {
+            return k !== pk;
+          });
+          next.push(pk);
+          state.playedCardsByDeck[canonical] = next;
+          state.lastPlayedKeyByDeck[canonical.toLowerCase()] = pk;
+          savePlayedCards();
+          renderPlayDeckUI();
+          if (state.view === 'wheel' && typeof drawWheel === 'function') {
+            drawWheel();
+          }
+        }
+
+        function clearPlayedCardsForDeck(deckName, opts) {
+          const canonical = getPlayedDeckKey(deckName);
+          const lower = canonical.toLowerCase();
+          Object.keys(state.playedCardsByDeck || {}).forEach(function (k) {
+            if (k.toLowerCase() === lower) {
+              delete state.playedCardsByDeck[k];
+            }
+          });
+          if (opts && opts.clearLastPlayed) {
+            delete state.lastPlayedKeyByDeck[lower];
+          }
+          savePlayedCards();
         }
 
         function saveCachedSheet() {
@@ -7989,6 +8131,39 @@
             if (delRaw) {
               const delParsed = JSON.parse(delRaw);
               if (Array.isArray(delParsed)) state.deletedCards = delParsed;
+            }
+          } catch (_e) {}
+
+          // Load per-deck played card history (kittellore_played_cards)
+          try {
+            const playedRaw = localStorage.getItem(PLAYED_CARDS_KEY);
+            if (playedRaw) {
+              const playedParsed = JSON.parse(playedRaw);
+              if (playedParsed && typeof playedParsed === 'object' && !Array.isArray(playedParsed)) {
+                const cleanPlayed = {};
+                const cleanLast = {};
+                Object.keys(playedParsed).forEach(function (rawDeckKey) {
+                  const arr = playedParsed[rawDeckKey];
+                  if (!Array.isArray(arr) || arr.length === 0) return;
+                  const canonicalKey = isPackLoreName(rawDeckKey) ? PACK_LORE_NAME : String(rawDeckKey || '').trim();
+                  if (!canonicalKey) return;
+                  const seen = new Set();
+                  const deduped = [];
+                  arr.forEach(function (item) {
+                    const pk = normalizePromptKey(item);
+                    if (pk && !seen.has(pk)) {
+                      seen.add(pk);
+                      deduped.push(pk);
+                    }
+                  });
+                  if (deduped.length > 0) {
+                    cleanPlayed[canonicalKey] = deduped;
+                    cleanLast[canonicalKey.toLowerCase()] = deduped[deduped.length - 1];
+                  }
+                });
+                state.playedCardsByDeck = cleanPlayed;
+                state.lastPlayedKeyByDeck = cleanLast;
+              }
             }
           } catch (_e) {}
 
@@ -10545,13 +10720,9 @@
         }
 
         function resetUsedCardsCache() {
-          state.sessionPlayedCardKeys.clear();
-          Object.keys(state.usedCards).forEach(function (k) {
-            state.usedCards[k].clear();
-          });
-          Object.keys(state.skippedCards).forEach(function (k) {
-            state.skippedCards[k].clear();
-          });
+          // Clear only transient unrevealed spin state; persisted per-deck played history stays intact
+          pendingDog = null;
+          pendingCard = null;
         }
 
         function setCardsFilterUI(filterVal) {
@@ -10577,7 +10748,10 @@
           setCardsFilterUI('ALL');
           const nextDeckKey = normalizeDeckRosterKey(normalized);
           if (prevDeckRaw !== normalized.toLowerCase()) {
-            resetUsedCardsCache();
+            pendingDog = null;
+            pendingCard = null;
+            const resetConfirmEl = document.getElementById('resetStarsConfirmBar');
+            if (resetConfirmEl) resetConfirmEl.classList.add('hidden');
           }
           if (!prevDeckRaw || prevDeckKey !== nextDeckKey) {
             loadDeckRosterForActiveDeck({ fromDeckSwitch: true });
@@ -10752,6 +10926,33 @@
             if (state.playGroupBannerDeck === oldLower) {
               state.playGroupBannerDeck = newLower;
             }
+          }
+
+          // Propagate deck rename to per-deck played history (kittellore_played_cards)
+          let playedRenamed = false;
+          const mergedPlayed = [];
+          const seenPlayed = new Set();
+          Object.keys(state.playedCardsByDeck || {}).forEach(function (k) {
+            if (k.toLowerCase() === oldLower || k.toLowerCase() === newLower) {
+              (state.playedCardsByDeck[k] || []).forEach(function (pk) {
+                if (pk && !seenPlayed.has(pk)) {
+                  seenPlayed.add(pk);
+                  mergedPlayed.push(pk);
+                }
+              });
+              if (k !== newName) {
+                delete state.playedCardsByDeck[k];
+                playedRenamed = true;
+              }
+            }
+          });
+          if (mergedPlayed.length > 0 && playedRenamed) {
+            state.playedCardsByDeck[newName] = mergedPlayed;
+            savePlayedCards();
+          }
+          if (oldLower !== newLower && state.lastPlayedKeyByDeck && state.lastPlayedKeyByDeck[oldLower]) {
+            state.lastPlayedKeyByDeck[newLower] = state.lastPlayedKeyByDeck[oldLower];
+            delete state.lastPlayedKeyByDeck[oldLower];
           }
 
           // 3) Update all locally written cards (kittellore_scratchpad)
@@ -10984,36 +11185,66 @@
           );
         }
 
-        function getEligibleCards(modeId) {
+        function getEligibleActivePool() {
           return getActiveDeckPool().filter(function (c) {
+            return getCompatibleModesForCard(c).length > 0;
+          });
+        }
+
+        function getRemainingUnplayedPool(deckName) {
+          const eligible = getEligibleActivePool();
+          if (eligible.length === 0) return [];
+          const playedSet = getPlayedKeysSet(deckName);
+          return eligible.filter(function (c) {
+            const pk = normalizePromptKey(c.text);
+            return pk && !playedSet.has(pk);
+          });
+        }
+
+        function getWheelEffectivePool() {
+          const fullEligible = getEligibleActivePool();
+          if (fullEligible.length === 0) return [];
+          const unplayed = getRemainingUnplayedPool();
+          return unplayed.length > 0 ? unplayed : fullEligible;
+        }
+
+        function getEligibleCards(modeId) {
+          return getEligibleActivePool().filter(function (c) {
             return getCompatibleModesForCard(c).includes(modeId);
           });
         }
 
         function pickRandomCard(modeId) {
-          const pool = getEligibleCards(modeId);
+          const fullPool = getEligibleActivePool();
+          const pool = fullPool.filter(function (c) {
+            return getCompatibleModesForCard(c).includes(modeId);
+          });
           if (pool.length === 0) return null;
-          const used = state.usedCards[modeId];
-          const skipped = state.skippedCards[modeId];
+
+          const playedSet = getPlayedKeysSet();
           let available = pool.filter(function (c) {
             const pk = normalizePromptKey(c.text);
-            return !state.sessionPlayedCardKeys.has(pk) && !used.has(c.id) && !skipped.has(c.id);
+            return pk && !playedSet.has(pk);
           });
+
           if (available.length === 0) {
-            available = pool.filter(function (c) {
-              return !used.has(c.id) && !skipped.has(c.id);
-            });
+            const unplayedOverall = getRemainingUnplayedPool();
+            if (unplayedOverall.length === 0) {
+              const lastKey = getLastPlayedKeyForDeck();
+              clearPlayedCardsForDeck(state.activeDeck);
+              showToast('Deck reshuffled — all ' + fullPool.length + ' cards are back in play!');
+              available =
+                pool.length >= 2 && lastKey
+                  ? pool.filter(function (c) {
+                      return normalizePromptKey(c.text) !== lastKey;
+                    })
+                  : pool;
+            } else {
+              available = pool;
+            }
           }
-          if (available.length === 0) {
-            used.clear();
-            skipped.clear();
-            available = pool;
-          }
-          const card = available[Math.floor(Math.random() * available.length)];
-          used.add(card.id);
-          const cardKey = normalizePromptKey(card.text);
-          if (cardKey) state.sessionPlayedCardKeys.add(cardKey);
-          return card;
+          if (available.length === 0) available = pool;
+          return available[Math.floor(Math.random() * available.length)];
         }
 
         function pickCompatibleDogForCard(card, avoidMode) {
@@ -11034,19 +11265,25 @@
         }
 
         function pickSmartSpinCardAndDog() {
-          const activePool = getActiveDeckPool().filter(function (c) {
-            return getCompatibleModesForCard(c).length > 0;
-          });
+          const activePool = getEligibleActivePool();
           if (activePool.length === 0) return null;
 
-          let unplayed = activePool.filter(function (c) {
-            const pk = normalizePromptKey(c.text);
-            return pk && !state.sessionPlayedCardKeys.has(pk);
-          });
+          let unplayed = getRemainingUnplayedPool();
+          let didReshuffle = false;
 
           if (unplayed.length === 0) {
-            resetUsedCardsCache();
-            unplayed = activePool;
+            const lastKey = getLastPlayedKeyForDeck();
+            clearPlayedCardsForDeck(state.activeDeck);
+            didReshuffle = true;
+            unplayed =
+              activePool.length >= 2 && lastKey
+                ? activePool.filter(function (c) {
+                    return normalizePromptKey(c.text) !== lastKey;
+                  })
+                : activePool;
+            if (unplayed.length === 0) {
+              unplayed = activePool;
+            }
           }
 
           const chosenCard = unplayed[Math.floor(Math.random() * unplayed.length)];
@@ -11056,14 +11293,14 @@
           return {
             card: chosenCard,
             dog: dogPick.dog,
-            wedgeIndex: dogPick.wedgeIndex
+            wedgeIndex: dogPick.wedgeIndex,
+            didReshuffle: didReshuffle,
+            poolCount: activePool.length
           };
         }
 
         function swapActiveRoundCardWithFallback(currentModeId, currentCard) {
-          const fullPool = getActiveDeckPool().filter(function (c) {
-            return getCompatibleModesForCard(c).length > 0;
-          });
+          const fullPool = getEligibleActivePool();
           const currentDog = getDogByMode(currentModeId) || DOG_DEFS[0];
           if (fullPool.length === 0) {
             return {
@@ -11077,15 +11314,10 @@
 
           const currentId = currentCard ? currentCard.id : null;
           const currentKey = currentCard ? normalizePromptKey(currentCard.text) : '';
-          const used = state.usedCards[currentModeId];
-          const skipped = state.skippedCards[currentModeId];
 
-          if (currentId) {
-            skipped.add(currentId);
-            used.add(currentId);
-          }
-          if (currentKey) {
-            state.sessionPlayedCardKeys.add(currentKey);
+          // Ensure the swapped-away card is marked played so it does not immediately repeat
+          if (currentCard) {
+            markCardPlayedForActiveDeck(currentCard);
           }
 
           if (fullPool.length === 1) {
@@ -11105,21 +11337,21 @@
             return true;
           };
 
+          const playedSet = getPlayedKeysSet();
+
           // 1. Prefer another unplayed card compatible with the current landed dog
           const sameDogUnplayed = fullPool.filter(function (c) {
             const pk = normalizePromptKey(c.text);
             return (
               isDifferentCard(c) &&
               getCompatibleModesForCard(c).includes(currentModeId) &&
-              !state.sessionPlayedCardKeys.has(pk) &&
-              !skipped.has(c.id)
+              pk &&
+              !playedSet.has(pk)
             );
           });
 
           if (sameDogUnplayed.length > 0) {
             const nextCard = sameDogUnplayed[Math.floor(Math.random() * sameDogUnplayed.length)];
-            used.add(nextCard.id);
-            state.sessionPlayedCardKeys.add(normalizePromptKey(nextCard.text));
             return {
               card: nextCard,
               dog: currentDog,
@@ -11132,15 +11364,13 @@
           // 2. No unplayed cards left for this dog -> draw any remaining unplayed card from the deck & switch to a valid dog
           const anyDeckUnplayed = fullPool.filter(function (c) {
             const pk = normalizePromptKey(c.text);
-            return isDifferentCard(c) && !state.sessionPlayedCardKeys.has(pk);
+            return isDifferentCard(c) && pk && !playedSet.has(pk);
           });
 
           if (anyDeckUnplayed.length > 0) {
             const nextCard = anyDeckUnplayed[Math.floor(Math.random() * anyDeckUnplayed.length)];
             const dogPick = pickCompatibleDogForCard(nextCard, currentModeId);
             const targetDog = dogPick ? dogPick.dog : currentDog;
-            state.usedCards[targetDog.mode].add(nextCard.id);
-            state.sessionPlayedCardKeys.add(normalizePromptKey(nextCard.text));
             state.lastTurnDogMode = targetDog.mode;
             const switched = targetDog.mode !== currentModeId;
             return {
@@ -11154,10 +11384,9 @@
             };
           }
 
-          // 3. Entire deck exhausted -> silently reset played history (excluding current card)
-          resetUsedCardsCache();
-          if (currentId) skipped.add(currentId);
-          if (currentKey) state.sessionPlayedCardKeys.add(currentKey);
+          // 3. Entire eligible deck exhausted -> auto-reshuffle, temporarily excluding ONLY lastPlayedKey (currentKey)
+          clearPlayedCardsForDeck(state.activeDeck);
+          showToast('Deck reshuffled — all ' + fullPool.length + ' cards are back in play!');
 
           const reshuffledSameDog = fullPool.filter(function (c) {
             return isDifferentCard(c) && getCompatibleModesForCard(c).includes(currentModeId);
@@ -11165,13 +11394,11 @@
 
           if (reshuffledSameDog.length > 0) {
             const nextCard = reshuffledSameDog[Math.floor(Math.random() * reshuffledSameDog.length)];
-            used.add(nextCard.id);
-            state.sessionPlayedCardKeys.add(normalizePromptKey(nextCard.text));
             return {
               card: nextCard,
               dog: currentDog,
               switchedDog: false,
-              notice: 'Reshuffled deck for a fresh card',
+              notice: 'Deck reshuffled — all ' + fullPool.length + ' cards are back in play!',
               unchanged: false
             };
           }
@@ -11180,8 +11407,6 @@
           const fallbackCard = reshuffledAny[Math.floor(Math.random() * reshuffledAny.length)];
           const dogPick = pickCompatibleDogForCard(fallbackCard, currentModeId);
           const targetDog = dogPick ? dogPick.dog : currentDog;
-          state.usedCards[targetDog.mode].add(fallbackCard.id);
-          state.sessionPlayedCardKeys.add(normalizePromptKey(fallbackCard.text));
           state.lastTurnDogMode = targetDog.mode;
           const switched = targetDog.mode !== currentModeId;
           return {
@@ -11190,7 +11415,7 @@
             switchedDog: switched,
             notice: switched
               ? 'No other ' + currentDog.modeTitle + ' cards — switched to ' + getDogDisplayName(targetDog.key) + ' · ' + targetDog.modeTitle
-              : 'Reshuffled deck for a fresh card',
+              : 'Deck reshuffled — all ' + fullPool.length + ' cards are back in play!',
             unchanged: false
           };
         }
@@ -11539,11 +11764,15 @@
           ctx.translate(cx, cy);
           ctx.rotate(wheelAngle);
 
+          const wheelPool = getWheelEffectivePool();
+
           DOG_DEFS.forEach(function (dog, i) {
             const start = i * segAngle;
             const end = start + segAngle;
             const mid = start + segAngle / 2;
-            const hasEligibleCards = getEligibleCards(dog.mode).length > 0;
+            const hasEligibleCards = wheelPool.some(function (c) {
+              return getCompatibleModesForCard(c).includes(dog.mode);
+            });
 
             ctx.save();
             ctx.beginPath();
@@ -11691,11 +11920,16 @@
             return;
           }
 
-          // Card-first smart spin: pick 1 unplayed card uniformly, then pick a compatible dog (avoiding back-to-back repeat when > 1 dog fits)
+          // Card-first smart spin: pick 1 unplayed card uniformly (auto-reshuffling if 0 left), then pick a compatible dog
           const spinPick = pickSmartSpinCardAndDog();
           if (!spinPick) {
             openEmptyDeckModal();
             return;
+          }
+
+          if (spinPick.didReshuffle) {
+            renderPlayDeckUI();
+            showToast('Deck reshuffled — all ' + spinPick.poolCount + ' cards are back in play!');
           }
 
           // Hide the saved-group reminder banner once the host spins
@@ -11760,9 +11994,6 @@
 
               const dog = spinPick.dog;
               const chosenCard = spinPick.card;
-              const cardKey = normalizePromptKey(chosenCard.text);
-              if (cardKey) state.sessionPlayedCardKeys.add(cardKey);
-              if (state.usedCards[dog.mode]) state.usedCards[dog.mode].add(chosenCard.id);
               state.lastTurnDogMode = dog.mode;
 
               Sound.playFanfare();
@@ -12098,6 +12329,7 @@
             showRoundSwapNotice('sketchSwapNotice', initialNotice || '');
           }
           sketch.currentCard = card;
+          if (card) markCardPlayedForActiveDeck(card);
           sketch.currentText = card ? resolvePromptTokens(card.text) : 'Out of Draw cards!';
           sketch.onScreenState = 'cover';
           sketch.promptHidden = false;
@@ -12245,6 +12477,7 @@
             showRoundSwapNotice('cardSwapNotice', initialNotice || '');
           }
           cardRound.currentCard = card;
+          if (card) markCardPlayedForActiveDeck(card);
           cardRound.currentText = card ? resolvePromptTokens(card.text) : 'Out of cards for this mode!';
           if (modeId === 'SOUND') {
             cardRound.sniffCount = 0;
@@ -12348,6 +12581,7 @@
             showRoundSwapNotice('syncSwapNotice', initialNotice || '');
           }
           syncRound.currentCard = card;
+          if (card) markCardPlayedForActiveDeck(card);
           syncRound.currentText = card
             ? resolvePromptTokens(card.text)
             : 'Who in the family is most likely to tell the best story tonight?';
@@ -12482,6 +12716,7 @@
             saveState();
           }
           renderWheelTurnUI();
+          renderPlayDeckUI();
           renderRoster();
           drawWheel();
         }
@@ -13286,133 +13521,131 @@
 
         const COMPOSER_TYPE_META = {
           thing: {
-            desc: 'Objects, foods, or nouns · Draw, Taboo, Pack Act, Sniff Test',
-            placeholder: 'e.g., "Grandma\'s cast-iron skillet"',
+            desc: 'Draw · Taboo · Pack Act · Sniff Test',
+            placeholder: 'e.g., "Grandpa\'s albino porcupine snowflake"',
             sanity: 'Quick test: Could someone draw, describe, or sniff-test this thing?',
             sparks: [
               {
-                key: 'buried_bones',
-                label: 'Buried Bones',
-                cue: 'Old keepsakes, forgotten items, or mystery relics.',
-                starter: '',
-                placeholder: 'e.g., "The cursed souvenir from that 1998 road trip"'
+                key: 'buried_bone',
+                label: 'Buried Bone',
+                cue: 'Secret ingredients, heirlooms, or hidden keepsakes.',
+                placeholder: 'e.g., "Grandma\'s secret ingredient"'
               },
               {
-                key: 'old_tricks',
-                label: 'Old Tricks',
-                cue: 'Signature recipes, classic gear, or go-to staples.',
-                starter: '',
-                placeholder: 'e.g., "Ben\'s famous holiday salsa"'
+                key: 'doggy_bag',
+                label: 'Doggy Bag',
+                cue: 'Signature dishes, treats, or notorious leftovers.',
+                placeholder: 'e.g., "Ben\'s Christmas salsa"'
               },
               {
-                key: 'kibble_of_truth',
-                label: 'Kibble of Truth',
-                cue: 'Oddly specific pack quirks, staples, or giveaways.',
-                starter: '',
-                placeholder: 'e.g., "{X}\'s emergency road-trip snack stash"'
-              },
-              {
-                key: 'howlers',
-                label: 'Howlers',
-                cue: 'Ridiculous objects, questionable gifts, or inside-joke treasures.',
-                starter: '',
+                key: 'squeaky_toy',
+                label: 'Squeaky Toy',
+                cue: 'Ridiculous gifts, odd decor, or memorable gadgets.',
                 placeholder: 'e.g., "Grandpa\'s albino porcupine snowflake"'
               },
               {
-                key: 'ruff_moments',
-                label: 'Ruff Moments',
-                cue: 'Infamous disasters, broken things, or regrettable buys.',
-                starter: '',
-                placeholder: 'e.g., "The burnt Thanksgiving dish we still talk about"'
+                key: 'chew_toy',
+                label: 'Chew Toy',
+                cue: 'Obsessions, battered gear, or things someone won\'t retire.',
+                placeholder: 'e.g., "{X}\'s taped-up coffee mug"'
               },
               {
-                key: 'zoomies',
-                label: 'Zoomies',
-                cue: 'Obsessions, high-energy toys, or chaotic gear.',
-                starter: '',
-                placeholder: 'e.g., "The leaf blower that never stops"'
+                key: 'lucky_collar',
+                label: 'Lucky Collar',
+                cue: 'Trademark clothes, hats, glasses, or go-to accessories.',
+                placeholder: 'e.g., "{X}\'s giant vacation sun hat"'
+              },
+              {
+                key: 'fire_hydrant',
+                label: 'Fire Hydrant',
+                cue: 'Iconic family spots, rooms, or hangout landmarks.',
+                placeholder: 'e.g., "The squeaky porch swing"'
               }
             ]
           },
           story: {
-            desc: 'Actions or funny moments · Draw, Taboo, Solo Act, Pack Act',
-            placeholder: 'e.g., "Flat tire in the pouring rain"',
-            sanity: 'Quick test: Could someone draw or act out this moment?',
+            desc: 'Draw · Taboo · Solo Act · Pack Act',
+            placeholder: 'e.g., "Trixie getting stuck in the block wall"',
+            sanity: 'Quick test: Could someone act out, draw, or describe this moment?',
             sparks: [
-              {
-                key: 'buried_bones',
-                label: 'Buried Bones',
-                cue: 'Dug-up family legends everyone still brings up.',
-                starter: '',
-                placeholder: 'e.g., "Trixie getting stuck in the block wall"'
-              },
               {
                 key: 'old_tricks',
                 label: 'Old Tricks',
                 cue: 'A classic move someone pulls every single time.',
-                starter: '',
-                placeholder: 'e.g., "Trying to fix everything with duct tape"'
-              },
-              {
-                key: 'kibble_of_truth',
-                label: 'Kibble of Truth',
-                cue: 'An oddly specific habit caught in the act.',
-                starter: '',
-                placeholder: 'e.g., "{X} insisting they aren\'t tired, then snoring in 2 minutes"'
+                placeholder: 'e.g., "Trying to fix it with duct tape"'
               },
               {
                 key: 'howlers',
                 label: 'Howlers',
-                cue: 'A laugh-out-loud mishap or unbelievable plot twist.',
-                starter: '',
-                placeholder: 'e.g., "Accidentally locking everyone on the patio"'
+                cue: 'Laugh-out-loud mishaps or unbelievable plot twists.',
+                placeholder: 'e.g., "Trixie getting stuck in the block wall"'
               },
               {
                 key: 'ruff_moments',
                 label: 'Ruff Moments',
-                cue: 'A messy detour, spill, or epic fail you survived.',
-                starter: '',
-                placeholder: 'e.g., "Dropping the whole tray on the driveway"'
+                cue: 'Messy spills, detours, or fails everyone survived.',
+                placeholder: 'e.g., "Dropping the pie in the driveway"'
               },
               {
                 key: 'zoomies',
                 label: 'Zoomies',
                 cue: 'Sudden chaos, sprinting, or peak over-excitement.',
-                starter: '',
-                placeholder: 'e.g., "Running through the house waving a spatula"'
+                placeholder: 'e.g., "Running inside waving a spatula"'
+              },
+              {
+                key: 'chasing_tails',
+                label: 'Chasing Tails',
+                cue: 'Overthinking, wrong turns, or going in circles.',
+                placeholder: 'e.g., "Circling the parking lot for 20 minutes"'
+              },
+              {
+                key: 'caught_red_pawed',
+                label: 'Caught Red-Pawed',
+                cue: 'Sneaky moves, getting busted, or weak excuses.',
+                placeholder: 'e.g., "Sneaking pie straight from the pan"'
               }
             ]
           },
           vote: {
-            desc: 'Muggsy — Pack Verdict group vote',
+            desc: 'Muggsy · 3-2-1 group vote',
             placeholder: 'e.g., "Most likely to adopt a stray animal?"',
             sanity: 'Debatable in theory. Unanimous in practice.',
             sparks: [
               {
-                key: 'most_likely',
-                label: 'Most likely to…',
-                starter: 'Most likely to ',
-                placeholder: 'e.g., "Most likely to adopt a stray animal?"'
-              },
-              {
-                key: 'who_would_actually',
-                label: 'Who would actually…',
-                starter: 'Who would actually ',
-                placeholder: 'e.g., "Who would actually survive a week without Wi-Fi?"'
-              },
-              {
-                key: 'who_is_the',
-                label: 'Who is the…',
-                starter: 'Who is the ',
-                placeholder: 'e.g., "Who is the last one out the door?"'
-              },
-              {
                 key: 'kibble_of_truth',
                 label: 'Kibble of Truth',
-                isFeaturedSpark: true,
-                cue: 'Oddly specific pack truths everyone secretly agrees on.',
-                starter: '',
-                placeholder: 'e.g., "Who is secretly the most competitive on family game night?"'
+                cue: 'Hard-to-deny skills, honors, or family favorites.',
+                placeholder: 'e.g., "Who makes the best Christmas cookies?"'
+              },
+              {
+                key: 'top_dog',
+                label: 'Top Dog',
+                cue: 'Undisputed champs, experts, or bragging rights.',
+                placeholder: 'e.g., "Who gives the best gift every year?"'
+              },
+              {
+                key: 'in_the_doghouse',
+                label: 'In the Doghouse',
+                cue: 'Minor troublemakers, rule-benders, or lucky culprits.',
+                placeholder: 'e.g., "Who is most likely to eat the last slice?"'
+              },
+              {
+                key: 'guard_dog',
+                label: 'Guard Dog',
+                cue: 'Fierce defenders of traditions, routines, or the thermostat.',
+                placeholder: 'e.g., "Who guards the thermostat like Fort Knox?"'
+              },
+              {
+                key: 'lap_dog',
+                label: 'Lap Dog',
+                cue: 'Softies, pet-spoilers, or cozy homebodies.',
+                placeholder: 'e.g., "Most likely to befriend a stray dog on vacation?"'
+              },
+              {
+                key: 'alpha_move',
+                label: 'Alpha Move',
+                cue: 'Bossiest, boldest, or most take-charge habit.',
+                placeholder: 'e.g., "Most likely to hijack the GPS on a road trip?"'
               }
             ]
           }
@@ -13569,14 +13802,8 @@
             composerTypeIsSuggested = false;
           }
 
-          if (prevType !== clean && composerSparkKey) {
-            const nextMeta = COMPOSER_TYPE_META[clean] || COMPOSER_TYPE_META.thing;
-            const sparkExistsOnNext = (nextMeta.sparks || []).some(function (s) {
-              return s.key === composerSparkKey;
-            });
-            if (!sparkExistsOnNext) {
-              composerSparkKey = null;
-            }
+          if (prevType !== clean) {
+            composerSparkKey = null;
           }
           renderComposerTypeUI();
         }
@@ -13603,42 +13830,24 @@
           sparkBar.textContent = '';
           const typeKey = normalizeCardType(state.composerCardType) || 'thing';
           const meta = COMPOSER_TYPE_META[typeKey] || COMPOSER_TYPE_META.thing;
-          const isVote = typeKey === 'vote';
           const items = meta.sparks || [];
 
-          sparkBar.classList.remove('is-clue-grid', 'is-vote-grid');
-          sparkBar.classList.add(isVote ? 'is-vote-grid' : 'is-clue-grid');
-          sparkBar.setAttribute(
-            'aria-label',
-            isVote ? 'Pack Verdict starters and Kibble of Truth spark' : 'Dog-themed idea sparks'
-          );
+          sparkBar.setAttribute('aria-label', 'Dog-themed idea sparks');
 
           items.forEach(function (item) {
             const btn = document.createElement('button');
             btn.type = 'button';
             const active = composerSparkKey === item.key;
-            const chipTypeClass = isVote
-              ? item.isFeaturedSpark
-                ? ' is-vote-featured-spark'
-                : ' is-vote-chip'
-              : typeKey === 'story'
-              ? ' is-story-chip'
-              : ' is-thing-chip';
+            const chipTypeClass =
+              typeKey === 'vote'
+                ? ' is-vote-chip'
+                : typeKey === 'story'
+                ? ' is-story-chip'
+                : ' is-thing-chip';
             btn.className = 'idea-spark-pill' + chipTypeClass + (active ? ' active' : '');
             btn.dataset.spark = item.key;
             btn.setAttribute('aria-pressed', active ? 'true' : 'false');
-            if (item.isFeaturedSpark) {
-              const icon = document.createElement('span');
-              icon.className = 'idea-spark-icon';
-              icon.setAttribute('aria-hidden', 'true');
-              icon.textContent = '✦';
-              btn.appendChild(icon);
-              const lbl = document.createElement('span');
-              lbl.textContent = item.label;
-              btn.appendChild(lbl);
-            } else {
-              btn.textContent = item.label;
-            }
+            btn.textContent = item.label;
             sparkBar.appendChild(btn);
           });
         }
@@ -13877,10 +14086,13 @@
           noticeEl.classList.remove('hidden');
         }
 
-        function openWriteCardModal() {
+        let writeCardModalOpenedFromPlay = false;
+
+        function openWriteCardModal(opts) {
           const modal = document.getElementById('writeCardModal');
           const cardEl = document.getElementById('writeCardForm');
           cardEl.classList.remove('sliding-out');
+          writeCardModalOpenedFromPlay = Boolean((opts && opts.fromPlay) || state.view === 'wheel');
           state.editingCard = null;
           resetRemoveCardGuard();
           state.composerCardType = 'thing';
@@ -13976,6 +14188,7 @@
         function closeWriteCardModal() {
           resetRemoveCardGuard();
           state.editingCard = null;
+          writeCardModalOpenedFromPlay = false;
           updateComposerDupNotice();
           detachComposerViewportTracking();
           document.getElementById('writeCardModal').classList.add('hidden');
@@ -15591,7 +15804,19 @@
           }
 
           if (countEl) {
-            countEl.textContent = pool.length + (pool.length === 1 ? ' card' : ' cards');
+            const totalCount = pool.length;
+            const unplayedCount = getRemainingUnplayedPool().length;
+            countEl.textContent = '';
+            countEl.appendChild(
+              document.createTextNode(totalCount + (totalCount === 1 ? ' card' : ' cards'))
+            );
+            if (totalCount > 0) {
+              const remSpan = document.createElement('span');
+              remSpan.className = 'play-deck-remaining';
+              remSpan.textContent =
+                unplayedCount >= totalCount ? '· all fresh' : '· ' + unplayedCount + ' left';
+              countEl.appendChild(remSpan);
+            }
           }
 
           if (sharedTagEl) {
@@ -15800,6 +16025,10 @@
         function switchMainView(target, opts) {
           clearCardFlashTimers();
           clearSyncConfirmTimers();
+          if (target !== 'wheel') {
+            const resetConfirmEl = document.getElementById('resetStarsConfirmBar');
+            if (resetConfirmEl) resetConfirmEl.classList.add('hidden');
+          }
           state.view = target;
           document.getElementById('cardsView').classList.toggle('hidden', target !== 'cards');
           document.getElementById('wheelView').classList.toggle('hidden', target !== 'wheel');
@@ -15834,6 +16063,9 @@
           saveState();
           renderCardsScreen();
           updateDeckStatsUI();
+          if (state.view === 'wheel' && typeof drawWheel === 'function') {
+            drawWheel();
+          }
           showToast(state.kidsSafe ? 'Kids Safe ON' : 'Kids Safe OFF — all cards in play');
         }
 
@@ -15986,6 +16218,10 @@
             Sound.unlock();
             openWhosPlayingModal({ routeToPlay: false, focusInput: state.players.length === 0 });
           });
+          document.getElementById('playAddCardBtn').addEventListener('click', function () {
+            Sound.unlock();
+            openWriteCardModal({ fromPlay: true });
+          });
           document.getElementById('playBannerAddBtn').addEventListener('click', function () {
             Sound.unlock();
             openWhosPlayingModal({ routeToPlay: false, focusInput: true });
@@ -16003,7 +16239,7 @@
           });
           document.getElementById('playEmptyWriteBtn').addEventListener('click', function () {
             Sound.unlock();
-            openWriteCardModal();
+            openWriteCardModal({ fromPlay: true });
           });
 
           // Who's Playing Modal controls
@@ -16175,35 +16411,40 @@
             switchMainView('cards', { step: 'list' });
           });
 
-          // Two-tap Reset Lore Stars
+          // Reset Good Dog Stars + put all eligible cards in active deck back in play
           (function () {
             const btn = document.getElementById('resetStarsBtn');
-            let armed = false;
-            let timer = null;
+            const confirmBar = document.getElementById('resetStarsConfirmBar');
+            const cancelBtn = document.getElementById('resetStarsCancelBtn');
+            const confirmBtn = document.getElementById('resetStarsConfirmBtn');
+            if (!btn || !confirmBar || !cancelBtn || !confirmBtn) return;
+
+            function hideResetConfirm() {
+              confirmBar.classList.add('hidden');
+            }
+
             btn.addEventListener('click', function () {
-              if (!armed) {
-                armed = true;
-                btn.textContent = 'Tap to Confirm';
-                btn.classList.remove('btn-surface');
-                btn.classList.add('btn-danger');
-                clearTimeout(timer);
-                timer = setTimeout(function () {
-                  armed = false;
-                  btn.textContent = 'Reset Stars';
-                  btn.classList.remove('btn-danger');
-                  btn.classList.add('btn-surface');
-                }, 3000);
-              } else {
-                clearTimeout(timer);
-                armed = false;
-                btn.textContent = 'Reset Stars';
-                btn.classList.remove('btn-danger');
-                btn.classList.add('btn-surface');
-                state.loreStars = 0;
-                saveState();
-                renderLoreMeter();
-                showToast('Good Dog Stars reset to 0 — roster, dogs & cards kept!');
-              }
+              confirmBar.classList.toggle('hidden');
+            });
+
+            cancelBtn.addEventListener('click', hideResetConfirm);
+
+            confirmBtn.addEventListener('click', function () {
+              hideResetConfirm();
+              state.loreStars = 0;
+              clearPlayedCardsForDeck(state.activeDeck, { clearLastPlayed: true });
+              state.lastTurnDogMode = null;
+              pendingDog = null;
+              pendingCard = null;
+              sketch.currentCard = null;
+              cardRound.currentCard = null;
+              syncRound.currentCard = null;
+              saveState();
+              renderLoreMeter();
+              renderPlayDeckUI();
+              if (typeof drawWheel === 'function') drawWheel();
+              const eligibleCount = getEligibleActivePool().length;
+              showToast('Stars cleared — all ' + eligibleCount + ' cards are back in play!');
             });
           })();
 
@@ -16560,7 +16801,6 @@
             const pill = e.target.closest('.idea-spark-pill');
             if (!pill) return;
             const key = pill.dataset.spark;
-            const ta = document.getElementById('composerPromptInput');
             const typeKey = normalizeCardType(state.composerCardType) || 'thing';
             const meta = COMPOSER_TYPE_META[typeKey] || COMPOSER_TYPE_META.thing;
             const spec = (meta.sparks || []).find(function (s) {
@@ -16568,14 +16808,7 @@
             });
             if (!spec) return;
 
-            if (spec.starter) {
-              composerSparkKey = key;
-              if (ta && ta.value.trim().length === 0) {
-                ta.value = spec.starter;
-              }
-            } else {
-              composerSparkKey = composerSparkKey === key ? null : key;
-            }
+            composerSparkKey = composerSparkKey === key ? null : key;
             Sound.playTick(0.75);
             updateComposerPromptHint();
           });
@@ -16765,6 +16998,7 @@
             }
 
             // Creating a brand-new blank card — merge onto existing card if normalized prompt already exists
+            const openedFromPlay = Boolean(writeCardModalOpenedFromPlay || state.view === 'wheel');
             const existingMatch = findExistingCardByPrompt(promptText);
             if (existingMatch) {
               const existingNorm = normalizeCardDecks(
@@ -16793,7 +17027,11 @@
               }
               const addedTargets = normalizedSpecs.concat(allFamilyChecked ? [PACK_LORE_NAME] : []);
               const targetLabel = addedTargets.length > 0 ? addedTargets.join(', ') : PACK_LORE_NAME;
-              showToast('Card already exists — added to ' + targetLabel + ' without duplicating.');
+              showToast(
+                openedFromPlay
+                  ? 'Card already exists — added to ' + targetLabel + '.'
+                  : 'Card already exists — added to ' + targetLabel + ' without duplicating.'
+              );
               return;
             }
 
@@ -16817,14 +17055,29 @@
               if (state.view === 'wheel' && getActiveDeckPool().length > 0) {
                 requestAnimationFrame(drawWheel);
               }
-              const destinations = normalizedSpecs.concat(allFamilyChecked ? [PACK_LORE_NAME] : []);
-              showToast(
-                destinations.length > 1
-                  ? 'Slipped card into "' + destinations[0] + '" (+' + (destinations.length - 1) + ' more)!'
-                  : destinations.length === 1
-                  ? 'Slipped card into "' + destinations[0] + '"!'
-                  : 'Slipped card into ' + PACK_LORE_NAME + '!'
-              );
+              if (openedFromPlay) {
+                const activeDeckName = String(state.activeDeck || '').trim() || PACK_LORE_NAME;
+                const activeIsPack = isPackLoreName(activeDeckName);
+                const savedIntoActiveDeck = activeIsPack
+                  ? allFamilyChecked
+                  : normalizedSpecs.some(function (d) {
+                      return d.toLowerCase() === activeDeckName.toLowerCase();
+                    });
+                let playMsg = savedIntoActiveDeck ? 'Added to ' + activeDeckName + '!' : 'Saved card!';
+                if (state.kidsSafe && !kidsSafeChecked) {
+                  playMsg += ' (Hidden while Kids Safe is ON)';
+                }
+                showToast(playMsg);
+              } else {
+                const destinations = normalizedSpecs.concat(allFamilyChecked ? [PACK_LORE_NAME] : []);
+                showToast(
+                  destinations.length > 1
+                    ? 'Slipped card into "' + destinations[0] + '" (+' + (destinations.length - 1) + ' more)!'
+                    : destinations.length === 1
+                    ? 'Slipped card into "' + destinations[0] + '"!'
+                    : 'Slipped card into ' + PACK_LORE_NAME + '!'
+                );
+              }
             }, 220);
           });
 
