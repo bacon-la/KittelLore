@@ -2637,21 +2637,24 @@
         font-weight: 700;
         white-space: nowrap;
         flex-shrink: 0;
-        background: linear-gradient(180deg, #d95f26 0%, #bf441f 100%);
-        color: #ffffff;
-        border: 2px solid #1f2d3a;
+        background: #ffffff;
+        color: #bd4337;
+        border: 2px solid #bd4337;
         border-radius: var(--radius-sm);
-        box-shadow: 0 4px 0 #8f2f14;
+        box-shadow: 0 2px 0 rgba(189, 67, 55, 0.25);
+        transition: transform 0.14s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.14s ease, box-shadow 0.14s ease;
       }
 
       .cards-play-cta:hover:not(:disabled) {
-        background: linear-gradient(180deg, #c9521e 0%, #a83817 100%);
+        background: #fbf1f0;
+        transform: translateY(-1px);
+        box-shadow: 0 3px 0 rgba(189, 67, 55, 0.25);
       }
 
       .cards-play-cta:active:not(:disabled) {
-        background: linear-gradient(180deg, #bf441f 0%, #993113 100%);
-        transform: translateY(2px);
-        box-shadow: 0 2px 0 #8f2f14;
+        background: #f6e3e1;
+        transform: translateY(1px);
+        box-shadow: 0 1px 0 rgba(189, 67, 55, 0.25);
       }
 
       .cards-play-cta:disabled {
@@ -4890,6 +4893,30 @@
         color: #ffffff;
         font-size: 1.05rem;
         line-height: 1;
+      }
+
+      .step2-primary-actions .write-card-pull-btn {
+        background: linear-gradient(180deg, #d95f26 0%, #bf441f 100%);
+        color: #ffffff;
+        border: 2px solid #1f2d3a;
+        box-shadow: 0 4px 0 #8f2f14;
+      }
+
+      .step2-primary-actions .write-card-pull-btn:hover {
+        background: linear-gradient(180deg, #c9521e 0%, #a83817 100%);
+        transform: none;
+        box-shadow: 0 4px 0 #8f2f14;
+      }
+
+      .step2-primary-actions .write-card-pull-btn:active {
+        background: linear-gradient(180deg, #bf441f 0%, #993113 100%);
+        transform: translateY(2px);
+        box-shadow: 0 2px 0 #8f2f14;
+      }
+
+      .step2-primary-actions .write-card-pull-btn .write-card-plus {
+        background: #ffffff;
+        color: #c94b22;
       }
 
       .kids-safe-pill-btn {
