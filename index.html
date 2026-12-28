@@ -2,7 +2,10 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover, interactive-widget=resizes-content"
+    />
     <title>Pack Tails</title>
     <meta
       name="description"
@@ -4930,8 +4933,19 @@
       .composer-actions {
         display: flex;
         flex-direction: column;
-        gap: 10px;
+        gap: 8px;
         margin-top: 2px;
+      }
+
+      .composer-secondary-actions {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        margin-top: 2px;
+      }
+
+      .composer-secondary-actions:empty {
+        display: none;
       }
 
       .btn-danger-outline {
@@ -5055,18 +5069,63 @@
         justify-content: center;
       }
 
-      /* Tactile "Write a Blank Card" Composer Modal */
+      /* Tactile "Write a Blank Card" Composer Modal (3-part keyboard-adaptive flex sheet) */
+      html.composer-modal-open,
+      body.composer-modal-open {
+        overflow: hidden;
+        overscroll-behavior: none;
+      }
+
+      #writeCardModal.modal-backdrop {
+        height: 100dvh;
+        padding: 8px 6px 0;
+        align-items: flex-end;
+        touch-action: none;
+      }
+
+      @media (min-width: 680px) {
+        #writeCardModal.modal-backdrop {
+          align-items: center;
+          padding: 16px;
+        }
+      }
+
+      #writeCardModal.modal-backdrop.is-keyboard-open {
+        align-items: flex-end;
+        padding: 4px 0 0;
+      }
+
       .composer-card {
         width: min(100%, 560px);
-        max-height: 92vh;
+        max-height: 100%;
         background-color: var(--surface);
         border: 2px solid var(--ink);
-        border-radius: 12px;
-        box-shadow: 0 18px 46px rgba(35, 34, 32, 0.34), 0 5px 0 var(--border), 0 7px 0 var(--ink);
+        border-bottom: none;
+        border-radius: 16px 16px 0 0;
+        box-shadow: 0 18px 46px rgba(35, 34, 32, 0.34);
         display: flex;
         flex-direction: column;
         overflow: hidden;
+        touch-action: auto;
         transition: transform 0.26s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.24s ease;
+      }
+
+      @media (min-width: 680px) {
+        .composer-card {
+          max-height: min(92vh, 100%);
+          border-bottom: 2px solid var(--ink);
+          border-radius: 12px;
+          box-shadow: 0 18px 46px rgba(35, 34, 32, 0.34), 0 5px 0 var(--border), 0 7px 0 var(--ink);
+        }
+      }
+
+      #writeCardModal.is-keyboard-open .composer-card {
+        width: 100%;
+        max-width: 560px;
+        max-height: 100%;
+        border-bottom: none;
+        border-radius: 16px 16px 0 0;
+        box-shadow: 0 -6px 24px rgba(35, 34, 32, 0.28);
       }
 
       .composer-card.sliding-out {
@@ -5075,6 +5134,7 @@
       }
 
       .composer-head {
+        flex-shrink: 0;
         display: flex;
         align-items: flex-start;
         justify-content: space-between;
@@ -5084,16 +5144,50 @@
         border-bottom: 2px solid rgba(59, 110, 140, 0.3);
       }
 
+      #writeCardModal.is-keyboard-open .composer-head {
+        align-items: center;
+        padding: 8px 12px;
+      }
+
+      #writeCardModal.is-keyboard-open .composer-guide-line {
+        display: none;
+      }
+
       .composer-body {
+        flex: 1 1 auto;
+        min-height: 0;
         padding: 10px 14px 12px;
         overflow-y: auto;
+        overscroll-behavior: contain;
+        -webkit-overflow-scrolling: touch;
+        touch-action: pan-y;
         display: flex;
         flex-direction: column;
         gap: 9px;
       }
 
+      #writeCardModal.is-keyboard-open .composer-body {
+        padding: 8px 12px 10px;
+        gap: 7px;
+      }
+
       .composer-body .form-field {
-        gap: 5px;
+        gap: 4px;
+      }
+
+      .composer-footer {
+        flex-shrink: 0;
+        padding: 10px 14px calc(10px + env(safe-area-inset-bottom, 0px));
+        background: var(--surface);
+        border-top: 2px solid rgba(59, 110, 140, 0.22);
+      }
+
+      #writeCardModal.is-keyboard-open .composer-footer {
+        padding: 8px 12px;
+      }
+
+      #writeCardModal.is-keyboard-open #slipCardSubmitBtn {
+        min-height: 44px !important;
       }
 
       .composer-prompt-wrap {
@@ -5154,7 +5248,7 @@
 
       .composer-textarea {
         width: 100%;
-        min-height: 92px;
+        min-height: 88px;
         padding: 6px 10px;
         border: 2px solid var(--border);
         border-radius: 8px;
@@ -5172,6 +5266,20 @@
         line-height: 28px;
         color: var(--ink);
         resize: vertical;
+      }
+
+      #writeCardModal.is-keyboard-open .composer-textarea {
+        min-height: 64px;
+        max-height: 110px;
+        font-size: 1rem;
+        line-height: 24px;
+        background-image: repeating-linear-gradient(
+          to bottom,
+          transparent 0px,
+          transparent 23px,
+          rgba(59, 110, 140, 0.12) 23px,
+          rgba(59, 110, 140, 0.12) 24px
+        );
       }
 
       .composer-textarea:focus {
@@ -5400,37 +5508,6 @@
         color: #574b78;
       }
 
-      .composer-advanced-toggle {
-        align-self: flex-start;
-        margin-top: 0;
-        padding: 4px 2px;
-        min-height: 32px;
-        border: none;
-        background: transparent;
-        color: var(--ink-muted);
-        font-family: var(--font-sans);
-        font-size: 0.84rem;
-        font-weight: 700;
-        cursor: pointer;
-        display: inline-flex;
-        align-items: center;
-        gap: 5px;
-        text-decoration: underline;
-        text-underline-offset: 3px;
-        text-decoration-color: var(--border-strong);
-        transition: color 0.14s ease;
-      }
-
-      .composer-advanced-toggle:hover {
-        color: #3b6e8c;
-      }
-
-      .composer-advanced-panel {
-        margin-top: 4px;
-        padding-top: 6px;
-        border-top: 1px dashed var(--border);
-      }
-
       .idea-spark-bar {
         display: flex;
         flex-wrap: wrap;
@@ -5445,52 +5522,95 @@
         gap: 6px;
       }
 
+      #writeCardModal.is-keyboard-open .idea-spark-bar,
+      #writeCardModal.is-keyboard-open .idea-spark-bar.is-clue-grid,
+      #writeCardModal.is-keyboard-open .idea-spark-bar.is-vote-grid {
+        display: flex;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        overscroll-behavior-x: contain;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+        gap: 6px;
+        padding-bottom: 2px;
+      }
+
+      #writeCardModal.is-keyboard-open .idea-spark-bar::-webkit-scrollbar {
+        display: none;
+      }
+
       .idea-spark-pill {
         min-height: 36px;
-        padding: 6px 5px;
+        padding: 6px 4px;
         border-radius: 8px;
-        border: 1px solid var(--border-strong);
+        border: 1.5px solid var(--border-strong);
         background: #fafbfd;
-        color: var(--ink);
+        color: #334155;
         font-family: var(--font-sans);
-        font-size: 0.8125rem;
+        font-size: 13px;
         font-weight: 700;
+        letter-spacing: -0.015em;
         line-height: 1.2;
         text-align: center;
         display: inline-flex;
         align-items: center;
         justify-content: center;
+        gap: 4px;
         white-space: nowrap;
         overflow: hidden;
         text-overflow: ellipsis;
         cursor: pointer;
-        transition: background-color 0.14s ease, border-color 0.14s ease, color 0.14s ease;
+        transition: background-color 0.14s ease, border-color 0.14s ease, color 0.14s ease, box-shadow 0.14s ease;
       }
 
       @media (min-width: 480px) {
         .idea-spark-pill {
-          font-size: 0.84rem;
+          font-size: 13px;
           padding: 6px 8px;
+          letter-spacing: 0;
         }
       }
 
-      .idea-spark-pill:hover {
-        border-color: #3b6e8c;
-        color: #3b6e8c;
+      #writeCardModal.is-keyboard-open .idea-spark-pill {
+        flex: 0 0 auto;
+        min-height: 32px;
+        padding: 5px 10px;
+        overflow: visible;
+        text-overflow: clip;
       }
 
-      .idea-spark-pill.active {
+      .idea-spark-pill.is-thing-chip:hover {
+        border-color: #5b823a;
+        color: #35501f;
+        background: #f3f8ee;
+      }
+
+      .idea-spark-pill.is-thing-chip.active {
+        background: #eaf1e3;
+        border-color: #5b823a;
+        color: #35501f;
+        box-shadow: 0 1px 0 #47662d;
+      }
+
+      .idea-spark-pill.is-story-chip:hover {
+        border-color: #3b6e8c;
+        color: #244a60;
+        background: #eff6fa;
+      }
+
+      .idea-spark-pill.is-story-chip.active {
         background: #e5eff5;
         border-color: #3b6e8c;
-        color: #2b556e;
+        color: #244a60;
+        box-shadow: 0 1px 0 #284e65;
       }
 
       .idea-spark-pill.is-vote-chip {
         padding: 6px 10px;
-        font-size: 0.8125rem;
+        font-size: 13px;
         border-color: #c8c0dc;
-        color: #5b4e7a;
-        background: #faf8fd;
+        color: #334155;
+        background: #ffffff;
       }
 
       .idea-spark-pill.is-vote-chip:hover,
@@ -5500,28 +5620,63 @@
         color: #4b3f68;
       }
 
+      .idea-spark-pill.is-vote-featured-spark {
+        padding: 6px 10px;
+        font-size: 13px;
+        border: 1.5px dashed #8578a6;
+        background: #f3eff9;
+        color: #4f436d;
+      }
+
+      .idea-spark-pill.is-vote-featured-spark:hover {
+        background: #ebe4f6;
+        border-color: #6c5f8d;
+        color: #3e3358;
+      }
+
+      .idea-spark-pill.is-vote-featured-spark.active {
+        border-style: solid;
+        border-color: #6c5f8d;
+        background: #e7dff4;
+        color: #3e3358;
+        box-shadow: 0 1px 0 #6c5f8d;
+      }
+
+      .idea-spark-icon {
+        font-size: 12px;
+        line-height: 1;
+        color: #8578a6;
+        flex-shrink: 0;
+      }
+
       .composer-prompt-hint {
         font-family: var(--font-sans);
-        font-size: 0.84rem;
+        font-size: 13px;
         font-weight: 600;
         line-height: 1.35;
-        color: var(--ink-muted);
+        color: #334155;
         background: #f4f7fa;
         border: 1px solid var(--border);
         border-radius: 6px;
-        padding: 6px 10px;
+        padding: 5px 10px;
       }
 
-      .composer-prompt-hint.is-spark {
-        color: #264c62;
-        background: #e5eff5;
+      .composer-prompt-hint.is-thing {
+        color: #35501f;
+        background: #eef4e8;
+        border-color: #9cb784;
+      }
+
+      .composer-prompt-hint.is-story {
+        color: #244a60;
+        background: #e8f1f6;
         border-color: #8bb0c6;
       }
 
       .composer-prompt-hint.is-vote {
-        color: var(--lavender-dark);
-        background: var(--lavender-soft);
-        border-color: var(--lavender);
+        color: #4f436d;
+        background: #f2eef8;
+        border-color: #b4a7d1;
       }
 
       .composer-length-nudge {
@@ -5557,100 +5712,6 @@
           font-size: 13px;
           letter-spacing: 0;
         }
-      }
-
-      .dog-stamp-grid {
-        display: grid;
-        grid-template-columns: repeat(auto-fill, minmax(116px, 1fr));
-        gap: 7px;
-      }
-
-      .dog-stamp-btn {
-        min-height: 46px;
-        padding: 6px 8px;
-        border-radius: 8px;
-        border: 2px solid var(--border);
-        background: #ffffff;
-        color: var(--ink);
-        display: flex;
-        align-items: center;
-        gap: 7px;
-        text-align: left;
-        transition: border-color 0.12s ease, background-color 0.12s ease, transform 0.1s ease;
-      }
-
-      .dog-stamp-btn:active {
-        transform: translateY(1px);
-      }
-
-      .dog-stamp-btn.selected {
-        border-color: var(--ink);
-        background: var(--avocado-soft);
-        box-shadow: 0 2px 0 var(--ink);
-      }
-
-      .dog-stamp-btn.is-verdict {
-        border-color: var(--lavender);
-      }
-
-      .dog-stamp-btn.is-verdict.selected {
-        border-color: var(--lavender-dark);
-        background: var(--lavender-soft);
-        box-shadow: 0 2px 0 var(--lavender-dark);
-      }
-
-      .dog-stamp-btn.is-verdict.selected .dog-stamp-mode {
-        color: var(--lavender-dark);
-      }
-
-      .dog-stamp-avatar {
-        width: 28px;
-        height: 28px;
-        border-radius: 50%;
-        border: 1.5px solid var(--ink);
-        flex-shrink: 0;
-        background: var(--surface);
-      }
-
-      .dog-stamp-any {
-        width: 28px;
-        height: 28px;
-        border-radius: 50%;
-        border: 1.5px solid var(--ink);
-        background: var(--avocado);
-        color: #ffffff;
-        font-family: var(--font-mono);
-        font-size: 0.8125rem;
-        font-weight: 700;
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        flex-shrink: 0;
-      }
-
-      .dog-stamp-labels {
-        min-width: 0;
-        display: flex;
-        flex-direction: column;
-        line-height: 1.15;
-      }
-
-      .dog-stamp-name {
-        font-family: var(--font-mono);
-        font-size: 0.8125rem;
-        font-weight: 700;
-        white-space: nowrap;
-        overflow: hidden;
-        text-overflow: ellipsis;
-      }
-
-      .dog-stamp-mode {
-        font-family: var(--font-sans);
-        font-size: 0.78rem;
-        color: var(--ink-muted);
-        white-space: nowrap;
-        overflow: hidden;
-        text-overflow: ellipsis;
       }
 
       .box-stamp-grid {
@@ -6710,15 +6771,9 @@
             <div class="composer-type-desc is-thing" id="composerTypeDesc">
               Objects, foods, or nouns &middot; Draw, Taboo, Pack Act, Sniff Test
             </div>
-            <button type="button" class="composer-advanced-toggle" id="composerAdvancedDogToggle" aria-expanded="false" aria-controls="composerAdvancedDogPanel">
-              <span id="composerAdvancedDogLabel">Advanced: pin to 1 specific dog</span>
-            </button>
-            <div class="composer-advanced-panel hidden" id="composerAdvancedDogPanel">
-              <div class="dog-stamp-grid" id="composerDogStamps" role="radiogroup" aria-label="Pin to one specific dog"></div>
-            </div>
           </div>
 
-          <!-- Step B: Visible Dog-Pun Idea Sparks (or Vote Starters) + Prompt Input -->
+          <!-- Step B: Dog-Themed Idea Sparks (or Vote Starters + Kibble of Truth) + Prompt Input -->
           <div class="composer-prompt-wrap">
             <div class="composer-prompt-bar">
               <label for="composerPromptInput" class="field-label">CARD PROMPT</label>
@@ -6741,7 +6796,8 @@
             <textarea
               id="composerPromptInput"
               class="composer-textarea"
-              placeholder='e.g., "Flat tire in the pouring rain"'
+              rows="3"
+              placeholder='e.g., "Grandma&#39;s cast-iron skillet"'
               required
             ></textarea>
             <div class="composer-token-note hidden" id="composerSpecialTokenNote" aria-live="polite">
@@ -6770,13 +6826,10 @@
           </label>
 
           <div class="composer-sanity-line" id="composerSanityLine">
-            Quick test: Could someone draw, act, or make a sound for this?
+            Quick test: Could someone draw, describe, or sniff-test this thing?
           </div>
 
-          <div class="composer-actions">
-            <button type="submit" class="btn btn-accent btn-block" id="slipCardSubmitBtn" style="min-height: 48px; font-size: 1rem">
-              Slip Card Into Box
-            </button>
+          <div class="composer-secondary-actions" id="composerSecondaryActions">
             <button type="button" class="composer-remove-deck-btn hidden" id="removeFromDeckBtn">
               Remove from Deck
             </button>
@@ -6784,6 +6837,12 @@
               Remove Card
             </button>
           </div>
+        </div>
+
+        <div class="composer-footer">
+          <button type="submit" class="btn btn-accent btn-block" id="slipCardSubmitBtn" style="min-height: 46px; font-size: 1rem">
+            Slip Card Into Box
+          </button>
         </div>
       </form>
     </div>
@@ -7722,7 +7781,6 @@
           browseFilter: 'ALL',
           cardsVisibleLimit: 24,
           lastAddedCardId: null,
-          composerMode: '',
           composerCardType: 'thing',
           editingCard: null,     // null = creating new card; { source, id, origKey } = editing
           lastSyncAttemptAt: 0,
@@ -9828,7 +9886,7 @@
           let overridesDirty = false;
           let deckOverridesDirty = false;
 
-          // 1. Reconcile state.cardDeckOverrides keys onto canonical normalizePromptKey (preserving cardType)
+          // 1. Reconcile state.cardDeckOverrides keys onto canonical normalizePromptKey (preserving cardType & cleared mode)
           const nextDeckOverrides = {};
           Object.keys(state.cardDeckOverrides || {}).forEach(function (rawKey) {
             const val = state.cardDeckOverrides[rawKey];
@@ -9844,7 +9902,11 @@
             if (normKey !== rawKey) deckOverridesDirty = true;
             const norm = normalizeCardDecks(val.decks || val.specialtyDecks, val.allFamilyLore);
             const valType = normalizeCardType(val.cardType);
+            const valClearsMode = Object.prototype.hasOwnProperty.call(val, 'mode') && val.mode === '';
             if (nextDeckOverrides[normKey]) {
+              const prevClearsMode =
+                Object.prototype.hasOwnProperty.call(nextDeckOverrides[normKey], 'mode') &&
+                nextDeckOverrides[normKey].mode === '';
               const merged = normalizeCardDecks(
                 nextDeckOverrides[normKey].decks.concat(norm.decks),
                 nextDeckOverrides[normKey].allFamilyLore || norm.allFamilyLore
@@ -9855,6 +9917,7 @@
                 allFamilyLore: merged.allFamilyLore
               };
               if (keptType) mergedEntry.cardType = keptType;
+              if (prevClearsMode || valClearsMode) mergedEntry.mode = '';
               nextDeckOverrides[normKey] = mergedEntry;
               deckOverridesDirty = true;
             } else {
@@ -9863,6 +9926,7 @@
                 allFamilyLore: norm.allFamilyLore
               };
               if (valType) entry.cardType = valType;
+              if (valClearsMode) entry.mode = '';
               nextDeckOverrides[normKey] = entry;
             }
           });
@@ -10007,6 +10071,13 @@
                   allFamilyLore: unionDecks.allFamilyLore
                 };
                 if (mergedType) nextEntry.cardType = mergedType;
+                if (
+                  existingDeckOv &&
+                  Object.prototype.hasOwnProperty.call(existingDeckOv, 'mode') &&
+                  existingDeckOv.mode === ''
+                ) {
+                  nextEntry.mode = '';
+                }
                 state.cardDeckOverrides[masterOrigNorm] = nextEntry;
                 deckOverridesDirty = true;
               }
@@ -10214,8 +10285,17 @@
               : card.allFamilyLore;
             const norm = normalizeCardDecks(baseDecks, baseAllFamily);
 
-            const resolvedModeRaw = hasFullOv ? ov.modeRaw || '' : card.modeRaw || '';
-            let resolvedModes = hasFullOv
+            const deckOvClearsMode = Boolean(
+              deckOv && Object.prototype.hasOwnProperty.call(deckOv, 'mode') && deckOv.mode === ''
+            );
+            const resolvedModeRaw = deckOvClearsMode
+              ? ''
+              : hasFullOv
+              ? ov.modeRaw || ''
+              : card.modeRaw || '';
+            let resolvedModes = deckOvClearsMode
+              ? [...ALL_ACTION_MODES]
+              : hasFullOv
               ? Array.isArray(ov.modes) && ov.modes.length > 0
                 ? ov.modes
                 : [...ALL_ACTION_MODES]
@@ -10239,7 +10319,7 @@
               resolved.push({
                 id: card.id,
                 text: ov.text,
-                modeRaw: resolvedCardType === 'vote' ? 'VOTE' : resolvedModeRaw,
+                modeRaw: deckOvClearsMode ? '' : resolvedCardType === 'vote' ? 'VOTE' : resolvedModeRaw,
                 modes: resolvedModes,
                 cardType: resolvedCardType,
                 decks: norm.decks,
@@ -10254,7 +10334,7 @@
               resolved.push({
                 id: card.id,
                 text: card.text,
-                modeRaw: resolvedCardType === 'vote' ? 'VOTE' : resolvedModeRaw,
+                modeRaw: deckOvClearsMode ? '' : resolvedCardType === 'vote' ? 'VOTE' : resolvedModeRaw,
                 modes: resolvedModes,
                 cardType: resolvedCardType,
                 decks: norm.decks,
@@ -10348,6 +10428,9 @@
           };
           if (keptType) {
             nextDeckOv.cardType = keptType;
+          }
+          if (prevDeckOv && Object.prototype.hasOwnProperty.call(prevDeckOv, 'mode') && prevDeckOv.mode === '') {
+            nextDeckOv.mode = '';
           }
           state.cardDeckOverrides[normOrigKey] = nextDeckOv;
           saveCardDeckOverrides();
@@ -10765,10 +10848,21 @@
             const rep = replaceDeckNameInArray(norm.decks, oldLower, newName);
             if (!rep.changed) return;
 
-            state.cardDeckOverrides[normPrompt] = {
+            const renamedDeckOv = {
               decks: rep.list.slice(),
               allFamilyLore: norm.allFamilyLore
             };
+            if (existingDeckOv && normalizeCardType(existingDeckOv.cardType)) {
+              renamedDeckOv.cardType = normalizeCardType(existingDeckOv.cardType);
+            }
+            if (
+              existingDeckOv &&
+              Object.prototype.hasOwnProperty.call(existingDeckOv, 'mode') &&
+              existingDeckOv.mode === ''
+            ) {
+              renamedDeckOv.mode = '';
+            }
+            state.cardDeckOverrides[normPrompt] = renamedDeckOv;
             deckOverridesChanged = true;
 
             if (existingOv && typeof existingOv === 'object' && existingOv.text) {
@@ -13190,15 +13284,6 @@
           }
         }
 
-        const COMPOSER_DOG_SUBLABELS = {
-          SKETCH: 'Draw',
-          FOREHEAD: 'Pack Act',
-          VOTE: 'Verdict',
-          TABOO: 'Taboo',
-          MIME: 'Solo Act',
-          SOUND: 'Sniff Test'
-        };
-
         const COMPOSER_TYPE_META = {
           thing: {
             desc: 'Objects, foods, or nouns · Draw, Taboo, Pack Act, Sniff Test',
@@ -13206,25 +13291,46 @@
             sanity: 'Quick test: Could someone draw, describe, or sniff-test this thing?',
             sparks: [
               {
-                key: 'thing_dish',
-                label: 'Signature Dish',
-                cue: 'Iconic food, treat, or recipe',
+                key: 'buried_bones',
+                label: 'Buried Bones',
+                cue: 'Old keepsakes, forgotten items, or mystery relics.',
                 starter: '',
-                placeholder: 'e.g., "The famous green bean casserole"'
+                placeholder: 'e.g., "The cursed souvenir from that 1998 road trip"'
               },
               {
-                key: 'thing_object',
-                label: 'Family Relic',
-                cue: 'Classic house object, gift, or decor',
+                key: 'old_tricks',
+                label: 'Old Tricks',
+                cue: 'Signature recipes, classic gear, or go-to staples.',
                 starter: '',
-                placeholder: 'e.g., "Grandma\'s cast-iron skillet"'
+                placeholder: 'e.g., "Ben\'s famous holiday salsa"'
               },
               {
-                key: 'thing_place',
-                label: 'Hangout Spot',
-                cue: 'Favorite restaurant, cabin, or trip spot',
+                key: 'kibble_of_truth',
+                label: 'Kibble of Truth',
+                cue: 'Oddly specific pack quirks, staples, or giveaways.',
                 starter: '',
-                placeholder: 'e.g., "The squeaky porch swing"'
+                placeholder: 'e.g., "{X}\'s emergency road-trip snack stash"'
+              },
+              {
+                key: 'howlers',
+                label: 'Howlers',
+                cue: 'Ridiculous objects, questionable gifts, or inside-joke treasures.',
+                starter: '',
+                placeholder: 'e.g., "Grandpa\'s albino porcupine snowflake"'
+              },
+              {
+                key: 'ruff_moments',
+                label: 'Ruff Moments',
+                cue: 'Infamous disasters, broken things, or regrettable buys.',
+                starter: '',
+                placeholder: 'e.g., "The burnt Thanksgiving dish we still talk about"'
+              },
+              {
+                key: 'zoomies',
+                label: 'Zoomies',
+                cue: 'Obsessions, high-energy toys, or chaotic gear.',
+                starter: '',
+                placeholder: 'e.g., "The leaf blower that never stops"'
               }
             ]
           },
@@ -13234,30 +13340,51 @@
             sanity: 'Quick test: Could someone draw or act out this moment?',
             sparks: [
               {
-                key: 'story_time',
-                label: 'The time {X}…',
-                cue: 'Unforgettable family blunder or adventure',
-                starter: 'The time {X} ',
-                placeholder: 'e.g., "The time {X} locked the keys in the car"'
-              },
-              {
-                key: 'story_trying',
-                label: 'Trying to…',
-                cue: 'Actable mishap or heroic struggle',
-                starter: 'Trying to ',
-                placeholder: 'e.g., "Trying to parallel park the minivan"'
-              },
-              {
-                key: 'story_habit',
-                label: 'Old Tricks',
-                cue: 'Classic family habit or catchphrase',
+                key: 'buried_bones',
+                label: 'Buried Bones',
+                cue: 'Dug-up family legends everyone still brings up.',
                 starter: '',
-                placeholder: 'e.g., "Shows up 3 hours early for flights"'
+                placeholder: 'e.g., "Trixie getting stuck in the block wall"'
+              },
+              {
+                key: 'old_tricks',
+                label: 'Old Tricks',
+                cue: 'A classic move someone pulls every single time.',
+                starter: '',
+                placeholder: 'e.g., "Trying to fix everything with duct tape"'
+              },
+              {
+                key: 'kibble_of_truth',
+                label: 'Kibble of Truth',
+                cue: 'An oddly specific habit caught in the act.',
+                starter: '',
+                placeholder: 'e.g., "{X} insisting they aren\'t tired, then snoring in 2 minutes"'
+              },
+              {
+                key: 'howlers',
+                label: 'Howlers',
+                cue: 'A laugh-out-loud mishap or unbelievable plot twist.',
+                starter: '',
+                placeholder: 'e.g., "Accidentally locking everyone on the patio"'
+              },
+              {
+                key: 'ruff_moments',
+                label: 'Ruff Moments',
+                cue: 'A messy detour, spill, or epic fail you survived.',
+                starter: '',
+                placeholder: 'e.g., "Dropping the whole tray on the driveway"'
+              },
+              {
+                key: 'zoomies',
+                label: 'Zoomies',
+                cue: 'Sudden chaos, sprinting, or peak over-excitement.',
+                starter: '',
+                placeholder: 'e.g., "Running through the house waving a spatula"'
               }
             ]
           },
           vote: {
-            desc: 'Muggsy — 3-2-1 group vote',
+            desc: 'Muggsy — Pack Verdict group vote',
             placeholder: 'e.g., "Most likely to adopt a stray animal?"',
             sanity: 'Debatable in theory. Unanimous in practice.',
             sparks: [
@@ -13278,6 +13405,14 @@
                 label: 'Who is the…',
                 starter: 'Who is the ',
                 placeholder: 'e.g., "Who is the last one out the door?"'
+              },
+              {
+                key: 'kibble_of_truth',
+                label: 'Kibble of Truth',
+                isFeaturedSpark: true,
+                cue: 'Oddly specific pack truths everyone secretly agrees on.',
+                starter: '',
+                placeholder: 'e.g., "Who is secretly the most competitive on family game night?"'
               }
             ]
           }
@@ -13316,16 +13451,112 @@
         }
 
         let composerSparkKey = null;
-        let composerAdvancedOpen = false;
         let composerTypeManuallyLocked = false;
         let composerTypeIsSuggested = false;
 
-        function setComposerAdvancedOpen(isOpen) {
-          composerAdvancedOpen = Boolean(isOpen);
-          const panel = document.getElementById('composerAdvancedDogPanel');
-          const toggle = document.getElementById('composerAdvancedDogToggle');
-          if (panel) panel.classList.toggle('hidden', !composerAdvancedOpen);
-          if (toggle) toggle.setAttribute('aria-expanded', composerAdvancedOpen ? 'true' : 'false');
+        // Live visualViewport + keyboard-adaptive tracking for Write / Edit Card modal
+        let composerViewportActive = false;
+        let composerBaselineHeight = 0;
+        let composerKeyboardOpen = false;
+        let composerOrientationTimer = null;
+        let composerFocusScrollTimer = null;
+
+        function setComposerKeyboardOpen(isOpen) {
+          const next = Boolean(isOpen);
+          composerKeyboardOpen = next;
+          const modal = document.getElementById('writeCardModal');
+          const ta = document.getElementById('composerPromptInput');
+          if (modal) {
+            modal.classList.toggle('is-keyboard-open', next);
+          }
+          if (ta) {
+            ta.rows = next ? 2 : 3;
+          }
+        }
+
+        function syncComposerViewportLayout() {
+          if (!composerViewportActive) return;
+          const modal = document.getElementById('writeCardModal');
+          if (!modal) return;
+          const vv = window.visualViewport;
+          if (vv && typeof vv.height === 'number') {
+            const vvHeight = Math.max(200, Math.round(vv.height));
+            const vvOffsetTop = Math.max(0, Math.round(vv.offsetTop || 0));
+            if (!composerBaselineHeight || vvHeight > composerBaselineHeight) {
+              composerBaselineHeight = vvHeight;
+            }
+            modal.style.position = 'fixed';
+            modal.style.top = vvOffsetTop + 'px';
+            modal.style.left = '0';
+            modal.style.right = '0';
+            modal.style.bottom = 'auto';
+            modal.style.height = vvHeight + 'px';
+
+            const heightDrop = composerBaselineHeight - vvHeight;
+            setComposerKeyboardOpen(heightDrop > 120);
+          } else {
+            modal.style.top = '';
+            modal.style.left = '';
+            modal.style.right = '';
+            modal.style.bottom = '';
+            modal.style.height = '';
+            setComposerKeyboardOpen(false);
+          }
+        }
+
+        function handleComposerOrientationChange() {
+          if (!composerViewportActive) return;
+          composerBaselineHeight = 0;
+          setComposerKeyboardOpen(false);
+          clearTimeout(composerOrientationTimer);
+          composerOrientationTimer = setTimeout(function () {
+            if (!composerViewportActive) return;
+            const vv = window.visualViewport;
+            composerBaselineHeight =
+              vv && typeof vv.height === 'number' ? Math.round(vv.height) : window.innerHeight || 0;
+            syncComposerViewportLayout();
+          }, 220);
+        }
+
+        function attachComposerViewportTracking() {
+          detachComposerViewportTracking();
+          composerViewportActive = true;
+          const vv = window.visualViewport;
+          composerBaselineHeight =
+            vv && typeof vv.height === 'number' ? Math.round(vv.height) : window.innerHeight || 0;
+          document.documentElement.classList.add('composer-modal-open');
+          document.body.classList.add('composer-modal-open');
+          syncComposerViewportLayout();
+          if (vv && typeof vv.addEventListener === 'function') {
+            vv.addEventListener('resize', syncComposerViewportLayout);
+            vv.addEventListener('scroll', syncComposerViewportLayout);
+          }
+          window.addEventListener('orientationchange', handleComposerOrientationChange);
+        }
+
+        function detachComposerViewportTracking() {
+          composerViewportActive = false;
+          composerBaselineHeight = 0;
+          clearTimeout(composerOrientationTimer);
+          clearTimeout(composerFocusScrollTimer);
+          const vv = window.visualViewport;
+          if (vv && typeof vv.removeEventListener === 'function') {
+            vv.removeEventListener('resize', syncComposerViewportLayout);
+            vv.removeEventListener('scroll', syncComposerViewportLayout);
+          }
+          window.removeEventListener('orientationchange', handleComposerOrientationChange);
+          document.documentElement.classList.remove('composer-modal-open');
+          document.body.classList.remove('composer-modal-open');
+          setComposerKeyboardOpen(false);
+          const modal = document.getElementById('writeCardModal');
+          if (modal) {
+            modal.style.position = '';
+            modal.style.top = '';
+            modal.style.left = '';
+            modal.style.right = '';
+            modal.style.bottom = '';
+            modal.style.height = '';
+          }
         }
 
         function setComposerCardType(nextType, isManual) {
@@ -13338,20 +13569,14 @@
             composerTypeIsSuggested = false;
           }
 
-          if (clean === 'vote') {
-            state.composerMode = 'VOTE';
-          } else {
-            if (state.composerMode === 'VOTE') {
-              state.composerMode = '';
-            } else if (clean === 'thing' && state.composerMode === 'MIME') {
-              state.composerMode = '';
-            } else if (clean === 'story' && state.composerMode === 'SOUND') {
-              state.composerMode = '';
+          if (prevType !== clean && composerSparkKey) {
+            const nextMeta = COMPOSER_TYPE_META[clean] || COMPOSER_TYPE_META.thing;
+            const sparkExistsOnNext = (nextMeta.sparks || []).some(function (s) {
+              return s.key === composerSparkKey;
+            });
+            if (!sparkExistsOnNext) {
+              composerSparkKey = null;
             }
-          }
-
-          if (prevType !== clean) {
-            composerSparkKey = null;
           }
           renderComposerTypeUI();
         }
@@ -13362,7 +13587,7 @@
           const tokenNote = document.getElementById('composerSpecialTokenNote');
           if (!input) return;
           if (nudge) {
-            const isVote = state.composerCardType === 'vote' || state.composerMode === 'VOTE';
+            const isVote = state.composerCardType === 'vote';
             const words = input.value.trim().split(/\s+/).filter(Boolean);
             const showNudge = !isVote && words.length >= 10;
             nudge.classList.toggle('hidden', !showNudge);
@@ -13382,20 +13607,38 @@
           const items = meta.sparks || [];
 
           sparkBar.classList.remove('is-clue-grid', 'is-vote-grid');
-          sparkBar.classList.add('is-vote-grid');
-          sparkBar.setAttribute('aria-label', typeKey + ' starter chips');
+          sparkBar.classList.add(isVote ? 'is-vote-grid' : 'is-clue-grid');
+          sparkBar.setAttribute(
+            'aria-label',
+            isVote ? 'Pack Verdict starters and Kibble of Truth spark' : 'Dog-themed idea sparks'
+          );
 
           items.forEach(function (item) {
             const btn = document.createElement('button');
             btn.type = 'button';
             const active = composerSparkKey === item.key;
-            btn.className =
-              'idea-spark-pill' +
-              (isVote ? ' is-vote-chip' : '') +
-              (active ? ' active' : '');
+            const chipTypeClass = isVote
+              ? item.isFeaturedSpark
+                ? ' is-vote-featured-spark'
+                : ' is-vote-chip'
+              : typeKey === 'story'
+              ? ' is-story-chip'
+              : ' is-thing-chip';
+            btn.className = 'idea-spark-pill' + chipTypeClass + (active ? ' active' : '');
             btn.dataset.spark = item.key;
             btn.setAttribute('aria-pressed', active ? 'true' : 'false');
-            btn.textContent = item.label;
+            if (item.isFeaturedSpark) {
+              const icon = document.createElement('span');
+              icon.className = 'idea-spark-icon';
+              icon.setAttribute('aria-hidden', 'true');
+              icon.textContent = '✦';
+              btn.appendChild(icon);
+              const lbl = document.createElement('span');
+              lbl.textContent = item.label;
+              btn.appendChild(lbl);
+            } else {
+              btn.textContent = item.label;
+            }
             sparkBar.appendChild(btn);
           });
         }
@@ -13411,15 +13654,15 @@
 
           renderComposerSparks();
 
-          hint.classList.remove('is-vote', 'is-spark');
+          hint.classList.remove('is-thing', 'is-story', 'is-vote');
           const activeSpec = (meta.sparks || []).find(function (s) {
             return s.key === composerSparkKey;
           });
           if (activeSpec) {
             input.placeholder = activeSpec.placeholder || meta.placeholder;
             if (activeSpec.cue) {
-              hint.textContent = activeSpec.label + ': ' + activeSpec.cue;
-              hint.classList.add('is-spark');
+              hint.textContent = activeSpec.cue;
+              hint.classList.add('is-' + typeKey);
               hint.classList.remove('hidden');
             } else {
               hint.textContent = '';
@@ -13440,17 +13683,13 @@
         }
 
         function renderComposerTypeUI() {
-          const typeKey =
-            state.composerMode === 'VOTE'
-              ? 'vote'
-              : normalizeCardType(state.composerCardType) || 'thing';
+          const typeKey = normalizeCardType(state.composerCardType) || 'thing';
           state.composerCardType = typeKey;
 
           const thingBtn = document.getElementById('composerTypeThingBtn');
           const storyBtn = document.getElementById('composerTypeStoryBtn');
           const voteBtn = document.getElementById('composerTypeVoteBtn');
           const descEl = document.getElementById('composerTypeDesc');
-          const advLabel = document.getElementById('composerAdvancedDogLabel');
 
           const btnMap = { thing: thingBtn, story: storyBtn, vote: voteBtn };
           const sugMap = {
@@ -13478,113 +13717,6 @@
             descEl.classList.remove('is-thing', 'is-story', 'is-vote');
             descEl.classList.add('is-' + typeKey);
           }
-
-          if (advLabel) {
-            const pinnedDog =
-              state.composerMode && state.composerMode !== 'VOTE'
-                ? DOG_DEFS.find(function (d) {
-                    return d.mode === state.composerMode;
-                  })
-                : null;
-            advLabel.textContent = pinnedDog
-              ? 'Advanced: pinned to ' + getDogDisplayName(pinnedDog.key) + ' (change)'
-              : 'Advanced: pin to 1 specific dog';
-          }
-
-          renderComposerDogStamps();
-        }
-
-        function renderComposerDogStamps() {
-          const grid = document.getElementById('composerDogStamps');
-          grid.textContent = '';
-
-          // Default: Any compatible dog for selected card type
-          const anyBtn = document.createElement('button');
-          anyBtn.type = 'button';
-          anyBtn.className = 'dog-stamp-btn' + (state.composerMode === '' ? ' selected' : '');
-          anyBtn.setAttribute('role', 'radio');
-          anyBtn.setAttribute('aria-checked', state.composerMode === '' ? 'true' : 'false');
-
-          const anyIcon = document.createElement('span');
-          anyIcon.className = 'dog-stamp-any';
-          anyIcon.textContent = '★';
-
-          const anyLabels = document.createElement('span');
-          anyLabels.className = 'dog-stamp-labels';
-          const anyName = document.createElement('span');
-          anyName.className = 'dog-stamp-name';
-          anyName.textContent = 'Any Fitting Dog';
-          const anySub = document.createElement('span');
-          anySub.className = 'dog-stamp-mode';
-          anySub.textContent = 'Auto by type';
-          anyLabels.appendChild(anyName);
-          anyLabels.appendChild(anySub);
-
-          anyBtn.appendChild(anyIcon);
-          anyBtn.appendChild(anyLabels);
-          anyBtn.addEventListener('click', function () {
-            composerTypeManuallyLocked = true;
-            composerTypeIsSuggested = false;
-            state.composerMode = '';
-            if (state.composerCardType === 'vote') {
-              state.composerCardType = 'thing';
-            }
-            composerSparkKey = null;
-            renderComposerTypeUI();
-          });
-          grid.appendChild(anyBtn);
-
-          DOG_DEFS.forEach(function (dog) {
-            const isSel = state.composerMode === dog.mode;
-            const btn = document.createElement('button');
-            btn.type = 'button';
-            btn.className =
-              'dog-stamp-btn' +
-              (dog.mode === 'VOTE' ? ' is-verdict' : '') +
-              (isSel ? ' selected' : '');
-            btn.setAttribute('role', 'radio');
-            btn.setAttribute('aria-checked', isSel ? 'true' : 'false');
-
-            const cv = document.createElement('canvas');
-            cv.className = 'dog-stamp-avatar';
-            cv.width = 56;
-            cv.height = 56;
-            renderDogAvatar(cv, dog.key, dog.wedgeColor);
-
-            const labels = document.createElement('span');
-            labels.className = 'dog-stamp-labels';
-            const nm = document.createElement('span');
-            nm.className = 'dog-stamp-name';
-            nm.textContent = getDogDisplayName(dog.key);
-            const md = document.createElement('span');
-            md.className = 'dog-stamp-mode';
-            md.textContent = COMPOSER_DOG_SUBLABELS[dog.mode] || dog.wedgeLabel;
-            labels.appendChild(nm);
-            labels.appendChild(md);
-
-            btn.appendChild(cv);
-            btn.appendChild(labels);
-            btn.addEventListener('click', function () {
-              const prevType = state.composerCardType;
-              composerTypeManuallyLocked = true;
-              composerTypeIsSuggested = false;
-              state.composerMode = dog.mode;
-              if (dog.mode === 'VOTE') {
-                state.composerCardType = 'vote';
-              } else if (dog.mode === 'SOUND') {
-                state.composerCardType = 'thing';
-              } else if (dog.mode === 'MIME') {
-                state.composerCardType = 'story';
-              } else if (state.composerCardType === 'vote') {
-                state.composerCardType = 'thing';
-              }
-              if (prevType !== state.composerCardType) {
-                composerSparkKey = null;
-              }
-              renderComposerTypeUI();
-            });
-            grid.appendChild(btn);
-          });
 
           updateComposerPromptHint();
         }
@@ -13751,12 +13883,10 @@
           cardEl.classList.remove('sliding-out');
           state.editingCard = null;
           resetRemoveCardGuard();
-          state.composerMode = '';
           state.composerCardType = 'thing';
           composerTypeManuallyLocked = false;
           composerTypeIsSuggested = false;
           composerSparkKey = null;
-          setComposerAdvancedOpen(false);
 
           const openDeck = String(state.activeDeck || '').trim();
           if (openDeck && !isPackLoreName(openDeck)) {
@@ -13778,6 +13908,9 @@
           renderComposerTypeUI();
           renderComposerDeckChips();
           modal.classList.remove('hidden');
+          const bodyEl = modal.querySelector('.composer-body');
+          if (bodyEl) bodyEl.scrollTop = 0;
+          attachComposerViewportTracking();
         }
 
         function openEditCardModal(card) {
@@ -13806,17 +13939,15 @@
 
           composerSelectedDecks = normDecks.decks.slice();
           composerSelectedPackLegends = Boolean(normDecks.allFamilyLore);
-          state.composerMode = inferComposerModeForCard(card);
+          const inferredMode = inferComposerModeForCard(card);
           const effType = getEffectiveCardType(card);
-          state.composerCardType = state.composerMode === 'VOTE' ? 'vote' : effType || 'thing';
+          state.composerCardType = inferredMode === 'VOTE' ? 'vote' : effType || 'thing';
           composerTypeManuallyLocked = true;
           composerTypeIsSuggested = false;
           composerSparkKey = null;
-          // Auto-expand individual dog picker when editing a card already pinned to 1 specific clue dog
-          setComposerAdvancedOpen(Boolean(state.composerMode && state.composerMode !== 'VOTE'));
 
           document.getElementById('writeCardTitle').textContent = 'Edit Card';
-          document.getElementById('slipCardSubmitBtn').textContent = 'Save Card';
+          document.getElementById('slipCardSubmitBtn').textContent = 'Save Changes';
 
           const removeFromDeckBtn = document.getElementById('removeFromDeckBtn');
           if (removeFromDeckBtn) {
@@ -13837,12 +13968,16 @@
           renderComposerTypeUI();
           renderComposerDeckChips();
           modal.classList.remove('hidden');
+          const bodyEl = modal.querySelector('.composer-body');
+          if (bodyEl) bodyEl.scrollTop = 0;
+          attachComposerViewportTracking();
         }
 
         function closeWriteCardModal() {
           resetRemoveCardGuard();
           state.editingCard = null;
           updateComposerDupNotice();
+          detachComposerViewportTracking();
           document.getElementById('writeCardModal').classList.add('hidden');
           document.getElementById('writeCardForm').classList.remove('sliding-out');
         }
@@ -14084,10 +14219,14 @@
               metaRow.className = 'pull-legends-row-meta';
               let hasMeta = false;
 
-              if (Array.isArray(card.modes) && card.modes.length === 1) {
-                const pinnedDog = DOG_DEFS.find(function (d) {
-                  return d.mode === card.modes[0];
-                });
+              const pullCardType = getEffectiveCardType(card);
+              if (pullCardType === 'vote' || (Array.isArray(card.modes) && card.modes.length === 1)) {
+                const pinnedDog =
+                  pullCardType === 'vote'
+                    ? getDogByMode('VOTE')
+                    : DOG_DEFS.find(function (d) {
+                        return d.mode === card.modes[0];
+                      });
                 if (pinnedDog) {
                   const tag = document.createElement('span');
                   tag.className = 'pull-legends-tag' + (pinnedDog.mode === 'VOTE' ? ' is-vote' : '');
@@ -16344,8 +16483,31 @@
             setComposerCardType('vote', true);
           });
 
-          document.getElementById('composerAdvancedDogToggle').addEventListener('click', function () {
-            setComposerAdvancedOpen(!composerAdvancedOpen);
+          document.getElementById('composerPromptInput').addEventListener('focus', function () {
+            const ta = this;
+            clearTimeout(composerFocusScrollTimer);
+            composerFocusScrollTimer = setTimeout(function () {
+              syncComposerViewportLayout();
+              const bodyEl = document.querySelector('#writeCardModal .composer-body');
+              if (!bodyEl || !ta) return;
+              const bodyRect = bodyEl.getBoundingClientRect();
+              const taRect = ta.getBoundingClientRect();
+              const bottomMargin = 12;
+              const topMargin = 8;
+              if (taRect.bottom > bodyRect.bottom - bottomMargin) {
+                const delta = taRect.bottom - (bodyRect.bottom - bottomMargin);
+                bodyEl.scrollTo({
+                  top: Math.max(0, bodyEl.scrollTop + delta),
+                  behavior: 'smooth'
+                });
+              } else if (taRect.top < bodyRect.top + topMargin) {
+                const delta = bodyRect.top + topMargin - taRect.top;
+                bodyEl.scrollTo({
+                  top: Math.max(0, bodyEl.scrollTop - delta),
+                  behavior: 'smooth'
+                });
+              }
+            }, 135);
           });
 
           document.getElementById('composerPromptInput').addEventListener('input', function () {
@@ -16522,11 +16684,9 @@
               return registerCustomDeckName(specName) || specName;
             });
 
-            const finalCardType =
-              state.composerMode === 'VOTE'
-                ? 'vote'
-                : normalizeCardType(state.composerCardType) || 'thing';
-            const finalModeRaw = finalCardType === 'vote' ? 'VOTE' : state.composerMode;
+            const finalCardType = normalizeCardType(state.composerCardType) || 'thing';
+            // Always save with an empty explicit dog pin (mode: "") — cardType drives Play spins
+            const finalModeRaw = '';
 
             const built = buildCardFromColumns(
               promptText,
@@ -16538,7 +16698,9 @@
               finalCardType
             );
             if (!built) return;
-            // Explicitly preserve exact decks[], allFamilyLore, kidsSafe, and cardType
+            // Explicitly preserve exact decks[], allFamilyLore, kidsSafe, cardType, and empty dog pin
+            built.modeRaw = '';
+            built.modes = finalCardType === 'vote' ? ['VOTE'] : ALL_ACTION_MODES.slice();
             built.decks = normalizedSpecs.slice();
             built.specialtyDecks = normalizedSpecs.slice();
             built.allFamilyLore = Boolean(allFamilyChecked);
@@ -16547,6 +16709,7 @@
 
             if (state.editingCard) {
               const target = state.editingCard;
+              const normOrig = normalizePromptKey(target.origKey);
               if (target.source === 'scratchpad') {
                 const idx = state.scratchpadCards.findIndex(function (c) {
                   return c.id === target.id;
@@ -16557,11 +16720,20 @@
                   state.scratchpadCards[idx] = built;
                   saveScratchpad();
                 }
+                if (normOrig) {
+                  state.cardDeckOverrides[normOrig] = {
+                    decks: built.decks.slice(),
+                    allFamilyLore: built.allFamilyLore,
+                    cardType: built.cardType,
+                    mode: ''
+                  };
+                  saveCardDeckOverrides();
+                }
               } else {
                 state.cardOverrides[target.origKey] = {
                   text: built.text,
-                  modeRaw: built.modeRaw,
-                  modes: built.modes,
+                  modeRaw: '',
+                  modes: built.modes.slice(),
                   cardType: built.cardType,
                   decks: built.decks.slice(),
                   specialtyDecks: built.decks.slice(),
@@ -16569,12 +16741,12 @@
                   kidsSafe: built.kidsSafe
                 };
                 saveCardOverrides();
-                const normOrig = normalizePromptKey(target.origKey);
                 if (normOrig) {
                   state.cardDeckOverrides[normOrig] = {
                     decks: built.decks.slice(),
                     allFamilyLore: built.allFamilyLore,
-                    cardType: built.cardType
+                    cardType: built.cardType,
+                    mode: ''
                   };
                   saveCardDeckOverrides();
                 }
