@@ -204,9 +204,18 @@
         flex-shrink: 0;
         display: inline-flex;
         align-items: center;
+        gap: 6px;
         min-height: 44px;
         padding: 0;
         text-align: left;
+      }
+
+      .brand-paw-icon {
+        width: 24px;
+        height: 24px;
+        object-fit: contain;
+        flex-shrink: 0;
+        display: block;
       }
 
       .brand-wordmark {
@@ -251,6 +260,10 @@
       }
 
       @media (min-width: 640px) {
+        .brand-paw-icon {
+          width: 28px;
+          height: 28px;
+        }
         .brand-wordmark {
           font-size: 1.08rem;
         }
@@ -304,12 +317,19 @@
         .topbar-inner {
           gap: 4px;
         }
+        .brand {
+          gap: 5px;
+        }
+        .brand-wordmark {
+          font-size: 0.92rem;
+          letter-spacing: -0.04em;
+        }
         .topbar-nav {
-          gap: 3px;
+          gap: 2px;
         }
         .nav-btn {
-          padding: 6px 7px;
-          font-size: 0.84rem;
+          padding: 6px 6px;
+          font-size: 0.8125rem;
           letter-spacing: -0.03em;
         }
         .topbar-sound-btn {
@@ -4600,11 +4620,28 @@
         border-top: 1px dashed var(--border-strong);
       }
 
+      .card-box-foot-meta {
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+        min-width: 0;
+      }
+
       .card-box-count {
         font-family: var(--font-mono);
         font-size: 0.8125rem;
         font-weight: 700;
+        line-height: 1.2;
         color: var(--ink-muted);
+        white-space: nowrap;
+      }
+
+      .card-box-date {
+        font-family: var(--font-sans);
+        font-size: 12px;
+        font-weight: 400;
+        line-height: 1.2;
+        color: #475569;
         white-space: nowrap;
       }
 
@@ -4616,6 +4653,7 @@
         border-radius: 4px;
         letter-spacing: 0.03em;
         white-space: nowrap;
+        flex-shrink: 0;
         background: var(--box-main);
         color: var(--box-on-solid);
         border: 1.5px solid var(--ink);
@@ -5568,10 +5606,16 @@
       .composer-type-desc {
         margin-top: 4px;
         font-family: var(--font-sans);
-        font-size: 0.84rem;
+        font-size: 12px;
         font-weight: 600;
         line-height: 1.35;
         color: var(--ink-muted);
+      }
+
+      @media (min-width: 640px) {
+        .composer-type-desc {
+          font-size: 13px;
+        }
       }
 
       .composer-type-desc.is-thing {
@@ -5888,6 +5932,7 @@
     <header class="topbar" id="topBar">
       <div class="topbar-inner">
         <button type="button" class="brand" id="brandBtn" aria-label="Pack Tails Cards" title="Pack Tails">
+          <img src="./paw-mark.svg?v=4" alt="" aria-hidden="true" class="brand-paw-icon" width="26" height="26" />
           <span class="brand-wordmark"><span class="brand-word-pack">Pack</span><span class="brand-word-tails">Tails</span></span>
         </button>
         <nav class="topbar-nav" aria-label="Primary">
@@ -6247,7 +6292,7 @@
             <button type="button" class="filter-btn" data-filter="TYPE:story">Story</button>
             <button type="button" class="filter-btn" data-filter="VOTE">Muggsy &bull; Verdict</button>
             <button type="button" class="filter-btn" data-filter="SKETCH">Majerle &bull; Draw</button>
-            <button type="button" class="filter-btn" data-filter="TABOO">Fitz &bull; Taboo</button>
+            <button type="button" class="filter-btn" data-filter="TABOO">Fitz &bull; No-No Words</button>
             <button type="button" class="filter-btn" data-filter="MIME">Shiner &bull; Solo Act</button>
             <button type="button" class="filter-btn" data-filter="FOREHEAD">Jamie &bull; Pack Act</button>
             <button type="button" class="filter-btn" data-filter="SOUND">Tater &bull; Sniff Test</button>
@@ -6816,7 +6861,7 @@
               </button>
             </div>
             <div class="composer-type-desc is-thing" id="composerTypeDesc">
-              Draw &middot; Taboo &middot; Pack Act &middot; Sniff Test
+              Draw &middot; No-No Words &middot; Pack Act &middot; Sniff Test
             </div>
           </div>
 
@@ -7247,6 +7292,7 @@
         const ACTIVE_DECK_KEY = 'kittellore_active_deck';
         const CUSTOM_DECKS_KEY = 'kittellore_custom_decks';
         const DECK_COLORS_KEY = 'kittellore_deck_colors';
+        const DECK_CREATED_AT_KEY = 'kittellore_deck_created_at';
         const DECK_ROSTERS_KEY = 'kittellore_deck_rosters';
         const LAST_ROSTER_KEY = 'kittellore_last_roster';
         const TURN_COLOR_INDEX_KEY = 'kittellore_turn_color_index';
@@ -7318,13 +7364,13 @@
             key: 'fitz',
             defaultName: 'Fitz',
             mode: 'TABOO',
-            modeTitle: 'TABOO',
-            wedgeLabel: 'TABOO',
+            modeTitle: 'NO-NO WORDS',
+            wedgeLabel: 'NO-NO WORDS',
             wedgeColor: '#BD4337',
             tintColor: '#F9E7E5',
             textColor: '#99342A',
-            shortDesc: 'Describe without saying the forbidden words',
-            rules: 'Describe the prompt so the group guesses it without saying any of the red forbidden words.'
+            shortDesc: 'Describe it — don\'t say any words on the card!',
+            rules: 'Describe it — don\'t say any words on the card!'
           },
           {
             key: 'shiner',
@@ -7794,6 +7840,7 @@
           openDecksPopoverCardKey: null,
           customDecks: [],       // Locally created deck names so empty decks stay visible as Card Boxes
           deckColors: {},        // Persisted in kittellore_deck_colors (normalized deck name -> hex from TURN_RAINBOW_COLORS)
+          deckCreatedAt: {},     // Persisted in kittellore_deck_created_at ({ [deckName]: 'YYYY-MM' })
           deckRosters: {},       // Persisted in kittellore_deck_rosters ({ [normalizedDeckKey]: string[] })
           lastRoster: [],        // Persisted in kittellore_last_roster (most recently played non-empty group)
           playGroupBannerDeck: '',
@@ -8247,6 +8294,33 @@
             }
             if (deckColorsMigrated) {
               saveDeckColors();
+            }
+          } catch (_e) {}
+
+          // Load persisted per-deck creation month/year (kittellore_deck_created_at)
+          state.deckCreatedAt = {};
+          try {
+            const rawCreatedAt = localStorage.getItem(DECK_CREATED_AT_KEY);
+            if (rawCreatedAt) {
+              const parsedCreated = JSON.parse(rawCreatedAt);
+              if (parsedCreated && typeof parsedCreated === 'object' && !Array.isArray(parsedCreated)) {
+                Object.keys(parsedCreated).forEach(function (rawKey) {
+                  const canonicalKey = isPackLoreName(rawKey) ? PACK_LORE_NAME : String(rawKey || '').trim();
+                  const ym = normalizeYearMonth(parsedCreated[rawKey]);
+                  if (!canonicalKey || !ym) return;
+                  const existingKey = findDeckCreatedAtKey(canonicalKey);
+                  const existingVal = state.deckCreatedAt[existingKey];
+                  if (existingVal) {
+                    const earlier = ym < existingVal ? ym : existingVal;
+                    if (existingKey !== canonicalKey) {
+                      delete state.deckCreatedAt[existingKey];
+                    }
+                    state.deckCreatedAt[canonicalKey] = earlier;
+                  } else {
+                    state.deckCreatedAt[canonicalKey] = ym;
+                  }
+                });
+              }
             }
           } catch (_e) {}
 
@@ -10652,6 +10726,147 @@
           } catch (_e) {}
         }
 
+        function getCurrentLocalYearMonth() {
+          const now = new Date();
+          const year = now.getFullYear();
+          const month = String(now.getMonth() + 1).padStart(2, '0');
+          return String(year) + '-' + month;
+        }
+
+        function normalizeYearMonth(raw) {
+          if (typeof raw !== 'string') return '';
+          const trimmed = raw.trim();
+          const m = trimmed.match(/^(\d{4})-(\d{2})(?:$|[-T\s])/);
+          if (!m) return '';
+          const year = parseInt(m[1], 10);
+          const month = parseInt(m[2], 10);
+          if (isNaN(year) || isNaN(month) || year < 1970 || year > 9999 || month < 1 || month > 12) {
+            return '';
+          }
+          return String(year) + '-' + String(month).padStart(2, '0');
+        }
+
+        function formatDeckMonthYear(value) {
+          const ym = normalizeYearMonth(value);
+          if (!ym) return '';
+          const parts = ym.split('-');
+          const year = parseInt(parts[0], 10);
+          const month = parseInt(parts[1], 10);
+          const d = new Date(year, month - 1, 1);
+          if (isNaN(d.getTime())) return '';
+          try {
+            return d.toLocaleDateString('en-US', { month: 'short', year: 'numeric' });
+          } catch (_e) {
+            const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+            return (months[month - 1] || '') + ' ' + year;
+          }
+        }
+
+        function saveDeckCreatedAt() {
+          try {
+            localStorage.setItem(DECK_CREATED_AT_KEY, JSON.stringify(state.deckCreatedAt || {}));
+          } catch (_e) {}
+        }
+
+        function findDeckCreatedAtKey(deckName) {
+          const clean = String(deckName || '').trim();
+          const canonical = isPackLoreName(clean) ? PACK_LORE_NAME : clean;
+          if (!canonical) return '';
+          if (state.deckCreatedAt && Object.prototype.hasOwnProperty.call(state.deckCreatedAt, canonical)) {
+            return canonical;
+          }
+          const lower = canonical.toLowerCase();
+          const keys = Object.keys(state.deckCreatedAt || {});
+          for (let i = 0; i < keys.length; i++) {
+            if (keys[i].toLowerCase() === lower) return keys[i];
+          }
+          return canonical;
+        }
+
+        function getDeckCreatedAt(deckName) {
+          const key = findDeckCreatedAtKey(deckName);
+          if (!key || !state.deckCreatedAt) return '';
+          return normalizeYearMonth(state.deckCreatedAt[key]);
+        }
+
+        function ensureDeckCreatedAt(deckName, preferredValue, opts) {
+          const clean = String(deckName || '').trim();
+          const canonical = isPackLoreName(clean) ? PACK_LORE_NAME : clean;
+          if (!canonical) return '';
+          if (!state.deckCreatedAt || typeof state.deckCreatedAt !== 'object') {
+            state.deckCreatedAt = {};
+          }
+          const existingKey = findDeckCreatedAtKey(canonical);
+          const existingVal = normalizeYearMonth(state.deckCreatedAt[existingKey]);
+          const prefVal = normalizeYearMonth(preferredValue);
+          const skipSave = Boolean(opts && opts.skipSave);
+          const preferEarlier = Boolean(opts && opts.preferEarlier);
+
+          if (!existingVal) {
+            const nextVal = prefVal || getCurrentLocalYearMonth();
+            if (existingKey && existingKey !== canonical) {
+              delete state.deckCreatedAt[existingKey];
+            }
+            state.deckCreatedAt[canonical] = nextVal;
+            if (!skipSave) saveDeckCreatedAt();
+            return nextVal;
+          }
+
+          let changed = false;
+          let resolved = existingVal;
+          if (preferEarlier && prefVal && prefVal < existingVal) {
+            resolved = prefVal;
+            changed = true;
+          }
+          if (existingKey !== canonical) {
+            delete state.deckCreatedAt[existingKey];
+            changed = true;
+          }
+          if (changed || state.deckCreatedAt[canonical] !== resolved) {
+            state.deckCreatedAt[canonical] = resolved;
+            if (!skipSave) saveDeckCreatedAt();
+          }
+          return resolved;
+        }
+
+        function backfillMissingDeckCreatedAt() {
+          if (!state.deckCreatedAt || typeof state.deckCreatedAt !== 'object') {
+            state.deckCreatedAt = {};
+          }
+          let changed = false;
+          const todayYm = getCurrentLocalYearMonth();
+          const namesToEnsure = [PACK_LORE_NAME];
+          getUniqueSpecialtyDecks().forEach(function (spec) {
+            if (spec && spec.label) namesToEnsure.push(spec.label);
+          });
+          if (
+            getLegacyWrittenCards(false).length > 0 ||
+            String(state.activeDeck || '').trim().toLowerCase() === WRITTEN_CARDS_NAME.toLowerCase()
+          ) {
+            namesToEnsure.push(WRITTEN_CARDS_NAME);
+          }
+          namesToEnsure.forEach(function (name) {
+            const canonical = isPackLoreName(name) ? PACK_LORE_NAME : String(name || '').trim();
+            if (!canonical) return;
+            const existingKey = findDeckCreatedAtKey(canonical);
+            const existingVal = normalizeYearMonth(state.deckCreatedAt[existingKey]);
+            if (!existingVal) {
+              if (existingKey && existingKey !== canonical) {
+                delete state.deckCreatedAt[existingKey];
+              }
+              state.deckCreatedAt[canonical] = todayYm;
+              changed = true;
+            } else if (existingKey !== canonical) {
+              delete state.deckCreatedAt[existingKey];
+              state.deckCreatedAt[canonical] = existingVal;
+              changed = true;
+            }
+          });
+          if (changed) {
+            saveDeckCreatedAt();
+          }
+        }
+
         function getDeckColor(deckName) {
           const packColor = findRainbowColorByHex(PACK_LORE_COLOR_HEX) || TURN_RAINBOW_COLORS[4];
           const clean = String(deckName || '').trim();
@@ -10698,12 +10913,13 @@
           return findRainbowColorByHex(chosenHex) || packColor;
         }
 
-        function registerCustomDeckName(rawName) {
+        function registerCustomDeckName(rawName, preferredCreatedAt) {
           const clean = String(rawName || '').trim();
           if (!clean || isPackLoreName(clean)) return '';
           const lower = clean.toLowerCase();
           if (lower === WRITTEN_CARDS_NAME.toLowerCase()) {
             getDeckColor(clean);
+            ensureDeckCreatedAt(clean, preferredCreatedAt, { preferEarlier: true });
             return clean;
           }
           const existing = state.customDecks.find(function (d) {
@@ -10713,9 +10929,11 @@
             state.customDecks.push(clean);
             saveCustomDecks();
             getDeckColor(clean);
+            ensureDeckCreatedAt(clean, preferredCreatedAt, { preferEarlier: true });
             return clean;
           }
           getDeckColor(existing);
+          ensureDeckCreatedAt(existing, preferredCreatedAt, { preferEarlier: true });
           return existing;
         }
 
@@ -10953,6 +11171,29 @@
           if (oldLower !== newLower && state.lastPlayedKeyByDeck && state.lastPlayedKeyByDeck[oldLower]) {
             state.lastPlayedKeyByDeck[newLower] = state.lastPlayedKeyByDeck[oldLower];
             delete state.lastPlayedKeyByDeck[oldLower];
+          }
+
+          // Propagate deck rename to deck creation dates (kittellore_deck_created_at)
+          if (state.deckCreatedAt && typeof state.deckCreatedAt === 'object') {
+            let earliestDate = '';
+            let createdChanged = false;
+            Object.keys(state.deckCreatedAt).forEach(function (k) {
+              const kLow = k.toLowerCase();
+              if (kLow === oldLower || kLow === newLower) {
+                const ym = normalizeYearMonth(state.deckCreatedAt[k]);
+                if (ym && (!earliestDate || ym < earliestDate)) {
+                  earliestDate = ym;
+                }
+                if (k !== newName) {
+                  delete state.deckCreatedAt[k];
+                  createdChanged = true;
+                }
+              }
+            });
+            if (earliestDate && (createdChanged || state.deckCreatedAt[newName] !== earliestDate)) {
+              state.deckCreatedAt[newName] = earliestDate;
+              saveDeckCreatedAt();
+            }
           }
 
           // 3) Update all locally written cards (kittellore_scratchpad)
@@ -12399,7 +12640,7 @@
 
         const MODE_KICKERS = {
           FOREHEAD: 'PHONE FACES THE ROOM — EVERYONE ACTS + SOUNDS!',
-          TABOO: 'DESCRIBE IT — DO NOT SAY THE RED WORDS!',
+          TABOO: 'Describe it — don\'t say any words on the card!',
           MIME: 'SOLO ACT — ACT IT OUT, SOUNDS WELCOME, NO TALKING!',
           SOUND: '1-WORD CLUE · 10 YES/NO QUESTIONS'
         };
@@ -12905,11 +13146,23 @@
           const foot = document.createElement('div');
           foot.className = 'card-box-foot';
 
+          const footMeta = document.createElement('div');
+          footMeta.className = 'card-box-foot-meta';
+
           const countEl = document.createElement('span');
           countEl.className = 'card-box-count tabular';
           countEl.textContent = opts.count + (opts.count === 1 ? ' CARD' : ' CARDS');
+          footMeta.appendChild(countEl);
 
-          foot.appendChild(countEl);
+          const dateLabel = formatDeckMonthYear(opts.createdAt);
+          if (dateLabel) {
+            const dateEl = document.createElement('span');
+            dateEl.className = 'card-box-date';
+            dateEl.textContent = dateLabel;
+            footMeta.appendChild(dateEl);
+          }
+
+          foot.appendChild(footMeta);
           if (opts.active) {
             const stampEl = document.createElement('span');
             stampEl.className = 'card-box-stamp';
@@ -12928,6 +13181,7 @@
         function renderCardBoxes() {
           const grid = document.getElementById('cardBoxesGrid');
           if (!grid) return;
+          backfillMissingDeckCreatedAt();
           grid.textContent = '';
 
           const activeLower = String(state.activeDeck || '').trim().toLowerCase();
@@ -12939,6 +13193,7 @@
               miniTag: 'VAULT',
               color: getDeckColor(PACK_LORE_NAME),
               count: getPackLoreCards(true).length,
+              createdAt: getDeckCreatedAt(PACK_LORE_NAME),
               active: isPackLoreName(state.activeDeck),
               onSelect: function () {
                 Sound.playTick(0.65);
@@ -12955,6 +13210,7 @@
                 title: spec.label,
                 color: getDeckColor(spec.label),
                 count: getOwnDeckCards(spec.label, true).length,
+                createdAt: getDeckCreatedAt(spec.label),
                 active: activeLower === spec.key,
                 onSelect: function () {
                   Sound.playTick(0.65);
@@ -12971,6 +13227,7 @@
                 title: WRITTEN_CARDS_NAME,
                 color: getDeckColor(WRITTEN_CARDS_NAME),
                 count: getLegacyWrittenCards(true).length,
+                createdAt: getDeckCreatedAt(WRITTEN_CARDS_NAME),
                 active: activeLower === WRITTEN_CARDS_NAME.toLowerCase(),
                 onSelect: function () {
                   Sound.playTick(0.65);
@@ -13521,7 +13778,7 @@
 
         const COMPOSER_TYPE_META = {
           thing: {
-            desc: 'Draw · Taboo · Pack Act · Sniff Test',
+            desc: 'Draw · No-No Words · Pack Act · Sniff Test',
             placeholder: 'e.g., "Grandpa\'s albino porcupine snowflake"',
             sanity: 'Quick test: Could someone draw, describe, or sniff-test this thing?',
             sparks: [
@@ -13564,7 +13821,7 @@
             ]
           },
           story: {
-            desc: 'Draw · Taboo · Solo Act · Pack Act',
+            desc: 'Draw · No-No Words · Solo Act · Pack Act',
             placeholder: 'e.g., "Trixie getting stuck in the block wall"',
             sanity: 'Quick test: Could someone act out, draw, or describe this moment?',
             sparks: [
@@ -14640,40 +14897,55 @@
             return out;
           });
           const colorKey = isPack ? PACK_LORE_COLOR_HEX : getDeckColor(clean).main;
+          const resolvedName = isPack ? PACK_LORE_NAME : clean;
+          const createdAt = getDeckCreatedAt(resolvedName) || undefined;
           if (sharing && typeof sharing.buildSingleDeckPayload === 'function') {
             return sharing.buildSingleDeckPayload({
-              deckName: isPack ? PACK_LORE_NAME : clean,
+              deckName: resolvedName,
               isPackLegends: isPack,
               colorKey: colorKey,
+              createdAt: createdAt,
               cards: cards
             });
           }
-          return {
+          const fallbackPayload = {
             format: 'packtails-deck',
             version: 1,
             exportedAt: new Date().toISOString(),
-            deckName: isPack ? PACK_LORE_NAME : clean,
+            deckName: resolvedName,
             isPackLegends: isPack,
             colorKey: colorKey,
             cards: cards
           };
+          if (createdAt) fallbackPayload.createdAt = createdAt;
+          return fallbackPayload;
         }
 
         function buildAllDecksBackupPayload() {
+          backfillMissingDeckCreatedAt();
           const sharing = window.PackTailsSharing;
           const decks = [serializeDeckForShare(PACK_LORE_NAME)];
+          const deckCreatedAt = {};
+          const packDate = getDeckCreatedAt(PACK_LORE_NAME);
+          if (packDate) deckCreatedAt[PACK_LORE_NAME] = packDate;
           getUniqueSpecialtyDecks().forEach(function (spec) {
             decks.push(serializeDeckForShare(spec.label));
+            const specDate = getDeckCreatedAt(spec.label);
+            if (specDate) deckCreatedAt[spec.label] = specDate;
           });
           if (sharing && typeof sharing.buildFullBackupPayload === 'function') {
-            return sharing.buildFullBackupPayload(decks);
+            return sharing.buildFullBackupPayload(decks, deckCreatedAt);
           }
-          return {
+          const fallbackBackup = {
             format: 'packtails-backup',
             version: 1,
             exportedAt: new Date().toISOString(),
             decks: decks
           };
+          if (Object.keys(deckCreatedAt).length > 0) {
+            fallbackBackup.deckCreatedAt = deckCreatedAt;
+          }
+          return fallbackBackup;
         }
 
         async function openShareDeckModal() {
@@ -14839,8 +15111,13 @@
           if (pendingDeckImport.kind === 'single') {
             const deck = pendingDeckImport.deck;
             const isPack = Boolean(deck.isPackLegends) || isPackLoreName(deck.deckName);
+            const singleCreatedLabel = formatDeckMonthYear(deck.createdAt);
             if (titleEl) titleEl.textContent = 'Import Preview';
-            if (subEl) subEl.textContent = 'Duplicates already in this deck will be skipped automatically.';
+            if (subEl) {
+              subEl.textContent = singleCreatedLabel
+                ? 'Created ' + singleCreatedLabel + ' · Duplicates already in this deck will be skipped automatically.'
+                : 'Duplicates already in this deck will be skipped automatically.';
+            }
 
             if (singleHead) singleHead.classList.toggle('hidden', isPack);
             if (packHead) packHead.classList.toggle('hidden', !isPack);
@@ -14966,7 +15243,16 @@
             title.textContent = diff.targetName;
             const sub = document.createElement('div');
             sub.className = 'import-preview-row-meta tabular';
-            sub.textContent = diff.total + (diff.total === 1 ? ' card in file' : ' cards in file');
+            const backupDeckDate = formatDeckMonthYear(
+              deck.createdAt ||
+                (pendingDeckImport.deckCreatedAt &&
+                  (pendingDeckImport.deckCreatedAt[diff.targetName] ||
+                    pendingDeckImport.deckCreatedAt[diff.isPack ? PACK_LORE_NAME : deck.deckName]))
+            );
+            sub.textContent =
+              diff.total +
+              (diff.total === 1 ? ' card in file' : ' cards in file') +
+              (backupDeckDate ? ' · Created ' + backupDeckDate : '');
             textWrap.appendChild(title);
             textWrap.appendChild(sub);
 
@@ -15065,15 +15351,31 @@
           getDeckColor(clean);
         }
 
-        function mergeImportedDeckCards(deck, overrideName) {
+        function mergeImportedDeckCards(deck, overrideName, backupCreatedAtMap) {
           const diff = computeSingleDeckDiff(deck, overrideName);
           const isPack = diff.isPack;
           const targetName = diff.targetName;
           if (!targetName) return { added: 0, targetName: '' };
 
+          let importedCreatedAt = normalizeYearMonth(deck.createdAt);
+          if (!importedCreatedAt && backupCreatedAtMap && typeof backupCreatedAtMap === 'object') {
+            const lookupKey = isPack ? PACK_LORE_NAME : deck.deckName;
+            const lookupLower = String(lookupKey || '').trim().toLowerCase();
+            const mapKeys = Object.keys(backupCreatedAtMap);
+            for (let i = 0; i < mapKeys.length; i++) {
+              const mk = mapKeys[i];
+              if ((isPack && isPackLoreName(mk)) || mk.toLowerCase() === lookupLower) {
+                importedCreatedAt = normalizeYearMonth(backupCreatedAtMap[mk]);
+                if (importedCreatedAt) break;
+              }
+            }
+          }
+
           if (!isPack) {
-            registerCustomDeckName(targetName);
+            registerCustomDeckName(targetName, importedCreatedAt);
             assignImportedDeckColorIfNew(targetName, deck.colorKey);
+          } else if (importedCreatedAt) {
+            ensureDeckCreatedAt(PACK_LORE_NAME, importedCreatedAt, { preferEarlier: true });
           }
 
           if (diff.newCards.length === 0) {
@@ -15185,8 +15487,13 @@
           // Backup multi-deck import
           let totalAdded = 0;
           let decksTouched = 0;
+          const backupDates = pendingDeckImport.deckCreatedAt || null;
           pendingDeckImport.decks.forEach(function (deck) {
-            const res = mergeImportedDeckCards(deck, deck.isPackLegends ? PACK_LORE_NAME : deck.deckName);
+            const res = mergeImportedDeckCards(
+              deck,
+              deck.isPackLegends ? PACK_LORE_NAME : deck.deckName,
+              backupDates
+            );
             if (res.added > 0) {
               totalAdded += res.added;
               decksTouched++;
@@ -17601,6 +17908,7 @@
 
         // Bootstrap (Starts on Step 1: 1. Choose a Deck on the Cards tab)
         loadState();
+        backfillMissingDeckCreatedAt();
         applyTurnRainbowVars();
         bindEvents();
         initPWA();

@@ -24,6 +24,7 @@ export interface SingleDeckPayload {
   deckName: string;
   isPackLegends: boolean;
   colorKey?: string;
+  createdAt?: string;
   cards: SharedCard[];
 }
 
@@ -31,12 +32,13 @@ export interface FullBackupPayload {
   format: 'packtails-backup';
   version: 1;
   exportedAt: string;
+  deckCreatedAt?: Record<string, string>;
   decks: SingleDeckPayload[];
 }
 
 export type DecodedImportResult =
   | { kind: 'single'; deck: SingleDeckPayload }
-  | { kind: 'backup'; decks: SingleDeckPayload[] };
+  | { kind: 'backup'; decks: SingleDeckPayload[]; deckCreatedAt?: Record<string, string> };
 
 export interface ShareFileOutcome {
   status: 'shared' | 'downloaded' | 'cancelled';
@@ -76,6 +78,17 @@ export function sanitizeCardType(raw: unknown): CardType {
   if (low === 'story' || low === 's') return 'story';
   if (low === 'vote' || low === 'v' || low === 'verdict') return 'vote';
   return '';
+}
+
+export function sanitizeYearMonth(raw: unknown): string | undefined {
+  if (typeof raw !== 'string') return undefined;
+  const trimmed = raw.trim();
+  const m = trimmed.match(/^(\d{4})-(\d{2})(?:$|[-T\s])/);
+  if (!m) return undefined;
+  const year = parseInt(m[1], 10);
+  const month = parseInt(m[2], 10);
+  if (year < 1970 || year > 9999 || month < 1 || month > 12) return undefined;
+  return String(year) + '-' + String(month).padStart(2, '0');
 }
 
 function encodeCardTypeShort(ct?: CardType): '' | 't' | 's' | 'v' {
@@ -158,6 +171,7 @@ export function buildSingleDeckPayload(params: {
   deckName: string;
   isPackLegends: boolean;
   colorKey?: string;
+  createdAt?: string;
   cards: SharedCard[];
 }): SingleDeckPayload {
   const isPack = Boolean(params.isPackLegends) || isPackLegendsLikeName(params.deckName);
@@ -178,23 +192,54 @@ export function buildSingleDeckPayload(params: {
   if (params.colorKey && typeof params.colorKey === 'string' && params.colorKey.trim()) {
     payload.colorKey = params.colorKey.trim();
   }
+  const cleanCreatedAt = sanitizeYearMonth(params.createdAt);
+  if (cleanCreatedAt) {
+    payload.createdAt = cleanCreatedAt;
+  }
   return payload;
 }
 
-export function buildFullBackupPayload(decks: SingleDeckPayload[]): FullBackupPayload {
-  return {
+export function buildFullBackupPayload(
+  decks: SingleDeckPayload[],
+  deckCreatedAt?: Record<string, string>
+): FullBackupPayload {
+  const builtDecks = decks.map((d) =>
+    buildSingleDeckPayload({
+      deckName: d.deckName,
+      isPackLegends: d.isPackLegends,
+      colorKey: d.colorKey,
+      createdAt: d.createdAt,
+      cards: d.cards,
+    })
+  );
+  const createdMap: Record<string, string> = {};
+  if (deckCreatedAt && typeof deckCreatedAt === 'object') {
+    Object.keys(deckCreatedAt).forEach((k) => {
+      const cleanKey = isPackLegendsLikeName(k) ? PACK_LEGENDS_NAME : String(k || '').trim();
+      const ym = sanitizeYearMonth(deckCreatedAt[k]);
+      if (cleanKey && ym) {
+        createdMap[cleanKey] = ym;
+      }
+    });
+  }
+  builtDecks.forEach((d) => {
+    const key = d.isPackLegends ? PACK_LEGENDS_NAME : d.deckName;
+    if (d.createdAt && !createdMap[key]) {
+      createdMap[key] = d.createdAt;
+    } else if (!d.createdAt && createdMap[key]) {
+      d.createdAt = createdMap[key];
+    }
+  });
+  const payload: FullBackupPayload = {
     format: 'packtails-backup',
     version: 1,
     exportedAt: new Date().toISOString(),
-    decks: decks.map((d) =>
-      buildSingleDeckPayload({
-        deckName: d.deckName,
-        isPackLegends: d.isPackLegends,
-        colorKey: d.colorKey,
-        cards: d.cards,
-      })
-    ),
+    decks: builtDecks,
   };
+  if (Object.keys(createdMap).length > 0) {
+    payload.deckCreatedAt = createdMap;
+  }
+  return payload;
 }
 
 function bytesToBase64Url(bytes: Uint8Array): string {
@@ -342,6 +387,7 @@ function validateSingleDeckObject(raw: unknown): SingleDeckPayload {
   );
   const colorKey =
     typeof obj.colorKey === 'string' && obj.colorKey.trim() ? obj.colorKey.trim() : undefined;
+  const createdAt = sanitizeYearMonth(obj.createdAt);
   return {
     format: 'packtails-deck',
     version: 1,
@@ -349,6 +395,7 @@ function validateSingleDeckObject(raw: unknown): SingleDeckPayload {
     deckName,
     isPackLegends: isPack,
     ...(colorKey ? { colorKey } : {}),
+    ...(createdAt ? { createdAt } : {}),
     cards,
   };
 }
@@ -372,7 +419,35 @@ export function parseDeckJsonText(rawText: string): DecodedImportResult {
     if (decks.length === 0) {
       throw new Error(READ_ERROR_MESSAGE);
     }
-    return { kind: 'backup', decks };
+    const deckCreatedAt: Record<string, string> = {};
+    const lowerLookup = new Map<string, string>();
+    if (obj.deckCreatedAt && typeof obj.deckCreatedAt === 'object' && !Array.isArray(obj.deckCreatedAt)) {
+      const rawMap = obj.deckCreatedAt as Record<string, unknown>;
+      Object.keys(rawMap).forEach((k) => {
+        const cleanKey = isPackLegendsLikeName(k) ? PACK_LEGENDS_NAME : String(k || '').trim();
+        const ym = sanitizeYearMonth(rawMap[k]);
+        if (cleanKey && ym) {
+          deckCreatedAt[cleanKey] = ym;
+          lowerLookup.set(cleanKey.toLowerCase(), ym);
+        }
+      });
+    }
+    decks.forEach((d) => {
+      const key = d.isPackLegends ? PACK_LEGENDS_NAME : d.deckName;
+      if (!d.createdAt) {
+        const fromMap = deckCreatedAt[key] || lowerLookup.get(key.toLowerCase());
+        if (fromMap) {
+          d.createdAt = fromMap;
+        }
+      } else if (!deckCreatedAt[key]) {
+        deckCreatedAt[key] = d.createdAt;
+      }
+    });
+    return {
+      kind: 'backup',
+      decks,
+      ...(Object.keys(deckCreatedAt).length > 0 ? { deckCreatedAt } : {}),
+    };
   }
   throw new Error(READ_ERROR_MESSAGE);
 }
@@ -638,6 +713,7 @@ export const PackTailsSharingAPI = {
   isPackLegendsLikeName,
   normalizePromptForMatch,
   sanitizeCardType,
+  sanitizeYearMonth,
   sanitizeMode,
   slugifyDeckFilename,
   buildSingleDeckPayload,
