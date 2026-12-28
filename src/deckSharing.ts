@@ -8,10 +8,13 @@ export const READ_ERROR_MESSAGE = "Couldn't read that deck link or file.";
 
 const VALID_MODES = new Set(['', 'VOTE', 'SKETCH', 'FOREHEAD', 'TABOO', 'MIME', 'SOUND']);
 
+export type CardType = 'thing' | 'story' | 'vote' | '';
+
 export interface SharedCard {
   prompt: string;
   mode: string;
   kidsSafe: boolean;
+  cardType?: CardType;
 }
 
 export interface SingleDeckPayload {
@@ -50,17 +53,47 @@ export function isPackLegendsLikeName(name: string): boolean {
 }
 
 export function normalizePromptForMatch(text: string): string {
-  return String(text || '')
+  let str = String(text || '');
+  if (typeof str.normalize === 'function') {
+    str = str.normalize('NFKC');
+  }
+  return str
+    .replace(/[\u2018\u2019\u201A\u201B\u2032\u2035]/g, "'")
+    .replace(/[\u201C\u201D\u201E\u201F\u2033\u2036]/g, '"')
+    .replace(/\u2026/g, '...')
+    .replace(/[\u2013\u2014\u2212]/g, '-')
     .replace(/\r?\n|\r|\t/g, ' ')
-    .trim()
     .toLowerCase()
-    .replace(/\s+/g, ' ');
+    .replace(/\s+/g, ' ')
+    .trim()
+    .replace(/\.+$/g, '')
+    .trim();
+}
+
+export function sanitizeCardType(raw: unknown): CardType {
+  const low = String(raw || '').trim().toLowerCase();
+  if (low === 'thing' || low === 't') return 'thing';
+  if (low === 'story' || low === 's') return 'story';
+  if (low === 'vote' || low === 'v' || low === 'verdict') return 'vote';
+  return '';
+}
+
+function encodeCardTypeShort(ct?: CardType): '' | 't' | 's' | 'v' {
+  if (ct === 'thing') return 't';
+  if (ct === 'story') return 's';
+  if (ct === 'vote') return 'v';
+  return '';
 }
 
 export function sanitizeMode(rawMode: unknown): string {
   const up = String(rawMode || '').trim().toUpperCase();
   if (!up || up === 'ANY' || up === 'ALL' || up === 'ANY DOG') return '';
-  if (up === 'PACK VERDICT' || up === 'MUGGSY') return 'VOTE';
+  if (up === 'PACK VERDICT' || up === 'VERDICT' || up === 'MUGGSY') return 'VOTE';
+  if (up === 'DRAW' || up === 'MAJERLE') return 'SKETCH';
+  if (up === 'PACK ACT' || up === 'ACT' || up === 'JAMIE') return 'FOREHEAD';
+  if (up === 'FITZ') return 'TABOO';
+  if (up === 'SOLO ACT' || up === 'SHINER') return 'MIME';
+  if (up === 'SNIFF TEST' || up === 'SNIFF' || up === 'TATER') return 'SOUND';
   if (VALID_MODES.has(up)) return up;
   return '';
 }
@@ -82,17 +115,41 @@ function sanitizeCard(raw: unknown): SharedCard | null {
   if (!prompt) return null;
   const mode = sanitizeMode(rec.mode);
   const kidsSafe = rec.kidsSafe === undefined ? true : Boolean(rec.kidsSafe);
-  return { prompt, mode, kidsSafe };
+  const cardType = sanitizeCardType(rec.cardType);
+  const card: SharedCard = { prompt, mode, kidsSafe };
+  if (cardType) {
+    card.cardType = cardType;
+  }
+  return card;
 }
 
 function dedupeCards(cards: SharedCard[]): SharedCard[] {
-  const seen = new Set<string>();
+  const byKey = new Map<string, SharedCard>();
   const out: SharedCard[] = [];
   for (const c of cards) {
     const key = normalizePromptForMatch(c.prompt);
-    if (!key || seen.has(key)) continue;
-    seen.add(key);
-    out.push(c);
+    if (!key) continue;
+    const existing = byKey.get(key);
+    if (!existing) {
+      const copy: SharedCard = {
+        prompt: c.prompt,
+        mode: c.mode,
+        kidsSafe: c.kidsSafe,
+        ...(c.cardType ? { cardType: c.cardType } : {}),
+      };
+      byKey.set(key, copy);
+      out.push(copy);
+    } else {
+      if (!existing.mode && c.mode) {
+        existing.mode = c.mode;
+      }
+      if (!existing.cardType && c.cardType) {
+        existing.cardType = c.cardType;
+      }
+      if (!c.kidsSafe) {
+        existing.kidsSafe = false;
+      }
+    }
   }
   return out;
 }
@@ -218,7 +275,12 @@ export async function encodeDeckToShareCode(deck: SingleDeckPayload): Promise<st
     v: 1,
     n: normalized.deckName,
     l: normalized.isPackLegends ? 1 : 0,
-    c: normalized.cards.map((card) => [card.prompt, card.mode || '', card.kidsSafe ? 1 : 0]),
+    c: normalized.cards.map((card) => {
+      const shortType = encodeCardTypeShort(card.cardType);
+      return shortType
+        ? [card.prompt, card.mode || '', card.kidsSafe ? 1 : 0, shortType]
+        : [card.prompt, card.mode || '', card.kidsSafe ? 1 : 0];
+    }),
   };
   const jsonBytes = new TextEncoder().encode(JSON.stringify(compact));
 
@@ -374,7 +436,12 @@ export async function decodeShareInput(rawInput: string): Promise<DecodedImportR
     if (!prompt) continue;
     const mode = sanitizeMode(row[1]);
     const kidsSafe = row.length >= 3 ? row[2] === 1 || row[2] === true : true;
-    cards.push({ prompt, mode, kidsSafe });
+    const cardType = row.length >= 4 ? sanitizeCardType(row[3]) : '';
+    const card: SharedCard = { prompt, mode, kidsSafe };
+    if (cardType) {
+      card.cardType = cardType;
+    }
+    cards.push(card);
   }
 
   return {
@@ -570,6 +637,7 @@ export const PackTailsSharingAPI = {
   READ_ERROR_MESSAGE,
   isPackLegendsLikeName,
   normalizePromptForMatch,
+  sanitizeCardType,
   sanitizeMode,
   slugifyDeckFilename,
   buildSingleDeckPayload,
