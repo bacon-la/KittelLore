@@ -8828,13 +8828,13 @@
         // 2) JAMIE: Lean athletic warm caramel-brown pit-mix with thin white forehead blaze, compact white snout tip, tucked folded ears, dusty liver-brown nose, slim neck
         function drawJamie(ctx, cx, cy, r) {
           ctx.save();
-          ctx.translate(cx, cy - r * 0.02);
-          const s = (r / 50) * 1.02;
+          ctx.translate(cx, cy - r * 0.05);
+          const s = (r / 50) * 1.22;
           ctx.scale(s, s);
           ctx.lineJoin = 'round';
           ctx.lineCap = 'round';
           ctx.strokeStyle = INK;
-          ctx.lineWidth = 2.75;
+          ctx.lineWidth = 2.35;
 
           // Slim, athletic neck & upper chest hint beneath the jawline (matches Shiner's proportions)
           ctx.beginPath();
@@ -8860,7 +8860,7 @@
 
           // Small, high-set, warm-brown folded ears tucked neatly close to the skull
           [-1, 1].forEach(function (dir) {
-            ctx.lineWidth = 2.75;
+            ctx.lineWidth = 2.35;
             ctx.beginPath();
             ctx.moveTo(dir * 15, -30);
             ctx.quadraticCurveTo(dir * 29, -34, dir * 34.5, -19);
@@ -8875,12 +8875,12 @@
             ctx.beginPath();
             ctx.moveTo(dir * 20, -25);
             ctx.quadraticCurveTo(dir * 27.5, -23, dir * 30, -14);
-            ctx.lineWidth = 1.9;
+            ctx.lineWidth = 1.6;
             ctx.stroke();
           });
 
           // Sleeker, lean vertical-oval warm caramel-brown pit-mix head tapering gently toward muzzle
-          ctx.lineWidth = 2.75;
+          ctx.lineWidth = 2.35;
           ctx.beginPath();
           ctx.moveTo(0, -35);
           ctx.bezierCurveTo(22.5, -35, 30, -17, 28.5, 2);
@@ -8925,7 +8925,7 @@
             ctx.ellipse(ex, -7.5, 5.6, 6.2, 0, 0, Math.PI * 2);
             ctx.fillStyle = '#ffffff';
             ctx.fill();
-            ctx.lineWidth = 2.0;
+            ctx.lineWidth = 1.7;
             ctx.stroke();
             ctx.beginPath();
             ctx.arc(ex, -7, 3.9, 0, Math.PI * 2);
@@ -8938,7 +8938,7 @@
           });
 
           // Warm dusty liver-brown / pinkish-brown nose with subtle top sheen & crisp dark nostrils
-          ctx.lineWidth = 2.1;
+          ctx.lineWidth = 1.8;
           ctx.beginPath();
           ctx.ellipse(0, 11.5, 8.2, 5.7, 0, 0, Math.PI * 2);
           ctx.fillStyle = '#9c6356';
@@ -8962,7 +8962,7 @@
 
           // Gentle smile inside the compact white muzzle tip
           ctx.strokeStyle = INK;
-          ctx.lineWidth = 2.1;
+          ctx.lineWidth = 1.8;
           ctx.beginPath();
           ctx.moveTo(0, 17.5);
           ctx.lineTo(0, 22.2);
