@@ -6402,10 +6402,6 @@
             <div class="cards-title-group">
               <div class="cards-title-line">
                 <h1 class="cards-heading">1. Choose a Deck</h1>
-                <span class="sync-status-tiny" id="syncStatusTiny" title="Card deck sync status">
-                  <span class="sync-dot" id="syncStatusDot" aria-hidden="true"></span>
-                  <span id="syncStatusLabel">Live</span>
-                </span>
               </div>
               <div class="meta-line">Tap a deck to view cards, edit, or play.</div>
             </div>
@@ -6445,34 +6441,7 @@
                 <span class="host-chevron" aria-hidden="true">&#9656;</span>
               </summary>
               <div class="host-accordion-body">
-                <div class="status-box">
-                  <div class="mono" style="font-size: 0.84rem; font-weight: 700" id="sheetStatusHeadline">Master Card Deck</div>
-                  <div class="meta-line" id="sheetStatusDetail">Syncs silently when online and caches locally for offline play.</div>
-                  <div class="meta-line hidden" id="sheetDupCleanupNote" style="margin-top: 3px; font-size: 0.8125rem; color: #3b6e8c; font-weight: 600"></div>
-                </div>
-
-            <form id="sheetSyncForm" class="form-stack">
-              <div class="form-field">
-                <label for="sheetUrlInput" class="field-label">GOOGLE SHEET CSV URL</label>
-                <input
-                  type="url"
-                  id="sheetUrlInput"
-                  class="text-input"
-                  placeholder="https://docs.google.com/spreadsheets/d/e/.../pub?output=csv"
-                  autocomplete="off"
-                />
-              </div>
-              <div style="display: flex; flex-wrap: wrap; gap: 8px">
-                <button type="submit" class="btn btn-accent btn-sm" id="syncNowBtn" style="flex: 1">
-                  Sync Now
-                </button>
-                <button type="button" class="btn btn-surface btn-sm" id="clearSheetUrlBtn">
-                  Use Starter Cards
-                </button>
-              </div>
-            </form>
-
-            <div style="border-top: 1.5px solid var(--border); padding-top: 12px; display: flex; flex-direction: column; gap: 10px">
+            <div style="display: flex; flex-direction: column; gap: 10px">
               <div class="field-label">OFFLINE FILE BACKUP</div>
               <button type="button" class="btn-accent-outline" id="exportAllDecksJsonBtn" style="width: 100%">
                 Export All Decks (.json)
@@ -6480,6 +6449,45 @@
               <div class="meta-line" style="font-size: 0.84rem">
                 Saves Pack Legends and every custom deck into one offline backup file (no rosters or star counts).
               </div>
+            </div>
+
+            <div style="border-top: 1.5px solid var(--border); padding-top: 12px; display: flex; flex-direction: column; gap: 10px">
+              <div style="display: flex; flex-direction: column; gap: 4px">
+                <div class="mono" style="font-size: 0.875rem; font-weight: 700; color: var(--ink)">
+                  Google Sheet Backup (Manual Only)
+                </div>
+                <div class="meta-line" style="font-size: 0.8125rem">
+                  Auto-sync is off. Sharing .json files is the main way to pass decks.
+                </div>
+              </div>
+
+              <div class="status-box">
+                <div class="mono" style="font-size: 0.84rem; font-weight: 700" id="sheetStatusHeadline">Built-in Local Cards</div>
+                <div class="meta-line" id="sheetStatusDetail">Using bundled offline cards. Tap Sync from Sheet Now anytime to pull from your Sheet.</div>
+                <div class="meta-line hidden" id="sheetSyncResult" style="margin-top: 4px; font-size: 0.8125rem; font-weight: 700"></div>
+                <div class="meta-line hidden" id="sheetDupCleanupNote" style="margin-top: 3px; font-size: 0.8125rem; color: #3b6e8c; font-weight: 600"></div>
+              </div>
+
+              <form id="sheetSyncForm" class="form-stack">
+                <div class="form-field">
+                  <label for="sheetUrlInput" class="field-label">GOOGLE SHEET CSV URL</label>
+                  <input
+                    type="url"
+                    id="sheetUrlInput"
+                    class="text-input"
+                    placeholder="https://docs.google.com/spreadsheets/d/e/.../pub?output=csv"
+                    autocomplete="off"
+                  />
+                </div>
+                <div style="display: flex; flex-wrap: wrap; gap: 8px">
+                  <button type="submit" class="btn btn-accent btn-sm" id="syncNowBtn" style="flex: 1">
+                    Sync from Sheet Now
+                  </button>
+                  <button type="button" class="btn btn-surface btn-sm" id="clearSheetUrlBtn">
+                    Use Starter Cards
+                  </button>
+                </div>
+              </form>
             </div>
 
             <div style="border-top: 1.5px solid var(--border); padding-top: 12px; display: flex; flex-direction: column; gap: 10px">
@@ -12157,10 +12165,36 @@
           });
         }
 
+        function setSheetSyncResultMessage(msg, isError) {
+          const el = document.getElementById('sheetSyncResult');
+          if (!el) return;
+          if (!msg) {
+            el.textContent = '';
+            el.classList.add('hidden');
+            return;
+          }
+          el.textContent = msg;
+          el.style.color = isError ? '#bd4337' : '#3d5a26';
+          el.classList.remove('hidden');
+        }
+
         async function syncGoogleSheet(userInitiated) {
+          // Manual-only backup: never run background/automatic fetches
+          if (!userInitiated) return false;
+
           const url = normalizeSheetCsvUrl(state.sheetUrl);
           if (!url) {
-            if (userInitiated) showToast('Paste a published Google Sheets CSV URL first.');
+            const msg = 'Paste a published Google Sheets CSV URL first.';
+            setSheetSyncResultMessage(msg, true);
+            showToast(msg);
+            updateDeckStatsUI();
+            return false;
+          }
+
+          if (!navigator.onLine) {
+            const msg = 'Offline — could not reach Google Sheet. Local cards are untouched.';
+            setSheetSyncResultMessage(msg, true);
+            showToast(msg);
             updateDeckStatsUI();
             return false;
           }
@@ -12168,6 +12202,7 @@
           if (state.isSyncingSheet) return false;
           state.isSyncingSheet = true;
           state.lastSyncAttemptAt = Date.now();
+          setSheetSyncResultMessage('', false);
 
           const btn = document.getElementById('syncNowBtn');
           if (btn) {
@@ -12176,6 +12211,19 @@
           }
 
           try {
+            // Snapshot all normalized prompt keys currently present locally so we can report +X added / Y already present
+            const existingKeys = new Set();
+            getMasterCards().forEach(function (c) {
+              const k1 = normalizePromptKey(c && c.text);
+              const k2 = normalizePromptKey(c && c.origKey);
+              if (k1) existingKeys.add(k1);
+              if (k2) existingKeys.add(k2);
+            });
+            getActiveScratchpadCards().forEach(function (c) {
+              const k = normalizePromptKey(c && c.text);
+              if (k) existingKeys.add(k);
+            });
+
             const response = await fetch(url, { cache: 'no-store' });
             if (!response.ok) throw new Error('HTTP ' + response.status);
             const csvText = await response.text();
@@ -12184,11 +12232,28 @@
               throw new Error('No cards found in CSV');
             }
 
+            const parsedUnique = dedupeAndMergeCards(parsed).cards;
+            let addedCount = 0;
+            let alreadyCount = 0;
+            parsedUnique.forEach(function (card) {
+              const key = normalizePromptKey(card && card.text);
+              if (!key) return;
+              if (existingKeys.has(key)) {
+                alreadyCount++;
+              } else {
+                addedCount++;
+              }
+            });
+
+            // Non-destructive merge: union existing cached/starter cards with incoming Sheet rows
+            const prevBase = state.sheetCards.length > 0 ? state.sheetCards : state.starterCards;
+            const mergedRes = dedupeAndMergeCards(prevBase.concat(parsed));
+
             state.sheetUrl = url;
-            state.sheetCards = parsed;
+            state.sheetCards = mergedRes.cards;
             state.sheetSyncedAt = new Date().toISOString();
             state.usingOfflineCache = false;
-            state.sheetLiveSynced = true;
+            state.sheetLiveSynced = false;
             reconcileAndDedupeAllStoredCards({
               persist: true,
               extraRemoved: lastCsvDuplicatesMerged
@@ -12200,43 +12265,29 @@
             renderCardsScreen();
             renderPlayDeckUI();
 
-            if (userInitiated) {
-              showToast('Synced ' + state.sheetCards.length + ' cards from Google Sheet!');
-            }
+            const resultSummary = '+' + addedCount + ' added, ' + alreadyCount + ' already present';
+            setSheetSyncResultMessage(resultSummary, false);
+            showToast('Sheet synced: ' + resultSummary);
             return true;
           } catch (_err) {
-            if (state.sheetCards.length > 0) {
-              state.usingOfflineCache = true;
-              state.sheetLiveSynced = false;
-              updateDeckStatsUI();
-              renderCardsScreen();
-              renderPlayDeckUI();
-              if (userInitiated) {
-                showToast('Offline — using ' + state.sheetCards.length + ' cached cards.');
-              }
-            } else {
-              state.usingOfflineCache = false;
-              state.sheetLiveSynced = false;
-              updateDeckStatsUI();
-              renderPlayDeckUI();
-              if (userInitiated) {
-                showToast('Could not fetch CSV. Check that the Sheet is published to web as CSV.');
-              }
-            }
+            state.usingOfflineCache = state.sheetCards.length > 0;
+            state.sheetLiveSynced = false;
+            updateDeckStatsUI();
+            renderCardsScreen();
+            renderPlayDeckUI();
+            const errMsg = !navigator.onLine
+              ? 'Offline — could not reach Google Sheet. Local cards are untouched.'
+              : 'Could not fetch CSV. Check that the Sheet is published to web as CSV.';
+            setSheetSyncResultMessage(errMsg, true);
+            showToast(errMsg);
             return false;
           } finally {
             state.isSyncingSheet = false;
             if (btn) {
               btn.disabled = false;
-              btn.textContent = 'Sync Now';
+              btn.textContent = 'Sync from Sheet Now';
             }
           }
-        }
-
-        function maybeSilentAutoSync() {
-          if (!navigator.onLine || !state.sheetUrl || state.isSyncingSheet) return;
-          if (Date.now() - state.lastSyncAttemptAt < 15000) return;
-          syncGoogleSheet(false);
         }
 
         // Complete active master list for pasting into cell A2 of the Master Google Sheet:
@@ -16686,10 +16737,6 @@
             cardsKidsLabel.textContent = state.kidsSafe ? 'Kids Safe: ON' : 'Kids Safe: OFF';
           }
 
-          // Live / Offline status dot in Step 1 header
-          document.getElementById('syncStatusDot').classList.toggle('is-offline', isOffline);
-          document.getElementById('syncStatusLabel').textContent = isOffline ? 'Offline' : 'Live';
-
           // Roster screen card table summary
           const activeName = String(state.activeDeck || '').trim();
           document.getElementById('deckSummaryLine').textContent = activeName
@@ -16783,19 +16830,23 @@
           const headline = document.getElementById('sheetStatusHeadline');
           const detail = document.getElementById('sheetStatusDetail');
           const cleanupNote = document.getElementById('sheetDupCleanupNote');
-          if (state.sheetCards.length > 0) {
+          if (state.sheetCards.length > 0 && state.sheetSyncedAt) {
             const specs = getUniqueSpecialtyDecks().length;
-            const timeStr = state.sheetSyncedAt
-              ? new Date(state.sheetSyncedAt).toLocaleString([], { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' })
-              : 'Cached locally';
-            headline.textContent = isOffline
-              ? 'Offline Cache (' + state.sheetCards.length + ' cards)'
-              : 'Google Sheet Live (' + state.sheetCards.length + ' cards)';
+            const timeStr = new Date(state.sheetSyncedAt).toLocaleString([], {
+              month: 'short',
+              day: 'numeric',
+              hour: 'numeric',
+              minute: '2-digit'
+            });
+            headline.textContent = 'Sheet Backup Cached (' + state.sheetCards.length + ' cards)';
             detail.textContent =
-              'Last synced: ' + timeStr + (specs > 0 ? ' · ' + specs + ' specialty ' + (specs === 1 ? 'box' : 'boxes') : '');
+              'Last synced: ' + timeStr + (specs > 0 ? ' · ' + specs + ' custom ' + (specs === 1 ? 'box' : 'boxes') : '');
+          } else if (state.sheetCards.length > 0) {
+            headline.textContent = 'Sheet Backup Cached (' + state.sheetCards.length + ' cards)';
+            detail.textContent = 'Cached locally. Tap Sync from Sheet Now to refresh manually.';
           } else {
-            headline.textContent = 'Built-in Starter Cards (' + state.starterCards.length + ')';
-            detail.textContent = 'Paste a published Google Sheets CSV URL below to sync your master family decks.';
+            headline.textContent = 'Built-in Local Cards (' + state.starterCards.length + ')';
+            detail.textContent = 'Using bundled offline cards. Tap Sync from Sheet Now anytime to pull from your Sheet.';
           }
           if (cleanupNote) {
             const cleaned = Number(state.cleanedDuplicatesCount) || 0;
@@ -17933,6 +17984,7 @@
             state.usingOfflineCache = false;
             state.sheetLiveSynced = false;
             document.getElementById('sheetUrlInput').value = '';
+            setSheetSyncResultMessage('', false);
             saveState();
             saveCachedSheet();
             renderCardsScreen();
@@ -18057,12 +18109,7 @@
                 renderCardsScreen();
                 updateDeckStatsUI();
 
-                if (state.sheetUrl) {
-                  showToast('Cleared local edits & drafts — syncing fresh Master Sheet...');
-                  await syncGoogleSheet(true);
-                } else {
-                  showToast('Cleared all local edits & drafts!');
-                }
+                showToast('Cleared all local edits & drafts!');
               }
             });
           })();
@@ -18291,10 +18338,6 @@
               resizeSketchCanvas();
             }
           });
-          window.addEventListener('focus', maybeSilentAutoSync);
-          document.addEventListener('visibilitychange', function () {
-            if (document.visibilityState === 'visible') maybeSilentAutoSync();
-          });
           window.addEventListener('hashchange', checkIncomingHashLink);
         }
 
@@ -18391,7 +18434,6 @@
           });
           window.addEventListener('online', function () {
             updateDeckStatsUI();
-            if (state.sheetUrl) syncGoogleSheet(false);
           });
         }
 
@@ -18416,9 +18458,6 @@
           checkIncomingHashLink();
         };
         checkIncomingHashLink();
-        if (state.sheetUrl) {
-          syncGoogleSheet(false);
-        }
       })();
     </script>
     <script type="module" src="/src/deckSharing.ts"></script>
