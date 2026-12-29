@@ -12465,19 +12465,62 @@
           return [words.slice(0, bestSplit).join(' '), words.slice(bestSplit).join(' ')];
         }
 
-        function setFittedWheelFont(ctx, text, weight, startPx, minPx, radialDist) {
-          const halfStrokePad = 1.5;
-          const sidePad = 3.5;
-          let px = startPx;
-          while (px > minPx) {
-            ctx.font = weight + ' ' + px.toFixed(1) + "px 'Space Mono', monospace";
-            const bottomDist = Math.max(0, radialDist - px * 0.45);
-            const maxW = Math.max(12, 2 * bottomDist * Math.tan(Math.PI / 6) - 2 * (halfStrokePad + sidePad));
-            if (ctx.measureText(text).width <= maxW) break;
-            px = Math.max(minPx, px - 0.5);
+        function drawCurvedWheelDogName(ctx, text, centerY, arcR, fontPx, fillStyle, strokeStyle) {
+          const chars = Array.from(String(text || '').trim().toUpperCase());
+          if (chars.length === 0) return;
+
+          let px = fontPx;
+          let letterGap = Math.max(0.75, px * 0.1);
+          const maxArcLen = arcR * 1.95;
+
+          const measureArc = function (testPx, testGap) {
+            ctx.font = '700 ' + testPx.toFixed(1) + "px 'Space Mono', monospace";
+            let total = 0;
+            const widths = chars.map(function (ch) {
+              const w = ctx.measureText(ch).width;
+              total += w;
+              return w;
+            });
+            total += Math.max(0, chars.length - 1) * testGap;
+            return { total: total, widths: widths };
+          };
+
+          let metrics = measureArc(px, letterGap);
+          // Only step down for unusually long user-customized names so standard dog names stay uniform
+          if (metrics.total > maxArcLen) {
+            const ratio = maxArcLen / metrics.total;
+            px = Math.max(6.8, px * ratio);
+            letterGap = Math.max(0.4, letterGap * ratio);
+            metrics = measureArc(px, letterGap);
           }
-          ctx.font = weight + ' ' + px.toFixed(1) + "px 'Space Mono', monospace";
-          return px;
+
+          ctx.save();
+          ctx.font = '700 ' + px.toFixed(1) + "px 'Space Mono', monospace";
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillStyle = fillStyle;
+          if (strokeStyle) {
+            ctx.strokeStyle = strokeStyle;
+            ctx.lineWidth = 1.8;
+            ctx.lineJoin = 'round';
+          }
+
+          let cursor = -metrics.total / 2;
+          for (let i = 0; i < chars.length; i++) {
+            const ch = chars[i];
+            const w = metrics.widths[i];
+            const alpha = (cursor + w / 2) / arcR;
+            ctx.save();
+            ctx.translate(0, centerY);
+            ctx.rotate(alpha);
+            if (strokeStyle) {
+              ctx.strokeText(ch, 0, -arcR);
+            }
+            ctx.fillText(ch, 0, -arcR);
+            ctx.restore();
+            cursor += w + letterGap;
+          }
+          ctx.restore();
         }
 
         function drawWheel() {
@@ -12520,6 +12563,17 @@
 
           const wheelPool = getWheelEffectivePool();
 
+          // Shared wedge geometry & uniform typography constants across ALL 6 wedges
+          const dogY = -radius * 0.675;
+          const dogR = radius * 0.168;
+          const medallionR = dogR + 2.5;
+          const dogNamePx = Math.max(8.2, Math.min(11, radius * 0.062));
+          const dogNameArcR = medallionR + 2.6 + dogNamePx * 0.55;
+          const sharedModePx = Math.max(12.5, Math.min(18, radius * 0.104));
+          const modeBandMid = radius * 0.332;
+          const modeLineStep = sharedModePx * 1.08;
+          const singleModeDist = radius * 0.355;
+
           DOG_DEFS.forEach(function (dog, i) {
             const start = i * segAngle;
             const end = start + segAngle;
@@ -12549,17 +12603,13 @@
             ctx.save();
             ctx.rotate(mid + Math.PI / 2);
 
-            // Shifted outward close to outer peg ring with crisp clearance from rim, dividers, and 12 o'clock pointer
-            const dogY = -radius * 0.715;
-            const dogR = radius * 0.188;
-
             // Dim ONLY the portrait medallion on 0-card wedges so dog names & mode text remain crisp and legible
             ctx.save();
             if (!hasEligibleCards) {
               ctx.globalAlpha = 0.45;
             }
             ctx.beginPath();
-            ctx.arc(0, dogY, dogR + 3, 0, Math.PI * 2);
+            ctx.arc(0, dogY, medallionR, 0, Math.PI * 2);
             ctx.fillStyle = '#fafbfd';
             ctx.fill();
             ctx.lineWidth = 2;
@@ -12567,39 +12617,35 @@
             ctx.stroke();
 
             const hasPhoto = Boolean(dogPhotoImages[dog.key]);
-            drawDogHeadOrPhoto(ctx, dog.key, 0, hasPhoto ? dogY : dogY + 2, hasPhoto ? dogR + 1.5 : dogR * 0.86);
+            drawDogHeadOrPhoto(ctx, dog.key, 0, hasPhoto ? dogY : dogY + 2, hasPhoto ? dogR + 1.2 : dogR * 0.86);
             ctx.restore();
 
-            // Enlarged high-contrast Space Mono labels filling the open space between portrait medallion and center hub
+            // Small curved dog name strictly OUTSIDE the top arc of the white portrait medallion on the colored wedge
             const nameStr = getDogDisplayName(dog.key).toUpperCase();
-            const nameDist = radius * 0.432;
-            const nameStartPx = Math.max(12, radius * 0.088);
-            ctx.fillStyle = hasEligibleCards ? '#ffffff' : '#1e293b';
-            ctx.textAlign = 'center';
-            ctx.textBaseline = 'middle';
-            setFittedWheelFont(ctx, nameStr, '700', nameStartPx, 9, nameDist);
-            ctx.fillText(nameStr, 0, -nameDist);
+            drawCurvedWheelDogName(
+              ctx,
+              nameStr,
+              dogY,
+              dogNameArcR,
+              dogNamePx,
+              hasEligibleCards ? '#ffffff' : '#1e293b',
+              hasEligibleCards ? 'rgba(31, 45, 58, 0.36)' : null
+            );
 
+            // Uniform enlarged Space Mono 700 gameplay mode label filling the middle band between medallion and hub
             const modeLines = Array.isArray(dog.wheelLines)
               ? dog.wheelLines
               : wrapWheelModeLabel(dog.wedgeLabel);
-            const modeStartPx = Math.max(9.5, Math.min(13.5, radius * 0.07));
-            ctx.fillStyle = hasEligibleCards ? 'rgba(255,255,255,0.96)' : '#334155';
+            ctx.font = '700 ' + sharedModePx.toFixed(1) + "px 'Space Mono', monospace";
+            ctx.fillStyle = hasEligibleCards ? '#ffffff' : '#334155';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
 
             if (modeLines.length === 1) {
-              const modeDist = radius * 0.325;
-              setFittedWheelFont(ctx, modeLines[0], '700', modeStartPx, 8, modeDist);
-              ctx.fillText(modeLines[0], 0, -modeDist);
+              ctx.fillText(modeLines[0], 0, -singleModeDist);
             } else if (modeLines.length >= 2) {
-              const line1Dist = radius * 0.332;
-              const line2Dist = radius * 0.242;
-              // Fit both lines and use the smaller of the two sizes so stacked lines match visually
-              const px1 = setFittedWheelFont(ctx, modeLines[0], '700', modeStartPx, 8, line1Dist);
-              const px2 = setFittedWheelFont(ctx, modeLines[1], '700', modeStartPx, 8, line2Dist);
-              const sharedPx = Math.min(px1, px2);
-              ctx.font = '700 ' + sharedPx.toFixed(1) + "px 'Space Mono', monospace";
-              ctx.fillText(modeLines[0], 0, -line1Dist);
-              ctx.fillText(modeLines[1], 0, -line2Dist);
+              ctx.fillText(modeLines[0], 0, -(modeBandMid + modeLineStep * 0.5));
+              ctx.fillText(modeLines[1], 0, -(modeBandMid - modeLineStep * 0.5));
             }
 
             ctx.restore();
