@@ -12564,15 +12564,15 @@
           const wheelPool = getWheelEffectivePool();
 
           // Shared wedge geometry & uniform typography constants across ALL 6 wedges
-          const dogY = -radius * 0.675;
-          const dogR = radius * 0.168;
+          const dogY = -radius * 0.652;
+          const dogR = radius * 0.19;
           const medallionR = dogR + 2.5;
           const dogNamePx = Math.max(8.2, Math.min(11, radius * 0.062));
           const dogNameArcR = medallionR + 2.6 + dogNamePx * 0.55;
-          const sharedModePx = Math.max(12.5, Math.min(18, radius * 0.104));
-          const modeBandMid = radius * 0.332;
-          const modeLineStep = sharedModePx * 1.08;
-          const singleModeDist = radius * 0.355;
+          const sharedModePx = Math.max(9.5, Math.min(13.5, radius * 0.078));
+          const modeBandMid = radius * 0.322;
+          const modeLineStep = sharedModePx * 1.12;
+          const singleModeDist = radius * 0.372;
 
           DOG_DEFS.forEach(function (dog, i) {
             const start = i * segAngle;
