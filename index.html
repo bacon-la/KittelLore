@@ -1493,6 +1493,38 @@
         transition: background-color 0.3s ease, color 0.3s ease;
       }
 
+      .turn-queue-add-btn {
+        width: 100%;
+        min-height: 44px;
+        margin-top: 6px;
+        padding: 10px 12px;
+        border-radius: var(--radius-sm);
+        border: 2px dashed rgba(59, 110, 140, 0.5);
+        background: #f5f9fc;
+        color: #3b6e8c;
+        font-family: var(--font-mono);
+        font-size: 14px;
+        font-weight: 700;
+        line-height: 1.2;
+        white-space: nowrap;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        cursor: pointer;
+        transition: background-color 0.14s ease, border-color 0.14s ease, color 0.14s ease, transform 0.1s ease;
+      }
+
+      .turn-queue-add-btn:hover {
+        background: #e9f2f8;
+        border-color: #3b6e8c;
+        color: #2d566e;
+      }
+
+      .turn-queue-add-btn:active {
+        transform: translateY(1px);
+      }
+
       /* Splash Overlay */
       .overlay-screen {
         position: fixed;
@@ -6906,6 +6938,9 @@
               <span>Tap any name to pass the phone straight to them</span>
             </p>
             <ul class="turn-queue-list" id="turnQueueList"></ul>
+            <button type="button" class="turn-queue-add-btn" id="turnQueueAddPlayerBtn" aria-label="Add or edit players for this deck">
+              + Add Player
+            </button>
             <div style="margin-top: 14px; display: flex; flex-wrap: wrap; gap: 8px">
               <button type="button" class="btn btn-surface btn-sm" id="openDogsFromWheelBtn" style="flex: 1">
                 Customize Dogs
@@ -8951,18 +8986,30 @@
           const cleanNames = sanitizePlayerNameList(names);
           const prevBdayPlayer = getBdayPlayer();
           const prevBdayLower = prevBdayPlayer ? prevBdayPlayer.name.toLowerCase() : '';
+          const prevActivePlayer =
+            Array.isArray(state.players) && state.players[state.currentTurnIndex]
+              ? state.players[state.currentTurnIndex]
+              : null;
+          const prevActiveLower = prevActivePlayer ? prevActivePlayer.name.toLowerCase() : '';
           let nextBdayId = null;
+          let preservedTurnIdx = -1;
 
-          state.players = cleanNames.map(function (name) {
+          state.players = cleanNames.map(function (name, idx) {
             const id = makeId();
-            if (prevBdayLower && name.toLowerCase() === prevBdayLower) {
+            const lower = name.toLowerCase();
+            if (prevBdayLower && lower === prevBdayLower) {
               nextBdayId = id;
+            }
+            if (prevActiveLower && lower === prevActiveLower) {
+              preservedTurnIdx = idx;
             }
             return { id: id, name: name };
           });
           state.bdayPlayerId = nextBdayId;
           if (opts && opts.resetTurn) {
             state.currentTurnIndex = 0;
+          } else if (preservedTurnIdx >= 0) {
+            state.currentTurnIndex = preservedTurnIdx;
           } else if (state.currentTurnIndex >= state.players.length) {
             state.currentTurnIndex = 0;
           }
@@ -16444,7 +16491,7 @@
             const emptyLi = document.createElement('li');
             emptyLi.className = 'meta-line';
             emptyLi.style.padding = '8px 2px';
-            emptyLi.textContent = 'No players set for ' + getActiveDeckDisplayName() + ' yet — tap + Add Players above or Spin to add players.';
+            emptyLi.textContent = 'No players set for ' + getActiveDeckDisplayName() + ' yet.';
             list.appendChild(emptyLi);
             return;
           }
@@ -16927,10 +16974,12 @@
           document.getElementById('playChangeDeckBtn').addEventListener('click', function () {
             switchMainView('cards', { step: 'list' });
           });
-          document.getElementById('playChangePlayersBtn').addEventListener('click', function () {
+          function handleOpenPlayPlayersModal() {
             Sound.unlock();
             openWhosPlayingModal({ routeToPlay: false, focusInput: state.players.length === 0 });
-          });
+          }
+          document.getElementById('playChangePlayersBtn').addEventListener('click', handleOpenPlayPlayersModal);
+          document.getElementById('turnQueueAddPlayerBtn').addEventListener('click', handleOpenPlayPlayersModal);
           document.getElementById('playAddCardBtn').addEventListener('click', function () {
             Sound.unlock();
             openWriteCardModal({ fromPlay: true });
@@ -16997,7 +17046,7 @@
             }
             if (whosPlayingDraft.length === 0) return;
             const shouldRouteToPlay = whosPlayingRouteToPlay;
-            applyPlayerNamesToActiveDeck(whosPlayingDraft, { resetTurn: true, updateLast: true });
+            applyPlayerNamesToActiveDeck(whosPlayingDraft, { resetTurn: false, updateLast: true });
             state.playGroupBannerDismissed = true;
             saveState();
             closeWhosPlayingModal();
