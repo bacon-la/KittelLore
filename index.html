@@ -1953,6 +1953,19 @@
         border-color: var(--ink);
       }
 
+      .sketch-instruction-bar {
+        flex-shrink: 0;
+        background: #fbece2;
+        border-bottom: 1.5px solid rgba(212, 101, 36, 0.28);
+        padding: 5px 12px;
+        font-family: var(--font-sans);
+        font-size: 0.8125rem;
+        font-weight: 700;
+        line-height: 1.25;
+        color: #b35118;
+        text-align: center;
+      }
+
       .sketch-mode-bar {
         flex-shrink: 0;
         background: var(--surface);
@@ -6997,7 +7010,7 @@
       <div class="splash-card">
         <canvas class="splash-dog-canvas" id="splashDogCanvas" width="264" height="264"></canvas>
         <div class="splash-turn-pill" id="splashPlayerLine">YOUR TURN</div>
-        <h2 class="splash-mode-title" id="splashModeTitle">MAJERLE · DRAW</h2>
+        <h2 class="splash-mode-title" id="splashModeTitle">MAJERLE · PAW-CASSO</h2>
         <p class="splash-rules" id="splashRules"></p>
         <div style="width: 100%; display: flex; flex-direction: column; align-items: center; gap: 10px; margin-top: 6px">
           <div class="seg-switch hidden" id="splashSketchModeWrap" role="group" aria-label="Choose On Screen canvas or Real Paper">
@@ -7011,13 +7024,13 @@
       </div>
     </div>
 
-    <!-- MODE 1: MAJERLE — DRAW (SINGLE PROMPT) -->
-    <section class="game-fullscreen hidden" id="sketchScreen" aria-label="Draw">
+    <!-- MODE 1: MAJERLE — PAW-CASSO / DRAW (SINGLE PROMPT) -->
+    <section class="game-fullscreen hidden" id="sketchScreen" aria-label="Paw-casso">
       <div class="round-hud" id="sketchHud">
         <div class="hud-left">
           <canvas class="hud-dog-mini" id="hudSketchDog" width="84" height="84"></canvas>
           <div style="min-width: 0">
-            <div class="hud-mode-name" id="hudSketchTitle">MAJERLE · DRAW</div>
+            <div class="hud-mode-name" id="hudSketchTitle">MAJERLE · PAW-CASSO</div>
             <div class="hud-player-sub" id="sketchPlayerLabel">Player</div>
           </div>
         </div>
@@ -7026,6 +7039,7 @@
         </div>
       </div>
       <div class="round-swap-notice hidden" id="sketchSwapNotice" role="status" aria-live="polite"></div>
+      <div class="sketch-instruction-bar">Draw it &mdash; on screen or real paper!</div>
 
       <div class="sketch-mode-bar" id="sketchModeBar">
         <span class="sketch-mode-label">SKETCH MODE</span>
@@ -7767,7 +7781,9 @@
             defaultName: 'Majerle',
             mode: 'SKETCH',
             modeTitle: 'DRAW',
+            roundTitle: 'PAW-CASSO',
             wedgeLabel: 'DRAW',
+            wheelLines: ['PAW-', 'CASSO'],
             wedgeColor: '#D46524',
             tintColor: '#FBECE2',
             textColor: '#B35118',
@@ -12564,7 +12580,9 @@
             setFittedWheelFont(ctx, nameStr, '700', nameStartPx, 9, nameDist);
             ctx.fillText(nameStr, 0, -nameDist);
 
-            const modeLines = wrapWheelModeLabel(dog.wedgeLabel);
+            const modeLines = Array.isArray(dog.wheelLines)
+              ? dog.wheelLines
+              : wrapWheelModeLabel(dog.wedgeLabel);
             const modeStartPx = Math.max(9.5, Math.min(13.5, radius * 0.07));
             ctx.fillStyle = hasEligibleCards ? 'rgba(255,255,255,0.96)' : '#334155';
 
@@ -12787,7 +12805,7 @@
             splashLine.appendChild(badge);
           }
           const titleEl = document.getElementById('splashModeTitle');
-          titleEl.textContent = getDogDisplayName(dog.key).toUpperCase() + ' · ' + dog.modeTitle;
+          titleEl.textContent = getDogDisplayName(dog.key).toUpperCase() + ' · ' + (dog.roundTitle || dog.modeTitle);
           titleEl.classList.remove('mode-avocado-text', 'mode-lavender-text');
           titleEl.style.color = dog.textColor;
           document.getElementById('splashRules').textContent = dog.rules;
@@ -13043,7 +13061,7 @@
 
           const hudTitle = document.getElementById('hudSketchTitle');
           renderDogAvatar(document.getElementById('hudSketchDog'), dog.key, dog.wedgeColor);
-          hudTitle.textContent = getDogDisplayName(dog.key).toUpperCase() + ' · ' + dog.modeTitle;
+          hudTitle.textContent = getDogDisplayName(dog.key).toUpperCase() + ' · ' + (dog.roundTitle || dog.modeTitle);
           applyRoundHudTheme(document.getElementById('sketchHud'), hudTitle, dog);
           document.getElementById('sketchPlayerLabel').textContent = player ? player.name : 'Family';
           loadNextSketchCard(false, preselectedCard, initialNotice);
