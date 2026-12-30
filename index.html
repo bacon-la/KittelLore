@@ -616,6 +616,9 @@
       }
 
       .star-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
         font-family: var(--font-mono);
         font-weight: 700;
         font-size: 1.06rem;
@@ -627,6 +630,29 @@
         box-shadow: 0 2px 0 var(--flame-shadow);
         white-space: nowrap;
         flex-shrink: 0;
+      }
+
+      .half-star-svg {
+        display: inline-block;
+        width: 1.05em;
+        height: 1.05em;
+        min-width: 12px;
+        min-height: 12px;
+        vertical-align: -0.14em;
+        flex-shrink: 0;
+      }
+
+      .half-star-svg.is-flash {
+        width: 1.08em;
+        height: 1.08em;
+        vertical-align: -0.12em;
+      }
+
+      .half-star-inline-wrap {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.24em;
       }
 
       .tier-title {
@@ -2488,7 +2514,7 @@
 
       .card-flash.flash-star {
         background: rgba(212, 101, 36, 0.94);
-        animation: goodDogFlashFade 2.4s ease forwards;
+        animation: goodDogFlashFade 1.65s ease forwards;
       }
 
       .card-flash.flash-pass {
@@ -2526,7 +2552,7 @@
       }
 
       .sync-star-flash {
-        animation: goodDogFlashFade 2.4s ease forwards;
+        animation: goodDogFlashFade 1.65s ease forwards;
       }
 
       /* PACK VERDICT (MUGGSY) */
@@ -2722,6 +2748,136 @@
           border-radius: 18px;
           box-shadow: 0 6px 0 var(--ink);
         }
+      }
+
+      /* Centered Card-Box Dialogs (Tier Milestone Unlock & Reset Stars Confirmation) */
+      .cardbox-modal-backdrop {
+        position: fixed;
+        inset: 0;
+        z-index: 82;
+        background: rgba(30, 36, 43, 0.72);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 16px;
+      }
+
+      .cardbox-modal-card {
+        width: 100%;
+        max-width: 360px;
+        background: #ffffff;
+        border: 2px solid #1f2d3a;
+        border-radius: 16px;
+        box-shadow: 0 5px 0 rgba(31, 45, 58, 0.24);
+        padding: 20px 18px 18px;
+        text-align: center;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .cardbox-milestone-badge {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 4px 12px;
+        border-radius: 999px;
+        background: var(--orange-soft);
+        border: 1.5px solid rgba(212, 101, 36, 0.42);
+        color: #9c4212;
+        font-family: var(--font-mono);
+        font-size: 0.75rem;
+        font-weight: 700;
+        letter-spacing: 0.04em;
+        line-height: 1.25;
+      }
+
+      .cardbox-modal-title {
+        margin: 0;
+        font-family: var(--font-mono);
+        font-size: 1.28rem;
+        font-weight: 700;
+        line-height: 1.25;
+        color: #1f2d3a;
+      }
+
+      .cardbox-modal-msg {
+        margin: 0;
+        font-family: var(--font-sans);
+        font-size: 0.92rem;
+        font-weight: 600;
+        line-height: 1.42;
+        color: var(--ink-muted);
+      }
+
+      .cardbox-modal-actions {
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        margin-top: 6px;
+      }
+
+      .cardbox-modal-btn {
+        width: 100%;
+        min-height: 46px;
+        padding: 10px 14px;
+        border-radius: var(--radius-sm);
+        font-family: var(--font-mono);
+        font-size: 0.92rem;
+        font-weight: 700;
+        line-height: 1.2;
+        cursor: pointer;
+        transition: background-color 0.14s ease, color 0.14s ease, border-color 0.14s ease, transform 0.1s ease;
+      }
+
+      .cardbox-modal-btn:active:not(:disabled) {
+        transform: translateY(1px);
+      }
+
+      .cardbox-btn-primary {
+        background: #3b6e8c;
+        color: #ffffff;
+        border: 2px solid #1f2d3a;
+        box-shadow: 0 2px 0 #1f2d3a;
+      }
+
+      .cardbox-btn-primary:hover:not(:disabled) {
+        background: #2d566e;
+      }
+
+      .cardbox-btn-outline {
+        background: #ffffff;
+        color: #2d566e;
+        border: 2px solid #3b6e8c;
+        box-shadow: 0 2px 0 rgba(59, 110, 140, 0.24);
+      }
+
+      .cardbox-btn-outline:hover:not(:disabled) {
+        background: #eef5f9;
+        color: #1f2d3a;
+      }
+
+      .cardbox-btn-outline:disabled {
+        background: #f4f7f9;
+        color: #94a3b8;
+        border-color: #cbd5df;
+        box-shadow: none;
+        cursor: not-allowed;
+        opacity: 0.78;
+      }
+
+      .cardbox-btn-muted {
+        background: #fafbfd;
+        color: #334155;
+        border: 2px solid var(--border-strong);
+        box-shadow: 0 2px 0 rgba(148, 163, 184, 0.24);
+      }
+
+      .cardbox-btn-muted:hover:not(:disabled) {
+        background: #edf1f4;
+        color: #1f2d3a;
       }
 
       .modal-header {
@@ -7000,13 +7156,6 @@
               <span class="lore-team-note">One team. Treats are earned.</span>
             </div>
           </div>
-          <div class="lore-reset-confirm hidden" id="resetStarsConfirmBar" role="alert">
-            <span class="lore-reset-confirm-text">Reset stars to 0 and put all cards back in play?</span>
-            <div class="lore-reset-confirm-actions">
-              <button type="button" class="btn btn-surface btn-sm" id="resetStarsCancelBtn">Cancel</button>
-              <button type="button" class="btn btn-danger btn-sm" id="resetStarsConfirmBtn">Reset Stars</button>
-            </div>
-          </div>
           <div class="lore-meter-bar-wrap">
             <div class="lore-track" role="progressbar" aria-valuemin="0" aria-valuemax="20" aria-valuenow="0" id="loreProgressBar">
               <div class="lore-fill" id="loreProgressFill" style="width: 0%"></div>
@@ -7022,7 +7171,7 @@
             <span class="lore-ms-item" id="ms15"><span class="lore-ms-star">15 ★</span><span class="lore-ms-name">First in Class</span></span>
             <span class="lore-ms-item" id="ms20"><span class="lore-ms-star">20 ★</span><span class="lore-ms-name">Best in Show</span></span>
           </div>
-          <div class="lore-meter-note">Clearing stars also reshuffles the deck.</div>
+          <div class="lore-meter-note">Reshuffling played cards is optional on reset.</div>
         </section>
 
         <!-- Lightweight Dismissible Saved-Group Reminder Banner -->
@@ -7202,7 +7351,7 @@
             We Got It! (+1 Star)
           </button>
           <button type="button" class="btn clue-outcome-btn clue-outcome-half" id="sketchHalfBtn">
-            Ruffly Got It &middot; +&frac12; &#9733;
+            <span>Ruffly Got It &middot; +&frac12; <svg class="half-star-svg" viewBox="0 0 24 24" aria-hidden="true"><defs><clipPath id="halfStarClipSketch"><rect x="0" y="0" width="12" height="24"></rect></clipPath></defs><path d="M12 2.4 L14.53 8.72 L21.32 9.17 L16.09 13.53 L17.76 20.13 L12 16.5 L6.24 20.13 L7.91 13.53 L2.68 9.17 L9.47 8.72 Z" fill="currentColor" clip-path="url(#halfStarClipSketch)"></path><path d="M12 2.4 L14.53 8.72 L21.32 9.17 L16.09 13.53 L17.76 20.13 L12 16.5 L6.24 20.13 L7.91 13.53 L2.68 9.17 L9.47 8.72 Z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"></path></svg></span>
           </button>
           <button type="button" class="btn clue-outcome-btn clue-outcome-pass" id="sketchSkipBtn">
             Pass / End Turn
@@ -7232,7 +7381,7 @@
       <!-- Physical Paper Mode Bottom 3-Outcome Stack -->
       <div class="paper-footer hidden" id="sketchPaperFooter">
         <button type="button" class="btn btn-ok clue-outcome-btn clue-outcome-primary" id="sketchPaperGotBtn">We Got It! (+1 Star)</button>
-        <button type="button" class="btn clue-outcome-btn clue-outcome-half" id="sketchPaperHalfBtn">Ruffly Got It &middot; +&frac12; &#9733;</button>
+        <button type="button" class="btn clue-outcome-btn clue-outcome-half" id="sketchPaperHalfBtn"><span>Ruffly Got It &middot; +&frac12; <svg class="half-star-svg" viewBox="0 0 24 24" aria-hidden="true"><defs><clipPath id="halfStarClipPaper"><rect x="0" y="0" width="12" height="24"></rect></clipPath></defs><path d="M12 2.4 L14.53 8.72 L21.32 9.17 L16.09 13.53 L17.76 20.13 L12 16.5 L6.24 20.13 L7.91 13.53 L2.68 9.17 L9.47 8.72 Z" fill="currentColor" clip-path="url(#halfStarClipPaper)"></path><path d="M12 2.4 L14.53 8.72 L21.32 9.17 L16.09 13.53 L17.76 20.13 L12 16.5 L6.24 20.13 L7.91 13.53 L2.68 9.17 L9.47 8.72 Z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"></path></svg></span></button>
         <button type="button" class="btn clue-outcome-btn clue-outcome-pass" id="sketchPaperPassBtn">Pass / End Turn</button>
       </div>
     </section>
@@ -7282,7 +7431,7 @@
               <span class="big-sub" id="cardGotSub">Add Star &amp; end turn</span>
             </button>
             <button type="button" class="big-action-btn big-half-btn" id="cardHalfBtn">
-              <span>Ruffly Got It &middot; +&frac12; &#9733;</span>
+              <span>Ruffly Got It &middot; +&frac12; <svg class="half-star-svg" viewBox="0 0 24 24" aria-hidden="true"><defs><clipPath id="halfStarClipCard"><rect x="0" y="0" width="12" height="24"></rect></clipPath></defs><path d="M12 2.4 L14.53 8.72 L21.32 9.17 L16.09 13.53 L17.76 20.13 L12 16.5 L6.24 20.13 L7.91 13.53 L2.68 9.17 L9.47 8.72 Z" fill="currentColor" clip-path="url(#halfStarClipCard)"></path><path d="M12 2.4 L14.53 8.72 L21.32 9.17 L16.09 13.53 L17.76 20.13 L12 16.5 L6.24 20.13 L7.91 13.53 L2.68 9.17 L9.47 8.72 Z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"></path></svg></span>
             </button>
             <button type="button" class="big-action-btn big-pass-btn" id="cardPassBtn">
               <span id="cardPassLabel">Pass / End Turn</span>
@@ -7330,7 +7479,7 @@
             <div class="sync-countdown-box" id="syncPointBadge" style="min-height: 44px; font-size: 1.9rem">POINT!</div>
             <div class="sync-actions-grid">
               <button type="button" class="btn btn-lavender sync-outcome-btn sync-outcome-primary" id="syncUnanimousBtn">Unanimous · +1 ★</button>
-              <button type="button" class="btn sync-outcome-btn sync-outcome-majority" id="syncMajorityBtn">Majority · +½ ★</button>
+              <button type="button" class="btn sync-outcome-btn sync-outcome-majority" id="syncMajorityBtn"><span>Majority &middot; +&frac12; <svg class="half-star-svg" viewBox="0 0 24 24" aria-hidden="true"><defs><clipPath id="halfStarClipSync"><rect x="0" y="0" width="12" height="24"></rect></clipPath></defs><path d="M12 2.4 L14.53 8.72 L21.32 9.17 L16.09 13.53 L17.76 20.13 L12 16.5 L6.24 20.13 L7.91 13.53 L2.68 9.17 L9.47 8.72 Z" fill="currentColor" clip-path="url(#halfStarClipSync)"></path><path d="M12 2.4 L14.53 8.72 L21.32 9.17 L16.09 13.53 L17.76 20.13 L12 16.5 L6.24 20.13 L7.91 13.53 L2.68 9.17 L9.47 8.72 Z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"></path></svg></span></button>
               <button type="button" class="btn sync-outcome-btn sync-outcome-split" id="syncSplitBtn">Split · 0 ★</button>
             </div>
           </div>
@@ -7820,6 +7969,32 @@
         </div>
         <div class="modal-footer">
           <button type="button" class="btn btn-accent btn-sm" id="doneIosInstallBtn">Got It</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- TIER MILESTONE UNLOCK MODAL (DISMISSIBLE VIA BUTTON ONLY) -->
+    <div class="cardbox-modal-backdrop hidden" id="milestoneModal" role="dialog" aria-modal="true" aria-labelledby="milestoneModalTitle">
+      <div class="cardbox-modal-card">
+        <span class="cardbox-milestone-badge" id="milestoneModalBadge">★ 5 STARS REACHED</span>
+        <h2 class="cardbox-modal-title" id="milestoneModalTitle">Housebroken</h2>
+        <p class="cardbox-modal-msg" id="milestoneModalMsg">Good dogs! The pack is officially warmed up.</p>
+        <div class="cardbox-modal-actions">
+          <button type="button" class="cardbox-modal-btn cardbox-btn-primary" id="milestoneModalOkayBtn">Okay</button>
+          <button type="button" class="cardbox-modal-btn cardbox-btn-outline hidden" id="milestoneModalResetBtn">Reset Stars...</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- RESET STARS CONFIRMATION MODAL (OPTIONAL RESHUFFLE) -->
+    <div class="cardbox-modal-backdrop hidden" id="resetStarsModal" role="dialog" aria-modal="true" aria-labelledby="resetStarsModalTitle">
+      <div class="cardbox-modal-card">
+        <h2 class="cardbox-modal-title" id="resetStarsModalTitle">Reset Stars to 0?</h2>
+        <p class="cardbox-modal-msg" id="resetStarsModalDesc">No played cards to reshuffle right now.</p>
+        <div class="cardbox-modal-actions">
+          <button type="button" class="cardbox-modal-btn cardbox-btn-primary" id="resetStarsOnlyBtn">Reset Stars Only</button>
+          <button type="button" class="cardbox-modal-btn cardbox-btn-outline" id="resetStarsReshuffleBtn">Reset Stars &amp; Reshuffle</button>
+          <button type="button" class="cardbox-modal-btn cardbox-btn-muted" id="resetStarsModalCancelBtn">Cancel</button>
         </div>
       </div>
     </div>
@@ -9306,6 +9481,52 @@
           return Math.max(0, Math.round(num * 2) / 2);
         }
 
+        const HALF_STAR_PATH_D =
+          'M12 2.4 L14.53 8.72 L21.32 9.17 L16.09 13.53 L17.76 20.13 L12 16.5 L6.24 20.13 L7.91 13.53 L2.68 9.17 L9.47 8.72 Z';
+        let halfStarClipSeq = 0;
+
+        function isHalfStarValue(n) {
+          const val = roundHalf(n);
+          return Math.abs((val % 1) - 0.5) < 0.001;
+        }
+
+        function createHalfStarIcon(extraClass) {
+          const svgNS = 'http://www.w3.org/2000/svg';
+          const clipId = 'halfStarClipDyn' + ++halfStarClipSeq;
+          const svg = document.createElementNS(svgNS, 'svg');
+          svg.setAttribute('viewBox', '0 0 24 24');
+          svg.setAttribute('aria-hidden', 'true');
+          svg.setAttribute('class', extraClass ? 'half-star-svg ' + extraClass : 'half-star-svg');
+
+          const defs = document.createElementNS(svgNS, 'defs');
+          const clipPath = document.createElementNS(svgNS, 'clipPath');
+          clipPath.setAttribute('id', clipId);
+          const rect = document.createElementNS(svgNS, 'rect');
+          rect.setAttribute('x', '0');
+          rect.setAttribute('y', '0');
+          rect.setAttribute('width', '12');
+          rect.setAttribute('height', '24');
+          clipPath.appendChild(rect);
+          defs.appendChild(clipPath);
+          svg.appendChild(defs);
+
+          const leftFill = document.createElementNS(svgNS, 'path');
+          leftFill.setAttribute('d', HALF_STAR_PATH_D);
+          leftFill.setAttribute('fill', 'currentColor');
+          leftFill.setAttribute('clip-path', 'url(#' + clipId + ')');
+          svg.appendChild(leftFill);
+
+          const outline = document.createElementNS(svgNS, 'path');
+          outline.setAttribute('d', HALF_STAR_PATH_D);
+          outline.setAttribute('fill', 'none');
+          outline.setAttribute('stroke', 'currentColor');
+          outline.setAttribute('stroke-width', '2.2');
+          outline.setAttribute('stroke-linejoin', 'round');
+          svg.appendChild(outline);
+
+          return svg;
+        }
+
         function formatStars(n) {
           const val = roundHalf(n);
           const whole = Math.floor(val);
@@ -9327,21 +9548,87 @@
           return { current: current, next: next };
         }
 
+        const MILESTONE_MESSAGES = {
+          5: 'Good dogs! The pack is officially warmed up.',
+          10: 'Halfway to Best in Show — tails are wagging!',
+          15: 'Top-tier teamwork! Just 5 more ★ to Best in Show.',
+          20: 'Top dogs! You can keep playing and counting past 20 ★ without reshuffling, or reset whenever you\'re ready.'
+        };
+
+        let pendingMilestoneUnlock = null;
+
+        function openMilestoneModal(ms) {
+          if (!ms) return;
+          const modal = document.getElementById('milestoneModal');
+          const badgeEl = document.getElementById('milestoneModalBadge');
+          const titleEl = document.getElementById('milestoneModalTitle');
+          const msgEl = document.getElementById('milestoneModalMsg');
+          const okayBtn = document.getElementById('milestoneModalOkayBtn');
+          const resetBtn = document.getElementById('milestoneModalResetBtn');
+          if (!modal) return;
+
+          const isMax = ms.stars >= 20;
+          if (badgeEl) badgeEl.textContent = '★ ' + ms.stars + ' STARS REACHED';
+          if (titleEl) titleEl.textContent = ms.title;
+          if (msgEl) msgEl.textContent = MILESTONE_MESSAGES[ms.stars] || 'Good dogs! New pack tier unlocked.';
+          if (okayBtn) okayBtn.textContent = isMax ? 'Okay · Keep Counting' : 'Okay';
+          if (resetBtn) resetBtn.classList.toggle('hidden', !isMax);
+          modal.classList.remove('hidden');
+        }
+
+        function closeMilestoneModal() {
+          const modal = document.getElementById('milestoneModal');
+          if (modal) modal.classList.add('hidden');
+        }
+
+        function openResetStarsModal() {
+          const modal = document.getElementById('resetStarsModal');
+          const descEl = document.getElementById('resetStarsModalDesc');
+          const reshuffleBtn = document.getElementById('resetStarsReshuffleBtn');
+          if (!modal) return;
+
+          const pool = getActiveDeckPool();
+          const unplayedCount = getRemainingUnplayedPool().length;
+          const playedCount = Math.max(0, pool.length - unplayedCount);
+
+          if (descEl) {
+            if (playedCount === 0) {
+              descEl.textContent = 'No played cards to reshuffle right now.';
+            } else if (playedCount === 1) {
+              descEl.textContent = '1 played card will stay out unless you reshuffle.';
+            } else {
+              descEl.textContent = playedCount + ' played cards will stay out unless you reshuffle.';
+            }
+          }
+          if (reshuffleBtn) {
+            reshuffleBtn.disabled = playedCount === 0;
+          }
+          modal.classList.remove('hidden');
+        }
+
+        function closeResetStarsModal() {
+          const modal = document.getElementById('resetStarsModal');
+          if (modal) modal.classList.add('hidden');
+        }
+
         function awardFamilyStars(amount) {
           const delta = roundHalf(amount);
           if (delta <= 0) return;
           const prev = roundHalf(state.loreStars);
-          state.loreStars = roundHalf(prev + delta);
+          const next = roundHalf(prev + delta);
+          state.loreStars = next;
           saveState();
           renderLoreMeter();
 
-          // Check if we crossed a milestone tier
-          MILESTONES.forEach(function (ms) {
-            if (prev < ms.stars && state.loreStars >= ms.stars) {
-              Sound.playMilestone();
-              showToast('Milestone Unlocked (' + ms.stars + ' ★): ' + ms.title + '!', 4500);
-            }
-          });
+          // Strictly compare previous vs new tier on point award (never on reload, no re-trigger past 20)
+          const prevTier = getTierForStars(prev).current;
+          const nextTier = getTierForStars(next).current;
+          const prevTierStars = prevTier ? prevTier.stars : 0;
+          const nextTierStars = nextTier ? nextTier.stars : 0;
+          if (nextTier && nextTierStars > prevTierStars) {
+            pendingMilestoneUnlock = nextTier;
+            Sound.playMilestone();
+          }
         }
 
         /* =========================================================================
@@ -11551,8 +11838,7 @@
           if (prevDeckRaw !== normalized.toLowerCase()) {
             pendingDog = null;
             pendingCard = null;
-            const resetConfirmEl = document.getElementById('resetStarsConfirmBar');
-            if (resetConfirmEl) resetConfirmEl.classList.add('hidden');
+            closeResetStarsModal();
           }
           if (!prevDeckRaw || prevDeckKey !== nextDeckKey) {
             loadDeckRosterForActiveDeck({ fromDeckSwitch: true });
@@ -12514,7 +12800,11 @@
           const stack = document.getElementById('toastStack');
           const el = document.createElement('div');
           el.className = 'toast';
-          el.textContent = msg;
+          if (msg instanceof Node) {
+            el.appendChild(msg);
+          } else {
+            el.textContent = msg;
+          }
           stack.appendChild(el);
           setTimeout(function () {
             el.style.opacity = '0';
@@ -12523,6 +12813,19 @@
               if (el.parentNode) el.parentNode.removeChild(el);
             }, 240);
           }, durationMs || 2900);
+        }
+
+        function showStarAwardToast(delta) {
+          const val = roundHalf(delta);
+          if (isHalfStarValue(val)) {
+            const span = document.createElement('span');
+            span.className = 'half-star-inline-wrap';
+            span.appendChild(document.createTextNode('+' + formatStars(val)));
+            span.appendChild(createHalfStarIcon());
+            showToast(span);
+          } else {
+            showToast('+' + formatStars(val) + ' ★');
+          }
         }
 
         async function copyTextSafe(text) {
@@ -13233,7 +13536,14 @@
           const screen = document.getElementById('sketchScreen');
           const div = document.createElement('div');
           div.className = 'card-flash flash-star';
-          div.textContent = delta >= 1 ? '+1 GOOD DOG STAR ★' : 'GOOD DOG · +' + formatStars(delta) + ' ★';
+          if (isHalfStarValue(delta)) {
+            const wrap = document.createElement('span');
+            wrap.appendChild(document.createTextNode('GOOD DOG · +' + formatStars(delta) + ' '));
+            wrap.appendChild(createHalfStarIcon('is-flash'));
+            div.appendChild(wrap);
+          } else {
+            div.textContent = '+1 GOOD DOG STAR ★';
+          }
           screen.appendChild(div);
           sketch.flashEl = div;
           sketch.flashTimeoutId = setTimeout(function () {
@@ -13257,7 +13567,7 @@
           if (delta > 0) {
             Sound.playChime();
             awardFamilyStars(delta);
-            showToast('+' + formatStars(delta) + ' ★');
+            showStarAwardToast(delta);
             flashSketchFeedback(delta);
             sketch.awaitingFlashDismiss = true;
             sketch.closeTimeoutId = setTimeout(finishSketchStarFlash, GOOD_DOG_FLASH_DURATION_MS);
@@ -13323,7 +13633,7 @@
            12. MODES 2, 4, 5, 6: PACK ACT, TABOO, SOLO ACT, SNIFF TEST
                (SINGLE PROMPT)
            ========================================================================= */
-        const GOOD_DOG_FLASH_DURATION_MS = 2400;
+        const GOOD_DOG_FLASH_DURATION_MS = 1650;
         const SNIFF_TEST_MAX_QUESTIONS = 10;
 
         const cardRound = {
@@ -13481,13 +13791,18 @@
           const stage = document.getElementById('cardPlayStage');
           const div = document.createElement('div');
           div.className = 'card-flash ' + (isStar ? 'flash-star' : 'flash-pass');
-          div.textContent = isStar
-            ? delta >= 1
+          if (isStar && isHalfStarValue(delta)) {
+            const wrap = document.createElement('span');
+            wrap.appendChild(document.createTextNode('GOOD DOG · +' + formatStars(delta) + ' '));
+            wrap.appendChild(createHalfStarIcon('is-flash'));
+            div.appendChild(wrap);
+          } else {
+            div.textContent = isStar
               ? '+1 GOOD DOG STAR ★'
-              : 'GOOD DOG · +' + formatStars(delta) + ' ★'
-            : cardRound.dog && cardRound.dog.mode === 'TABOO'
-              ? 'OOPS!'
-              : 'PASS';
+              : cardRound.dog && cardRound.dog.mode === 'TABOO'
+                ? 'OOPS!'
+                : 'PASS';
+          }
           stage.appendChild(div);
           cardRound.flashEl = div;
           const duration = isStar ? GOOD_DOG_FLASH_DURATION_MS : 520;
@@ -13511,7 +13826,7 @@
           if (delta > 0) {
             Sound.playChime();
             awardFamilyStars(delta);
-            showToast('+' + formatStars(delta) + ' ★');
+            showStarAwardToast(delta);
             flashCardFeedback(delta);
             cardRound.awaitingFlashDismiss = true;
             clearTimeout(cardRound.closeTimeoutId);
@@ -13637,7 +13952,17 @@
             document.getElementById('syncPostVote').classList.add('hidden');
             const confirmTextEl = document.getElementById('syncStarConfirmText');
             if (confirmTextEl) {
-              confirmTextEl.textContent = '★ +' + formatStars(delta) + ' ★';
+              confirmTextEl.textContent = '';
+              if (isHalfStarValue(delta)) {
+                const wrap = document.createElement('span');
+                wrap.className = 'half-star-inline-wrap';
+                wrap.appendChild(createHalfStarIcon('is-flash'));
+                wrap.appendChild(document.createTextNode('+' + formatStars(delta)));
+                wrap.appendChild(createHalfStarIcon('is-flash'));
+                confirmTextEl.appendChild(wrap);
+              } else {
+                confirmTextEl.textContent = '★ +' + formatStars(delta) + ' ★';
+              }
             }
             const confirmSubEl = document.getElementById('syncStarConfirmSub');
             if (confirmSubEl) {
@@ -13648,7 +13973,7 @@
             confirmEl.classList.remove('hidden', 'sync-star-flash');
             void confirmEl.offsetWidth;
             confirmEl.classList.add('sync-star-flash');
-            showToast('+' + formatStars(delta) + ' ★');
+            showStarAwardToast(delta);
 
             syncRound.awaitingFlashDismiss = true;
             syncRound.confirmTimeoutId = setTimeout(finishSyncStarConfirm, GOOD_DOG_FLASH_DURATION_MS);
@@ -13716,6 +14041,11 @@
           renderPlayDeckUI();
           renderRoster();
           drawWheel();
+          if (pendingMilestoneUnlock) {
+            const unlocked = pendingMilestoneUnlock;
+            pendingMilestoneUnlock = null;
+            openMilestoneModal(unlocked);
+          }
         }
 
         /* =========================================================================
@@ -16355,8 +16685,17 @@
           const stars = roundHalf(state.loreStars);
           const tier = getTierForStars(stars);
 
-          document.getElementById('loreStarBadge').textContent =
-            '★ ' + formatStars(stars) + (stars === 1 || stars === 0.5 ? ' STAR' : ' STARS');
+          const badgeEl = document.getElementById('loreStarBadge');
+          if (badgeEl) {
+            const unitLabel = stars === 1 || stars === 0.5 ? ' STAR' : ' STARS';
+            badgeEl.textContent = '';
+            if (isHalfStarValue(stars)) {
+              badgeEl.appendChild(createHalfStarIcon());
+              badgeEl.appendChild(document.createTextNode(formatStars(stars) + unitLabel));
+            } else {
+              badgeEl.textContent = '★ ' + formatStars(stars) + unitLabel;
+            }
+          }
 
           const remaining = tier.next ? roundHalf(tier.next.stars - stars) : 0;
           const tierNextEl = document.getElementById('loreTierNext');
@@ -16371,7 +16710,13 @@
             if (tier.next) {
               const hintSpan = document.createElement('span');
               hintSpan.className = 'tier-next-hint';
-              hintSpan.textContent = formatStars(remaining) + ' more ★ to reach';
+              if (isHalfStarValue(remaining)) {
+                hintSpan.appendChild(document.createTextNode(formatStars(remaining) + ' more '));
+                hintSpan.appendChild(createHalfStarIcon());
+                hintSpan.appendChild(document.createTextNode(' to reach'));
+              } else {
+                hintSpan.textContent = formatStars(remaining) + ' more ★ to reach';
+              }
               const targetSpan = document.createElement('span');
               targetSpan.className = 'tier-next-target';
               targetSpan.textContent = tier.next.title;
@@ -17111,11 +17456,11 @@
         }
 
         function switchMainView(target, opts) {
+          clearSketchFlashTimers();
           clearCardFlashTimers();
           clearSyncConfirmTimers();
           if (target !== 'wheel') {
-            const resetConfirmEl = document.getElementById('resetStarsConfirmBar');
-            if (resetConfirmEl) resetConfirmEl.classList.add('hidden');
+            closeResetStarsModal();
           }
           state.view = target;
           document.getElementById('cardsView').classList.toggle('hidden', target !== 'cards');
@@ -17501,26 +17846,54 @@
             switchMainView('cards', { step: 'list' });
           });
 
-          // Reset Good Dog Stars + put all eligible cards in active deck back in play
+          // Milestone Unlock modal controls (button-only dismissal; no backdrop close)
           (function () {
-            const btn = document.getElementById('resetStarsBtn');
-            const confirmBar = document.getElementById('resetStarsConfirmBar');
-            const cancelBtn = document.getElementById('resetStarsCancelBtn');
-            const confirmBtn = document.getElementById('resetStarsConfirmBtn');
-            if (!btn || !confirmBar || !cancelBtn || !confirmBtn) return;
-
-            function hideResetConfirm() {
-              confirmBar.classList.add('hidden');
+            const okayBtn = document.getElementById('milestoneModalOkayBtn');
+            const resetBtn = document.getElementById('milestoneModalResetBtn');
+            if (okayBtn) {
+              okayBtn.addEventListener('click', function () {
+                closeMilestoneModal();
+              });
             }
+            if (resetBtn) {
+              resetBtn.addEventListener('click', function () {
+                closeMilestoneModal();
+                openResetStarsModal();
+              });
+            }
+          })();
 
-            btn.addEventListener('click', function () {
-              confirmBar.classList.toggle('hidden');
+          // Reset Good Dog Stars modal (optional reshuffle of active deck's played cards)
+          (function () {
+            const openBtn = document.getElementById('resetStarsBtn');
+            const modal = document.getElementById('resetStarsModal');
+            const onlyBtn = document.getElementById('resetStarsOnlyBtn');
+            const reshuffleBtn = document.getElementById('resetStarsReshuffleBtn');
+            const cancelBtn = document.getElementById('resetStarsModalCancelBtn');
+            if (!openBtn || !modal || !onlyBtn || !reshuffleBtn || !cancelBtn) return;
+
+            openBtn.addEventListener('click', function () {
+              openResetStarsModal();
             });
 
-            cancelBtn.addEventListener('click', hideResetConfirm);
+            cancelBtn.addEventListener('click', closeResetStarsModal);
+            modal.addEventListener('click', function (e) {
+              if (e.target === modal) closeResetStarsModal();
+            });
 
-            confirmBtn.addEventListener('click', function () {
-              hideResetConfirm();
+            onlyBtn.addEventListener('click', function () {
+              closeResetStarsModal();
+              pendingMilestoneUnlock = null;
+              state.loreStars = 0;
+              saveState();
+              renderLoreMeter();
+              showToast('Stars reset to 0');
+            });
+
+            reshuffleBtn.addEventListener('click', function () {
+              if (reshuffleBtn.disabled) return;
+              closeResetStarsModal();
+              pendingMilestoneUnlock = null;
               state.loreStars = 0;
               clearPlayedCardsForDeck(state.activeDeck, { clearLastPlayed: true });
               state.lastTurnDogMode = null;
