@@ -1,4 +1,4 @@
-const CACHE_NAME = 'kittellore-pwa-v64';
+const CACHE_NAME = 'kittellore-pwa-v67';
 const CORE_ASSETS = [
   './',
   './index.html',

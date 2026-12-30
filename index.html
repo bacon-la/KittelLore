@@ -539,6 +539,7 @@
 
       .panel.wheel-stage-panel {
         padding: 12px 8px 14px;
+        overflow: visible;
       }
 
       @media (min-width: 640px) {
@@ -1327,7 +1328,7 @@
         justify-content: space-between;
         gap: 10px;
         padding: 10px 12px;
-        margin-bottom: 12px;
+        margin-bottom: 6px;
         background: var(--turn-soft);
         border: 2px solid var(--turn-main);
         border-left: 5px solid var(--turn-main);
@@ -1390,26 +1391,20 @@
         display: flex;
         flex-direction: column;
         align-items: center;
-        gap: 12px;
+        gap: 10px;
       }
 
       .wheel-canvas-wrap {
-        width: min(100%, 380px);
-        aspect-ratio: 1 / 1;
+        width: 100%;
+        max-width: 480px;
         display: flex;
         align-items: center;
         justify-content: center;
       }
 
-      @media (min-width: 640px) {
-        .wheel-canvas-wrap {
-          width: min(100%, 430px);
-        }
-      }
-
       #wheelCanvas {
         width: 100%;
-        height: 100%;
+        height: auto;
         display: block;
         cursor: pointer;
         touch-action: manipulation;
@@ -1885,12 +1880,18 @@
         flex-shrink: 0;
         background: var(--surface);
         border-top: 2px solid var(--border);
-        padding: 10px 12px calc(12px + env(safe-area-inset-bottom, 0px));
+        padding: 8px 12px calc(10px + env(safe-area-inset-bottom, 0px));
         display: flex;
-        flex-wrap: wrap;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 8px;
+      }
+
+      .sketch-tools-row {
+        display: flex;
         align-items: center;
         justify-content: space-between;
-        gap: 10px;
+        gap: 8px;
       }
 
       .ink-swatches {
@@ -1900,8 +1901,8 @@
       }
 
       .ink-btn {
-        width: 44px;
-        height: 44px;
+        width: 40px;
+        height: 40px;
         border-radius: 50%;
         border: 2px solid var(--ink);
         transition: transform 0.12s ease;
@@ -1912,10 +1913,62 @@
         box-shadow: 0 0 0 2px #ffffff, 0 0 0 5px var(--ink);
       }
 
-      .sketch-got-btn {
-        flex: 1;
-        min-width: 170px;
-        min-height: 50px;
+      .clue-outcome-stack {
+        width: 100%;
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 7px;
+      }
+
+      .clue-outcome-btn {
+        width: 100%;
+        min-height: 46px;
+        padding: 8px 12px;
+        font-family: var(--font-mono);
+        font-size: 0.94rem;
+        font-weight: 700;
+        white-space: nowrap;
+      }
+
+      .clue-outcome-primary {
+        min-height: 48px;
+        font-size: 0.98rem;
+      }
+
+      .clue-outcome-half {
+        background: #ffffff;
+        color: #9c4212;
+        border: 2px solid var(--orange);
+        box-shadow: 0 2px 0 rgba(212, 101, 36, 0.25);
+      }
+
+      .clue-outcome-half:hover:not(:disabled) {
+        background: var(--orange-soft);
+        color: #7c320b;
+      }
+
+      .clue-outcome-half:active:not(:disabled) {
+        background: #f5dccb;
+        transform: translateY(1px);
+        box-shadow: 0 1px 0 rgba(212, 101, 36, 0.25);
+      }
+
+      .clue-outcome-pass {
+        background: #fafbfd;
+        color: #334155;
+        border: 2px solid var(--border-strong);
+        box-shadow: 0 2px 0 rgba(148, 163, 184, 0.24);
+      }
+
+      .clue-outcome-pass:hover:not(:disabled) {
+        background: #edf1f4;
+        color: #1f2d3a;
+      }
+
+      .clue-outcome-pass:active:not(:disabled) {
+        background: #e2e8f0;
+        transform: translateY(1px);
+        box-shadow: 0 1px 0 rgba(148, 163, 184, 0.24);
       }
 
       /* Compact Segmented Pill Switch (On Screen | Real Paper) */
@@ -2095,13 +2148,8 @@
         border-top: 2px solid var(--border);
         padding: 10px 12px calc(12px + env(safe-area-inset-bottom, 0px));
         display: grid;
-        grid-template-columns: 1fr 1.6fr;
-        gap: 10px;
-      }
-
-      .paper-footer .btn {
-        min-height: 56px;
-        font-size: 1rem;
+        grid-template-columns: 1fr;
+        gap: 8px;
       }
 
       /* CARD PLAY STAGE (PACK ACT, TABOO, SOLO ACT, SNIFF TEST) */
@@ -2185,19 +2233,21 @@
 
       .cardplay-controls {
         display: grid;
-        grid-template-columns: 1fr 1.25fr;
-        gap: 10px;
+        grid-template-columns: 1fr;
+        gap: 8px;
         padding: 10px 12px calc(12px + env(safe-area-inset-bottom, 0px));
         background: var(--surface);
         border-top: 2px solid var(--border);
       }
 
       .big-action-btn {
-        min-height: 76px;
+        width: 100%;
+        min-height: 52px;
+        padding: 8px 14px;
         border-radius: var(--radius-md);
         border: 2px solid var(--ink);
         font-family: var(--font-mono);
-        font-size: clamp(1.05rem, 3.6vw, 1.32rem);
+        font-size: clamp(0.95rem, 3.2vw, 1.08rem);
         font-weight: 700;
         box-shadow: var(--shadow-btn);
         display: flex;
@@ -2205,16 +2255,13 @@
         align-items: center;
         justify-content: center;
         gap: 2px;
+        cursor: pointer;
+        transition: background-color 0.14s ease, color 0.14s ease, transform 0.1s ease;
       }
 
       .big-action-btn:active {
-        transform: translateY(2px);
+        transform: translateY(1px);
         box-shadow: 0 1px 0 var(--ink);
-      }
-
-      .big-pass-btn {
-        background: var(--surface-white);
-        color: var(--ink);
       }
 
       .big-got-btn {
@@ -2227,11 +2274,52 @@
         background: var(--orange-dark);
       }
 
+      .big-half-btn {
+        min-height: 46px;
+        background: #ffffff;
+        color: #9c4212;
+        border: 2px solid var(--orange);
+        box-shadow: 0 2px 0 rgba(212, 101, 36, 0.25);
+        font-size: 0.94rem;
+        white-space: nowrap;
+      }
+
+      .big-half-btn:hover {
+        background: var(--orange-soft);
+        color: #7c320b;
+      }
+
+      .big-half-btn:active {
+        background: #f5dccb;
+        transform: translateY(1px);
+        box-shadow: 0 1px 0 rgba(212, 101, 36, 0.25);
+      }
+
+      .big-pass-btn {
+        min-height: 46px;
+        background: #fafbfd;
+        color: #334155;
+        border: 2px solid var(--border-strong);
+        box-shadow: 0 2px 0 rgba(148, 163, 184, 0.24);
+      }
+
+      .big-pass-btn:hover {
+        background: #edf1f4;
+        color: #1f2d3a;
+      }
+
+      .big-pass-btn:active {
+        background: #e2e8f0;
+        transform: translateY(1px);
+        box-shadow: 0 1px 0 rgba(148, 163, 184, 0.24);
+      }
+
       .big-sub {
         font-family: var(--font-sans);
-        font-size: 0.875rem;
+        font-size: 0.78rem;
         font-weight: 600;
-        opacity: 0.92;
+        line-height: 1.2;
+        opacity: 0.9;
       }
 
       /* Tater Sniff Test: Read-only clue helper box + optional non-blocking 10-question tally */
@@ -2322,11 +2410,11 @@
         border-color: var(--ink-muted);
       }
 
-      /* Landscape Pack Act / Sniff Test: Left PASS | Prompt Center | Right WE GOT IT */
+      /* Landscape Pack Act / Sniff Test: Left PASS | Prompt Center | Right +1 & +1/2 */
       @media (orientation: landscape) and (max-height: 540px) {
         .forehead-landscape .cardplay-stage {
-          grid-template-columns: 155px 1fr 170px;
-          grid-template-rows: 1fr;
+          grid-template-columns: 150px 1fr 196px;
+          grid-template-rows: 1fr auto;
         }
         .forehead-landscape .prompt-card-zone {
           grid-column: 2;
@@ -2359,10 +2447,21 @@
         }
         .forehead-landscape .big-got-btn {
           grid-column: 3;
-          grid-row: 1 / -1;
+          grid-row: 1;
           height: 100%;
           border-radius: 0;
           border-top: none;
+          border-right: none;
+          border-bottom: none;
+          box-shadow: none;
+        }
+        .forehead-landscape .big-half-btn {
+          grid-column: 3;
+          grid-row: 2;
+          min-height: 52px;
+          padding: 6px 8px;
+          font-size: 0.82rem;
+          border-radius: 0;
           border-right: none;
           border-bottom: none;
           box-shadow: none;
@@ -2376,8 +2475,11 @@
         display: flex;
         align-items: center;
         justify-content: center;
+        text-align: center;
+        padding: 0 18px;
+        line-height: 1.2;
         font-family: var(--font-mono);
-        font-size: clamp(2rem, 7vw, 3.5rem);
+        font-size: clamp(1.85rem, 6.8vw, 3.35rem);
         font-weight: 700;
         color: #ffffff;
         pointer-events: none;
@@ -5326,6 +5428,7 @@
 
       .table-filter-scroll .filter-btn {
         flex-shrink: 0;
+        white-space: nowrap;
         min-height: 40px;
         padding: 6px 12px;
         font-size: 0.84rem;
@@ -6715,7 +6818,7 @@
             <button type="button" class="filter-btn" data-filter="TYPE:thing">Thing</button>
             <button type="button" class="filter-btn" data-filter="TYPE:story">Story</button>
             <button type="button" class="filter-btn" data-filter="VOTE">Pack Verdict</button>
-            <button type="button" class="filter-btn" data-filter="SKETCH">Draw</button>
+            <button type="button" class="filter-btn" data-filter="SKETCH">Paw-casso</button>
             <button type="button" class="filter-btn" data-filter="TABOO">No-No Words</button>
             <button type="button" class="filter-btn" data-filter="MIME">Solo Act</button>
             <button type="button" class="filter-btn" data-filter="FOREHEAD">Pack Act</button>
@@ -6965,7 +7068,7 @@
 
             <div class="wheel-stage">
               <div class="wheel-canvas-wrap">
-                <canvas id="wheelCanvas" width="860" height="860" aria-label="Pack Tails 6-dog spinner wheel"></canvas>
+                <canvas id="wheelCanvas" width="860" height="894" aria-label="Pack Tails 6-dog spinner wheel"></canvas>
               </div>
               <button type="button" class="btn btn-accent spin-btn-big" id="spinBtn">
                 SPIN THE WHEEL
@@ -7073,10 +7176,6 @@
             </button>
           </div>
         </div>
-
-        <div class="sketch-bar-actions">
-          <button type="button" class="btn btn-surface btn-sm" id="sketchSkipBtn">Pass / End Turn</button>
-        </div>
       </div>
 
       <!-- On-Screen HTML5 Drawing Canvas -->
@@ -7084,21 +7183,31 @@
         <canvas id="sketchCanvas"></canvas>
       </div>
 
-      <!-- On-Screen Ink Toolbar -->
+      <!-- On-Screen Ink Toolbar & 3-Outcome Stack -->
       <div class="sketch-toolbar" id="sketchCanvasToolbar">
-        <div class="ink-swatches" role="radiogroup" aria-label="Ink color">
-          <button type="button" class="ink-btn selected" data-color="#1E262E" style="background: #1e262e" aria-label="Charcoal ink"></button>
-          <button type="button" class="ink-btn" data-color="#D46524" style="background: #d46524" aria-label="Burnt orange ink"></button>
-          <button type="button" class="ink-btn" data-color="#5B823A" style="background: #5b823a" aria-label="Avocado green ink"></button>
-          <button type="button" class="ink-btn" data-color="#3B6E8C" style="background: #3b6e8c" aria-label="Cerulean blue ink"></button>
+        <div class="sketch-tools-row">
+          <div class="ink-swatches" role="radiogroup" aria-label="Ink color">
+            <button type="button" class="ink-btn selected" data-color="#1E262E" style="background: #1e262e" aria-label="Charcoal ink"></button>
+            <button type="button" class="ink-btn" data-color="#D46524" style="background: #d46524" aria-label="Burnt orange ink"></button>
+            <button type="button" class="ink-btn" data-color="#5B823A" style="background: #5b823a" aria-label="Avocado green ink"></button>
+            <button type="button" class="ink-btn" data-color="#3B6E8C" style="background: #3b6e8c" aria-label="Cerulean blue ink"></button>
+          </div>
+          <div style="display: flex; gap: 6px">
+            <button type="button" class="btn btn-surface btn-sm" id="sketchUndoBtn">Undo</button>
+            <button type="button" class="btn btn-surface btn-sm" id="sketchClearBtn">Clear</button>
+          </div>
         </div>
-        <div style="display: flex; gap: 6px">
-          <button type="button" class="btn btn-surface btn-sm" id="sketchUndoBtn">Undo</button>
-          <button type="button" class="btn btn-surface btn-sm" id="sketchClearBtn">Clear</button>
+        <div class="clue-outcome-stack">
+          <button type="button" class="btn btn-ok clue-outcome-btn clue-outcome-primary" id="sketchGotBtn">
+            We Got It! (+1 Star)
+          </button>
+          <button type="button" class="btn clue-outcome-btn clue-outcome-half" id="sketchHalfBtn">
+            Ruffly Got It &middot; +&frac12; &#9733;
+          </button>
+          <button type="button" class="btn clue-outcome-btn clue-outcome-pass" id="sketchSkipBtn">
+            Pass / End Turn
+          </button>
         </div>
-        <button type="button" class="btn btn-ok sketch-got-btn" id="sketchGotBtn">
-          We Got It! (+1 Star)
-        </button>
       </div>
 
       <!-- Physical Paper Mode Prompt Stage -->
@@ -7120,10 +7229,11 @@
         </div>
       </div>
 
-      <!-- Physical Paper Mode Bottom Action Buttons -->
+      <!-- Physical Paper Mode Bottom 3-Outcome Stack -->
       <div class="paper-footer hidden" id="sketchPaperFooter">
-        <button type="button" class="btn btn-surface" id="sketchPaperPassBtn">Pass / End Turn</button>
-        <button type="button" class="btn btn-ok" id="sketchPaperGotBtn">We Got It! (+1 Star)</button>
+        <button type="button" class="btn btn-ok clue-outcome-btn clue-outcome-primary" id="sketchPaperGotBtn">We Got It! (+1 Star)</button>
+        <button type="button" class="btn clue-outcome-btn clue-outcome-half" id="sketchPaperHalfBtn">Ruffly Got It &middot; +&frac12; &#9733;</button>
+        <button type="button" class="btn clue-outcome-btn clue-outcome-pass" id="sketchPaperPassBtn">Pass / End Turn</button>
       </div>
     </section>
 
@@ -7167,13 +7277,16 @@
           </div>
 
           <div class="cardplay-controls">
-            <button type="button" class="big-action-btn big-pass-btn" id="cardPassBtn">
-              <span id="cardPassLabel">Pass / End Turn</span>
-              <span class="big-sub" id="cardPassSub">Advance to next player</span>
-            </button>
             <button type="button" class="big-action-btn big-got-btn" id="cardGotBtn">
               <span id="cardGotLabel">We Got It! (+1 Star)</span>
               <span class="big-sub" id="cardGotSub">Add Star &amp; end turn</span>
+            </button>
+            <button type="button" class="big-action-btn big-half-btn" id="cardHalfBtn">
+              <span>Ruffly Got It &middot; +&frac12; &#9733;</span>
+            </button>
+            <button type="button" class="big-action-btn big-pass-btn" id="cardPassBtn">
+              <span id="cardPassLabel">Pass / End Turn</span>
+              <span class="big-sub" id="cardPassSub">Advance to next player</span>
             </button>
           </div>
         </div>
@@ -7301,7 +7414,7 @@
               </button>
             </div>
             <div class="composer-type-desc is-thing" id="composerTypeDesc">
-              Draw &middot; No-No Words &middot; Pack Act &middot; Sniff Test
+              Paw-casso &middot; No-No Words &middot; Pack Act &middot; Sniff Test
             </div>
           </div>
 
@@ -7780,9 +7893,9 @@
             key: 'majerle',
             defaultName: 'Majerle',
             mode: 'SKETCH',
-            modeTitle: 'DRAW',
+            modeTitle: 'PAW-CASSO',
             roundTitle: 'PAW-CASSO',
-            wedgeLabel: 'DRAW',
+            wedgeLabel: 'PAW-CASSO',
             wheelLines: ['PAW-', 'CASSO'],
             wedgeColor: '#D46524',
             tintColor: '#FBECE2',
@@ -12526,20 +12639,29 @@
         function drawWheel() {
           const dpr = Math.min(window.devicePixelRatio || 1, 2);
           const rect = wheelCanvas.getBoundingClientRect();
-          const cssSize = Math.max(260, Math.round(rect.width || 390));
-          if (wheelCanvas.width !== cssSize * dpr || wheelCanvas.height !== cssSize * dpr) {
-            wheelCanvas.width = cssSize * dpr;
-            wheelCanvas.height = cssSize * dpr;
+          const cssWidth = Math.max(260, Math.round(rect.width || 370));
+          const sidePad = 12.5;
+          const topPad = 28;
+          const bottomPad = 16;
+          const radius = cssWidth / 2 - sidePad;
+          const cssHeight = Math.round(radius * 2 + topPad + bottomPad);
+          const targetW = Math.round(cssWidth * dpr);
+          const targetH = Math.round(cssHeight * dpr);
+          if (wheelCanvas.style.height !== cssHeight + 'px') {
+            wheelCanvas.style.height = cssHeight + 'px';
+          }
+          if (wheelCanvas.width !== targetW || wheelCanvas.height !== targetH) {
+            wheelCanvas.width = targetW;
+            wheelCanvas.height = targetH;
           }
 
           const ctx = wheelCtx;
           ctx.save();
           ctx.scale(dpr, dpr);
-          ctx.clearRect(0, 0, cssSize, cssSize);
+          ctx.clearRect(0, 0, cssWidth, cssHeight);
 
-          const cx = cssSize / 2;
-          const cy = cssSize / 2 + 6;
-          const radius = cssSize * 0.43;
+          const cx = cssWidth / 2;
+          const cy = radius + topPad;
           const segAngle = (Math.PI * 2) / 6;
 
           // Subtle tabletop base shadow
@@ -12910,7 +13032,11 @@
           isDrawing: false,
           onScreenState: 'cover',
           promptHidden: false,
-          closing: false
+          closing: false,
+          awaitingFlashDismiss: false,
+          flashTimeoutId: null,
+          closeTimeoutId: null,
+          flashEl: null
         };
 
         const sketchCanvas = document.getElementById('sketchCanvas');
@@ -13079,24 +13205,72 @@
           applyMajerlePaperModeUI();
         }
 
-        function resolveSketchTurn(gotStar) {
-          if (sketch.closing) return;
-          sketch.closing = true;
-
-          if (gotStar) {
-            Sound.playChime();
-            awardFamilyStars(1);
-            showToast('+1 Star!');
-          } else {
-            Sound.playPass();
+        function clearSketchFlashTimers() {
+          clearTimeout(sketch.flashTimeoutId);
+          clearTimeout(sketch.closeTimeoutId);
+          sketch.flashTimeoutId = null;
+          sketch.closeTimeoutId = null;
+          sketch.awaitingFlashDismiss = false;
+          if (sketch.flashEl && sketch.flashEl.parentNode) {
+            sketch.flashEl.parentNode.removeChild(sketch.flashEl);
           }
+          sketch.flashEl = null;
+        }
 
+        function finishSketchStarFlash() {
+          if (!sketch.awaitingFlashDismiss) return;
+          clearSketchFlashTimers();
           document.getElementById('sketchScreen').classList.add('hidden');
           advanceTurnAndReturn();
         }
 
+        function flashSketchFeedback(starsAwarded) {
+          const delta = roundHalf(starsAwarded);
+          clearTimeout(sketch.flashTimeoutId);
+          if (sketch.flashEl && sketch.flashEl.parentNode) {
+            sketch.flashEl.parentNode.removeChild(sketch.flashEl);
+          }
+          const screen = document.getElementById('sketchScreen');
+          const div = document.createElement('div');
+          div.className = 'card-flash flash-star';
+          div.textContent = delta >= 1 ? '+1 GOOD DOG STAR ★' : 'GOOD DOG · +' + formatStars(delta) + ' ★';
+          screen.appendChild(div);
+          sketch.flashEl = div;
+          sketch.flashTimeoutId = setTimeout(function () {
+            if (div.parentNode) div.parentNode.removeChild(div);
+            if (sketch.flashEl === div) sketch.flashEl = null;
+            sketch.flashTimeoutId = null;
+          }, GOOD_DOG_FLASH_DURATION_MS);
+        }
+
+        function resolveSketchTurn(starsAwarded) {
+          const delta = typeof starsAwarded === 'boolean' ? (starsAwarded ? 1 : 0) : roundHalf(starsAwarded);
+          if (sketch.closing) {
+            if (delta <= 0 && sketch.awaitingFlashDismiss) {
+              finishSketchStarFlash();
+            }
+            return;
+          }
+          sketch.closing = true;
+          clearSketchFlashTimers();
+
+          if (delta > 0) {
+            Sound.playChime();
+            awardFamilyStars(delta);
+            showToast('+' + formatStars(delta) + ' ★');
+            flashSketchFeedback(delta);
+            sketch.awaitingFlashDismiss = true;
+            sketch.closeTimeoutId = setTimeout(finishSketchStarFlash, GOOD_DOG_FLASH_DURATION_MS);
+          } else {
+            Sound.playPass();
+            document.getElementById('sketchScreen').classList.add('hidden');
+            advanceTurnAndReturn();
+          }
+        }
+
         function startSketchRound(dog, preselectedCard, initialNotice) {
           const player = getActivePlayer();
+          clearSketchFlashTimers();
           sketch.dog = dog;
           sketch.currentCard = null;
           sketch.strokes = [];
@@ -13132,7 +13306,7 @@
           }
           sketch.currentCard = card;
           if (card) markCardPlayedForActiveDeck(card);
-          sketch.currentText = card ? resolvePromptTokens(card.text) : 'Out of Draw cards!';
+          sketch.currentText = card ? resolvePromptTokens(card.text) : 'Out of Paw-casso cards!';
           sketch.onScreenState = 'cover';
           sketch.promptHidden = false;
           document.getElementById('sketchPromptText').textContent = sketch.currentText;
@@ -13297,7 +13471,9 @@
           }
         }
 
-        function flashCardFeedback(isStar) {
+        function flashCardFeedback(starsAwarded) {
+          const delta = typeof starsAwarded === 'boolean' ? (starsAwarded ? 1 : 0) : roundHalf(starsAwarded);
+          const isStar = delta > 0;
           clearTimeout(cardRound.flashTimeoutId);
           if (cardRound.flashEl && cardRound.flashEl.parentNode) {
             cardRound.flashEl.parentNode.removeChild(cardRound.flashEl);
@@ -13305,7 +13481,13 @@
           const stage = document.getElementById('cardPlayStage');
           const div = document.createElement('div');
           div.className = 'card-flash ' + (isStar ? 'flash-star' : 'flash-pass');
-          div.textContent = isStar ? '+1 GOOD DOG STAR ★' : cardRound.dog && cardRound.dog.mode === 'TABOO' ? 'OOPS!' : 'PASS';
+          div.textContent = isStar
+            ? delta >= 1
+              ? '+1 GOOD DOG STAR ★'
+              : 'GOOD DOG · +' + formatStars(delta) + ' ★'
+            : cardRound.dog && cardRound.dog.mode === 'TABOO'
+              ? 'OOPS!'
+              : 'PASS';
           stage.appendChild(div);
           cardRound.flashEl = div;
           const duration = isStar ? GOOD_DOG_FLASH_DURATION_MS : 520;
@@ -13316,20 +13498,21 @@
           }, duration);
         }
 
-        function handleCardPlayAction(isStar) {
+        function handleCardPlayAction(starsAwarded) {
+          const delta = typeof starsAwarded === 'boolean' ? (starsAwarded ? 1 : 0) : roundHalf(starsAwarded);
           if (cardRound.closing) {
-            if (!isStar && cardRound.awaitingFlashDismiss) {
+            if (delta <= 0 && cardRound.awaitingFlashDismiss) {
               finishCardStarFlash();
             }
             return;
           }
           cardRound.closing = true;
 
-          if (isStar) {
+          if (delta > 0) {
             Sound.playChime();
-            awardFamilyStars(1);
-            showToast('+1 Star!');
-            flashCardFeedback(true);
+            awardFamilyStars(delta);
+            showToast('+' + formatStars(delta) + ' ★');
+            flashCardFeedback(delta);
             cardRound.awaitingFlashDismiss = true;
             clearTimeout(cardRound.closeTimeoutId);
             cardRound.closeTimeoutId = setTimeout(finishCardStarFlash, GOOD_DOG_FLASH_DURATION_MS);
@@ -14356,7 +14539,7 @@
 
         const COMPOSER_TYPE_META = {
           thing: {
-            desc: 'Draw · No-No Words · Pack Act · Sniff Test',
+            desc: 'Paw-casso · No-No Words · Pack Act · Sniff Test',
             placeholder: 'e.g., "Grandpa\'s albino porcupine snowflake"',
             sanity: 'Quick test: Could someone draw, describe, or sniff-test this thing?',
             sparks: [
@@ -14399,7 +14582,7 @@
             ]
           },
           story: {
-            desc: 'Draw · No-No Words · Solo Act · Pack Act',
+            desc: 'Paw-casso · No-No Words · Solo Act · Pack Act',
             placeholder: 'e.g., "Trixie getting stuck in the block wall"',
             sanity: 'Quick test: Could someone act out, draw, or describe this moment?',
             sparks: [
@@ -17510,17 +17693,32 @@
             sketch.strokes = [];
             redrawSketch();
           });
-          document.getElementById('sketchGotBtn').addEventListener('click', function () {
-            resolveSketchTurn(true);
+          document.getElementById('sketchGotBtn').addEventListener('click', function (e) {
+            e.stopPropagation();
+            resolveSketchTurn(1);
+          });
+          document.getElementById('sketchHalfBtn').addEventListener('click', function (e) {
+            e.stopPropagation();
+            resolveSketchTurn(0.5);
           });
           document.getElementById('sketchSkipBtn').addEventListener('click', function () {
-            resolveSketchTurn(false);
+            resolveSketchTurn(0);
           });
-          document.getElementById('sketchPaperGotBtn').addEventListener('click', function () {
-            resolveSketchTurn(true);
+          document.getElementById('sketchPaperGotBtn').addEventListener('click', function (e) {
+            e.stopPropagation();
+            resolveSketchTurn(1);
+          });
+          document.getElementById('sketchPaperHalfBtn').addEventListener('click', function (e) {
+            e.stopPropagation();
+            resolveSketchTurn(0.5);
           });
           document.getElementById('sketchPaperPassBtn').addEventListener('click', function () {
-            resolveSketchTurn(false);
+            resolveSketchTurn(0);
+          });
+          document.getElementById('sketchScreen').addEventListener('click', function () {
+            if (sketch.awaitingFlashDismiss) {
+              finishSketchStarFlash();
+            }
           });
           document.getElementById('sketchSwapBtn').addEventListener('click', function () {
             if (sketch.closing) return;
@@ -17530,11 +17728,15 @@
 
           // Unified Card Play controls (Pack Act, Taboo, Solo Act, Sniff Test — single prompt)
           document.getElementById('cardPassBtn').addEventListener('click', function () {
-            handleCardPlayAction(false);
+            handleCardPlayAction(0);
+          });
+          document.getElementById('cardHalfBtn').addEventListener('click', function (e) {
+            e.stopPropagation();
+            handleCardPlayAction(0.5);
           });
           document.getElementById('cardGotBtn').addEventListener('click', function (e) {
             e.stopPropagation();
-            handleCardPlayAction(true);
+            handleCardPlayAction(1);
           });
           document.getElementById('sniffTestTallyBtn').addEventListener('click', function (e) {
             e.stopPropagation();
